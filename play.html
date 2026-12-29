@@ -5413,7 +5413,7 @@ void main(){vec2 p=V.xy+vec2(v.x,1.-v.y)*V.zw;float up=0.;if(p.y<0.){p.y=-p.y;up
  // 노을과 물비늘
  {float s=length((p-vec2(315.,536.))/vec2(1.25,1.));c+=vec3(1.,.45,.3)*exp(-s*.014)*(.09+.05*sin(t*.8));float g=pow(n(vec2(p.x*.16+sin(t*.6)*2.,p.y*.55-t*1.1)),5.)*sea;c+=g*mix(vec3(.16,.2,.36),vec3(1.8,1.1,.6),exp(-abs(p.x-108.)*.03));}
  // 별과 별자리
- {float sk=smoothstep(520.,330.,p.y)*(1.-smoothstep(.55,.2,1.-c.r)*.8),l=smoothstep(.42,.75,min(c.r,c.g));float w=n(floor(p/14.)*3.7+t*.9);c+=sk*l*(w-.35)*.9*step(560.,p.x+p.y*.2);
+ {float sk=smoothstep(385.,250.,p.y)*(1.-smoothstep(.55,.2,1.-c.r)*.8),l=smoothstep(.42,.75,min(c.r,c.g));float w=n(floor(p/14.)*3.7+t*.9);c+=sk*l*(w-.35)*.9*step(560.,p.x+p.y*.2);
   float lu=el(p,vec2(950.,255.),vec2(135.,112.));float ln=smoothstep(.05,.34,c.g-T(q+vec2(5.,-5.)).g+.06)*lu;c+=vec3(.75,.85,1.)*ln*(.16+.26*pow(.5+.5*sin(t*.9),3.))+vec3(.14,.2,.5)*lu*.35*pow(.5+.5*sin(t*.9),3.);
   float mw=el(p,vec2(1250.,120.),vec2(240.,190.));c*=1.+mw*.16*sin(t*.7);}
  // 번개
@@ -5462,7 +5462,7 @@ function ttLay(){const b=$('tt').querySelector('.bb'),bh=b?b.offsetHeight:50,p=W
  else{const z=Math.max(W/1536,H/1024),w=W/z,h=H/z,y=Math.max(0,Math.min(1024-h,Math.max(Math.min(26,1024-h),892-h)));V=[(1536-w)/2,y,w,h];const mh=Math.min(ch*z,H-bh-20-14-H*.02),k=mh/(ch*z);L=[Math.max(X0*z*k,W*.03),Math.max(H*.015,Math.min((Y0-y)*z,H-bh-34-mh)),cw*z*k,mh]}return{V,L,p}}
 const SP=[[113,65],[282,70],[594,43],[783,81],[965,116],[1010,76],[1172,128],[1253,88],[1279,75],[1416,138],[1100,190],[981,164],[887,200],[840,238],[1050,262],[1057,222],[892,338]],FF=[[180,836],[274,909],[415,838],[484,967],[620,775],[731,803],[785,941],[933,914],[1282,900],[1453,764],[1474,688],[1519,713]];
 function ttFrame(n){const v=TV;if(!v||!v.c.isConnected||mode!=='title'){if(v&&v.g){const e=v.g.getExtension('WEBGL_lose_context');e&&e.loseContext()}if(TV===v)TV=null;if(mode!=='title')vStop();return}requestAnimationFrame(ttFrame);if(document.hidden)return;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t=calm?2:(n-v.s)/1000,dt=Math.min(.05,(n-v.lt)/1000||0);v.lt=n;// 느린 폰에서는 해상도를 낮춰 부드럽게
- v.av=(v.av||.016)*.95+dt*.05;v.nf=(v.nf||0)+1;if(v.nf>70&&v.av>.03&&(v.q||2)>1){v.q=(v.q||2)-.5;v.nf=0;v.av=.016}const{V,L,p}=ttLay(),D2=Math.min(DP,v.q||2),gw=Math.round(W*D2),gh=Math.round(H*D2);if(v.c.width!==gw||v.c.height!==gh){v.c.width=v.o.width=gw;v.c.height=v.o.height=gh}
+ v.av=(v.av||.016)*.95+dt*.05;v.nf=(v.nf||0)+1;if(v.nf>90&&v.av>.045&&(v.q||3)>2){v.q=(v.q||3)-.5;v.nf=0;v.av=.016}/* 저전력 모드는 원래 1초에 30장이라 느린 폰으로 보지 않는다 */const{V,L,p}=ttLay(),D2=Math.min(devicePixelRatio||1,v.q||3),gw=Math.round(W*D2),gh=Math.round(H*D2);if(v.c.width!==gw||v.c.height!==gh){v.c.width=v.o.width=gw;v.c.height=v.o.height=gh}
  // 천천히 숨 쉬는 카메라와 손가락 따라 깊이감
  v.cx+=(v.tx-v.cx)*Math.min(1,dt*3);v.cy+=(v.ty-v.cy)*Math.min(1,dt*3);const cam=[Math.sin(t*.32)*11+v.cx*16,Math.sin(t*.23+1)*4+v.cy*8],zz=1-.012-.010*Math.sin(t*.21),U=[V[0]+V[2]*(1-zz)*.7,V[1]+(V[1]<0?0:V[3]*(1-zz)*.6),V[2]*zz,V[3]*zz];
  v.nb-=dt;if(v.nb<0){v.nb=rr(5,10);v.bo=1;v.b2=rr(.12,.2)}if(v.bo>0){v.bo=Math.max(0,v.bo-dt*2.6);if(v.b2>0&&(v.b2-=dt)<=0)v.bo=1}
@@ -6465,5 +6465,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v12';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v13';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
