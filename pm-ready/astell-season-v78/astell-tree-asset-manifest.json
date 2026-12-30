@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_astell_tree_autumn_v1.webp": [
+      "dd1d5a5f45",
+      54066
+    ],
+    "vn/env_astell_tree_spring_v1.webp": [
+      "94dfc6685d",
+      51008
+    ],
+    "vn/env_astell_tree_winter_v1.webp": [
+      "3c030f5b6b",
+      52988
+    ]
+  },
+  "core": [
+    "vn/env_astell_tree_autumn_v1.webp",
+    "vn/env_astell_tree_spring_v1.webp",
+    "vn/env_astell_tree_winter_v1.webp"
+  ]
+}

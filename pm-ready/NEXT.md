@@ -19,3 +19,7 @@
 9. `rain-ground-v78/`: after ENV11, 2 actual rain contact sprites/patch 26,630B, full world 126 villages 48,510 draws invalid0, native mobile-sized QA, exact clean v78 apply+syntax. Device not verified.
 10. `gift-resume-v76/`: actual gift paid but affinity omitted if app reloads dialogue, fixes transaction and immediate save; actual v78 clean with farm-fish. Do not change other dialogue, payouts.
 11. `twin-extra-v78/`: magic and rare thief 8+8 narrow exact source corrections after common thief+monk, 4 patch chain clean on v78 (5 inline syntax). Do not claim all gear or auto-merge.
+
+12. `astell-season-v78/`: exact Astell national tree 3 seasonal genuine crown variants, original hardpart and alpha 100% preserved; strict only v78 matching NBP[2] branch. 15 tests+4-season full-engine. Latest main verify and 3 new assets, no whole manifest overwrite.
+13. `boat-monk-v78/`: AFTER boat-seven then boat-summoner, adds 16 real common monk cuts; 9 outfits/144 real cuts (base/leather/all seven common jobs), 432 native calls, 6 fallback. Not all gear. Exact 3 files and manifest delta, latest official verify.
+14. `weapon-extra-two-v78/`: after existing 4 narrow patches add legend thief then magic monk, total 48 verified cases. Latest main compare; all candidate code clean v78 combined 5 inline syntax, not full gear nor device.

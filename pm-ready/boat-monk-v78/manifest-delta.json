@@ -1,0 +1,40 @@
+{
+  "expectedOfficialV76BaseSha256": "ea9441fb80bb4886c2d3add65ae8d800188516ab110f0e4c9675e4ced1d578a0",
+  "qaV76WithExistingHookSha256": "e1e7dd5cdd6b4bf32a7b4fe417ba8a85bd5e80ecd2eb7d31dee9dde0c344c5e7",
+  "files": {
+    "rowboat/common_mon.webp": {
+      "old8": null,
+      "new": [
+        "f521ac58cf",
+        1571474
+      ],
+      "sha256": "ec7a3fbc6b4edfda85cc169a98f5bd423dc6faf642d7fe933b982037b73ba2fc"
+    },
+    "rowboat/loader.js": {
+      "old8": [
+        "3cfdc42c5b",
+        8908
+      ],
+      "new": [
+        "0de0330b48",
+        9814
+      ],
+      "sha256": "48ce3386700ce0f35f72e4cf9c1ad68c106a70a9f90ae04d3ce608936a32cfe3"
+    },
+    "rowboat/manifest.json": {
+      "old8": [
+        "53bcb9e743",
+        63565
+      ],
+      "new": [
+        "86e883ea32",
+        75434
+      ],
+      "sha256": "ae66269e782461fe4551400b04d33fcd4a5e747a414be53506ca087654315346"
+    }
+  },
+  "coreAppend": [
+    "rowboat/common_mon.webp"
+  ],
+  "note": "Independent from 8-body base; official registration/version bump by Claude; no play change"
+}

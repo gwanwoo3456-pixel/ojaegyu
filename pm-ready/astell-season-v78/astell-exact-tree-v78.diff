@@ -1,0 +1,13 @@
+--- a/play.html
++++ b/play.html
+@@ -3755,2 +3755,5 @@
+ const TRB=/^(oak|pin2|pine|aut|dead|palm|cact|rock|ice)$/,trBig=k=>TRB.test(k)&&k!=='rock'&&k!=='ice';
++// Astell original national tree: seasonal crown artwork, exact original stone/foot and alpha geometry.
++const ASTELL_TREE_SEASON=['env_astell_tree_spring_v1',null,'env_astell_tree_autumn_v1','env_astell_tree_winter_v1'];
++function astellTreeSeason(r,x,y,w,h,a,c){if(r!==2||x!==303||y!==1056||w!==173||h!==249||a!==1||c!==172)return null;const n=ASTELL_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+ {const t0=trD;trD=function(g,k,r,q,ro,X,Y){if(!PRR||!TRB.test(k)){t0(g,k,r,q,ro,X,Y);return}const b=NAT[r].bio,tw=ro===5||ro===1,sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5;let e=TRH[k];
+@@ -3759,3 +3762,3 @@
+  // 나라마다 다른 나무
+- if(r>0&&r<18&&!EW&&k!=='rock'&&k!=='ice'&&(tw||r!==2&&r!==5&&(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz*(r===16?.86:1),z=H/h;g.drawImage(m,x,y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}}
++ if(r>0&&r<18&&!EW&&k!=='rock'&&k!=='ice'&&(tw||r!==2&&r!==5&&(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz*(r===16?.86:1),z=H/h;const seasonal=astellTreeSeason(r,x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}}
+  epD(g,e[0],e[1]*sz,e[2]);g.restore()}}

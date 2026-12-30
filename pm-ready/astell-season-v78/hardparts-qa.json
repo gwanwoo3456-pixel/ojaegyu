@@ -1,0 +1,62 @@
+[
+  {
+    "season": "spring",
+    "canvas": [
+      173,
+      249
+    ],
+    "original_alpha_exact": true,
+    "hard_y139_to_end_exact": true,
+    "nonfoliage_seam_exact": true,
+    "actual_hard_pixels_preserved": 11297,
+    "crown_pixels_covered": 0.9649352972747332,
+    "crown_pixels_changed": 0.9802611962549943,
+    "uniform_crown_alignment_scale": 1.0273972602739727,
+    "alignment_offset": [
+      -4,
+      -2
+    ],
+    "webp_bytes": 51008,
+    "source_sha256": "54962aa9e5dc596107bced3423d7b5b304b6833b763118fd2411971276647649"
+  },
+  {
+    "season": "autumn",
+    "canvas": [
+      173,
+      249
+    ],
+    "original_alpha_exact": true,
+    "hard_y139_to_end_exact": true,
+    "nonfoliage_seam_exact": true,
+    "actual_hard_pixels_preserved": 11297,
+    "crown_pixels_covered": 0.9720317252072276,
+    "crown_pixels_changed": 0.9845548333233943,
+    "uniform_crown_alignment_scale": 1.0273972602739727,
+    "alignment_offset": [
+      -4,
+      -1
+    ],
+    "webp_bytes": 54066,
+    "source_sha256": "baf12491514317f37a3f7f93c3b821a54aefc24fa1e98dad75a48c1fc2708fda"
+  },
+  {
+    "season": "winter",
+    "canvas": [
+      173,
+      249
+    ],
+    "original_alpha_exact": true,
+    "hard_y139_to_end_exact": true,
+    "nonfoliage_seam_exact": true,
+    "actual_hard_pixels_preserved": 11297,
+    "crown_pixels_covered": 0.9625499433478443,
+    "crown_pixels_changed": 0.978293279265311,
+    "uniform_crown_alignment_scale": 1.0273972602739727,
+    "alignment_offset": [
+      -4,
+      -1
+    ],
+    "webp_bytes": 52988,
+    "source_sha256": "e993a2191c1e65a24900c548d65cd357c8633c34b4c0973f961914f147f0f1f7"
+  }
+]
