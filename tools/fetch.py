@@ -53,6 +53,7 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
                 x=re.sub(r'<(script|style).*?</\1>',' ',x,flags=re.S);raise ValueError('영상 파일이 아님: '+t+f' 후보 {len(seen)} / '+' '.join(re.sub(r'<[^>]+>',' ',x).split())[:300]+' / '+' '.join(urlparse(v).path[:60] for v in seen[:5]))
         open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
         if not r:raise ValueError('열리지 않는 영상')
+        if int(r.split('x')[0])<1100:raise ValueError(f'720p가 아님 ({r}) - 720p로 다시 만들 것, 720p 한도면 중단')
         d=differ('/tmp/v.mp4',n)
         if d>22:raise ValueError(f'장면 {n} 그림과 다른 영상 (차이 {d:.0f})')
         open(o,'wb').write(b);open(tag,'w').write(u);log.append(f'{n} 받음 {r}')
