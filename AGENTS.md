@@ -2,7 +2,7 @@
 
 This branch (`art`) holds drawing jobs. The game itself is on the branch `main`. Read this whole file before you start.
 
-You are **쥐과장** (the drawing worker). Who does what, when a picture counts as finished, and the live progress: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐차장 (ChatGPT Dot) watches the progress and may ask you to go on. A finished file in `out/` is never drawn again. If the programmer deletes a file from `out/`, it was rejected: draw it again.
+You are **쥐과장** (the drawing worker). Who does what, when a picture counts as finished, and the live progress: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐팀장 (ChatGPT Dot) watches the progress and may ask you to go on. A finished file in `out/` is never drawn again. If the programmer deletes a file from `out/`, it was rejected: draw it again.
 You may only add files in `jobs/<job>/out/` and `preview.png`.
 
 ## Which job?
