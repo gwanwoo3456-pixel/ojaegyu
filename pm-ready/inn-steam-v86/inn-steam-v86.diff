@@ -1,0 +1,41 @@
+--- a/play.html
++++ b/play.html
+@@ -8203,2 +8203,38 @@
+ const b0=blHouse;blHouse=function(g,p){const r=b0(g,p);if(r&&p.tp==='smith'&&BLP.smith){const[ax,by,z]=BLK.smith,[,,w,h]=BLP.smith;g.save();g.translate(0,13);g.scale(1.45,1.45);lfAt(g,'0smith',z,u=>u*z-w*z*ax,by*z-h*z,1);g.restore()}return r}}
++// Moon Shadow inn has a genuine painted hot-spring steam plume in the original inn art.
++// Shift only those measured source steam pixels inside their existing silhouette.
++let LFS17=null;
++function lfSteam17(g){
++ const m=nbG(17);if(!m)return;
++ const [X,Y,w,h,a,b]=NBP[17].inn;if(w!==380||h!==346)return;
++ const ox=306,oy=236,W=46,H=60,z=Math.min(232/(b-a),1.03);
++ if(!LFS17){
++  const src=gCv(W,H),sg=src.getContext('2d',{willReadFrequently:true});sg.drawImage(m,X+ox,Y+oy,W,H,0,0,W,H);
++  const mask=gCv(W,H),c=mask.getContext('2d',{willReadFrequently:true}),im=sg.getImageData(0,0,W,H),d=im.data,v=new Float32Array(W*H),clamp=x=>Math.max(0,Math.min(1,x));
++  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
++   const gx=x+ox,gy=y+oy;
++   if(!((gy>=237&&gy<=251&&gx>=322&&gx<=344)||(gy>=252&&gy<=269&&gx>=311&&gx<=349)||(gy>=270&&gy<=294&&gx>=314&&gx<=342)))continue;
++   const i=y*W+x,j=i*4,r=d[j],a=d[j+1],b=d[j+2],lo=Math.min(r,a,b),hi=Math.max(r,a,b),al=d[j+3];
++   if(al>=20)v[i]=clamp((lo-90)/55)*clamp((35-(hi-lo))/35)*Math.min(1,al/180);
++  }
++  d.fill(0);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
++   const i=y*W+x,j=i*4;let q=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)q=Math.min(q,v[i+dy*W+dx]);
++   d[j]=d[j+1]=d[j+2]=255;d[j+3]=q*255;
++  }c.putImageData(im,0,0);
++  // Source steam pixels only; hard wall/roof/basin pixels are not reconstructed or painted.
++  const binary=gCv(W,H),bg=binary.getContext('2d');for(let j=3;j<d.length;j+=4)d[j]=d[j]?255:0;bg.putImageData(im,0,0);
++  sg.globalCompositeOperation='destination-in';sg.drawImage(binary,0,0);
++  LFS17=[[0,0],[-1,-2],[1,-4],[2,-1]].map(([dx,dy])=>{const p=gCv(W,H),q=p.getContext('2d');
++   q.drawImage(src,dx,dy);q.globalCompositeOperation='destination-in';q.drawImage(mask,0,0);return p});
++ }
++ const x=-(a+b)/2*z+ox*z,y=22-h*z+oy*z,still=!!(wxReduce&&wxReduce.matches);
++ const t=still?1:shoreMod((Number.isFinite(T0)?T0:0)*1.2,4),n=Math.floor(t),u=t-n;
++ g.save();if((' '+NBF[17]+' ').includes(' inn '))g.scale(-1,1);
++ const A=g.globalAlpha;g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';
++ g.globalAlpha=A*.72*(1-u);g.drawImage(LFS17[n],x,y,W*z,H*z);
++ if(u>0){g.globalAlpha=A*.72*u;g.drawImage(LFS17[(n+1)%4],x,y,W*z,H*z)}
++ g.restore();
++}
++{const n0=nbHouse;nbHouse=function(g,p,n){const r=n0(g,p,n);
++ if(r&&n===17&&p.tp==='inn'&&VIL[p.v]&&!VIL[p.v].far&&NBI[17]&&NBI[17].ok&&!NHD['17inn'])lfSteam17(g);return r}}
+ // 거리와 던전의 불

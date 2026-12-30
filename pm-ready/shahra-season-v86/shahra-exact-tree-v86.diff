@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -3811,2 +3811,8 @@
+ let flameFrameDraws=0;
++// Shahra exact desert date palm: isolated original national-tree wrapper; source hard parts and alpha remain exact.
++const SHAHRA_TREE_SEASON=['env_shahra_tree_spring_v1',null,'env_shahra_tree_autumn_v1','env_shahra_tree_winter_v1'];
++function shahraTreeSeason(x,y,w,h,a,c){if(x!==993||y!==412||w!==262||h!==316||a!==84||c!==150)return null;const n=SHAHRA_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
++{const priorShahraTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==7||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==5||!tw&&(q*2654435761>>>0)%100>=34){priorShahraTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
++ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=shahraTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ const shoreMod=(v,n)=>((v%n)+n)%n;

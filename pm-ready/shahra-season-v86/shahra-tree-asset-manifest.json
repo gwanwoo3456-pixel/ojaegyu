@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_shahra_tree_autumn_v1.webp": [
+      "4a8b1c3f17",
+      78598
+    ],
+    "vn/env_shahra_tree_spring_v1.webp": [
+      "658803847d",
+      79290
+    ],
+    "vn/env_shahra_tree_winter_v1.webp": [
+      "f7f2bab966",
+      76564
+    ]
+  },
+  "core": [
+    "vn/env_shahra_tree_autumn_v1.webp",
+    "vn/env_shahra_tree_spring_v1.webp",
+    "vn/env_shahra_tree_winter_v1.webp"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "nativeSteamP50ms": 0.01488699999936216,
+  "nativeSteamP95ms": 0.03458399999908579,
+  "canvasStateUnchanged": true,
+  "otherInnExactChecks": 48,
+  "otherN17BuildingExactChecks": 24,
+  "otherN17Types": [
+    "smith",
+    "home0",
+    "home1",
+    "shop",
+    "elder",
+    "guild",
+    "temple",
+    "castle"
+  ],
+  "sourceSafePixels": 733,
+  "sourceMotionPixels": 725,
+  "sourceLeak": 0,
+  "screenDPR2": [
+    {
+      "t": 0.1,
+      "changed": 613,
+      "spill": 0
+    },
+    {
+      "t": 0.8,
+      "changed": 800,
+      "spill": 0
+    },
+    {
+      "t": 1.5,
+      "changed": 792,
+      "spill": 0
+    }
+  ],
+  "steamOnlyReducedMotionExact": true,
+  "missingArtGuardExact": true,
+  "farVillageGuardExact": true,
+  "replacementArtGuardExact": true,
+  "cacheFrames": 4,
+  "cacheBytes": 44160
+}
