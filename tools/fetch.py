@@ -21,7 +21,7 @@ def get(u):
 def ok(p):
     try:
         d=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',p],capture_output=True,text=True,timeout=60).stdout)
-        s=d['streams'][0];t=float(d['format']['duration']);return f"{s['width']}x{s['height']} {t:.1f}s" if s['width']>=400 and t>=2 else ''
+        s=d['streams'][0];t=float(d['format']['duration']);return f"{s['width']}x{s['height']} {t:.1f}s" if s['width']>=400 and 2<=t<=16 else ''
     except Exception:return ''
 log=[]
 for f in sorted(glob.glob('links/[0-9][0-9].txt')):
@@ -36,7 +36,9 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
             x=html.unescape(b.decode('utf-8','ignore')).replace('\\u002F','/').replace('\\/','/')
             m=[v for v in re.findall(r'https://[^\s"\'<>\\]+?\.mp4[^\s"\'<>\\]*',x) if allowed(v)]
             m+=['https://assets.grok.com/'+v for v in re.findall(r'users/[0-9a-f-]{36}/[^\s"\'<>\\]*?\.mp4',x)]
-            if not m:raise ValueError(f'페이지에 영상 주소가 없음 ({len(b)}바이트, mp4 글자 {x.count("mp4")}번, imagine_videos {x.count("imagine_videos")}번)')
+            m=[v for v in dict.fromkeys(m) if '/users/' in v or 'imagine-public' in v or 'generated' in v]
+            ids=len(set(re.findall(r'generated/([0-9a-f-]{36})',x)))
+            if not m:raise ValueError(f'페이지에 우리 영상 주소가 없음 (그림 번호 {ids}개, imagine_videos {x.count("imagine_videos")}번)')
             b,t=get(m[0])
         open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
         if not r:raise ValueError('열리지 않는 영상')
