@@ -10,7 +10,7 @@ The owner tells you which job to do. If he only says "next job", do the first un
 1. **`jobs/elf1` to `jobs/elf7`: the current jobs.** The people of the elf land Sylvanes, one job per village. Start with `elf1` and go on with the next number without asking. See "Jobs elf1 to elf7" below.
 2. FINISHED: `jobs/film`, `jobs/opening`, `jobs/star`.
 
-**Only one worker at a time.** Before you start, run `git log origin/art -1 --format="%cr %s"`. If the newest commit begins with `elf:` (or `film:`) and is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
+**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `elf:` is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
 If no job is open, change nothing and stop.
 
 Work without stopping and without asking. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.

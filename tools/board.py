@@ -26,7 +26,7 @@ for j in IDX:
     jobs.append(dict(job=j,name=m['name'],total=len(m['map']),done=len(done),broken=bad,open=todo))
 V=tree(G,'out');S=sorted(os.path.basename(f)[:2] for f in tree(G,'scenes') if f.endswith('.jpg'));vd=[n for n in S if n in('01','02','03') or f'out/{n}.mp4' in V];vo=[n for n in S if n not in vd]
 sk=git('show',G+':skip.txt').split() if tree(G,'skip.txt') else []
-now=datetime.now(KST);ta,sa=last(A,r'(elf|film|art):');tv,sv=last(G,r'link:|b64')
+now=datetime.now(KST);ta,sa=last(A,r'(elf|film|art):');tv,sv=last(G,r'link:|b64|claim:')
 st=dict(updated=now.isoformat(timespec='minutes'),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in jobs),done=sum(j['done'] for j in jobs),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그록 또는 몽실이 (한 번에 한 명)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv))
 I,W=st['images'],st['videos'];nx=next((x for j in jobs for x in j['broken']+j['open']),None);hm=lambda t:datetime.fromisoformat(t).strftime('%m월 %d일 %H:%M') if t else '없음'
 rows='\n'.join(f"| {j['job']} | {j['name']} | {j['done']} / {j['total']} | {j['total']-j['done']} | {', '.join(j['broken']) or '없음'} |" for j in jobs)
