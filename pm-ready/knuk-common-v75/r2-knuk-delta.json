@@ -1,0 +1,9 @@
+{
+  "r2BaseSha256": "60cc25c9a8dd66fe8bd08afb3108a2a0fbf4e29946fef363506c117e47117cba",
+  "r2PatchedSha256": "0458fcdf77bf0a6618dad54038dbefcfb835bec9f7fa53b9b2189076552057fd",
+  "newPlayManifestEntry": [
+    "f160df3ba8",
+    4110760
+  ],
+  "noNewRuntimeAssets": true
+}

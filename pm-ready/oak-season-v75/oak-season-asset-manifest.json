@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_oak_autumn_v1.webp": [
+      "ea21021c1c",
+      104258
+    ],
+    "vn/env_oak_spring_v1.webp": [
+      "9d962872dd",
+      100358
+    ],
+    "vn/env_oak_winter_v1.webp": [
+      "0045315245",
+      104232
+    ]
+  },
+  "core": [
+    "vn/env_oak_autumn_v1.webp",
+    "vn/env_oak_spring_v1.webp",
+    "vn/env_oak_winter_v1.webp"
+  ]
+}

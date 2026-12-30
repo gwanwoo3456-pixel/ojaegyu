@@ -1,0 +1,16 @@
+PASS actual calendar and exact geometry spring
+PASS actual calendar and exact geometry null
+PASS actual calendar and exact geometry autumn
+PASS actual calendar and exact geometry winter
+PASS lazy missing image fallback original
+PASS wrong dimensions fallback
+PASS non-Loen fallback untouched
+PASS non-oak fallback untouched
+PASS interior unchanged
+PASS PRR off retains existing t0
+PASS mirroring and town scale preserve old
+PASS different regional tree takes prior branch
+PASS swamp replacement unchanged
+PASS native actual four seasons rendered
+PASS manifest adds only 3 files/core and play hash
+PASS total 15

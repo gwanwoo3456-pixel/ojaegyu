@@ -1,0 +1,9 @@
+{
+  "positiveExact": 8,
+  "unchanged": 69232,
+  "guardMutationCases": 6,
+  "missingSheathHelper": 2,
+  "drawFailureFallback": 1,
+  "skillUnchanged": 1,
+  "source": "Actual v75 gwHd/gwD/gwAt/gwVw/heroLandSheathed source executed in VM, original source metadata and guarded clip paths, Canvas call instrumentation; actual raster composites separate"
+}

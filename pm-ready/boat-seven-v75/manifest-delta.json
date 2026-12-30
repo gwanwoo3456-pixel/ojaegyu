@@ -1,0 +1,64 @@
+{
+  "expectedV75CombinedPlaySha256": "60cc25c9a8dd66fe8bd08afb3108a2a0fbf4e29946fef363506c117e47117cba",
+  "files": {
+    "rowboat/common_pal.webp": {
+      "old5": null,
+      "old6": [
+        "a795b9380a",
+        1609284
+      ],
+      "new": [
+        "a795b9380a",
+        1609284
+      ],
+      "sha256": "39ce2ca6dcb7d0002509f3ceb1897000f7e5a6bdc70ce8eca59a99eac76ea985"
+    },
+    "rowboat/common_thf.webp": {
+      "old5": null,
+      "old6": null,
+      "new": [
+        "5d1becfe52",
+        1528254
+      ],
+      "sha256": "f6880ac765a759c2b369ea88705d1caee85c3e9c2922a323b0e715359f47e3b9"
+    },
+    "rowboat/loader.js": {
+      "old5": [
+        "899bcd9661",
+        6186
+      ],
+      "old6": [
+        "8f17701021",
+        7092
+      ],
+      "new": [
+        "7b967ddf8c",
+        8001
+      ],
+      "sha256": "50af7d430b4684258eafc854f4a5e6168a8b77dac4a0379c14bda0cc08533af8"
+    },
+    "rowboat/manifest.json": {
+      "old5": [
+        "ba2a487ab0",
+        28161
+      ],
+      "old6": [
+        "a4aac396d5",
+        39909
+      ],
+      "new": [
+        "e6603e1bb5",
+        51704
+      ],
+      "sha256": "de30ca73132365886369ef0036ca84f426d43082cb81b5349c3c7fb658a6853c"
+    }
+  },
+  "coreAppendFor5": [
+    "rowboat/common_pal.webp",
+    "rowboat/common_thf.webp"
+  ],
+  "coreAppendFor6": [
+    "rowboat/common_thf.webp"
+  ],
+  "note": "Official registration/version bump by Claude; no play change"
+}
