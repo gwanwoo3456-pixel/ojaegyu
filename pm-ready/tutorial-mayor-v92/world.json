@@ -1,0 +1,78 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual 별밭마을 mayor house",
+      "v": 126,
+      "name": "별밭마을",
+      "door": [
+        2241.5,
+        1044.375
+      ]
+    },
+    {
+      "ok": true,
+      "label": "tutorial actual mayor invitation bypasses ordinary fame requirement"
+    },
+    {
+      "ok": true,
+      "label": "other village fame gate unchanged"
+    },
+    {
+      "ok": true,
+      "label": "outdoor doorway arrival cannot trigger dream dialogue"
+    },
+    {
+      "ok": true,
+      "label": "actual building entered, real mayor generated"
+    },
+    {
+      "ok": true,
+      "label": "guide points to reachable interior mayor approach",
+      "p": [
+        45.5,
+        42.5
+      ],
+      "g": {
+        "x": 46.77279220613578,
+        "y": 43.77279220613578
+      }
+    },
+    {
+      "ok": true,
+      "label": "just entering room does not trigger dialog"
+    },
+    {
+      "ok": true,
+      "label": "far manual selection rejected"
+    },
+    {
+      "ok": true,
+      "label": "automatic selection rejected"
+    },
+    {
+      "ok": true,
+      "label": "actual near manual dialogue advances stage once",
+      "talks": 2,
+      "st": 1
+    },
+    {
+      "ok": true,
+      "label": "completed seat cannot repeat"
+    },
+    {
+      "ok": true,
+      "label": "guide targets real exit before vacant house"
+    },
+    {
+      "ok": true,
+      "label": "after actual exit guide returns to vacant house"
+    },
+    {
+      "ok": true,
+      "label": "explicit skip inside restores outer map and advances",
+      "stage": "k"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,145 @@
+--- play.html
++++ play.html
+@@ -6034,12 +6034,51 @@
+  if(EW){const p=!u.st&&tuMayorActor();if(p){LNA.tg=tuMayorGuide(p)||{x:p.x,y:p.y};return}
+   const ex=EW.pr&&EW.pr.find(p=>p.k==='jp'&&p.a==='exit');LNA.tg=ex?{x:ex.x,y:ex.y}:null;return
+  }
++ if(u.st){const p=tuEstateProp(LV());if(p){LNA.tg=tuEstateGuide(p)||{x:p.x,y:p.y};return}}
+  const q=LNA.p[u.st?'H':'E'];LNA.tg={x:q[0],y:q[1]}
+ }
+ function tuMayorStart(p){
+  const u=P&&P.tu;if(!u||u.s!=='r'||!u.i||u.st||LNA.nx||mode!=='play'||pl.dead||!tuMayorRoom()||p!==tuMayorActor()||pl.np!==p||dist(p,pl)>=2.3||!tuMayorSight(p))return false;
+  AU.on=false;AU.d=null;AU.r=false;hold=false;LNA.nx=1;LNA.tg=null;tuHint();tuSeat();return true
+ }
++// Real estate is the actual outdoor village service, not the vacant doorway.
++function tuEstateStage(v){const u=P&&P.tu;return !!(u&&u.s==='r'&&u.i&&u.st&&v&&LV()===v)}
++function tuEstateProp(v){
++ if(!v||v.hos||!v.bl.some(b=>b.tp==='sale'))return null;
++ const p=t3Prop('re',v);
++ // Same real T3 object as the ordinary town spawn; ensure it appears after leaving mayor's room.
++ if(!EW&&D&&D.town===v&&!dyn.includes(p)){dyn.push(p);popl()}
++ return p;
++}
++function tuEstateActor(){const v=LV(),p=tuEstateProp(v);return !EW&&p&&p.F&&!p.hid&&!p.dead&&props.includes(p)?p:null}
++function tuEstateGuide(p){
++ const r=pl.r||.28,L=[];
++ for(const a of[1.15,1.5,1.8,2.1])for(let i=0;i<16;i++){
++  const t=i*Math.PI/8,x=p.x+Math.cos(t)*a,y=p.y+Math.sin(t)*a;
++  if(gc_footprintMask(x,y,r,(a,b)=>at(a,b)!==1)||!tuMayorSight(p,x,y))continue;
++  if(gcCollect({x,y},0,0,r).some(q=>gc_signedDistance(q,x,y,r)<-gc_EPS))continue;
++  L.push({x,y,d:Math.hypot(x-pl.x,y-pl.y)});
++ }
++ L.sort((a,b)=>a.d-b.d);
++ for(const q of L)if(nav(pl.x,pl.y,q.x,q.y))return {x:q.x,y:q.y};
++ return null;
++}
++function tuEstateWait(){AU.on=false;AU.d=null;AU.r=false;hold=false;if(mode==='play'){tuR();tuShow();pads()}}
++function tuEstateStart(p){
++ const v=LV(),u=P&&P.tu;
++ if(!tuEstateStage(v)||LNA.nx||mode!=='play'||EW||pl.dead||p!==tuEstateActor()||pl.np!==p||dist(p,pl)>=2.3||!tuMayorSight(p))return false;
++ AU.on=false;AU.d=null;AU.r=false;hold=false;LNA.tg=null;tuHint();
++ if(u.reTalk){tuEstateMenu(v);return true}
++ LNA.nx=1;tuHouse();return true
++}
++function tuEstateMenu(v){
++ const u=P&&P.tu;if(!tuEstateStage(v)||!u.reTalk||u.reFinished)return;
++ LNA.nx=0;LNA.tg=null;tuHint();estUI(v,true)
++}
++function tuEstateComplete(v){
++ const u=P&&P.tu;if(!tuEstateStage(v)||!u.reTalk||!u.reMenuSeen||u.reFinished||mode!=='ui'||LNA.nx)return;
++ u.reFinished=1;LNA.nx=1;save();closeUI();tuNext()
++}
+ // 다섯째 날에 가는 옆 마을: 걸어갈 수 있는 가장 가까운 교역 마을
+ const tuNb=()=>LNA.nb||(LNA.nb=(()=>{const v=LV();return VIL.filter(w=>w!==v&&NPC['m'+w.i]&&nav(v.x+2.5,v.y+5.5,w.x+2.5,w.y+5.5)).sort((a,b)=>dist(a,v)-dist(b,v))[0]||VIL.filter(w=>w!==v&&NPC['m'+w.i]).sort((a,b)=>dist(a,v)-dist(b,v))[0]})());
+ function tuTown(){const w=tuNb(),m=NPC['m'+w.i];if(dist(pl,w)>w.R+12){const q=luAt(w.x+2.5,w.y+5.5);warp(...q);D.town=null;mkParty()}LNA.tg={x:m.p.x,y:m.p.y};LNA.arm=0;tuShow()}
+@@ -6053,13 +6092,13 @@
+ const TUD={a:'첫째 날',f:'둘째 날',w:'둘째 날',p:'첫째 날',r:'셋째 날',k:'넷째 날',q:'넷째 날',m:'다섯째 날',g:'여섯째 날',e:'일곱째 날'},TUN={a:'p',p:'f',f:'w',w:'r',r:'k',k:'m',q:'m',m:'g',g:'e',e:'b'},TUS={a:'마을 구경',f:'농사',w:'낚시',p:'이웃 사귀기',r:'마을과 집',k:'첫 전투',q:'첫 전투',m:'장사',g:'장비와 스킬',e:'축제와 놀이'};
+ const tuPlay=(k,f)=>{tuHint();toonPlay(f,k)};
+ // 하룻밤 자고 다음 날 아침으로
+-function tuNext(){const u=P.tu;if(!u||!TUN[u.s])return;const n=TUN[u.s];tuHint();LNA.tg=null;ens=ens.filter(e=>!e.tut);if(n==='b'){tuNight();return}if(u.s==='a'||u.s==='f'){LNA.nx=0;tuS(n);return}
++function tuNext(){const u=P.tu;if(!u||!TUN[u.s]||u.s==='r'&&!u.reFinished&&!u.reSkip)return;const n=TUN[u.s];tuHint();LNA.tg=null;ens=ens.filter(e=>!e.tut);if(n==='b'){tuNight();return}if(u.s==='a'||u.s==='f'){LNA.nx=0;tuS(n);return}
+  const go=()=>{T1=(Math.floor(T1/DAYL)+1)*DAYL+(n==='f'?tuH6():0);D.town=null;const v=LV();v.ct=null;warp(...(LNA.p||(LNA.p=luPts())).A);pl.hp=S.HP;pl.mp=S.MP;P.pot=Math.max(P.pot,2);tuS(n)};fade?fade(TUD[n]+'\n'+TUS[n],go):go()}
+ // 새벽 여섯 시까지 남은 때 (하루는 아홉 시에 시작한다)
+ const tuH6=()=>{let q=0;for(let i=0;i<48;i++){const t=i/48*DAYL,h=T1;T1=Math.floor(T1/DAYL)*DAYL+t;const k=hour();T1=h;if(k>=6&&k<6.6){q=t;break}}return q};
+ function tuNight(){const go=()=>toonPlay(()=>tuS('b'),'B');fade?fade('해가 저문다',go):go()}
+ // 건너뛰어도 받을 것은 받는다
+-function tuSkip(){const u=P.tu;if(u&&u.s==='b'){if(LNA.bt&&!OW){sfx('ui');if(mode!=='play'){closeUI();mode='play'}tuLose()}return}if(!u||mode!=='play'||!TUN[u.s]||LNA.nx)return;if(u.s==='f'&&!(P.gd[0]&&P.gd[0][0]))P.gd[0]=[5,0];if(u.s==='g')tuGift();if(u.s==='p'&&!u.pay)P.gold+=60;sfx('ui');if(u.s==='r'&&EW&&EW.in&&EW.b)inBack();tuNext()}
++function tuSkip(){const u=P.tu;if(u&&u.s==='b'){if(LNA.bt&&!OW){sfx('ui');if(mode!=='play'){closeUI();mode='play'}tuLose()}return}if(!u||mode!=='play'||!TUN[u.s]||LNA.nx)return;if(u.s==='f'&&!(P.gd[0]&&P.gd[0][0]))P.gd[0]=[5,0];if(u.s==='g')tuGift();if(u.s==='p'&&!u.pay)P.gold+=60;sfx('ui');if(u.s==='r'){u.reSkip=1;if(EW&&EW.in&&EW.b)inBack();save()}tuNext()}
+ function tuGift(){if(P.fl.tug)return;P.fl.tug=1;const it=mkItem(2,1,'b');it.n='루나가 고쳐 준 장화';if(!bagAdd(it))stPut(it);P.sp+=1;save();return it}
+ function tuIn(){const u=P.tu;if(!u)return;LNA.p=luPts();LNA.tg=null;LNA.nx=0;const p=LNA.p;if(u.s==='x')u.s='a';if(u.s==='n')u.s='b';if(u.s==='z')u.s='q';if(u.s==='b')LNA.arm=1;
+  if(u.s==='b'){tuBat();return}
+@@ -6076,8 +6115,8 @@
+  else if(u.s==='g'){tuGift();luT([['lun','짠! 헌 장화인데 제가 밤새 고쳤어요. 가방에 넣어 뒀으니까 신어 봐요.','joy'],['jg','…저한테 주는 거예요? 생일도 아닌데?','wow'],['lun','선물은 아무 날에나 받는 게 제일 좋대요. 그리고 스킬도 더 갈고닦아 봐요!','joy'],['sys','위쪽 "가방"에서 장화를 골라 착용하고, "스킬"에서 + 단추를 눌러 스킬을 올리자.']],g)}
+  else if(u.s==='e')luT([['lun','오늘 밤은 별 축제예요! 낮에는 광장에 놀이마당이 서요. 같이 놀아요!','joy'],['lun','맨 위 "이야기"에는 겪은 일이 적히고, "메뉴"에서는 지도랑 세계 정세를 볼 수 있어요.','joy'],['lun','아, 이 책도 갖고 있어요! 18개 나라 이야기요. "메뉴"에 넣어 둘 테니까 심심할 때 펼쳐 봐요.','joy'],['jg','이거 아끼는 책이잖아요.','wow'],['lun','저는 다 외웠거든요. 다 읽으면 돌려줘요!','joy'],['lun','그리고 이건 진짜 중요한데… 사람들은 다 기억해요. 착한 일도, 나쁜 일도요.','flat'],['lun','사람을 때리거나 남의 물건을 훔치다 들키면 현상금이 붙을 수 있어요. 경비병한테 붙잡히면 벌금을 내거나, 재판을 받고 감옥에 갈 수도 있고요.','flat'],['jg','감옥이요…? 저, 그런 건 안 할 거예요. 진짜로요.','wow'],['lun','마음이 나빠졌다고 바로 잡혀가는 건 아니에요. 그래도 나쁜 짓은 사람들이 다 기억하니까, 아저씨는 하지 마요.','joy'],['jg','(살고 싶은 대로 살아라. …그 사람은 그렇게 말했지.)','flat']],g)}
+ const skSum=()=>P.sk.reduce((a,b)=>a+b,0)+P.ps.reduce((a,b)=>a+b,0);
+-function tuGo(){const u=P.tu,p=LNA.p;LNA.arm=0;if(u.s==='g'&&u.k0==null)u.k0=skSum();if(u.s==='a'){u.st=u.st||0;tuWalk()}if(u.s==='w'){if(u.fishDone){tuNext();return}LNA.tg={x:p.W[0],y:p.W[1]}}if(u.s==='r')tuR();if(u.s==='f'&&u.farmDone){tuNext();return}if(u.s==='f'||u.s==='k')LNA.tg={x:p.F[0],y:p.F[1]};if(u.s==='m'&&u.st===1){tuTown();return}if(u.s==='m'&&u.st===.5){const p=t3Prop('co',LV());LNA.tg={x:p.x,y:p.y};tuShow();return}if(u.s==='m'||u.s==='e')LNA.tg={x:p.T[0],y:p.T[1]};tuShow()}
+-function tuShow(){const u=P.tu;if(!u)return;const c=(b,t)=>`<span style="color:${b?'#8fe08a':'#efe4cd'}">${b?'✔':'·'} ${t}</span>`,t=u.t||[],H={a:(TUW[u.st||0]||TUW[0]).slice(1),w:['바닷가로 가기','노란 화살표를 따라 바다까지 걸어가요'],r:EW?(u.st?['밖으로 나가기','문을 열고 빈집을 보러 가요']:tuMayorActor()?['촌장님에게 말 걸기','촌장님 가까이 가서 대화 단추를 눌러요']:['밖으로 나가기','촌장님 댁으로 가요']):u.st?['빈집 보러 가기','루나가 보여 줄 것이 있대요']:['촌장님 댁으로 가기','집 앞에서 문 단추를 눌러 들어가요'],f:['밀밭으로 가기','노란 화살표를 따라 마을 밖으로 걸어가요'],p:['이웃 사귀기',c(t.length>1,`말 걸기 ${Math.min(2,t.length)}/2`)+'　'+c(u.gf,'선물하기')],k:LNA.arm?['슬라임 물리치기','오른쪽 큰 칼 단추를 눌러 공격해요']:['밀밭으로 가기','노란 화살표를 따라 마을 밖으로 걸어가요'],q:['몸으로 익히기',c(u.sk,'스킬')+'　'+c(u.ds,'구르기')+'　'+c(u.po,'물약')],m:u.st===.5?['마차 정류장으로 가기','짐을 싣고 옆 마을로 떠나요']:u.st===1?[tuNb().n+' 상인 찾기','노란 화살표 쪽 상인에게 밀을 팔아요']:['광장 장터로 가기','밀을 싸게 사서 배낭에 실어요'],g:['갈고닦기',c(u.eq,'장화 신기')+'　'+c(u.up,'스킬 올리기')],e:u.gm?['축제 놀이마당',u.gm+'번 놀았다. 더 놀거나, 광장에서 마친다']:['광장 놀이마당으로','노란 화살표를 따라가요']}[u.s];if(H)tuHint(...H)}
++function tuGo(){const u=P.tu,p=LNA.p;LNA.arm=0;if(u.s==='g'&&u.k0==null)u.k0=skSum();if(u.s==='a'){u.st=u.st||0;tuWalk()}if(u.s==='w'){if(u.fishDone){tuNext();return}LNA.tg={x:p.W[0],y:p.W[1]}}if(u.s==='r'){if(u.reFinished||u.reSkip){tuNext();return}tuR()}if(u.s==='f'&&u.farmDone){tuNext();return}if(u.s==='f'||u.s==='k')LNA.tg={x:p.F[0],y:p.F[1]};if(u.s==='m'&&u.st===1){tuTown();return}if(u.s==='m'&&u.st===.5){const p=t3Prop('co',LV());LNA.tg={x:p.x,y:p.y};tuShow();return}if(u.s==='m'||u.s==='e')LNA.tg={x:p.T[0],y:p.T[1]};tuShow()}
++function tuShow(){const u=P.tu;if(!u)return;const c=(b,t)=>`<span style="color:${b?'#8fe08a':'#efe4cd'}">${b?'✔':'·'} ${t}</span>`,t=u.t||[],H={a:(TUW[u.st||0]||TUW[0]).slice(1),w:['바닷가로 가기','노란 화살표를 따라 바다까지 걸어가요'],r:EW?(u.st?['밖으로 나가기','문을 열고 부동산에 가요']:tuMayorActor()?['촌장님에게 말 걸기','촌장님 가까이 가서 대화 단추를 눌러요']:['밖으로 나가기','촌장님 댁으로 가요']):u.st?[u.reTalk?'부동산 다시 보기':'부동산에 말 걸기','부동산 직원 가까이 가서 대화 단추를 눌러요']:['촌장님 댁으로 가기','집 앞에서 문 단추를 눌러 들어가요'],f:['밀밭으로 가기','노란 화살표를 따라 마을 밖으로 걸어가요'],p:['이웃 사귀기',c(t.length>1,`말 걸기 ${Math.min(2,t.length)}/2`)+'　'+c(u.gf,'선물하기')],k:LNA.arm?['슬라임 물리치기','오른쪽 큰 칼 단추를 눌러 공격해요']:['밀밭으로 가기','노란 화살표를 따라 마을 밖으로 걸어가요'],q:['몸으로 익히기',c(u.sk,'스킬')+'　'+c(u.ds,'구르기')+'　'+c(u.po,'물약')],m:u.st===.5?['마차 정류장으로 가기','짐을 싣고 옆 마을로 떠나요']:u.s==='m'&&u.st===1?[tuNb().n+' 상인 찾기','노란 화살표 쪽 상인에게 밀을 팔아요']:['광장 장터로 가기','밀을 싸게 사서 배낭에 실어요'],g:['갈고닦기',c(u.eq,'장화 신기')+'　'+c(u.up,'스킬 올리기')],e:u.gm?['축제 놀이마당',u.gm+'번 놀았다. 더 놀거나, 광장에서 마친다']:['광장 놀이마당으로','노란 화살표를 따라가요']}[u.s];if(H)tuHint(...H)}
+ function tuHint(a,b){let e=$('tuH');if(!a){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='tuH';e.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:calc(74px + var(--sat,0px));z-index:3;background:#140e1ae6;border:1.5px solid #7fb8ff;border-radius:9px;padding:6px 14px;text-align:center;pointer-events:none;max-width:78%;white-space:nowrap';$('hud').appendChild(e)}const u=P.tu,d=u&&TUD[u.s],sk=d?'이날':u&&u.s==='b'?'전투':'';e.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div><b style="font:900 14px 'Gothic A1',sans-serif;color:#9fd0ff;display:block">${d||'루나'} · ${a}</b><span style="font:700 12.5px 'Gothic A1',sans-serif;color:#efe4cd">${b}</span></div>${sk?'<button id="tuX" style="padding:4px 14px;min-height:44px;line-height:1.25;white-space:pre;flex-shrink:0;border:1px solid #6a7fa8;border-radius:7px;background:#26324e;color:#cfe0ff;font:700 12px \'Gothic A1\',sans-serif;pointer-events:auto">'+sk+'\n건너뛰기</button>':''}</div>`;const x=$('tuX');if(x){let dn=0;const go=q=>{q.stopPropagation();q.preventDefault();if(dn)return;dn=1;setTimeout(()=>{dn=0},700);tuSkip()};x.addEventListener('pointerdown',go);x.addEventListener('touchstart',go,{passive:false});x.onclick=go}}
+ function tuFarm(){const u=P.tu;if(!u||u.s!=='f'||u.farmDone)return;tuPlay('F',()=>luT([['lun','자, 이제 진짜로! 갈고, 심고, 물 주고, 기다리면 돼요. 참새랑 토끼만 조심하고요!','joy'],['jg','제가 화분도 세 번 죽인 사람인데요….','sad'],['lun','괜찮아요. 밀은 화분보다 튼튼해요!','joy']],()=>mini0(1,'농부의 하루',['잡초','돌멩이','벌레','참새'],5,sc=>{if(P.tu!==u||u.farmDone)return;u.farmDone=1;P.jb.farm=(P.jb.farm||0)+1;P.jn=P.jn||'farm';P.gd[0]=[(P.gd[0]||[0])[0]+5,0];recalc();save();luT([['lun',sc>.6?'우와, 손이 엄청 빠르잖아요! 정말 처음 맞아요?':'처음인데 이 정도면 훌륭하죠! 밀도 화난 것 같지는 않아요.','joy'],['jg','…저, 칭찬받은 거 오랜만이에요.','wow'],['sys','밀 5개를 얻었다. 일은 마을 사람에게 말을 걸어 "일자리"에서 할 수 있다. 자주 하면 솜씨가 늘고 능력치도 오른다. 대장장이, 광부, 나무꾼, 요리사처럼 일마다 하는 놀이가 다르다.']],tuNext)})))}
+ // ---- 낚시 ----
+@@ -6091,7 +6130,7 @@
+  [e,'촌장은 마을 사람이 뽑지. 일을 돕고 부탁을 들어주면 민심이 오르고, 그게 50을 넘으면 자네도 나설 수 있어. 나도 원래 감자를 캤다네.','joy'],
+  [e,'이름을 떨치거나 공을 세워 왕에게 작위를 청하면 귀족. 거기서 더 올라가면 왕좌도 멀지 않지. 왕이 없는 나라에서는 선거로 대통령을 뽑고 말이야.','flat'],
+  ['lun','들었죠? 대통령 된대요, 아저씨!','joy'],['jg','(…초등학교 때 일기장, 아직 있으려나.)','wow']],()=>tuPlay('S',()=>luT([['sys','"메뉴"의 "내 자리"에서 촌장, 귀족, 왕, 대통령이 되는 방법을 언제든 볼 수 있다. 아무것도 되지 않고 농부나 상인, 낚시꾼으로 살아도 된다.'],['lun','촌장님, 마을 끝 빈집도 보여 줘도 돼요? 꿈을 꾸려면 잘 집부터 있어야죠!','joy'],[e,'허허, 그럼. 부동산에 말해 두겠네.','joy']],()=>{const u=P.tu;u.st=1;LNA.nx=0;save();tuR();tuShow()})))}
+-function tuHouse(){const v=LV(),r=t3Who('re',v);tuPlay('R',()=>luT([['lun','이 집이에요! 그리고 이분은 부동산 아저씨!'.replace('아저씨!',XT[r].sx==='w'?'언니!':'아저씨!'),'joy'],[r,`어서 오세요! 오늘 시세로 ${houseP(v).toLocaleString()}골드입니다. 햇볕 잘 들고, 귀신 안 나옵니다.`,'joy'],['jg','집이요? 저 서울에서는 전세도 못 구했는데….','sad'],[r,'집값은 날마다 바뀝니다. 전쟁이 나면 뚝 떨어지고, 살기 좋아지면 쑥 오르지요. 쌀 때 사서 비쌀 때 파는 분도 많고요.','flat'],['sys','마을마다 부동산이 있다. 집을 사고팔거나 세를 놓을 수 있고, 다른 마을의 시세도 볼 수 있다. 내 집에서는 공짜로 자고, 친해진 사람에게 청혼해 가족과 함께 살 수도 있다.'],['jg','(언젠가… 돌아올 집이 생기면 좋겠다.)','flat'],['lun','집들이하면 저 꼭 불러요! 국은 제가 끓일게요.','joy']],tuNext))}
++function tuHouse(){const v=LV(),u=P&&P.tu;if(!tuEstateStage(v)||!LNA.nx||u.reTalk||!tuEstateActor()||pl.np!==tuEstateActor()||dist(pl,tuEstateActor())>=2.3)return;const r=t3Who('re',v);tuPlay('R',()=>luT([['lun','이 집이에요! 그리고 이분은 부동산 아저씨!'.replace('아저씨!',XT[r].sx==='w'?'언니!':'아저씨!'),'joy'],[r,`어서 오세요! 오늘 시세로 ${houseP(v).toLocaleString()}골드입니다. 햇볕 잘 들고, 귀신 안 나옵니다.`,'joy'],['jg','집이요? 저 서울에서는 전세도 못 구했는데….','sad'],[r,'집값은 날마다 바뀝니다. 전쟁이 나면 뚝 떨어지고, 살기 좋아지면 쑥 오르지요. 쌀 때 사서 비쌀 때 파는 분도 많고요.','flat'],['sys','마을마다 부동산이 있다. 집을 사고팔거나 세를 놓을 수 있고, 다른 마을의 시세도 볼 수 있다. 내 집에서는 공짜로 자고, 친해진 사람에게 청혼해 가족과 함께 살 수도 있다.'],['jg','(언젠가… 돌아올 집이 생기면 좋겠다.)','flat'],['lun','집들이하면 저 꼭 불러요! 국은 제가 끓일게요.','joy']],()=>{if(P.tu!==u||!tuEstateStage(v))return;u.reTalk=1;LNA.nx=0;save();tuEstateMenu(v)}))}
+ // ---- 축제 놀이마당 ----
+ function tuFair(){const u=P.tu,n=u.gm||0,G=(f)=>()=>{closeUI();f(sc=>{u.gm=(u.gm||0)+1;const g=Math.round(4+sc*16);P.gold+=g;save();luT([['lun',pick(sc>.6?['우와아! 아저씨, 놀이에 재능 있는 거 아니에요?','일등! 일등이에요! 제가 다 자랑스럽네요!']:['푸하하! 괜찮아요, 저는 작년에 꼴찌였어요!','아깝다! 그래도 웃었으니까 이긴 거예요!']),'joy'],['sys',`놀이 상금 ${g}골드를 받았다.`]],()=>{tuShow();tuFair()})})};
+  wl('별 축제 놀이마당',[n?`"한 판 더 해요, 아저씨!"`:'"마음에 드는 걸로 골라요! 제가 옆에서 응원할게요."',
+@@ -6131,7 +6170,7 @@
+   else if(k===1)luT([['lun','여기는 촌장님 댁이에요. 마을에 부탁할 일이 생기면 다들 여기로 와요.','joy'],['lun','그리고 저쪽 상점들은요, 앗, 다들 광장에 모였나 봐요! 가요, 아저씨!','joy']],nx);
+   else tuPlay('A',()=>luT([['lun','여기가 광장이에요! 별밭마을 사람들은 처음 보는 사람한테 밥부터 먹여요. 그러니까 먼저 인사만 하면 돼요.','joy'],['jg','(인사는 또박또박. 말하기보다 들어 주기. …김 과장님, 저 해 볼게요.)','flat']],tuNext))}}
+  else if(u.s==='w'&&u.i){if(nr)ok(tuFish)}
+- else if(u.s==='r'&&u.i){if(u.st&&nr)ok(tuHouse)}
++ else if(u.s==='r'&&u.i){if(u.st&&!LNA.tg){tuR();tuShow()}}
+  else if(u.s==='f'&&u.i){if(nr)ok(tuFarm)}
+  else if(u.s==='p'&&u.i){const t=u.t||[];if(t.length>1&&u.gf)ok(()=>tuPlay('P',()=>luT([['lun','봐요. 말 두 번 걸고 선물 하나 했는데, 저녁이 이렇게 됐잖아요.','joy'],['jg','(친구가… 생긴 건가. 나한테.)','wow']],tuNext)));
+   else if((u.c=(u.c||0)-dt)<=0){u.c=.5;const ws=[...'ismgte'].map(k=>(NPC[k+LV().i]||{}).p).filter(Boolean).concat(props,dyn).filter(q=>dist(q,LV())<LV().R+4&&(q.k==='way'||q.k==='bdoor'||q.k==='npc'||q.npc));let b=null,bd=1e9;for(const c of LV().ct||[])if(c.k==='cit'&&!c.hid&&c.job!=='guard'&&(t.length>1||!t.includes(c.id))){const d=dist(c,pl)+(ws.some(q=>dist(q,c)<2.4)?40:0);if(d<bd){bd=d;b=c}}LNA.tg=b?{x:b.x,y:b.y}:null}}
+@@ -6151,6 +6190,10 @@
+  // Do not replace a blocked tutorial interaction with a remote/default dialogue.
+  return
+  }return a0(byA)}}
++// Only a deliberate manual interaction with the visible realty actor starts this lesson.
++{const a0=act;act=function(byA){const v=P&&P.tu&&LV(),p=pl&&pl.np;if(tuEstateStage(v)&&p&&p.t3==='re'&&p.xid==='re'+v.i){
++ if(byA===1){tuEstateWait();return}if(tuEstateStart(p))return;return
++ }return a0(byA)}}
+ // 말 걸기, 선물, 구르기, 물약을 지켜본다
+ {const mk=id=>{const u=P&&P.tu;if(!u||u.s!=='p'||!u.i||!isP(id))return;u.t=u.t||[];if(!u.t.includes(id)){u.t.push(id);u.c=0;tuShow()}},c0=citTalk;citTalk=function(c,...a){mk(c.id);return c0(c,...a)};const n0=npcUI;npcUI=function(id,...a){mk(id);return n0(id,...a)};const g0=gvD;gvD=function(id,...a){const u=P.tu;if(u&&u.s==='p'){u.gf=1;tuShow()}return g0(id,...a)};const d0=dash;dash=function(){const a=pl.dcd;d0();const u=P.tu;if(u&&u.s==='q'&&u.i&&pl.dcd>a&&!u.ds){u.ds=1;tuShow()}};const p0=potion;potion=function(){const a=P.pot;p0();const u=P.tu;if(u&&u.s==='q'&&u.i&&P.pot<a&&!u.po){u.po=1;tuShow()}}}
+ {const u0=update;update=function(dt){u0(dt);tuTick(dt)};const h0=hurt;hurt=function(d,...a){if(!P.tu){h0(d,...a);return}const hp=pl.hp;pl.hp+=1e7;h0(d,...a);const l=hp+1e7-pl.hp;pl.hp=hp-l;if(P.tu.s==='b'){if(pl.hp<S.HP*.14){pl.hp=Math.max(1,S.HP*.05);tuLose()}}else pl.hp=Math.max(S.HP*.2,pl.hp)};
+@@ -7770,7 +7813,7 @@
+ {const s0=sxOf;sxOf=function(id){return /^(re|co)\d+$/.test(id)&&XT[id]?XT[id].sx:s0(id)}}
+ const t3Vi=id=>+String(id).slice(2);
+ function t3Prop(k,v){const K=k+v.i;if(T3P[K])return T3P[K];const id=t3Who(k,v);let x,y;if(k==='re'){const b=v.bl.find(b=>b.tp==='sale')||v.bl[0];[x,y]=luAt(b.dr[0]+2.1,b.dr[1]+2.1)}else{const g=v.gates[0],[a,b]=g?[(g.a[0]+g.b[0])/2-g.o[0]*4+g.o[1]*2.4,(g.a[1]+g.b[1])/2-g.o[1]*4+g.o[0]*2.4]:[v.x-4,v.y+6];[x,y]=luAt(a,b)}
+- return T3P[K]={k:'jp',a:'st',t3:k,x,y,n:NM[id],xid:id,F:figOf(XT[id]),f:()=>k==='re'?estUI(v):stopUI(v)}}
++ return T3P[K]={k:'jp',a:'st',t3:k,x,y,n:NM[id],xid:id,F:figOf(XT[id]),f:()=>k==='re'?(tuEstateStage(v)?tuEstateWait():estUI(v)):stopUI(v)}}
+ let t3T=0,t3D=-1;function t3Tick(dt){t3T-=dt;if(t3T>0||EW||!P||!pl)return;t3T=.6;if(t3D!==Math.floor(day())){t3D=Math.floor(day());for(const w of VIL)if(hsB(w)&&(P.vis[w.i]||P.hs.includes(w.i)))hsLog(w)}const v=D.town;if(!v||v.hos)return;for(const k of['re','co']){if(k==='re'&&!v.bl.some(b=>b.tp==='sale'))continue;const p=t3Prop(k,v);if(!dyn.includes(p)){dyn=dyn.filter(q=>!q.t3||q===T3P['re'+v.i]||q===T3P['co'+v.i]);dyn.push(p);popl()}}}
+ // 앞에 세워 둔 것: 시세판, 정류장 팻말
+ {const j0=jArt;jArt=function(g,p){if(p.t3&&SPX&&SPX.sgn&&vnIm('sgn')){const Z=.33;if(p.t3==='re'){const v=VIL[t3Vi(p.xid)];spD(g,'sgn',(P.hr||{})[v.i]!=null?'ky':hsWk(v)>=0?'up':'dn',50,4,Z);spD(g,'sgn','ds',-52,6,Z)}else{t3Coach(g,'stop');spD(g,'sgn','ps',62,10,Z)}}j0(g,p)}}
+@@ -7787,16 +7830,16 @@
+ houseP=v=>v&&hsB(v)?hsPr(v):4000;
+ const hsRt=v=>Math.max(3,Math.round(hsB(v)*.0045)),hsRd=v=>{const r=(P.hr||{})[v.i];return r==null?0:Math.min(60,Math.max(0,Math.floor(day()-r)))};
+ function hsChart(c,v){const g=c.getContext('2d'),w=c.width,h=c.height,d0=day(),n=40,A=[];for(let i=n;i>=0;i--)A.push(i?hsPr(v,d0-i):hsPr(v));const lo=Math.min(...A)*.95,hi=Math.max(...A)*1.05,X=i=>26+i/n*(w-52),Y=q=>h-24-(q-lo)/(hi-lo)*(h-48);g.clearRect(0,0,w,h);g.strokeStyle='#ffffff18';g.lineWidth=2;for(let i=0;i<4;i++){g.beginPath();g.moveTo(20,24+i*(h-48)/3);g.lineTo(w-20,24+i*(h-48)/3);g.stroke()}const up=A[n]>=A[n-7],col=up?'#ff7a5a':'#6ab0ff';g.beginPath();A.forEach((q,i)=>i?g.lineTo(X(i),Y(q)):g.moveTo(X(i),Y(q)));g.strokeStyle=col;g.lineWidth=5;g.lineJoin='round';g.stroke();g.lineTo(X(n),h-20);g.lineTo(X(0),h-20);g.closePath();g.globalAlpha=.16;g.fillStyle=col;g.fill();g.globalAlpha=1;el(g,X(n),Y(A[n]),8,8,col,'#fff',3);if((P.hb||{})[v.i]){const y=Y(P.hb[v.i]);if(y>10&&y<h-10){g.setLineDash([10,8]);g.strokeStyle='#ffd98a';g.lineWidth=3;g.beginPath();g.moveTo(20,y);g.lineTo(w-20,y);g.stroke();g.setLineDash([]);g.fillStyle='#ffd98a';g.font='700 20px "Gothic A1",sans-serif';g.fillText('산 값',28,y-8)}}}
+-function estUI(v){const id=t3Who('re',v),me=P.hs.includes(v.i),p=hsPr(v),d=hsWk(v),W_=hsWhy(v),sl=Math.round(p*.95),rd=hsRd(v),on_=(P.hr||{})[v.i]!=null,fm=P.fam&&P.fam.h===v.i,bp=(P.hb||{})[v.i];
+- wl(`${v.n} 부동산`,[`<span style="color:var(--gold)">${NM[id]}</span> "${me?pick(['집은 잘 있습니다. 제가 창문도 닦아 뒀어요.','요즘 문의가 많습니다. 파실 생각 있으세요?']):d>.03?'요즘 오르는 중입니다. 고민은 짧을수록 좋지요!':d<-.03?'지금이 바닥입니다! 지난주에도 그렇게 말씀드렸지만요.':'햇볕 잘 들고, 귀신 안 나오고, 이웃이 조용합니다. 셋 다 드뭅니다.'}"`,
++function estUI(v,teach=false){if(tuEstateStage(v)&&(!teach||!P.tu.reTalk)){if(mode==='ui')closeUI();tuEstateWait();return}teach=!!(teach&&tuEstateStage(v)&&P.tu.reTalk);const id=t3Who('re',v),me=P.hs.includes(v.i),p=hsPr(v),d=hsWk(v),W_=hsWhy(v),sl=Math.round(p*.95),rd=hsRd(v),on_=(P.hr||{})[v.i]!=null,fm=P.fam&&P.fam.h===v.i,bp=(P.hb||{})[v.i];
++ wl(`${v.n} 부동산`,[teach?'<b style="color:#9fd0ff">부동산 체험</b> · 실제 집값과 차트를 살펴보세요. 지금은 돈을 쓰지 않아도 됩니다.':null,`<span style="color:var(--gold)">${NM[id]}</span> "${me?pick(['집은 잘 있습니다. 제가 창문도 닦아 뒀어요.','요즘 문의가 많습니다. 파실 생각 있으세요?']):d>.03?'요즘 오르는 중입니다. 고민은 짧을수록 좋지요!':d<-.03?'지금이 바닥입니다! 지난주에도 그렇게 말씀드렸지만요.':'햇볕 잘 들고, 귀신 안 나오고, 이웃이 조용합니다. 셋 다 드뭅니다.'}"`,
+  `<b style="font-size:24px;color:#ffe9b8">${p.toLocaleString()}골드</b> <b style="color:${d>=0?'#ff8a6a':'#7ab8ff'}">${d>=0?'▲':'▼'} ${Math.abs(d*100).toFixed(1)}%</b> <span style="color:var(--dim)">일주일 사이</span><canvas id="hsC" width="720" height="190" style="display:block;width:100%;height:auto;margin:6px 0;background:#0004;border-radius:8px"></canvas><span style="font-size:14px;color:var(--dim)">${W_.map(q=>`${q[1]>=1?'<b style="color:#ff8a6a">▲</b>':'<b style="color:#7ab8ff">▼</b>'} ${q[0]}`).join(' · ')}</span>`,
+- !me?['이 집을 산다',P.gold<p?`${(p-P.gold).toLocaleString()}골드가 모자란다`:'쉬고, 은퇴하고, 청혼할 수 있는 내 집',()=>{P.gold-=p;P.hs.push(v.i);(P.hb=P.hb||{})[v.i]=p;const f=P.hs.length===1;lg(`${v.n}에 집을 샀다.${f?' 42년 만의 내 집이다.':''} (${p.toLocaleString()}골드)`);sfx('leg');closeUI();banner('내 집 마련',v.n);talk([[id,'축하드립니다! 열쇠 여기 있습니다. 하나는 잃어버리실 테니 두 개요.','joy'],['jg',f?'42년 만에… 내 집이다. 전세도 아니고 자가다!':'또… 샀다. 나 이제 집주인이야.','joy']],save)},'p',P.gold<p]:null,
+- me&&on_?[`집세를 받는다 (${(rd*hsRt(v)).toLocaleString()}골드)`,`하루 ${hsRt(v)}골드 · ${rd}일 밀렸다`,()=>{const g=rd*hsRt(v);P.gold+=g;P.hr[v.i]=day();sfx('gold');toast(`집세 ${g.toLocaleString()}골드`,'#ffe3a0');save();estUI(v)},'p',!rd]:null,
+- me&&on_?['세입자를 내보낸다','다시 내가 쓴다',()=>{const g=rd*hsRt(v);P.gold+=g;delete P.hr[v.i];toast('이제 다시 내 집이다','#ffe3a0');save();estUI(v)}]:null,
+- me&&!on_?['세를 놓는다',fm?'가족이 살고 있다':`하루 ${hsRt(v)}골드. 세 놓은 동안은 들어갈 수 없다`,()=>{(P.hr=P.hr||{})[v.i]=day();sfx('ui');lg(`${v.n}의 집을 세놓았다.`);save();estUI(v)},'',!!fm]:null,
+- me?['집을 판다',fm?'가족이 살고 있다':`${sl.toLocaleString()}골드 (수수료 5%)${bp?` · 산 값보다 ${sl>=bp?'+':''}${(sl-bp).toLocaleString()}`:''}`,()=>cvq('정말 파시겠습니까? 추억은 못 돌려드립니다.',id,'집을 팔까',[['판다',`${sl.toLocaleString()}골드`,()=>{P.gold+=sl+rd*hsRt(v)*(on_?1:0);P.hs=P.hs.filter(i=>i!==v.i);if(P.hb)delete P.hb[v.i];if(P.hr)delete P.hr[v.i];sfx('gold');lg(`${v.n}의 집을 ${sl.toLocaleString()}골드에 팔았다.${bp?sl>=bp?` ${(sl-bp).toLocaleString()}골드 남겼다.`:' 손해를 봤다.':''}`);closeUI();save()}],['안 판다','',()=>estUI(v)]]),'',!!fm]:null,
+- ['다른 마을 시세','가 본 마을의 집값을 견줘 본다',()=>estLs(v)],['돌아선다','',closeUI]]);const c=$('hsC');if(c)hsChart(c,v)}
+-function estLs(v){const L=VIL.filter(w=>P.vis[w.i]&&hsB(w)&&w.bl.some(b=>b.tp==='sale')).sort((a,b)=>hsPr(a)-hsPr(b)).slice(0,24);wl('마을별 집값',[L.map(w=>{const d=hsWk(w);return`<span style="display:grid;grid-template-columns:1fr auto 74px;gap:10px;padding:5px 2px;border-bottom:1px solid #ffffff14"><span>${w.n} <span style="color:var(--dim)">${NAT[own(w)].n.split(' ')[0]}</span>${P.hs.includes(w.i)?' <b style="color:var(--gold)">내 집</b>':''}</span><b>${hsPr(w).toLocaleString()}</b><b style="color:${d>=0?'#ff8a6a':'#7ab8ff'};text-align:right">${d>=0?'▲':'▼'} ${Math.abs(d*100).toFixed(1)}%</b></span>`}).join(''),['돌아간다','',()=>estUI(v),'p']])}
++ !me?['이 집을 산다',teach?'체험 후에 살 수 있어요':P.gold<p?`${(p-P.gold).toLocaleString()}골드가 모자란다`:'쉬고, 은퇴하고, 청혼할 수 있는 내 집',()=>{if(teach)return;P.gold-=p;P.hs.push(v.i);(P.hb=P.hb||{})[v.i]=p;const f=P.hs.length===1;lg(`${v.n}에 집을 샀다.${f?' 42년 만의 내 집이다.':''} (${p.toLocaleString()}골드)`);sfx('leg');closeUI();banner('내 집 마련',v.n);talk([[id,'축하드립니다! 열쇠 여기 있습니다. 하나는 잃어버리실 테니 두 개요.','joy'],['jg',f?'42년 만에… 내 집이다. 전세도 아니고 자가다!':'또… 샀다. 나 이제 집주인이야.','joy' ]],save)},'p',teach||P.gold<p]:null,
++ me&&on_?[`집세를 받는다 (${(rd*hsRt(v)).toLocaleString()}골드)`,`하루 ${hsRt(v)}골드 · ${rd}일 밀렸다`,()=>{if(teach)return;const g=rd*hsRt(v);P.gold+=g;P.hr[v.i]=day();sfx('gold');toast(`집세 ${g.toLocaleString()}골드`,'#ffe3a0');save();estUI(v)},'p',teach||!rd]:null,
++ me&&on_?['세입자를 내보낸다','다시 내가 쓴다',()=>{if(teach)return;const g=rd*hsRt(v);P.gold+=g;delete P.hr[v.i];toast('이제 다시 내 집이다','#ffe3a0');save();estUI(v)},'',teach]:null,
++ me&&!on_?['세를 놓는다',fm?'가족이 살고 있다':`하루 ${hsRt(v)}골드. 세 놓은 동안은 들어갈 수 없다`,()=>{if(teach)return;(P.hr=P.hr||{})[v.i]=day();sfx('ui');lg(`${v.n}의 집을 세놓았다.`);save();estUI(v)},'',teach||!!fm]:null,
++ me?['집을 판다',fm?'가족이 살고 있다':`${sl.toLocaleString()}골드 (수수료 5%)${bp?` · 산 값보다 ${sl>=bp?'+':''}${(sl-bp).toLocaleString()}`:''}`,()=>!teach&&cvq('정말 파시겠습니까? 추억은 못 돌려드립니다.',id,'집을 팔까',[['판다',`${sl.toLocaleString()}골드`,()=>{P.gold+=sl+rd*hsRt(v)*(on_?1:0);P.hs=P.hs.filter(i=>i!==v.i);if(P.hb)delete P.hb[v.i];if(P.hr)delete P.hr[v.i];sfx('gold');lg(`${v.n}의 집을 ${sl.toLocaleString()}골드에 팔았다.${bp?sl>=bp?` ${(sl-bp).toLocaleString()}골드 남겼다.`:' 손해를 봤다.':''}`);closeUI();save()}],['안 판다','',()=>estUI(v)]]),'',teach||!!fm]:null,
++ ['다른 마을 시세','가 본 마을의 집값을 견줘 본다',()=>estLs(v,teach)],teach?['설명 완료 · 다음 날로','집을 사지 않아도 됩니다',()=>tuEstateComplete(v),'p']:['돌아선다','',closeUI],teach?['나중에 다시 보기','오늘은 아직 마치지 않는다',()=>{closeUI();tuR();tuShow()}]:null]);const c=$('hsC');if(c)hsChart(c,v);if(teach){P.tu.reMenuSeen=1;save()}}
++function estLs(v,teach=false){const L=VIL.filter(w=>P.vis[w.i]&&hsB(w)&&w.bl.some(b=>b.tp==='sale')).sort((a,b)=>hsPr(a)-hsPr(b)).slice(0,24);wl('마을별 집값',[L.map(w=>{const d=hsWk(w);return`<span style="display:grid;grid-template-columns:1fr auto 74px;gap:10px;padding:5px 2px;border-bottom:1px solid #ffffff14"><span>${w.n} <span style="color:var(--dim)">${NAT[own(w)].n.split(' ')[0]}</span>${P.hs.includes(w.i)?' <b style="color:var(--gold)">내 집</b>':''}</span><b>${hsPr(w).toLocaleString()}</b><b style="color:${d>=0?'#ff8a6a':'#7ab8ff'};text-align:right">${d>=0?'▲':'▼'} ${Math.abs(d*100).toFixed(1)}%</b></span>`}).join(''),['돌아간다','',()=>estUI(v,teach),'p']])}
+ // ---- 마차 ----
+ const CCH={im:null,k:0};
+ function t3Coach(g,k,s){const D_=window.TRPD;if(!D_)return 0;return 0}

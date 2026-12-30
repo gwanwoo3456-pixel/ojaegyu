@@ -1,0 +1,731 @@
+{
+  "base": "v90 e5b105c503cf33b10933d55dc7ae0c6ebb92a465",
+  "base_sha256": "3e3c22bde8d945e31ce61cf26a20b7ae5c8d924e8d1c971e6155fca162fd5f4d",
+  "crop_candidate_sha256": "f04d5c9978c86169cc8543e352ae8a73fd084c22e566dfd8816c32d5144f2619",
+  "village": {
+    "i": 126,
+    "n": "별밭마을",
+    "x": 2241,
+    "y": 1051,
+    "R": 18,
+    "rg": 3
+  },
+  "tutorial_points": {
+    "A": [
+      2243.5,
+      1056.5
+    ],
+    "F": [
+      2250,
+      1080.5
+    ],
+    "T": [
+      2238.5,
+      1054
+    ],
+    "W": [
+      2240.935497590968,
+      1024.0000770475317
+    ],
+    "E": [
+      2241.5,
+      1045.375
+    ],
+    "H": [
+      2251.5,
+      1049.71875
+    ],
+    "I": [
+      2235.5,
+      1056.5
+    ]
+  },
+  "field_crop_count": 312,
+  "resolver": "approved #76 crop-damage-v86/candidate-v87.diff, zero fuzz",
+  "rows": [
+    {
+      "xy": [
+        2270,
+        1048
+      ],
+      "L": 54,
+      "oldDir": 16,
+      "newDir": 16,
+      "oldToward": 0.09938837346726359,
+      "newToward": 0.09999999999990387,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2270.25,
+        1048.25
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000005368,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2270.9,
+        1048
+      ],
+      "L": 54,
+      "oldDir": 0,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999992133,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2270,
+        1048.9
+      ],
+      "L": 54,
+      "oldDir": 0,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999983976,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2268,
+        1050
+      ],
+      "L": 54,
+      "oldDir": 16,
+      "newDir": 16,
+      "oldToward": 0.09486832980473991,
+      "newToward": 0.0999999999996717,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2268.25,
+        1050.25
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000014551,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2268.9,
+        1050
+      ],
+      "L": 54,
+      "oldDir": 1,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999998617,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2268,
+        1050.9
+      ],
+      "L": 54,
+      "oldDir": 7,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000003616,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2269.75,
+        1049.75
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0.0998274373177992,
+      "newToward": 0.10000000000028755,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2262,
+        1054
+      ],
+      "L": 54,
+      "oldDir": 16,
+      "newDir": 16,
+      "oldToward": 0.09617692030848952,
+      "newToward": 0.10000000000010309,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2262.25,
+        1054.25
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0.009053574604422465,
+      "newToward": 0.10000000000007296,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2261.75,
+        1053.75
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0.08804710999220333,
+      "newToward": 0.10000000000005022,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2262.9,
+        1054
+      ],
+      "L": 54,
+      "oldDir": 8,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.0999999999999201,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2262,
+        1054.9
+      ],
+      "L": 54,
+      "oldDir": 8,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999998617,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2274,
+        1044
+      ],
+      "L": 54,
+      "oldDir": 16,
+      "newDir": 16,
+      "oldToward": 0.09970544855013941,
+      "newToward": 0.09999999999997448,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2274.25,
+        1044.25
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999990387,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2274.9,
+        1044
+      ],
+      "L": 54,
+      "oldDir": 7,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000000957,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2274,
+        1044.9
+      ],
+      "L": 54,
+      "oldDir": 1,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.09999999999977871,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2272,
+        1046
+      ],
+      "L": 54,
+      "oldDir": 16,
+      "newDir": 16,
+      "oldToward": 0.0813733471204614,
+      "newToward": 0.09999999999973935,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2272.25,
+        1046.25
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000012489,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2272.9,
+        1046
+      ],
+      "L": 54,
+      "oldDir": 0,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.1000000000000484,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2272,
+        1046.9
+      ],
+      "L": 54,
+      "oldDir": 0,
+      "newDir": 16,
+      "oldToward": 0,
+      "newToward": 0.10000000000006651,
+      "oldOver": 2,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2273.75,
+        1045.75
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0.094088741187079,
+      "newToward": 0.10000000000019464,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    },
+    {
+      "xy": [
+        2271.75,
+        1047.75
+      ],
+      "L": 54,
+      "oldDir": 13,
+      "newDir": 16,
+      "oldToward": 0.09995411791442166,
+      "newToward": 0.09999999999988575,
+      "oldOver": 1,
+      "newOver": 0,
+      "newWallMask": 0
+    }
+  ],
+  "actual_54m_probe_cases": 24,
+  "base_arrow_blocked": 14,
+  "base_all_directions_blocked": 4,
+  "crop_arrow_blocked": 0,
+  "crop_all_directions_blocked": 0,
+  "scope": "Actual generated game world 54m matching candidate positions; no exact user save coordinate.",
+  "composed": {
+    "sha256": "714556fcb8e5c70abd9e11f75624acd3a9d186fbfc69e09ee2acca1c77dac7ea",
+    "coapply_order": [
+      "#81 services-art-v88",
+      "#72 service collision",
+      "#82 legacy actor",
+      "#76 crop damage",
+      "#83 festival/memorial",
+      "#84 modern actor"
+    ],
+    "same_54m_candidates": 24,
+    "blocked": 0,
+    "routes": [
+      {
+        "kind": "arrow",
+        "source": [
+          2268,
+          1050
+        ],
+        "first": [
+          2267.829237006351,
+          1049.943079002117
+        ],
+        "last": [
+          2241.44466856965,
+          1026.505942029627
+        ],
+        "steps": 236,
+        "maxStall": 0,
+        "remaining": 2.5570714487520956,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 37.52976530945504,
+        "nav": {
+          "x": -1.5,
+          "y": -0.5,
+          "L": 54
+        },
+        "damage": 15
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2268,
+          1050
+        ],
+        "first": [
+          2267.829237006351,
+          1049.943079002117
+        ],
+        "last": [
+          2241.269989758661,
+          1026.477111718332
+        ],
+        "steps": 236,
+        "maxStall": 0,
+        "remaining": 2.499517107481872,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 37.52976530945504,
+        "nav": {
+          "x": -1.5,
+          "y": -0.5,
+          "L": 54
+        },
+        "damage": 15
+      },
+      {
+        "kind": "arrow",
+        "source": [
+          2272,
+          1046
+        ],
+        "first": [
+          2271.853527975183,
+          1045.8953771251304
+        ],
+        "last": [
+          2241.3795440798385,
+          1026.4292345901806
+        ],
+        "steps": 238,
+        "maxStall": 0,
+        "remaining": 2.4694095754423016,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.06573156837107,
+        "nav": {
+          "x": -3.5,
+          "y": -2.5,
+          "L": 54
+        },
+        "damage": 19
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2272,
+          1046
+        ],
+        "first": [
+          2271.853527975183,
+          1045.8953771251304
+        ],
+        "last": [
+          2241.419473389935,
+          1026.506245160674
+        ],
+        "steps": 232,
+        "maxStall": 0,
+        "remaining": 2.55247158364537,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.06573156837107,
+        "nav": {
+          "x": -3.5,
+          "y": -2.5,
+          "L": 54
+        },
+        "damage": 19
+      },
+      {
+        "kind": "arrow",
+        "source": [
+          2274,
+          1044.9
+        ],
+        "first": [
+          2273.824035279389,
+          1044.86209990633
+        ],
+        "last": [
+          2241.3896035701323,
+          1026.4253395262533
+        ],
+        "steps": 245,
+        "maxStall": 0,
+        "remaining": 2.467409639887027,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 39.11608491370248,
+        "nav": {
+          "x": -6.5,
+          "y": -1.400000000000091,
+          "L": 54
+        },
+        "damage": 20
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2274,
+          1044.9
+        ],
+        "first": [
+          2273.824035279389,
+          1044.86209990633
+        ],
+        "last": [
+          2241.3872525555726,
+          1026.4421195819448
+        ],
+        "steps": 240,
+        "maxStall": 0,
+        "remaining": 2.483476250727456,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 39.11608491370248,
+        "nav": {
+          "x": -6.5,
+          "y": -1.400000000000091,
+          "L": 54
+        },
+        "damage": 20
+      },
+      {
+        "kind": "arrow",
+        "source": [
+          2270,
+          1048.9
+        ],
+        "first": [
+          2269.83287419564,
+          1048.8331496782562
+        ],
+        "last": [
+          2241.3786668535326,
+          1026.4215832972193
+        ],
+        "steps": 238,
+        "maxStall": 0,
+        "remaining": 2.4617253121658216,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.27207158390405,
+        "nav": {
+          "x": -3.5,
+          "y": -1.400000000000091,
+          "L": 54
+        },
+        "damage": 21
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2270,
+          1048.9
+        ],
+        "first": [
+          2269.83287419564,
+          1048.8331496782562
+        ],
+        "last": [
+          2241.418906008112,
+          1026.5056409884826
+        ],
+        "steps": 237,
+        "maxStall": 0,
+        "remaining": 2.5517708282600267,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.27207158390405,
+        "nav": {
+          "x": -3.5,
+          "y": -1.400000000000091,
+          "L": 54
+        },
+        "damage": 21
+      },
+      {
+        "kind": "arrow",
+        "source": [
+          2271.75,
+          1047.75
+        ],
+        "first": [
+          2271.570082587754,
+          1047.7445479572048
+        ],
+        "last": [
+          2241.4159761072324,
+          1026.480693760621
+        ],
+        "steps": 245,
+        "maxStall": 0,
+        "remaining": 2.526720974276689,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.90491484329976,
+        "nav": {
+          "x": -8.25,
+          "y": -0.25,
+          "L": 54
+        },
+        "damage": 21
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2271.75,
+          1047.75
+        ],
+        "first": [
+          2271.570082587754,
+          1047.7445479572048
+        ],
+        "last": [
+          2241.4284616848718,
+          1026.4960762521532
+        ],
+        "steps": 241,
+        "maxStall": 0,
+        "remaining": 2.5442141473054813,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 38.90491484329976,
+        "nav": {
+          "x": -8.25,
+          "y": -0.25,
+          "L": 54
+        },
+        "damage": 21
+      },
+      {
+        "kind": "arrow",
+        "source": [
+          2262.9,
+          1054
+        ],
+        "first": [
+          2262.871561709801,
+          1053.822260686255
+        ],
+        "last": [
+          2241.4423507681067,
+          1026.5275846630761
+        ],
+        "steps": 251,
+        "maxStall": 0,
+        "remaining": 2.5778275523802066,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 37.18110734271372,
+        "nav": {
+          "x": -0.40000000000009095,
+          "y": -2.5,
+          "L": 54
+        },
+        "damage": 22
+      },
+      {
+        "kind": "auto",
+        "source": [
+          2262.9,
+          1054
+        ],
+        "first": [
+          2262.871561709801,
+          1053.822260686255
+        ],
+        "last": [
+          2241.4210453668106,
+          1026.5079522374858
+        ],
+        "steps": 247,
+        "maxStall": 0,
+        "remaining": 2.5544460477788373,
+        "reached": true,
+        "viol": 0,
+        "oldDist": 37.18110734271372,
+        "nav": {
+          "x": -0.40000000000009095,
+          "y": -2.5,
+          "L": 54
+        },
+        "damage": 22
+      }
+    ],
+    "reached": 12,
+    "wall_violations": 0,
+    "max_stall": 0
+  }
+}

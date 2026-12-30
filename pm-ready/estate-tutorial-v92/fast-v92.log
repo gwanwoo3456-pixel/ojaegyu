@@ -1,0 +1,140 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world generation start
+synthetic flat engine fixture
+world harness ready
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual T3 actor spawned/visible by normal identity",
+      "actor": [
+        107.6,
+        107.6
+      ],
+      "guide": {
+        "x": 106.11507575950824,
+        "y": 106.11507575950824
+      }
+    },
+    {
+      "ok": true,
+      "label": "guide reachable real realtor, not vacant house",
+      "g": {
+        "x": 106.11507575950824,
+        "y": 106.11507575950824
+      },
+      "house": [
+        105.5,
+        105.5
+      ]
+    },
+    {
+      "ok": true,
+      "label": "walking past vacant house cannot trigger/advance"
+    },
+    {
+      "ok": true,
+      "label": "near realtor without manual interaction does not start"
+    },
+    {
+      "ok": true,
+      "label": "direct automatic service callback cannot bypass"
+    },
+    {
+      "ok": true,
+      "label": "automatic act denied"
+    },
+    {
+      "ok": true,
+      "label": "far manual interaction denied"
+    },
+    {
+      "ok": true,
+      "label": "manual actual realtor starts cut R + all seven lines then real estate UI",
+      "talks": [
+        7
+      ],
+      "mode": "ui",
+      "stage": {
+        "s": "r",
+        "i": 1,
+        "st": 1,
+        "reTalk": 1,
+        "reMenuSeen": 1
+      }
+    },
+    {
+      "ok": true,
+      "label": "actual price/chart/standard menu controls present"
+    },
+    {
+      "ok": true,
+      "label": "direct disabled buy callback cannot mutate money or ownership"
+    },
+    {
+      "ok": true,
+      "label": "other village prices enabled"
+    },
+    {
+      "ok": true,
+      "label": "actual price comparison view opens"
+    },
+    {
+      "ok": true,
+      "label": "comparison returns to actual guided menu"
+    },
+    {
+      "ok": true,
+      "label": "closing menu leaves same day + restored guide"
+    },
+    {
+      "ok": true,
+      "label": "tuNext guard refuses accidental advance"
+    },
+    {
+      "ok": true,
+      "label": "persisted tutorial substage"
+    },
+    {
+      "ok": true,
+      "label": "reconnect returns to actual menu without re-running completed seven lines"
+    },
+    {
+      "ok": true,
+      "label": "explicit completion button present"
+    },
+    {
+      "ok": true,
+      "label": "explicit completion alone requests next day",
+      "fades": [
+        "넷째 날\n첫 전투"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "duplicate completion blocked"
+    },
+    {
+      "ok": true,
+      "label": "completion did not purchase property"
+    },
+    {
+      "ok": true,
+      "label": "explicit existing skip still works"
+    },
+    {
+      "ok": true,
+      "label": "ordinary real estate menu unchanged outside tutorial"
+    }
+  ],
+  "issues": [],
+  "menuProof": {
+    "estate": "<div class=\"win\"><button class=\"x\" aria-label=\"닫기\">×</button><h2>별밭마을 부동산</h2><p><b style=\"color:#9fd0ff\">부동산 체험</b> · 실제 집값과 차트를 살펴보세요. 지금은 돈을 쓰지 않아도 됩니다.</p><p><span style=\"color:var(--gold)\">부동산 로사</span> \"요즘 오르는 중입니다. 고민은 짧을수록 좋지요!\"</p><p><b style=\"font-size:24px;color:#ffe9b8\">1,020골드</b> <b style=\"color:#ff8a6a\">▲ 7.4%</b> <span style=\"color:var(--dim)\">일주일 사이</span><canvas id=\"hsC\" width=\"720\" height=\"190\" style=\"display:block;width:100%;height:auto;margin:6px 0;background:#0004;border-radius:8px\"></canvas><span style=\"font-size:14px;color:var(--dim)\"><b style=\"color:#ff8a6a\">▲</b> 평화로워서 이사 오는 사람이 많다</span></p><button class=\"bt p\" data-l=\"3\" disabled>이 집을 산다<small>체험 후에 살 수 있어요</small></button><button class=\"bt \" data-l=\"4\" >다른 마을 시세<small>가 본 마을의 집값을 견줘 본다</small></button><button class=\"bt p\" data-l=\"5\" >설명 완료 · 다음 날로<small>집을 사지 않아도 됩니다</small></button><button class=\"bt \" data-l=\"6\" >나중에 다시 보기<small>오늘은 아직 마치지 않는다</small></button></div>",
+    "comparison": "<div class=\"win\"><button class=\"x\" aria-label=\"닫기\">×</button><h2>마을별 집값</h2><p><span style=\"display:grid;grid-template-columns:1fr auto 74px;gap:10px;padding:5px 2px;border-bottom:1px solid #ffffff14\"><span>별밭마을 <span style=\"color:var(--dim)\">벨로나</span></span><b>1,020</b><b style=\"color:#ff8a6a;text-align:right\">▲ 7.4%</b></span></p><button class=\"bt p\" data-l=\"1\" >돌아간다</button></div>",
+    "ordinary": "<div class=\"win\"><button class=\"x\" aria-label=\"닫기\">×</button><h2>별밭마을 부동산</h2><p><span style=\"color:var(--gold)\">부동산 로사</span> \"요즘 오르는 중입니다. 고민은 짧을수록 좋지요!\"</p><p><b style=\"font-size:24px;color:#ffe9b8\">1,020골드</b> <b style=\"color:#ff8a6a\">▲ 7.4%</b> <span style=\"color:var(--dim)\">일주일 사이</span><canvas id=\"hsC\" width=\"720\" height=\"190\" style=\"display:block;width:100%;height:auto;margin:6px 0;background:#0004;border-radius:8px\"></canvas><span style=\"font-size:14px;color:var(--dim)\"><b style=\"color:#ff8a6a\">▲</b> 평화로워서 이사 오는 사람이 많다</span></p><button class=\"bt p\" data-l=\"2\" >이 집을 산다<small>쉬고, 은퇴하고, 청혼할 수 있는 내 집</small></button><button class=\"bt \" data-l=\"3\" >다른 마을 시세<small>가 본 마을의 집값을 견줘 본다</small></button><button class=\"bt \" data-l=\"4\" >돌아선다</button></div>"
+  }
+}
