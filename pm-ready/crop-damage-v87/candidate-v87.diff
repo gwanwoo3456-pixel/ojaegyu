@@ -1,0 +1,134 @@
+--- a/play.html
++++ b/play.html
+@@ -774,3 +774,3 @@
+  const open=(x,y)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(at(x+a,y+b)!==1)return false;return!v.bl.some(b=>Math.hypot(b.dr[0]-x-.5,b.dr[1]-y-.5)<1.8)&&Math.hypot(x-v.x-2,y-v.y-5)>2.5&&!P6.some(o=>Math.hypot(v.x+o[0]-x,v.y+o[1]-y)<2.2)};v.wk=[];
+- const place=(k,m)=>{for(let q=0,t=0;q<m&&t<300;t++){const z=k==='stall'?PZ[v.s]:R0-3,x=v.x-z+(SR()*(z*2+1)|0),y=v.y-z+(SR()*(z*2+1)|0),ro=RO[y*N+x];if(k!=='stall'&&ro!==5||!open(x,y))continue;if(k==='crop'&&[-1,0,1].some(p=>[-1,0,1].some(r=>RO[(y+r)*N+x+p]!==5)))continue;q++;if(k==='crop'){pbk({k,x:x+.5,y:y+.5,rg:n.bio});v.wk.push(['farm',x+1.5,y+.5])}else{prop(k,x,y,1,{c:SR()});if(k==='stall')v.wk.push(['merc',x+.5,y-.5])}}};
++ const place=(k,m)=>{for(let q=0,t=0;q<m&&t<300;t++){const z=k==='stall'?PZ[v.s]:R0-3,x=v.x-z+(SR()*(z*2+1)|0),y=v.y-z+(SR()*(z*2+1)|0),ro=RO[y*N+x];if(k!=='stall'&&ro!==5||!open(x,y))continue;if(k==='crop'&&[-1,0,1].some(p=>[-1,0,1].some(r=>RO[(y+r)*N+x+p]!==5)))continue;q++;if(k==='crop'){pbk({k,x:x+.5,y:y+.5,rg:n.bio,cropV:i});v.wk.push(['farm',x+1.5,y+.5])}else{prop(k,x,y,1,{c:SR()});if(k==='stall')v.wk.push(['merc',x+.5,y-.5])}}};
+  place('stall',[0,1,4,9][v.s]);if(v.far)for(let y=v.y-R0+1;y<v.y+R0;y++)for(let x=v.x-R0+1;x<v.x+R0;x++)if(RO[y*N+x]===2)RO[y*N+x]=6;if(v.far)farF(v);else place('crop',v.farm?16:[0,8,5,4][v.s]);place('bench',v.far?0:[0,2,4,7][v.s]);decoV(v,A)}
+@@ -7999,7 +7999,3 @@
+  if(k==='ani')return circle(p.t==='dog'?.22:p.t==='cat'?.17:.13,true);
+- if(k==='crop'){
+-  if(p.ft==='stub')return null; // bare harvested stubble is not a raised solid
+-  const h=p.ft?.88:.43;
+-  return {kind:'box',x:p.x,y:p.y,hx:h,hy:h};
+- }
++ if(k==='crop')return null; // plants are walkable; accepted player footfalls can trample them
+  if(k==='vobj'){
+@@ -8044,3 +8040,3 @@
+ }
+-function gc_moveGroundAvatar(from,delta,solids,wallAdvance,radius=.30,step=.10){
++function gc_moveGroundAvatar(from,delta,solids,wallAdvance,radius=.30,step=.10,stepVisit=null){
+  if(![from.x,from.y,delta.x,delta.y,radius,step].every(Number.isFinite)||radius<=0||step<=0||step>.25)throw TypeError('invalid movement');
+@@ -8081,2 +8077,3 @@
+   }
++  if(stepVisit&&(Math.abs(x-start.x)>gc_EPS||Math.abs(y-start.y)>gc_EPS))stepVisit(x,y);
+   if((dx&&!xm)||(dy&&!ym))blocked=true;
+@@ -8085,2 +8082,89 @@
+ }
++
++
++// ===== 밭은 걸어갈 수 있지만 작물이 상한다 =====
++// Only outdoor world crops. The timed farm-work activity has separate soil,
++// planting, growth and close-range harvest mechanics and is left unchanged.
++const cropBucketMemo=new WeakMap();
++function cropRoadOK(x,y){
++ if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x>=N||y>=N||at(x,y)!==1)return false;
++ const m=RO[(y|0)*N+(x|0)];return m===0||m===5;
++}
++function cropPlanted(p){
++ if(!p||p.k!=='crop'||p.hid||!cropRoadOK(p.x,p.y))return false;
++ if(p.ft){const v=VIL[p.v];return !!(v&&!vlOc(v)&&['wheat','veg','sprout'].includes(p.ft))}
++ return Number.isInteger(p.cropV)&&!!VIL[p.cropV];
++}
++const cropKey=p=>Math.round(p.x*2)+':'+Math.round(p.y*2);
++function cropDamageState(make=false){
++ const s=P&&P.fl&&P.fl.cropTrample,d=day();
++ if(s&&s.day===d&&s.plots&&s.angry&&typeof s.plots==='object'&&typeof s.angry==='object')return s;
++ if(!make||!P)return null;
++ P.fl=P.fl||{};return P.fl.cropTrample={day:d,plots:{},angry:{}};
++}
++const cropDamaged=p=>{const s=cropDamageState();return !!(s&&s.plots[cropKey(p)]===1)};
++function cropWalkAllowed(e){
++ return e===pl&&P&&D&&mode==='play'&&!EW&&!pl.dead&&!pl.sail&&!D.fight&&!(D.town&&D.town.hos)&&!(EV&&EV.duel)&&!(pl.cbt>0);
++}
++function cropTrace(x,y,dx,dy){
++ const left=Math.min(x,x+dx)-1.1,right=Math.max(x,x+dx)+1.1,top=Math.min(y,y+dy)-1.1,bottom=Math.max(y,y+dy)+1.1,choices=[];
++ // World crops are static BKT objects. Do not depend on the most recent render
++ // props() population, which can lag at the edge of a large farm's chunks.
++ const x0=Math.max(0,Math.floor(left/32)),x1=Math.min(BW-1,Math.floor(right/32)),y0=Math.max(0,Math.floor(top/32)),y1=Math.min(BW-1,Math.floor(bottom/32));
++ for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
++  const L=BKT[j*BW+i];if(!L)continue;let m=cropBucketMemo.get(L);
++  if(!m||m.n!==L.length){m={n:L.length,crops:L.filter(p=>p&&p.k==='crop')};cropBucketMemo.set(L,m)}
++  for(const p of m.crops)if(p.x>=left&&p.x<=right&&p.y>=top&&p.y<=bottom&&cropPlanted(p)&&!cropDamaged(p))choices.push(p);
++ }
++ if(!choices.length)return null;
++ const hit=new Map();
++ return {hit,visit(a,b){
++  if(!cropRoadOK(a,b))return;
++  for(const p of choices){const h=p.ft?.88:.43;if(Math.abs(a-p.x)<h&&Math.abs(b-p.y)<h)hit.set(cropKey(p),p)}
++ }};
++}
++function cropTraceSegment(tr,x,y,a,b){
++ if(!tr)return;
++ const d=Math.hypot(a-x,b-y);if(d<1e-8||d>100)return;
++ const n=Math.ceil(d/.10);for(let i=1;i<=n;i++)tr.visit(x+(a-x)*i/n,y+(b-y)*i/n);
++}
++function cropWitness(p){
++ const v=VIL[p.ft?p.v:p.cropV];if(!v||!v.ct)return null;
++ const tx=p.x+(p.ft?1.2:1),ty=p.y;
++ const valid=c=>c.k==='cit'&&c.job==='farm'&&!c.hid&&!c.dead&&!c.gone&&!c.fl&&!ded(c.id)&&Number.isFinite(c.x)&&Number.isFinite(c.y)&&Math.hypot(c.x-p.x,c.y-p.y)<=5&&los(c.x,c.y,p.x,p.y);
++ const farmers=v.ct.filter(valid);
++ // A farmer really assigned to this plot's work slot is the only one treated as its caretaker.
++ const owner=farmers.find(c=>c.work&&Math.hypot(c.work[0]-tx,c.work[1]-ty)<1e-5);
++ if(owner)return {c:owner,own:true};
++ // No invented owner: a nearby actual farmer may witness and object, without an ownership claim.
++ farmers.sort((a,b)=>dist(a,p)-dist(b,p)||String(a.id).localeCompare(String(b.id)));
++ return farmers.length?{c:farmers[0],own:false}:null;
++}
++function cropCommit(tr){
++ if(!tr||!tr.hit.size||!cropWalkAllowed(pl))return 0;
++ const st=cropDamageState(true);let n=0,first=null;
++ for(const[k,p] of tr.hit){
++  if(st.plots[k]===1||!cropPlanted(p))continue;
++  st.plots[k]=1;n++;first=first||p;
++  const w=cropWitness(p);if(!w||st.angry[w.c.id])continue;
++  st.angry[w.c.id]=1;
++  if(w.own)fdUp(w.c.id,-1,1);
++  say(w.c,w.own?'앗! 애써 키운 제 작물이잖아요! 밟지 마세요!':'앗! 거긴 밭이에요. 작물을 밟지 마세요!',3.8);
++  w.c.rt=Math.max(w.c.rt||0,T0+5);
++ }
++ if(n){flo(first.x,first.y,n>1?'작물이 짓눌렸다 ×'+n:'작물이 짓눌렸다','#ffb177',16);save()}
++ return n;
++}
++// Render only actual generated damaged raster art. Keep the original renderer as
++// fallback on missing, incomplete/mismatched images, non-crop and burnt/stubble paths.
++{const intact=TPR.crop;TPR.crop=function(g,p){
++ if(EW||!cropPlanted(p)||!cropDamaged(p)){intact(g,p);return}
++ const far=!!p.ft;
++ if(far?!VLK:!PRR){intact(g,p);return}
++ const k=far?p.ft:(hstr((p.x|0)+'_'+(p.y|0))%5<3?'wheat':'veg');
++ const q=far?VLD.p[k]:PRP[k],im=q&&vnIm('env_crop_'+(far?'far_':'')+k+'_damage_v1');
++ if(!im||!im.complete||im.naturalWidth!==q[2]||im.naturalHeight!==q[3]){intact(g,p);return}
++ const z=far?133/q[2]:74/(q[5]-q[4]),dx=far?-133/2:-(q[4]+q[5])/2*z,dy=far?35-q[3]*z:20-q[6]*z;
++ g.save();g.imageSmoothingQuality='high';g.drawImage(im,dx,dy,q[2]*z,q[3]*z);g.restore();
++}}
+ 
+@@ -8127,5 +8211,8 @@
+  if(!gcOutdoorPlayer(e)){
++  // Only accepted outdoor player movement in the original axis path can damage a crop.
++  const x=e.x,y=e.y,tr=cropWalkAllowed(e)&&Number.isFinite(dx)&&Number.isFinite(dy)&&Math.hypot(dx,dy)<=100?cropTrace(x,y,dx,dy):null;
+   const r=m0(e,dx,dy);
++  if(tr){cropTraceSegment(tr,x,y,e.x,y);cropTraceSegment(tr,e.x,y,e.x,e.y)}
+   if(e===pl&&!EW&&!pl.sail&&gOn())slPush(pl);
+-  return r;
++  cropCommit(tr);return r;
+  }
+@@ -8134,5 +8221,5 @@
+  if(Math.hypot(dx,dy)>100)return true; // never tunnel on impossible synthetic input
+- const r=e.r||.3,list=gcCollect(e,dx,dy,r);
+- const a=gc_moveGroundAvatar({x:e.x,y:e.y},{x:dx,y:dy},list,(x,y,sx,sy)=>gcWallStep(e,m0,x,y,sx,sy,r),r,.10);
+- e.x=a.x;e.y=a.y;return a.blocked;
++ const r=e.r||.3,list=gcCollect(e,dx,dy,r),tr=cropTrace(e.x,e.y,dx,dy);
++ const a=gc_moveGroundAvatar({x:e.x,y:e.y},{x:dx,y:dy},list,(x,y,sx,sy)=>gcWallStep(e,m0,x,y,sx,sy,r),r,.10,tr&&tr.visit);
++ e.x=a.x;e.y=a.y;cropCommit(tr);return a.blocked;
+ }}

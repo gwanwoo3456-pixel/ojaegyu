@@ -1,0 +1,460 @@
+{
+  "rows": [
+    {
+      "label": "actual planted world data",
+      "ok": true,
+      "villages": 127,
+      "all": 1503,
+      "generic": 1191,
+      "far": 294,
+      "stub": 18,
+      "totals": {
+        "wheat": 251,
+        "veg": 21,
+        "sprout": 22,
+        "stub": 18
+      }
+    },
+    {
+      "label": "all actual crops walkable colliders",
+      "ok": true
+    },
+    {
+      "label": "generic village ownership binding actual original work slot",
+      "ok": true
+    },
+    {
+      "label": "real bench remains solid",
+      "ok": true
+    },
+    {
+      "label": "real tree remains blocked by tile",
+      "ok": true
+    },
+    {
+      "label": "real assigned farmer case available",
+      "ok": true,
+      "v": 90,
+      "p": [
+        1468.5,
+        201.5
+      ],
+      "owner": "c90_5"
+    },
+    {
+      "label": "war walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "war actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "war economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "war no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "war actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "war same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "war next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "arc walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "arc actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "arc economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "arc no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "arc actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "arc same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "arc next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "mag walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "mag actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "mag economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "mag no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "mag actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "mag same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "mag next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "pal walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "pal actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "pal economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "pal no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "pal actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "pal same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "pal next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "sum walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "sum actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "sum economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "sum no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "sum actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "sum same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "sum next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "mon walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "mon actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "mon economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "mon no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "mon actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "mon same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "mon next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "thf walk through real crop",
+      "ok": true,
+      "travel": 1.0500000000000207,
+      "marked": true,
+      "blocked": false,
+      "got": [
+        1468.4999999999998,
+        201.50000000000014
+      ],
+      "want": [
+        1468.5,
+        201.5
+      ],
+      "v": "엘빈 촌"
+    },
+    {
+      "label": "thf actual assigned farmer reacts once",
+      "ok": true,
+      "owner": "c90_5",
+      "aff": -1,
+      "say0": "앗! 애써 키운 제 작물이잖아요! 밟지 마세요!",
+      "angry": {
+        "c90_5": 1
+      }
+    },
+    {
+      "label": "thf economy/combat/quest invariants",
+      "ok": true
+    },
+    {
+      "label": "thf no repeated trample/affinity",
+      "ok": true
+    },
+    {
+      "label": "thf actual storage and load round trip",
+      "ok": true
+    },
+    {
+      "label": "thf same-day restart restores damage",
+      "ok": true
+    },
+    {
+      "label": "thf next-game-day regrowth",
+      "ok": true
+    },
+    {
+      "label": "hidden owner not falsely blamed or assigned",
+      "ok": true
+    },
+    {
+      "label": "ordinary farm work mode untouched",
+      "ok": true
+    },
+    {
+      "label": "actual dash fallback traces accepted axes",
+      "ok": true
+    },
+    {
+      "label": "nonplayer movement no crop damage",
+      "ok": true
+    },
+    {
+      "label": "warp landing on crop no damage",
+      "ok": true
+    },
+    {
+      "label": "stationary no damage",
+      "ok": true
+    },
+    {
+      "label": "road artificial planted metadata ignored",
+      "ok": true
+    },
+    {
+      "label": "active combat movement untouched",
+      "ok": true
+    },
+    {
+      "label": "accepted tracing never reaches crop through hard blocked body",
+      "ok": true,
+      "a": {
+        "x": 1467.5,
+        "y": 201.5,
+        "blocked": true
+      },
+      "count": 0
+    },
+    {
+      "label": "real 2x2 tutorial field fixture",
+      "ok": true
+    },
+    {
+      "label": "real tutorial field crop trampled",
+      "ok": true,
+      "ft": "wheat",
+      "v": "별밭마을",
+      "before": [
+        2269.35,
+        1022
+      ],
+      "after": [
+        2268.0000000000005,
+        1022
+      ],
+      "p": [
+        2268,
+        1022
+      ],
+      "blocked": false,
+      "plant": true,
+      "allow": false,
+      "mode": "play",
+      "loaded": false
+    },
+    {
+      "label": "bare harvested stubble unchanged",
+      "ok": true
+    },
+    {
+      "label": "occupied burned field ignores new crop damage",
+      "ok": true
+    }
+  ],
+  "issues": [],
+  "selected": {
+    "v": 90,
+    "name": "엘빈 촌",
+    "p": [
+      1468.5,
+      201.5
+    ],
+    "owner": "c90_5"
+  },
+  "counts": {
+    "all": 1503,
+    "generic": 1191,
+    "far": 294,
+    "stub": 18
+  }
+}

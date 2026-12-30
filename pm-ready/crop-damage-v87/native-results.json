@@ -1,0 +1,102 @@
+[
+  {
+    "k": "wheat",
+    "changed": 11357,
+    "srcVis": 10461,
+    "dstVis": 10166,
+    "sourceBounds": [
+      135,
+      185,
+      284,
+      300
+    ],
+    "damageBounds": [
+      136,
+      190,
+      284,
+      300
+    ],
+    "canvasStateUnchanged": true,
+    "allFallbacksExact": true
+  },
+  {
+    "k": "veg",
+    "changed": 9237,
+    "srcVis": 8421,
+    "dstVis": 8450,
+    "sourceBounds": [
+      135,
+      199,
+      284,
+      300
+    ],
+    "damageBounds": [
+      135,
+      203,
+      284,
+      300
+    ],
+    "canvasStateUnchanged": true,
+    "allFallbacksExact": true
+  },
+  {
+    "k": "far_wheat",
+    "changed": 25476,
+    "srcVis": 26844,
+    "dstVis": 26447,
+    "sourceBounds": [
+      77,
+      162,
+      342,
+      329
+    ],
+    "damageBounds": [
+      77,
+      162,
+      342,
+      329
+    ],
+    "canvasStateUnchanged": true,
+    "allFallbacksExact": true
+  },
+  {
+    "k": "far_veg",
+    "changed": 21971,
+    "srcVis": 23189,
+    "dstVis": 23845,
+    "sourceBounds": [
+      77,
+      172,
+      342,
+      329
+    ],
+    "damageBounds": [
+      77,
+      172,
+      342,
+      329
+    ],
+    "canvasStateUnchanged": true,
+    "allFallbacksExact": true
+  },
+  {
+    "k": "far_sprout",
+    "changed": 21873,
+    "srcVis": 23073,
+    "dstVis": 23183,
+    "sourceBounds": [
+      77,
+      170,
+      342,
+      329
+    ],
+    "damageBounds": [
+      77,
+      170,
+      342,
+      329
+    ],
+    "canvasStateUnchanged": true,
+    "allFallbacksExact": true
+  }
+]

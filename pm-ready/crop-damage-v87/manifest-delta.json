@@ -1,0 +1,31 @@
+{
+  "files": {
+    "vn/env_crop_far_sprout_damage_v1.webp": [
+      "39d40a007a",
+      45718
+    ],
+    "vn/env_crop_far_veg_damage_v1.webp": [
+      "01241533d5",
+      47766
+    ],
+    "vn/env_crop_far_wheat_damage_v1.webp": [
+      "db2d0ce459",
+      48952
+    ],
+    "vn/env_crop_veg_damage_v1.webp": [
+      "b3aaf75109",
+      39276
+    ],
+    "vn/env_crop_wheat_damage_v1.webp": [
+      "b93ae27de5",
+      43580
+    ]
+  },
+  "core": [
+    "vn/env_crop_far_sprout_damage_v1.webp",
+    "vn/env_crop_far_veg_damage_v1.webp",
+    "vn/env_crop_far_wheat_damage_v1.webp",
+    "vn/env_crop_veg_damage_v1.webp",
+    "vn/env_crop_wheat_damage_v1.webp"
+  ]
+}
