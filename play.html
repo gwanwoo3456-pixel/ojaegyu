@@ -6075,6 +6075,15 @@ const g0=sprE;sprE=function(g,e,s){if(!e.gx&&(e.k==='guard'||e.k==='garch')&&(e.
 const n0=spawnV;spawnV=function(v){n0(v);v.dmo=0;if(!v.ct||own(v)!==14||v.rg===14)return;if(v.far)v.ct=v.ct.filter(c=>c.k==='cit'&&c.job==='guard');for(let k=0;k<(v.far?9:4);k++){const f=free0(v),c=mkCit(v.i,700+k,'guard',{post:[f[0],f[1]],pat:1,pi:k});c.x=f[0];c.y=f[1];v.ct.push(c)}
  v.dmo=[];if(!v.far){for(let k=0;k<3;k++)for(let i=0;i<40;i++){const x=v.x+(hs(i,k,218+v.i)*2-1)*(v.R-4)|0,y=v.y+(hs(i,k,219+v.i)*2-1)*(v.R-4)|0,q=y*N+x;if(M[q]!==1||RO[q]!==5||Math.hypot(x-v.x,y-v.y)<7)continue;const t=['tower','crate','tent'][k];v.dmo.push({k:'vobj',t,v:v.i,x:x+.5,y:y+.5,w:VOW[t][0],b:VOW[t][1],id:'vo'+k});break}}};}
 {const p0=popl;popl=function(){p0();if(!EW)for(const v of VIL)if(v.ct&&v.dmo&&own(v)===14)for(const o of v.dmo)props.push(o)}}
+// 계절 꾸밈: 마을 빈 풀밭에 봄꽃, 낙엽, 눈더미 (여름에는 없음). 부딪힘 없음, 지도와 저장은 그대로
+const SFNN=[3,4,5,6],SFWW=[[78,59],0,[78,58],[74,22]];
+function seasF(v){const o=[],n=NAT[v.rg];if(!n||v.far||!wetgBiome(n.bio)||!v.bl)return o;const X=v.x|0,Y=v.y|0,R=v.R-3,C=[],K=[];
+ for(let j=(Y-R-4)>>5;j<=(Y+R+4)>>5;j++)for(let i=(X-R-4)>>5;i<=(X+R+4)>>5;i++)for(const p of BKT[j*BW+i]||[])if(p.k!=='npc')K.push(p);
+ const gate=(v.gates||[]).map(g=>[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2]);
+ const ok=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const q=(y+b)*N+x+a;if(M[q]!==1||RO[q]!==5||TD[q])return false}const a=x+.5,b=y+.5;return !(v.bl.some(t=>Math.hypot(t.dr[0]-a,t.dr[1]-b)<3.4)||gate.some(g=>Math.hypot(g[0]-a,g[1]-b)<4)||(v.wk||[]).some(t=>Math.hypot(t[1]-a,t[2]-b)<1.8)||K.some(t=>Math.hypot(t.x-a,t.y-b)<(t.k==='house'||t.k==='bdoor'?3:2)))};
+ for(let y=Y-R;y<=Y+R;y++)for(let x=X-R;x<=X+R;x++)if(ok(x,y))C.push([hs(x,y,331),x,y]);C.sort((a,b)=>a[0]-b[0]);
+ for(const[h,x,y]of C){if(o.length>=(SFNN[v.s]||4))break;if(o.some(p=>Math.hypot(p.x-x,p.y-y)<6))continue;o.push({k:'vobj',t:'flower',v:v.i,x:x-.4,y:y-.4,w:78,b:58,fl:h*1e4%1<.5,sf:1})}return o}
+{const p0=popl;popl=function(){p0();if(EW||typeof SZN!=='function')return;const z=SFWW[SZN()];if(!z)return;for(const v of VIL)if(v.ct){const L=v.sf||(v.sf=seasF(v));if(own(v)===14)continue;for(const o of L){o.w=z[0];o.b=29+z[1]/2;props.push(o)}}}}
 // 마왕군은 마왕군답게 말한다
 {const L=['멈춰라, 인간.','이 마을은 마왕님의 것이다.','밀밭? 다 태웠다.','수상한 안경이군.','군단장님께 보고해야겠어.','이상 없음. 재만 있음.','…이 투구, 덥다.','다음 마을은 언제 치지?'],p0=drawProp;drawProp=function(g,p){if(p.k==='cit'&&p.F&&(p.F.sp==='dsol'||p.F.sp==='dflg')&&p.say&&p.say!==p._ds)p.say=p._ds=pick(L);p0(g,p)};
 const c0=citTalk;citTalk=function(c){if(!(c&&c.F&&(c.F.sp==='dsol'||c.F.sp==='dflg'))){c0(c);return}const id=c.id,f=VIL[c.v]&&VIL[c.v].far&&P.fl.luna;talk(pick(f?[[[id,'여기는 마왕군 주둔지다. 돌아가라.'],['jg','…여기 원래 밀밭이었는데요. 엄청 예뻤어요.','sad'],[id,'흥. 재는 거름이 된다.']],[[id,'안경. 네놈, 그날 그 녀석이냐?'],['jg','아뇨. 닮은 사람이에요. 흔한 얼굴이라.','flat'],[id,'…하긴, 흔하군.']]]:[[[id,'이 땅은 마왕님의 것이다. 통행료를 내라.'],['jg','얼만데요?','flat'],[id,'…안 정해 줬다. 그냥 가라.']],[[id,'인간들은 왜 자꾸 저항하지?'],['jg','집이니까요.','cool'],[id,'집이라. 나도 있었지. 천막이지만.']]]),()=>save())}}
@@ -8437,5 +8446,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v83';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v84';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
