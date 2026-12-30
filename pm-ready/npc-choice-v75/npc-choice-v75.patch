@@ -1,0 +1,13 @@
+diff --git a/play.html b/play.html
+index 8df47f8..7c0a3c9 100644
+--- a/play.html
++++ b/play.html
+@@ -7083,6 +7083,8 @@ const s=document.createElement('style');s.textContent=`
+ .ls #ov.cv .win>.bt::before{display:none}.ls #ov.cv .win>.bt small{color:#bdb2c8;font-size:11px!important;font-weight:600;letter-spacing:-.4px}
+ .ls #ov.cv .win>.bt.p,.ls #ov.cv .win>.bt:active{background:#fff!important;color:#1b1424!important}.ls #ov.cv .win>.bt.p small,.ls #ov.cv .win>.bt:active small{color:#5e5468}
+ .ls #ov.cv .win>.bt:disabled{opacity:.42}`;document.head.appendChild(s)}
++// NPC 선택창: 좌우 세이프가 달라도 가운데. 좁은 화면은 폭을 넓히고 글자를 줄바꿈하며 캐릭터 위에 그린다
++{const s=document.createElement('style');s.textContent='.ls #ov.cv .win,.ls #ov.cv .win.m4{left:max(calc(max(var(--dil),var(--dir)) + 8px),min(calc((var(--dil) + var(--dir))/2 + var(--sx) + 8px),calc((100% - 320px)/2)))!important;right:max(calc(max(var(--dil),var(--dir)) + 8px),min(calc((var(--dil) + var(--dir))/2 + var(--sx) + 8px),calc((100% - 320px)/2)))!important}.ls #ov.cv .cvb{left:max(calc(max(var(--dil),var(--dir)) + 3px),min(calc((var(--dil) + var(--dir))/2 + var(--sx) + 3px),calc((100% - 330px)/2)));right:max(calc(max(var(--dil),var(--dir)) + 3px),min(calc((var(--dil) + var(--dir))/2 + var(--sx) + 3px),calc((100% - 330px)/2)))}@media (max-width:700px){.ls #ov.cv .cvb{z-index:5}.ls #ov.cv .win,.ls #ov.cv .win.m4{z-index:6;max-height:calc(var(--h)*.78)!important}.ls #ov.cv .cvh .fdm{white-space:normal}.ls #ov.cv .win>.bt,.ls #ov.cv .win>.bt *,.ls #ov.cv .win>.bt small{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}}';document.head.appendChild(s)}
+ // ===== 말하는 사람은 모두 그 자리에 =====  여럿이 이야기하는데 게임 속에 안 보이는 사람이 있으면, 이야기하는 동안 곁에 세운다
+ const TKF={l:[],t:0,log:[]};
+ // 걸어갈 수 있고 비어 있는 옆자리
