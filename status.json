@@ -245,11 +245,8 @@
   "branch": "grok",
   "guide": "README.md",
   "total": 71,
-  "done": 65,
+  "done": 68,
   "open": [
-   "66",
-   "67",
-   "68",
    "69",
    "70",
    "71"
