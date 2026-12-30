@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -3806,2 +3806,8 @@
+ let SEAT=null;const SGL=[];
++// Bellona exact Mediterranean cypress: isolated original national-tree wrapper; source hard parts and alpha remain exact.
++const BELLONA_TREE_SEASON=['env_bellona_tree_spring_v1',null,'env_bellona_tree_autumn_v1','env_bellona_tree_winter_v1'];
++function bellonaTreeSeason(x,y,w,h,a,c){if(x!==335||y!==701||w!==91||h!==296||a!==4||c!==86)return null;const n=BELLONA_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
++{const priorBellonaTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==3||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==8||!tw&&(q*2654435761>>>0)%100>=34){priorBellonaTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
++ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=bellonaTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ const cPir=(i,j)=>{const a=i>>7,b=j>>7;return hs(a,b,55)<.5&&i===(a<<7)+20+(hs(a,b,56)*88|0)&&j===(b<<7)+20+(hs(a,b,57)*88|0)};

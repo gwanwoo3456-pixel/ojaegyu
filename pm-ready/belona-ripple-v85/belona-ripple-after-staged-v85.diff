@@ -1,0 +1,8 @@
+--- a/play.html
++++ b/play.html
+@@ -8313,3 +8313,4 @@
+ }
+-const LFW={4:[-20,34,11,'#8fe8ff'],5:[-16,40,12,'#c8f0ff'],3:[-24,24,8,'#a8d8f0'],7:[-30,30,10,'#8fd8d0']};
++// Belona (n3) source shows dark internal masonry, not an exposed water pool; no exterior ripples.
++const LFW={4:[-20,34,11,'#8fe8ff'],5:[-16,40,12,'#c8f0ff'],7:[-30,30,10,'#8fd8d0']};
+ {const w0=TPR.well;TPR.well=function(g,p){w0(g,p);const n=nbR(p);if(n===2||n===9){lfMeasuredWell(g,n);return}const q=LFW[n];if(!q)return;const A=g.globalAlpha,[y,a,b,c]=q;g.save();g.strokeStyle=c;g.lineWidth=1.2;for(let i=0;i<4;i++){const t=(T0*.42+i*.25)%1;g.globalAlpha=A*(1-t)*.7;g.beginPath();g.ellipse(Math.sin(i*2.4+n)*a*.45,y+Math.cos(i*1.9)*b*.4,2+t*a*.42,1+t*b*.42,0,0,TAU);g.stroke()}g.restore();if(n===4)lfGlow(g,0,-38,30+Math.sin(T0*1.8)*4,'#5ad8ff',.3+Math.sin(T0*1.8)*.12)}}

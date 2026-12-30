@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_bellona_tree_autumn_v1.webp": [
+      "3fda36b882",
+      33674
+    ],
+    "vn/env_bellona_tree_spring_v1.webp": [
+      "bb16de08af",
+      33852
+    ],
+    "vn/env_bellona_tree_winter_v1.webp": [
+      "b5608d0842",
+      34924
+    ]
+  },
+  "core": [
+    "vn/env_bellona_tree_autumn_v1.webp",
+    "vn/env_bellona_tree_spring_v1.webp",
+    "vn/env_bellona_tree_winter_v1.webp"
+  ]
+}
