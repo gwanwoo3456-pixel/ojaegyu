@@ -245,12 +245,8 @@
   "branch": "grok",
   "guide": "README.md",
   "total": 71,
-  "done": 68,
-  "open": [
-   "69",
-   "70",
-   "71"
-  ],
+  "done": 71,
+  "open": [],
   "skipped": [],
   "last_work": "2026-12-30T22:43+09:00",
   "last_commit": "link: 71"
