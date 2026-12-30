@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:28+09:00",
+ "updated": "2026-12-30T23:30+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -277,8 +277,8 @@
    "n12_home3"
   ],
   "problems": [],
-  "last_work": null,
-  "last_commit": null
+  "last_work": "2026-12-30T23:29+09:00",
+  "last_commit": "env: n01_home2"
  },
  "events": {
   "worker": "몽사원",
