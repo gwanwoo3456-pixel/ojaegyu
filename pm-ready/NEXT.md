@@ -23,3 +23,5 @@
 12. `astell-season-v78/`: exact Astell national tree 3 seasonal genuine crown variants, original hardpart and alpha 100% preserved; strict only v78 matching NBP[2] branch. 15 tests+4-season full-engine. Latest main verify and 3 new assets, no whole manifest overwrite.
 13. `boat-monk-v78/`: AFTER boat-seven then boat-summoner, adds 16 real common monk cuts; 9 outfits/144 real cuts (base/leather/all seven common jobs), 432 native calls, 6 fallback. Not all gear. Exact 3 files and manifest delta, latest official verify.
 14. `weapon-extra-two-v78/`: after existing 4 narrow patches add legend thief then magic monk, total 48 verified cases. Latest main compare; all candidate code clean v78 combined 5 inline syntax, not full gear nor device.
+
+15. `legal-save-v79/`: paid fine old charge elimination, jail checkpoint persistence, unfinished court rollback three exact sequential patches. Actual original 5 failures→combined 32/32 full engine pass + all 18 prison maps, actual v79 local apply/5 syntax with farm+gift, no phone. P0 save/transaction regression priority; use only dependent court patch after jail, not standalone.

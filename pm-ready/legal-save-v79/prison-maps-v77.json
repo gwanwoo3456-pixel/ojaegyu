@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "n": 0,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 38,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 1,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 19,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 2,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 16,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 3,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 28,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 4,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 19,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 5,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 18,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 6,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 35,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 7,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 15,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 8,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 25,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 9,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 22,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 10,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 80,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 11,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 22,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 12,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 26,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 13,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 24,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 14,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 67,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 15,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 21,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 16,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 21,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    },
+    {
+      "n": 17,
+      "openPath": 3,
+      "openWalk": true,
+      "gatePath": 37,
+      "gateWalk": true,
+      "work": [
+        true,
+        true,
+        true
+      ],
+      "boxWalk": true,
+      "closedBlocked": true,
+      "keyWalk": true
+    }
+  ],
+  "failures": []
+}
