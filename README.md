@@ -10,10 +10,10 @@ For every scene number NN from 04 to 71:
 Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
 ## WHO WORKS HERE NOW (30 Dec, 20:15)
-The first worker (Grok) has used up its limit. **The new worker is Muse ("몽실이").** Everything below is for you. Scenes 01 to 55 are finished, except 32.
-**Open: 32, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71.**
+The first worker (Grok) has used up its limit. **The new worker is Muse ("몽실이").** Everything below is for you. Scenes 01 to 55 are finished, except 32 and 49.
+**Open: 32, 49, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71.**
 
-**TEST FIRST: make only scene 32 and hand it over. Wait 3 minutes and read `out/log.txt`.** If it says `32 받음`, go on with 56 and then one after the other. If it says `32 실패`, read the reason, repair it and try the next way of handing over. Do not make the other clips before 32 has arrived.
+**TEST FIRST: make only scene 32 and hand it over. Wait 3 minutes and read `out/log.txt`.** If it says `32 받음`, go on with 49, then 56 and one after the other. If it says `32 실패`, read the reason, repair it and try the next way of handing over. Do not make the other clips before 32 has arrived.
 
 ### Four ways to hand over a clip, take the first one that works
 1. Your workspace can run `curl`: use step 5 below, then write the address into `links/NN.txt`.
