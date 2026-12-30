@@ -1,0 +1,12 @@
+--- a/play.html
++++ b/play.html
+@@ -3756,2 +3756,4 @@
+ {const t0=trD;trD=function(g,k,r,q,ro,X,Y){if(!PRR||!TRB.test(k)){t0(g,k,r,q,ro,X,Y);return}const b=NAT[r].bio,tw=ro===5||ro===1,sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5;let e=TRH[k];
++ // Harkan golden plains only: exact original golden tree crown, original transform/shadow and national fallback.
++ if(r===11&&b===8&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=harkanTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
+  if(k==='rock'&&(b===3||b===4))e=['lava',68,11];else if((k==='dead'||k==='oak')&&b===6)e=['swmp',160,10];else if((k==='pin2'||k==='dead')&&b===7)e=['dark',158,10];
+@@ -3762,2 +3764,4 @@
+ // 들풀과 덤불
++const HARKAN_TREE_SEASON=['env_harkan_tree_spring_v1',null,'env_harkan_tree_autumn_v1','env_harkan_tree_winter_v1'];
++function harkanTreeSeason(x,y,w,h,a,c){if(x!==669||y!==735||w!==383||h!==315||a!==67||c!==309)return null;const n=HARKAN_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+ const GPL={0:[['flow',.022,17],['bush',.03,22]],1:[['bush',.026,24],['flow',.036,16]],6:[['reed',.04,30]],8:[['flow',.012,17],['reed',.018,26]]};

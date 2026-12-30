@@ -1,0 +1,17 @@
+PASS actual calendar spring exact national destination/pivot
+PASS actual calendar null exact national destination/pivot
+PASS actual calendar autumn exact national destination/pivot
+PASS actual calendar winter exact national destination/pivot
+PASS town road ro1 matches exact transform and mirror
+PASS existing outdoor national hash and EPP fallback unchanged
+PASS Astell other national branch untouched
+PASS Loen EPP original and rock/ice excluded
+PASS missing original atlas exactly one lookup then EPP fallback
+PASS missing/corrupt/incomplete seasonal image uses original atlas
+PASS metadata mismatch future atlas packing safely falls back
+PASS future non-golden biome preserves shared original branch
+PASS interior and PRR off original behavior
+PASS actual atlas crop original alpha and every hard pixel exact native equality
+PASS native actual four-season scene
+PASS manifest actual v80 adds only 3 files/core + play hash
+PASS total 16
