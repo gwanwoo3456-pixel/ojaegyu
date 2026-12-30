@@ -4,13 +4,15 @@ SCENE: Jaegyu (chubby 42 year old man, messy brown hair with a small tuft, black
 
 MOTION, in this order:
 1. Seconds 0 to 2: He falls toward us and screams, arms and legs paddle wildly.
-2. Seconds 2 to 4: He turns a little around himself, tries to grab the umbrella and misses.
+2. Seconds 2 to 4: He rocks a little to the left and to the right like a turtle on its back and grabs for the umbrella with one hand, but misses. HE ALWAYS FACES US. He never turns around, we never see his back or the back of his head.
 3. Seconds 4 to 6: He looks at us with big eyes, cheeks wobble in the wind, he screams again.
-At the end everybody moves back into exactly the same pose as in the first frame, so that the clip can repeat without a jump.
+At the end he is back in exactly the same pose as in the first frame.
+
+HAIR: short messy brown hair with one small tuft on top, from the first to the last frame. NO pigtails, NO ponytail, NO long hair.
 
 The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
 
-BACKGROUND: The whirl turns fast around the center. All objects tumble slowly around him. The place behind the people is like a painted backdrop: same window, same buildings, same trees, same furniture from the first to the last frame. Nothing new appears there, also not where it was hidden for a moment.
+BACKGROUND: Only the purple and gold whirl of light, in the whole picture, from the first to the last frame. It turns fast around the center. The objects tumble slowly around him. NO buildings, NO houses, NO windows, NO trees, NO street, nothing else appears.
 
 CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change. The feeling of speed comes only from the moving background.
 
