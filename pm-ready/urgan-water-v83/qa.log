@@ -1,0 +1,43 @@
+{
+  "otherUnchanged": {
+    "count": 17,
+    "nations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "phasesPerNation": 3
+  },
+  "astellAll4CachedFramesExact": true,
+  "safeSourcePixels": 820,
+  "sourceMotionPixels": 809,
+  "sourceLeak": 0,
+  "warmSourcePixels": 146,
+  "warmLeak": 0,
+  "dpr": 2,
+  "changedPixels": 386,
+  "outsidePixels": 0,
+  "maxOutsideDelta": 0,
+  "phaseChanges": 417,
+  "reducedMotion": true,
+  "missingTextureFallback": true,
+  "missingArtNoOverlay": true,
+  "cacheFrames": 4,
+  "cacheBytes": 80640,
+  "fullWellRenderP50ms": 0.7830109999999877,
+  "fullWellRenderP95ms": 1.0734010000001035
+}

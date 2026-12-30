@@ -1,0 +1,73 @@
+--- a/play.html
++++ b/play.html
+@@ -8129,16 +8129,19 @@
+ // 우물과 샘: 물이 보이는 것은 잔물결과 반짝임. [가운데 y, 너비 반, 높이 반, 색]
+-// Astell's actual three-tier fountain art: shimmer only over measured blue water pixels.
++// Astell three-tier fountain and Urgan moss well: shimmer only over measured blue water pixels.
+ // Existing genuine water texture (wvT), never draw across stone rims or central pedestal.
+-let LFA2=null;
+-function lfAstellWell(g){
+- const m=nbG(2),tx=wvT();if(!m||!tx)return;
+- const [X,Y,w,h,a,b]=NBP[2].well;if(w!==244||h!==304)return;
+- if(!LFA2){
+-  const mask=gCv(w,h),c=mask.getContext('2d',{willReadFrequently:true});
+-  c.drawImage(m,X,Y,w,h,0,0,w,h);
+-  const im=c.getImageData(0,0,w,h),d=im.data,v=new Float32Array(w*h),clamp=x=>Math.max(0,Math.min(1,x));
+-  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+-   if(!((x>=96&&x<=148&&y>=45&&y<=59)||(x>=71&&x<=173&&y>=95&&y<=126)||(x>=22&&x<=220&&y>=174&&y<=244)))continue;
+-   const i=y*w+x,j=i*4,r=d[j],e=d[j+1],b=d[j+2];
+-   if(d[j+3]>=245&&b>=e*.9)v[i]=clamp((Math.min(e-r,b-r)-10)/20)*clamp((b-30)/30);
++let LFA2=null,LFA9=null;
++function lfMeasuredWell(g,nation){
++ const moss=nation===9,m=nbG(nation),tx=wvT();if(!m||!tx)return;
++ const [X,Y,w,h,a,b]=NBP[nation].well;if(moss?(w!==272||h!==291):(nation!==2||w!==244||h!==304))return;
++ // The moss well has one exposed pool: crop just that area, not its vines, rope, wall or roof.
++ const ox=moss?69:0,oy=moss?147:0,W=moss?120:w,H=moss?42:h;
++ if(!(moss?LFA9:LFA2)){
++  const mask=gCv(W,H),c=mask.getContext('2d',{willReadFrequently:true});
++  c.drawImage(m,X+ox,Y+oy,W,H,0,0,W,H);
++  const im=c.getImageData(0,0,W,H),d=im.data,v=new Float32Array(W*H),clamp=x=>Math.max(0,Math.min(1,x));
++  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
++   if(!moss&&!((x>=96&&x<=148&&y>=45&&y<=59)||(x>=71&&x<=173&&y>=95&&y<=126)||(x>=22&&x<=220&&y>=174&&y<=244)))continue;
++   const i=y*W+x,j=i*4,r=d[j],e=d[j+1],b=d[j+2];
++   // Keep the dark water's warm floating leaves and stone/moss colors unchanged.
++   if(d[j+3]>=245&&b>=e*(moss?.87:.9))v[i]=clamp((Math.min(e-r,b-r)-(moss?7:10))/20)*clamp((b-(moss?26:30))/(moss?24:30));
+   }
+@@ -8146,5 +8149,5 @@
+   d.fill(0);
+-  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+-   const i=y*w+x,j=i*4;let q=1;
+-   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)q=Math.min(q,v[i+dy*w+dx]);
++  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
++   const i=y*W+x,j=i*4;let q=1;
++   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)q=Math.min(q,v[i+dy*W+dx]);
+    d[j]=d[j+1]=d[j+2]=255;d[j+3]=q*255;
+@@ -8152,14 +8155,16 @@
+   c.putImageData(im,0,0);
+-  // Four genuine texture phase samples, masked once and retained (under 1.2 MB).
+-  LFA2=Array.from({length:4},(_,f)=>{
+-   const p=gCv(w,h),q=p.getContext('2d');q.setTransform(.22,0,0,.12,-24-f*7,-16-f*4);
+-   q.fillStyle=q.createPattern(tx,'repeat');q.fillRect(0,0,(w+64)/.22,(h+40)/.12);
++  // Four genuine phase samples; moss well crop adds only 80,640 raw bytes.
++  const frames=Array.from({length:4},(_,f)=>{
++   const p=gCv(W,H),q=p.getContext('2d');q.setTransform(.22,0,0,.12,-24-f*7,-16-f*4);
++   q.fillStyle=q.createPattern(tx,'repeat');q.fillRect(0,0,(W+64)/.22,(H+40)/.12);
+    q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(mask,0,0);return p
+   });
++  if(moss)LFA9=frames;else LFA2=frames;
+  }
+- const z=Math.min(118/(b-a),.6),x=-(a+b)/2*z,y=17-h*z,still=!!(wxReduce&&wxReduce.matches);
++ const cache=moss?LFA9:LFA2,z=Math.min((moss?98:118)/(b-a),.6),x=-(a+b)/2*z+ox*z,y=17-h*z+oy*z,still=!!(wxReduce&&wxReduce.matches);
+  const t=still?1:shoreMod((Number.isFinite(T0)?T0:0)*2,4),n=Math.floor(t),u=t-n;
+  g.save();const A=g.globalAlpha;g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';
+- g.globalAlpha=A*.48*(1-u);g.drawImage(LFA2[n],x,y,w*z,h*z);
+- if(u>0){g.globalAlpha=A*.48*u;g.drawImage(LFA2[(n+1)%4],x,y,w*z,h*z)}
++ const opacity=moss?.36:.48;
++ g.globalAlpha=A*opacity*(1-u);g.drawImage(cache[n],x,y,W*z,H*z);
++ if(u>0){g.globalAlpha=A*opacity*u;g.drawImage(cache[(n+1)%4],x,y,W*z,H*z)}
+  g.restore();
+@@ -8167,3 +8172,3 @@
+ const LFW={4:[-20,34,11,'#8fe8ff'],5:[-16,40,12,'#c8f0ff'],3:[-24,24,8,'#a8d8f0'],7:[-30,30,10,'#8fd8d0']};
+-{const w0=TPR.well;TPR.well=function(g,p){w0(g,p);const n=nbR(p);if(n===2){lfAstellWell(g);return}const q=LFW[n];if(!q)return;const A=g.globalAlpha,[y,a,b,c]=q;g.save();g.strokeStyle=c;g.lineWidth=1.2;for(let i=0;i<4;i++){const t=(T0*.42+i*.25)%1;g.globalAlpha=A*(1-t)*.7;g.beginPath();g.ellipse(Math.sin(i*2.4+n)*a*.45,y+Math.cos(i*1.9)*b*.4,2+t*a*.42,1+t*b*.42,0,0,TAU);g.stroke()}g.restore();if(n===4)lfGlow(g,0,-38,30+Math.sin(T0*1.8)*4,'#5ad8ff',.3+Math.sin(T0*1.8)*.12)}}
++{const w0=TPR.well;TPR.well=function(g,p){w0(g,p);const n=nbR(p);if(n===2||n===9){lfMeasuredWell(g,n);return}const q=LFW[n];if(!q)return;const A=g.globalAlpha,[y,a,b,c]=q;g.save();g.strokeStyle=c;g.lineWidth=1.2;for(let i=0;i<4;i++){const t=(T0*.42+i*.25)%1;g.globalAlpha=A*(1-t)*.7;g.beginPath();g.ellipse(Math.sin(i*2.4+n)*a*.45,y+Math.cos(i*1.9)*b*.4,2+t*a*.42,1+t*b*.42,0,0,TAU);g.stroke()}g.restore();if(n===4)lfGlow(g,0,-38,30+Math.sin(T0*1.8)*4,'#5ad8ff',.3+Math.sin(T0*1.8)*.12)}}
+ // ---- 강과 바다 ----  물결 두 장이 서로 다른 쪽으로 흐르며 겹치는 자리만 반짝인다

@@ -1,0 +1,17 @@
+# Urgan Troll n9 dark-water well — narrow extension to staged Astell mask fix
+Official latest observed v83 manifest verified: play.html SHA256 9011d56daa14a5e4124ace167c22dfbeb378c2a7bb3cf5754c468d8f49b7f105. Local base is v83 AFTER the three staged independent shoreline, lantern and Astell fountain patches; required Astell patch SHA256 2f1df1034e083faf5be5ad4a13220e15e68e1323bf8c58761179e2a5158794aa. This extension deliberately depends on the staged Astell patch to share its cached mask renderer. Do not apply directly to unpatched v83. Exact staged base and candidate SHA256 values in SHA256SUMS. Verified patch reapply with --fuzz=0 and all 5 inline script syntax passes. No remote write, user-save change, artificial/new art, gameplay or collisions.
+
+## Cause and correction
+Actual Urgan Troll moss-covered well artwork (lands.js NBP[9].well [2,677,272,291,0,270]) contains an exposed dark teal pool, existing painted water glints and warm-colored floating leaves; this n9 well was not listed in LFW (existing n3/4/5/7). Other well n10 mechanical basin has no clearly visible physical water, so it was not modified. Real measured exposed pool rectangle: source x69..188, y147..188. Use original source pixels to select dark teal water and erode alpha one original source pixel. Preserve vine, stone, bucket/rope, roof and floating leaf colors. Existing genuine wvT() original water texture is composited into four phase samples against that mask, with subtle crossfade and .36 opacity for dark swamp water. The four cached frames use only the 120x42 crop, adding 80,640 raw bytes. No art added; source well asset unchanged.
+Existing staged Astell behavior stays byte-identical, and the other four LFW-coded props are not reanimated.
+
+## Native real-art QA
+- 820 measured safe original water pixels, 809 animate between phase samples, zero source-mask leakage. All 146 warm-color original floating-leaf pixels in measured ROI stay untouched.
+- DPR2 actual rendering: 386 changed pixels, 417 temporal changed pixels, zero outside independent screen mask, max leaked delta zero.
+- All 17 other countries' actual wells unchanged in 51 exact image hash comparisons (3 phase/hour samples each), including Astell n2 and the existing LFW four. All four staged Astell masked texture cache frames are exact byte-for-byte identical.
+- Reduced-motion exact static frame; unready texture/original art yields no overlay.
+- Four cropped frames 80,640 raw bytes, full native well draw p50 .783ms/p95 1.073ms (120 frames, warm cache). Actual iPhone or full deployed playtest not measured.
+- Before/after comparison shows actual rendering, enlarged for inspection, not new drawing. Red mask diagnostic shows water-only measured support and preserved warm-colored leaves.
+
+## Files and reproduction
+urgan-water-after-astell-v83.diff: patch against staged combined v83 with Astell. build.py, qa.cjs, real results/log, original input, pixel masks and before/after screenshots. QA script shares prior Astell bundle inputs (original generic BLI, real country-well crop files, actual DCD/flame and terrain texture); reconstruct with those existing assets. Run from archive root with urgan/staged-base.html and urgan/candidate.html, previous fountain/generic-bli.webp, envprops/well-*.png, envprops/wells.json, envprops/dcd.webp, envprops/dcd.json, envprops/flame.webp, terrain.webp, installed @napi-rs/canvas. All base source and patch hashes preserved.
