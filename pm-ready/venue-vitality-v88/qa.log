@@ -1,0 +1,55 @@
+render region audit skew 382 22 14 phase 356 0
+render region audit soup 544 15 6 phase 565 0
+render region audit braz 661 28 4 phase 647 0
+{
+  "tests": 62,
+  "changed": 6,
+  "unchanged": 56,
+  "maskStats": [
+    {
+      "k": "skew",
+      "pixels": [
+        1299,
+        0
+      ],
+      "p95": 0.8037490000006073,
+      "phase": {
+        "n": 4,
+        "changed": 1221,
+        "alphaChange": 1221,
+        "changedOutside": 0,
+        "newAlpha": 0
+      }
+    },
+    {
+      "k": "soup",
+      "pixels": [
+        1292,
+        576
+      ],
+      "p95": 0.7167069999995874,
+      "phase": {
+        "n": 4,
+        "changed": 1688,
+        "alphaChange": 1229,
+        "changedOutside": 0,
+        "newAlpha": 0
+      }
+    },
+    {
+      "k": "braz",
+      "pixels": [
+        0,
+        2386
+      ],
+      "p95": 0.7897219999995286,
+      "phase": {
+        "n": 4,
+        "changed": 2315,
+        "alphaChange": 0,
+        "changedOutside": 0,
+        "newAlpha": 0
+      }
+    }
+  ]
+}

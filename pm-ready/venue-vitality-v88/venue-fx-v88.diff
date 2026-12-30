@@ -1,0 +1,54 @@
+--- play.html
++++ play.html
+@@ -7150,6 +7150,51 @@
+  if(p.a==='vp'){const h=vnPc(g,p.p,p.fl);if(nr&&p.n)tag(g,p.n,0,-h-6,'#ffe3a0',13);return}
+  if(p.a==='nfl'){vnFl(g,p);return}if(p.a==='vfr'){const J=VNJ.front,m=vnIm('front');if(m)g.drawImage(m,J[0]-sX(p.x-EW.ox,p.y-EW.oy),J[1]-sY(p.x-EW.ox,p.y-EW.oy),J[2],J[3]);return}
+  jArt(g,Object.assign(p,{}))}
++// Genuine venue art: animate only measured source steam/fire pixels, never hard props.
++// Existing arena grill, snowy soup stove, and interior brazier already include painted smoke/flame.
++const vnFxKeys=new Set(['skew','soup','braz']),vnFxCache=new Map(),VNFXN=10;
++const vnFxClamp=x=>Math.max(0,Math.min(1,x));
++function vnFxMask(k,d,w,h){
++ const v=new Float32Array(w*h),f=new Float32Array(w*h);
++ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
++  const i=y*w+x,j=i*4,r=d[j],g=d[j+1],b=d[j+2],a=d[j+3],lo=Math.min(r,g,b),hi=Math.max(r,g,b);
++  let st=false,fl=false;
++  if(k==='skew')st=(y<18&&x>=114&&x<=136)||(y>=18&&y<37&&x>=106&&x<=138)||(y>=37&&y<55&&x>=105&&x<=139)||(y>=55&&y<66&&x>=114&&x<=134)||(y>=26&&y<52&&x>=145&&x<=166);
++  if(k==='soup'){st=(y>=10&&y<48&&x>=164&&x<=200)||(y>=72&&y<117&&x>=173&&x<=195);fl=x>=111&&x<=172&&y>=151&&y<=175}
++  if(k==='braz')fl=(y<60&&x>=11&&x<=78)||(y>=60&&y<=82&&x>=15&&x<=77);
++  if(st)v[i]=vnFxClamp((lo-64)/45)*vnFxClamp((42-hi+lo)/24)*vnFxClamp(a/100);
++  if(fl)f[i]=vnFxClamp((r-130)/70)*vnFxClamp((r-b-48)/65)*vnFxClamp((g-34)/85)*vnFxClamp(a/100);
++ }
++ const feather=a=>{const b=new Float32Array(w*h);
++  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!a[i])continue;let sum=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)sum+=a[i+dy*w+dx];b[i]=Math.min(a[i],.45*a[i]+.55*sum/9)}return b};
++ return [feather(v),feather(f)];
++}
++function vnFxData(k,m,q){
++ let a=vnFxCache.get(k);if(a&&a.image===m)return a;
++ const [X,Y,w,h]=q,src=gCv(w,h),g=src.getContext('2d',{willReadFrequently:true});g.drawImage(m,X,Y,w,h,0,0,w,h);
++ const pixels=g.getImageData(0,0,w,h).data,mask=vnFxMask(k,pixels,w,h);a={image:m,w,h,pixels,mask,frames:Array(VNFXN)};
++ vnFxCache.set(k,a);return a;
++}
++function vnFxFrame(k,a,n){
++ if(a.frames[n])return a.frames[n];
++ const {w,h,pixels,mask}=a,c=gCv(w,h),g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data,t=n/VNFXN*Math.PI*2;d.set(pixels);
++ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,j=i*4,st=mask[0][i],fl=mask[1][i];if(!st&&!fl)continue;
++  const z=st||fl,steam=st>0,phase=t+y*(steam?.12:.22)+x*(steam?.028:.08),dx=Math.round(Math.sin(phase)*2),dy=Math.round(Math.cos(t-y*.082)*(steam?2:3)),nx=Math.max(0,Math.min(w-1,x+dx)),ny=Math.max(0,Math.min(h-1,y+dy)),p=ny*w+nx;
++  const srcMask=mask[steam?0:1][p],j2=srcMask>.16?p*4:j,blend=.55*z*Math.min(1,srcMask*1.6),gain=1+z*(steam?.08:.15)*Math.sin(phase+1.1);
++  for(let ch=0;ch<3;ch++)d[j+ch]=Math.max(0,Math.min(255,Math.round((pixels[j+ch]*(1-blend)+pixels[j2+ch]*blend)*gain)));
++  // Opacity only breathes on actual smoke, never on flame, masonry, utensils or snow.
++  if(steam)d[j+3]=Math.round(pixels[j+3]*(1-z*(.20+.17*Math.sin(phase+.8))));
++ }
++ g.putImageData(im,0,0);a.frames[n]=c;return c;
++}
++function vnFxDraw(g,k,fl){
++ if(typeof wxReduce!=='undefined'&&wxReduce.matches)return null;
++ const m=vnIm('pr'),q=VNJ.pr[k];if(!m||!q||m.naturalWidth!==1500||m.naturalHeight!==1243)return null;
++ let c;try{const a=vnFxData(k,m,q),n=((Math.floor((Number.isFinite(T0)?T0:0)*(k==='braz'?8:6))%VNFXN)+VNFXN)%VNFXN;c=vnFxFrame(k,a,n)}catch(e){return null}
++ const w=q[4],h=w*q[3]/q[2];g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(c,0,0,c.width,c.height,-w/2,-h+w*.24,w,h);g.restore();return h-w*.24;
++}
++{const v0=vnProp;vnProp=function(g,p){if(p.a==='vp'&&vnFxKeys.has(p.p)){const h=vnFxDraw(g,p.p,p.fl);if(h!==null){if(pl.np===p&&p.n)tag(g,p.n,0,-h-6,'#ffe3a0',13);return}}return v0(g,p)}}
++
+ // 관중과 황제
+ const VNF=[];function vnFl(g){const E=EW,J=VNJ[E.bg],m=vnIm(E.bg);if(!m)return;g.imageSmoothingQuality='high';g.drawImage(m,J.o[0],J.o[1],m.width*J.z,m.height*J.z);if(E.bg!=='are')return;
+  const c=vnIm('cr');if(E.op){const q=vnIm('gate'),G=VNJ.gate;if(q)g.drawImage(q,...G)}
