@@ -2576,7 +2576,7 @@ function nbG(n){let e=NBI[n];if(e){e.t=++nbT;return e.ok?e.m:null}const L=Object
 function nbD(g,n,k,bw,mx,by,fl){const e=NBI[n],m=nbG(n);if(!m)return 0;const[X,Y,w,h,a,b]=NBP[n][k],z=Math.min(bw/(b-a),mx),x=(a+b)/2,W=w*z,H=h*z;if(e.c==null)e.c={};let c=e.c[k+bw];if(!c){const Z=Math.min(k==='castle'||k==='loen'?1:1/z,2.1);c=document.createElement('canvas');c.width=Math.ceil(W*Z);c.height=Math.ceil(H*Z);const G=c.getContext('2d');G.imageSmoothingQuality='high';if(k==='castle'||k==='loen'){c.width=w;c.height=h;G.drawImage(m,X,Y,w,h,0,0,w,h)}else G.drawImage(m,X,Y,w,h,0,0,c.width,c.height);e.c[k+bw]=c}if(fl){g.save();g.scale(-1,1)}g.drawImage(c,-x*z,by-H,W,H);if(fl)g.restore();return H-by}
 const nbS=(g,w)=>{g.fillStyle='#0004';g.beginPath();g.moveTo(-w*.48,-w*.24);g.lineTo(0,3);g.lineTo(w*.56,-w*.22);g.lineTo(w*.1,-w*.46);g.fill()};
 const NBC={'1smith':[.33],'1home1':[.24],'2smith':[.3],'3smith':[.12],'5smith':[.2],'6inn':[.25],'8smith':[-.2],'10smith':[-.17,.2],'10shop':[.18],'10home0':[-.1,.1],'12smith':[.17],'13smith':[-.08]};
-function nbHouse(g,p,n){const t=p.tp||'home',i=hstr((p.x|0)+'_'+(p.y|0)),k=t==='home'?'home'+(n===2?i%4:i%2):t==='sale'?'home1':t,fl=(' '+NBF[n]+' ').includes(' '+k+' ');nbS(g,226);const h=nbD(g,n,k,232,1.03,22,fl);if(!h)return 1;dStep(g,p);
+function nbHouse(g,p,n){const t=p.tp||'home',i=hstr((p.x|0)+'_'+(p.y|0)),k=t==='home'?'home'+(n===2?i%4:NHD[n+'home2']?hmI(i):i%2):t==='sale'?'home1':t,fl=(' '+NBF[n]+' ').includes(' '+k+' ');nbS(g,226);const h=nbD(g,n,k,232,1.03,22,fl);if(!h)return 1;dStep(g,p);
  const s=NBC[n+k];if(s){const[,,w0,h0,a,b]=NBP[n][k],z=Math.min(232/(b-a),1.03);for(const u of s)for(let j=0;j<3;j++){const q=(T0*.33+j*.33+Math.abs(u))%1;g.globalAlpha=(1-q)*.4;el(g,(fl?-u:u)*w0*z+Math.sin(q*6+j)*6,-h-q*36,6+q*9,5+q*8,t==='smith'?'#6a6a72':'#e6e6ea')}g.globalAlpha=1}
  if(t==='sale'){g.save();g.translate(nDoorX(n,'sale',p.x,p.y)+46,-26);g.scale(1.25,1.25);if(salS(g,p)){g.restore();return 1}ln(g,[0,16,0,-14],OL,5);ln(g,[0,16,0,-14],'#8a6238',3);Pa(g,'M-17 -26H17V-8H-17Z','#f4ead0',OL,2);g.font='900 12px "Gothic A1",sans-serif';g.textAlign='center';g.fillStyle='#8a2a24';g.fillText(P.hs.includes(p.v)?'내집':'매매',0,-12.5);g.restore()}return 1}
 const nbR=p=>{const n=RG[(p.y|0)*N+(p.x|0)];return n>0&&n<18?n:0};
@@ -2826,7 +2826,7 @@ function nDoorX(n,tp,x,y){if(tp&&tp.startsWith('hq_'))tp=hqArt(n,tp.slice(3));co
 15:{home0:34,home1:57,guild:34,inn:48,smith:88,shop:45,temple:52,elder:42},
 16:{home0:68,home1:58,guild:42,inn:32,smith:88,shop:88,temple:45,elder:38},
 17:{home0:40,home1:52,guild:44,inn:48,smith:88,shop:50,temple:50,elder:46}});
- const i=hstr((x|0)+'_'+(y|0)),k=tp==='home'?'home'+(n===2?i%4:i%2):tp==='sale'?n?'home1':'home0':tp;const q=T[n]||T[0];return q[k]==null?64:q[k]}
+ const i=hstr((x|0)+'_'+(y|0)),k=tp==='home'?'home'+(n===2?i%4:NHD[n+'home2']?hmI(i):i%2):tp==='sale'?n?'home1':'home0':tp;const q=T[n]||T[0];return q[k]==null?64:q[k]}
 // 문 앞 타일 위의 자리
 function nDoorP(v,tp,X,Y){const d=nDoorX(v.rg,tp,X,Y)/32;return d>=0?[X+1.5,Y+1.5-d]:[X+1.5+d,Y+1.5]}
 // 문까지 길을 잇는다
@@ -7121,6 +7121,13 @@ function veOp(id){const S=VES[id],k=veAv(id);if(!k)return[];const s=veSt(S);if(k
 const o0=openLn,N={};openLn=function(id,...a){const o=o0(id,...a);const A=VEA[id],C=VEC[id];if(P.dk||rpV(id)<=-2)return o;const s=A&&veSt(A);if(s&&s.end&&s.z){const t=A.af[id][s.z-1];if(t){TLKS.add(t);const n=N['a'+id]=(N['a'+id]||0)+1;if(n%3===1)return t}return o}if(C&&!veSt(C)&&veOk(C)){TLKS.add(C.cl[id]);const n=N[id]=(N[id]||0)+1;if(n%2===1)return C.cl[id]}return o};
 const d0=drawProp;drawProp=function(g,p){d0(g,p);if(p.k==='cit'&&!p.hid&&VES[p.id]&&veAv(p.id)&&!(p.st>T0&&p.say)){g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));xMk(g,-(sprH(p.F)||60)*1.1-(pl.np===p?34:14));g.restore()}};
 const l0=logUI;logUI=function(){l0();const h=$('ov').querySelector('h2');if(!h)return;const e=VEV.filter(S=>veSt(S)&&veSt(S).end).length;if(!VEV.some(veSt))return;const b=document.createElement('button');b.className='bt';b.innerHTML=`마을 사건 ${e}개 해결<small>마을마다 하나뿐인 이야기</small>`;b.onclick=()=>wl('마을 사건',[...VEV.filter(veSt).map(S=>{const s=veSt(S);return`<b style="color:${s.end?'#8fe08a':'var(--gold)'}">${S.n}</b> <span style="color:var(--dim)">${VIL[S.v].n}</span><br>${s.end?S.k[(s.z||1)-1]:`${s.c+1}장 「${S.ch[s.c][0]}」`}`}),['닫기','',closeUI]]);h.after(b)}}
+const NHD={"1home3":[0,0,422,520,216.0],"3home3":[425,0,423,520,222.0],"6home3":[851,0,367,520,174.5],"12home3":[0,523,397,520,205.0],"6home2":[400,523,470,498,271.0],"12home2":[873,523,470,373,220.0],"1home2":[0,1046,470,364,247.0],"3home2":[473,1046,470,345,257.0]};
+// ===== 새 민가 =====  수도가 큰 네 나라에 집 두 채씩 더. 그림은 vn/hm.webp (그대리)
+// [화면 너비, 문 앞 가로 위치]
+function hmI(i){i=Math.imul(i^i>>>15,2246822519);i=Math.imul(i^i>>>13,3266489917);return(i^i>>>16)>>>0&3}
+const HMW={'1home2':[262,55],'1home3':[225,45],'3home2':[232,89],'3home3':[232,79],'6home2':[245,83],'6home3':[205,44],'12home2':[270,59],'12home3':[225,45]};
+{const n0=nbD;nbD=function(g,n,k,bw,mx,by,fl){const q=NHD[n+k];if(!q)return n0(g,n,k,bw,mx,by,fl);const m=vnIm('hm');if(!m)return 0;const[X,Y,w,h,cx]=q,z=HMW[n+k][0]/w;g.save();g.imageSmoothingQuality='high';g.scale(-1,1);g.drawImage(m,X,Y,w,h,-cx*z,by-h*z,w*z,h*z);g.restore();return h*z-by};
+const d0=nDoorX;nDoorX=function(n,tp,x,y){if(tp==='home'){const q=HMW[n+'home'+hmI(hstr((x|0)+'_'+(y|0)))];if(q)return q[1]}return d0(n,tp,x,y)}}
 // ===== 화면 UI =====
 let bT=0,cs='',ptH='',twF=false;function banner(a,b){const e=$('ban');e.children[0].textContent=a;e.children[1].textContent=b||'';e.className='on';clearTimeout(bT);bT=setTimeout(()=>e.className='',2300)}
 function toast(t,c){const p=document.createElement('p');p.textContent=t;if(c)p.style.color=c;$('tst').append(p);while($('tst').children.length>4)$('tst').firstChild.remove();setTimeout(()=>p.remove(),3400)}
@@ -7182,5 +7189,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v67';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v68';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
