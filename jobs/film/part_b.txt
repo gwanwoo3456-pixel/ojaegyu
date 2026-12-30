@@ -1,0 +1,19 @@
+PART B - 8 sheets of running animals, much smoother than now.
+Now each animal has only 4 running pictures. We want 8 that flow like a real cartoon.
+Reference: ref/slimes.png (8 slimes, one per row) and ref/wolves.png (8 wolves, one per row). Same characters, same colors, same outline.
+File: out/<name>.png, 1536x1024, flat magenta #FF00FF background, nothing else on it. No shadow, no grid, no text.
+Two animals per sheet. Each animal has two rows of 8 equal cells (192x256 per cell). All look to the RIGHT. Feet or belly on the same ground line 14 px above the bottom of the cell. Same size in all cells, never touching a neighbor cell.
+ Row 1, RUN, one complete round, cell 8 flows back into cell 1:
+   slimes: 1 round on the ground, 2 squashes down flat, 3 stretches forward and pushes off, 4 leaves the ground stretched, 5 highest point, round, 6 falls, tail of slime behind, 7 touches the ground with the front, 8 wobbles back to round. The plant or bubble on the head swings one step later than the body.
+   wolves: 1 front paws touch, 2 body gathers, back paws come forward, 3 back paws touch, 4 push off, 5 stretched in the air, longest, 6 front paws reach down, 7 front paws touch, 8 weight goes over the front paws. Tail, ears and scarf swing one step later.
+ Row 2, cells 1-4: his SILLY habit as a small loop of 4 pictures. Cells 5-8: he WINS, a happy jump of 4 pictures.
+Every animal moves in his own way: heavy ones low and slow, nervous ones trembling, proud ones with the chest out.
+
+slime_1.png  row 1 of the reference: sleepy green one with a flower, silly = sleeps with a snot bubble that grows and shrinks. Row 2: purple count with monocle and moustache, silly = admires himself in a hand mirror.
+slime_2.png  row 3: worried light blue one, silly = blows up like a balloon and floats. Row 4: angry red chili, silly = steam comes out of both sides.
+slime_3.png  row 5: shy white square one, silly = hides his face inside himself. Row 6: two turquoise ones grown together, silly = pull in two directions.
+slime_4.png  row 7: gray stone one, silly = a snail walks over him. Row 8: orange one with stars, silly = spins on his head.
+wolf_1.png   row 1: silver leader with a blue scarf, silly = poses proudly. Row 2: black one with a red scarf, silly = barks at a small snowman.
+wolf_2.png   row 3: white fluffy one, silly = fur over the eyes, runs the wrong way. Row 4: red one with a green scarf, silly = has stolen sausages.
+wolf_3.png   row 5: old gray one with a beard and purple scarf, silly = sits and yawns. Row 6: thin brown one with long legs and orange scarf, silly = afraid of his own shadow.
+wolf_4.png   row 7: fat brown one with a white scarf, silly = lies on his back, round belly. Row 8: black and white one with two eye colors, silly = chases his own tail.

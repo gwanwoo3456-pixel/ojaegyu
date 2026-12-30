@@ -1,0 +1,30 @@
+PART A - 17 pictures that look as if they were in another place. Draw them again.
+Give the image tool BOTH: "SAME ACTION" = the wrong picture, keep people, poses, camera and mood of it. "SAME PLACE" = the finished picture of the same place, take place, furniture, light and colors from it.
+File: out/<number>.png, 1536x1024
+
+62.png  SAME ACTION base/62.jpg  SAME PLACE base/10.jpg
+  Jaegyu's small room in the evening: warm cream wall, desk lamp glow, green hanging plant, city window. NOT a lavender wall. Shelf with comics and the green haired star girl figures stays.
+63.png  SAME ACTION base/63.jpg  SAME PLACE base/0.jpg and base/3.jpg
+  The same small round-cornered table for two in front of the SAME big window with the Christmas lights as in 0. NOT a long table, NOT a wooden wall. A small round wall clock hangs on the wooden window post. Wide view, both stare at the pasta.
+64.png  SAME ACTION base/64.jpg  SAME PLACE base/2.jpg
+  Seoyeon must sit exactly in the place, light and colors of 2: warm brown wood, golden light, same window.
+65.png  SAME ACTION base/65.jpg  SAME PLACE base/1.jpg
+  Jaegyu sits exactly in the place, light and colors of 1, only he holds the figure.
+66.png  SAME ACTION base/66.jpg  SAME PLACE base/2.jpg
+  Like 64: place, light and colors of 2. No blue gloom.
+13.png  SAME ACTION base/13.jpg  SAME PLACE base/1.jpg
+  Shocked face of Jaegyu, now with the warm restaurant of 1 behind him, darker and blurred, so that we still know where he is.
+67.png  SAME ACTION base/67.jpg  SAME PLACE base/7.jpg
+  The same street as in 7: golden light trees, shops, wet road with golden reflections, a little snow. Truck exactly like in 7, but without letters. NOT an icy blue winter road.
+68.png  SAME ACTION base/68.jpg  SAME PLACE base/17.jpg
+  The same street as in 17 with golden lights and blue pink reflections, white headlight glow from the left.
+29.png  SAME ACTION base/29.jpg  SAME PLACE base/30.jpg and base/50.jpg
+  Must be NIGHT now: the festival night of 50 with lanterns and stars, Jaegyu dreams with his hands on his cheeks.
+51.png  SAME ACTION base/51.jpg  SAME PLACE base/30.jpg
+  The open notebook in the hands, but at NIGHT on the hill of 30: dark blue grass, moonlight, a small lantern.
+77.png 78.png 79.png 81.png 82.png  SAME ACTION base/<same number>.jpg  SAME PLACE base/33.jpg and base/34.jpg
+  Five pictures. The same burning village as in 33 and 34: the same thatched house on the left, broken cart on the right, fence, windmill far away, muted dark purple sky, brown earth. NOT bright violet. In 79 Karzak stands BEHIND Luna and hits her back. No blood.
+80.png  SAME ACTION base/80.jpg  SAME PLACE base/33.jpg
+  Screaming face of Jaegyu, background muted dark purple with white rays and a little fire glow. NOT blue.
+83.png  SAME ACTION base/83.jpg  SAME PLACE base/41.jpg
+  The same green coast as in 40 and 41, same soft light and colors. He walks along it toward the town, far away. A bag on his shoulder.

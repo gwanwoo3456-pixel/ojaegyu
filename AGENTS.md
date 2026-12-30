@@ -4,8 +4,12 @@ This branch (`art`) holds drawing jobs. The game itself is on the branch `main`.
 
 ## Which job?
 The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
-1. FINISHED. `jobs/opening`: 24 scene pictures for the opening. **Everything you need stands in `jobs/opening/README.md`. The rules below are not for that job.**
-2. FINISHED. `jobs/star`: 23 villagers. Everything below.
+1. **`jobs/film`: the current job.** Everything stands in `jobs/film/README.md`. The rules below are not for that job.
+2. FINISHED. `jobs/opening`: 24 scene pictures.
+3. FINISHED. `jobs/star`: 23 villagers.
+
+**Only one worker at a time.** Before you start, run `git log origin/art -1 --format="%cr %s"`. If the newest commit begins with `film:` and is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
+If no job is open, change nothing and stop.
 
 Work without stopping and without asking. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.
 

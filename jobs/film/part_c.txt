@@ -1,0 +1,80 @@
+PART C - make the film move. For every scene we already have ONE picture. Draw up to three more pictures of the same moment, so that it moves like an anime.
+Start picture of a scene: out/<number>.png if it exists (from part A), otherwise base/<number>.jpg.
+Files: out/<number>_1.png, out/<number>_2.png, out/<number>_3.png, 1536x1024.
+ _1 = BLINK. Exactly the start picture, only the eyes of the people are closed. Nothing else changes.
+ _2 and _3 = MOVE. Two steps of the movement written below. The game plays start, 2, 3, 2, start ... so 2 is the way between start and 3.
+When the line says "no blink", do not draw _1.
+
+60   Boss pats the shoulder and shakes his thumb, Jaegyu waves his hands in panic: hands up / hands down, bodies bounce
+61   Kim wags his finger, mouth open and closed: finger left / finger right. Jaegyu's pen moves
+10   Jaegyu makes a fist: arm lower / arm pumped up, mirror picture does the same
+62   Hands press the cheeks: head tilts left / head tilts right, sparkle in the eyes
+11   (seen from outside) he breathes in, shoulders up / breathes out, white breath
+0    Jaegyu scratches his cheek nervously / looks at the table, Seoyeon looks away / looks at him, candle flickers
+63   heads sink a little / a little more, clock hand moves, candle gets shorter
+64   her open hands move up / down, head tilts, mouth open
+65   He lifts the figure higher / pushes it toward us, his mouth wide open, star sparkles change
+66   she leans back a little / more, sweat drop runs down, eyebrow twitches
+1    He pushes the cake box forward / shakes it with joy
+2    She lowers her eyes / looks up again, mouth speaks
+13   no blink. Mouth trembles open / closed, sweat runs, pupils shake
+3    door bell swings, Jaegyu's shoulders sink / sink more
+14   Waiter bows and shows the bill / smiles, Jaegyu sighs
+21   Waiter points to the umbrella with arm half / fully stretched, Jaegyu turns the head
+15   He holds the umbrella tighter / looks up with determination
+4    no blink. RUN: two more steps of a real run, other leg in front / both feet in the air, arms swing, backpack jumps
+5    He squeezes through the people: left arm forward / right arm forward, people lean away
+16   He swings the umbrella left / right over his head, mouth screams, tears fly
+6    He waves the umbrella left / right. Seoyeon far away turns around / lifts a hand
+67   no blink. Truck slides closer and tilts left / closer and tilts right, snow sprays, lights bigger
+7    Truck comes closer / much closer, lights bigger, his hand goes up
+17   He smiles, mouth speaks open / closed, light on the glasses grows
+68   He turns the head to us / more, smile, headlight grows
+18   He hugs his knees tighter / a tear falls
+19   The glass pieces float a little up / down and turn, he lowers the head
+20   Tears run, mouth trembles / he wipes the eyes with a fist
+22   The white figure floats down, robe and feathers move / move more. He lifts his head
+23   no blink. Mouth speaks open / closed, hood and hair move softly, halo glows
+24   He points at himself / shakes both hands, tears
+25   no blink. The two small worlds float up / down and turn, mouth speaks
+8    no blink. He paddles with arms and legs: two different positions, things fly around him
+69   no blink. He falls lower / even lower with a longer trail, clouds drift
+26   Luna leans closer / waves a hand in front of his face, he lifts the head
+70   She blinks slowly in _1. Hair and hat star swing in the wind / other way, she smiles wider
+27   She waves her hand / lifts her hat a little, hair in the wind
+28   Luna's finger moves along the map / points at another place, Jaegyu nods
+71   People wave their hands: arms up / arms down, children jump, Jaegyu shrinks
+45   Woman puts food on his plate, Jaegyu chews: cheeks full left / right, boy laughs
+44   The hoe hits his nose / swings back, stars, Luna laughs and spills water
+72   no blink for him, only Luna. Rod bends more, fish jumps higher / fish splashes down, both lean back
+73   The chief's finger goes up / down, beard moves, the thought cloud with the king shakes its head
+74   seen from behind: Luna points at the house / they look at each other, flowers move
+46   He swings the stick left / right, slimes jump up / squash down
+47   Luna sticks the star plaster on / shows a thumb up, he smiles shyly
+75   no blink. RIDE: horse legs in two steps of a trot, cart jumps, both bounce, dust
+48   The duck opens its wings / quacks, Luna waves both arms, Jaegyu beams
+49   He lowers the blanket / lays it down, Luna breathes, candle flickers
+76   Jaegyu pumps the fist up / down, crowd claps, slimes jump up / squash
+29   He tilts the head left / right, sighs, lantern light
+50   DANCE: two different dance steps, arms left up / arms right up, everyone moves
+30   Luna points to a star, arm half / fully up, hair in the wind, he looks at her
+51   no blink. Hands move the notebook a little, page lifts in the wind
+31   no blink. Smoke and flags move, the army steps closer / closer
+32   He lifts the chin and laughs / cape and hair blow
+42   Karzak lifts the sword a little / points it at them, cape blows, Luna steps forward
+43   Jaegyu trembles left / right, Luna shouts with staff up
+33   Sword goes up / comes down half way, Jaegyu covers his head
+34   no blink. Shield flashes bright / cracks, sparks, hair and hat fly
+77   Luna reaches her hand to him / he takes it, hair in the wind
+78   no blink for Karzak. The sword rises higher / starts to fall, Jaegyu's hand stretches, Luna still smiles
+79   no blink. _2 = one moment earlier: the sword is just reaching her back, light starts. _3 = one moment later: the big slash of light is complete, she falls forward, star pieces fly. No blood
+80   no blink. Mouth wider / tears fly to the sides, fists shake
+81   She lifts the notebook to him / touches his cheek, his tears fall
+82   no blink. Pages turn in the wind: two steps, star glows
+36   He is lifted higher / stretches his arm to her, magic circle turns, her hair blows
+37   no blink. His hand stretches further / the light pulls him back, tears
+38   no blink, her eyes are closed already. Blue light particles rise from her / more, grass moves
+39   no blink. The hat rolls a little in the wind, smoke moves
+40   Shoulders shake, he hugs the notebook tighter / looks up
+41   He lowers the notebook / lifts it to the chest, hair and shirt in the wind
+83   He takes one step / the next step, bag swings, birds fly
