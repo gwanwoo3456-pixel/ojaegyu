@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""현황판을 만든다: art 와 grok 가지에 실제로 있는 파일을 세어 board 가지의 README.md 와 status.json 에 적는다.
+usage: python3 tools/board.py <repo> <출력 폴더>   (로봇이 올릴 때마다 돌린다. 손으로 고치지 않는다)"""
+import json,re,struct,subprocess,sys,os
+from datetime import datetime,timezone,timedelta
+R,O=sys.argv[1:3];KST=timezone(timedelta(hours=9))
+def git(*a,b=False):
+    r=subprocess.run(['git','-C',R,*a],capture_output=True,check=True).stdout;return r if b else r.decode()
+A,G='origin/art','origin/grok'
+def tree(ref,p):return {l.split('\t')[1]:l.split()[2] for l in git('ls-tree','-r',ref,'--',p).splitlines()}
+def last(ref,rx):
+    for l in git('log','-300','--format=%ct%x09%s',ref).splitlines():
+        t,s=l.split('\t',1)
+        if re.match(rx,s):return datetime.fromtimestamp(int(t),KST).isoformat(timespec='minutes'),s
+    return None,None
+END=b'IEND\xaeB`\x82';IDX=git('show',A+':jobs/index.txt').split();jobs=[]
+for j in IDX:
+    m=json.loads(git('show',f'{A}:jobs/{j}/job.json'));T=tree(A,f'jobs/{j}/out');P=f'jobs/{j}/out/';done=[];bad=[];todo=[]
+    for f in m['map']:
+        L=[]
+        while f'{P}{f}.{len(L)}' in T:L.append(T[f'{P}{f}.{len(L)}'])
+        L=L or ([T[P+f]] if P+f in T else [])
+        if not L:todo.append(f);continue
+        h=git('cat-file','blob',L[0],b=True);e=git('cat-file','blob',L[-1],b=True)
+        ok=h[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',h[16:24])==(1536,1024) and e.endswith(END);(done if ok else bad).append(f)
+    jobs.append(dict(job=j,name=m['name'],total=len(m['map']),done=len(done),broken=bad,open=todo))
+V=tree(G,'out');S=sorted(os.path.basename(f)[:2] for f in tree(G,'scenes') if f.endswith('.jpg'));vd=[n for n in S if n in('01','02','03') or f'out/{n}.mp4' in V];vo=[n for n in S if n not in vd]
+sk=git('show',G+':skip.txt').split() if tree(G,'skip.txt') else []
+now=datetime.now(KST);ta,sa=last(A,r'(elf|film|art):');tv,sv=last(G,r'link:|b64')
+st=dict(updated=now.isoformat(timespec='minutes'),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in jobs),done=sum(j['done'] for j in jobs),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그록 또는 몽실이 (한 번에 한 명)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv))
+I,W=st['images'],st['videos'];nx=next((x for j in jobs for x in j['broken']+j['open']),None);hm=lambda t:datetime.fromisoformat(t).strftime('%m월 %d일 %H:%M') if t else '없음'
+rows='\n'.join(f"| {j['job']} | {j['name']} | {j['done']} / {j['total']} | {j['total']-j['done']} | {', '.join(j['broken']) or '없음'} |" for j in jobs)
+t=f"""# 모쏠 용사 오재규 현황판
+
+로봇이 `art`, `grok` 가지에 그림이나 영상이 올라올 때마다 새로 씁니다. **손으로 고치지 마세요.**
+마지막 갱신: {hm(st['updated'])} (한국 시간)
+
+| 작업 | 담당 | 완료 | 남음 | 마지막으로 올린 때 | 다음 할 일 |
+|---|---|---|---|---|---|
+| 주민 그림 | 쥐과장 | {I['done']} / {I['total']} | {I['total']-I['done']} | {hm(ta)} | {nx or '없음 (전부 완료)'} |
+| 장면 영상 | {W['worker']} | {W['done']} / {W['total']} | {len(vo)} | {hm(tv)} | {vo[0]+'번' if vo else '없음 (전부 완료)'} |
+
+## 주민 그림 (쥐과장)
+지시서: `art` 가지의 [AGENTS.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/AGENTS.md)
+
+| 일감 | 마을 | 완료 | 남음 | 깨진 파일 (다시 올릴 것) |
+|---|---|---|---|---|
+{rows}
+
+## 장면 영상
+지시서: `grok` 가지의 [README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/README.md)
+남은 장면: {', '.join(vo) or '없음'}
+건너뛴 장면: {', '.join(sk) or '없음'}
+
+"""
+os.makedirs(O,exist_ok=True);open(O+'/README.md','w',encoding='utf-8').write(t+git('show',A+':ROLES.md'));json.dump(st,open(O+'/status.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);print(I['done'],I['total'],W['done'],W['total'],nx,vo[:1])

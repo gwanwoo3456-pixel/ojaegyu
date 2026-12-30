@@ -2,6 +2,9 @@
 
 This branch (`art`) holds drawing jobs. The game itself is on the branch `main`. Read this whole file before you start.
 
+You are **쥐과장** (the drawing worker). Who does what, when a picture counts as finished, and the live progress: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐차장 (ChatGPT Dot) watches the progress and may ask you to go on. A finished file in `out/` is never drawn again. If the programmer deletes a file from `out/`, it was rejected: draw it again.
+You may only add files in `jobs/<job>/out/` and `preview.png`.
+
 ## Which job?
 The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
 1. **`jobs/elf1` to `jobs/elf7`: the current jobs.** The people of the elf land Sylvanes, one job per village. Start with `elf1` and go on with the next number without asking. See "Jobs elf1 to elf7" below.
