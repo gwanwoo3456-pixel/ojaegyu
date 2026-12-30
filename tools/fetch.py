@@ -1,5 +1,5 @@
 # links/NN.txt 의 주소에서 영상을 받아 확인하고 out/NN.mp4 로 둔다. 결과는 out/log.txt
-import glob,html,json,os,re,subprocess,urllib.request
+import glob,html,http.cookiejar,json,os,re,subprocess,urllib.request
 from urllib.parse import urlparse
 UA={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 MAX=60*1024*1024
@@ -11,10 +11,10 @@ class Red(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,q,fp,code,msg,hd,new):
         if not allowed(new):raise ValueError('허용 안 된 곳으로 넘어감: '+(urlparse(new).hostname or ''))
         return super().redirect_request(q,fp,code,msg,hd,new)
-OP=urllib.request.build_opener(Red)
-def get(u):
+OP=urllib.request.build_opener(Red,urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+def get(u,ref=''):
     if not allowed(u):raise ValueError('허용 안 된 주소: '+(urlparse(u).hostname or ''))
-    with OP.open(urllib.request.Request(u,headers=UA),timeout=90) as r:
+    with OP.open(urllib.request.Request(u,headers=dict(UA,**({'Referer':ref} if ref else {}))),timeout=90) as r:
         b=r.read(MAX+1)
         if len(b)>MAX:raise ValueError('너무 큼')
         return b,r.headers.get('Content-Type','')
@@ -37,11 +37,23 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
     try:
         b,t=get(u)
         if b'ftyp' not in b[:64]:
-            raise ValueError('영상 파일이 아님: '+t)
+            # 안내 페이지: 그 안의 내려받기 주소를 따라간다
+            from urllib.parse import urljoin
+            pg=u.replace('tmpfiles.org/dl/','tmpfiles.org/');seen=[]
+            for base in dict.fromkeys([u,pg]):
+                x=html.unescape(get(base)[0].decode('utf-8','ignore')).replace('\\/','/')
+                for v in re.findall(r'''(?:href|src|action|data-url|content)=["']([^"']+)''',x)+re.findall(r'https://[^\s"\'<>]+',x):
+                    v=urljoin(base,v)
+                    if v not in seen and allowed(v) and re.search(r'/dl/|\.mp4|download',v):seen.append(v)
+            for v in seen:
+                b,t=get(v,pg)
+                if b'ftyp' in b[:64]:break
+            else:
+                x=re.sub(r'<(script|style).*?</\1>',' ',x,flags=re.S);raise ValueError('영상 파일이 아님: '+t+f' 후보 {len(seen)} / '+' '.join(re.sub(r'<[^>]+>',' ',x).split())[:300]+' / '+' '.join(urlparse(v).path[:60] for v in seen[:5]))
         open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
         if not r:raise ValueError('열리지 않는 영상')
         d=differ('/tmp/v.mp4',n)
         if d>22:raise ValueError(f'장면 {n} 그림과 다른 영상 (차이 {d:.0f})')
         open(o,'wb').write(b);open(tag,'w').write(u);log.append(f'{n} 받음 {r}')
-    except Exception as e:log.append(f'{n} 실패 {type(e).__name__} {str(e)[:120]}')
+    except Exception as e:log.append(f'{n} 실패 {type(e).__name__} {str(e)[:600]}')
 open('out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
