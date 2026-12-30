@@ -3783,15 +3783,21 @@ const TXF=[[0,'#7c9a52',.3],[1,'#5f8250',.42],[4,'#c4d4e4',.12],[6,'#5c403a',.34
   g.globalAlpha=b===2||b===5||b===0?.12:.4;g.fillStyle=A.w2;g.fill(L);g.fill(Q);g.globalAlpha=1;g.drawImage(T.f[(v*7+3)%25],-1,-1,66,34);g.globalAlpha=.16;g.fillStyle=b===2?'#fff':'#fff6c0';g.fill(new Path2D('M32 0L64 16L32 32L0 16Z'));g.globalAlpha=1;g.strokeStyle='#0005';g.lineWidth=1.2;g.stroke(new Path2D('M0 16L32 32L64 16'));a[v]=c}return T}}
 // 그림 하나를 키에 맞춰 그린다
 function epD(g,k,H,by){const[X,Y,w,h,a,b]=EPP[k],z=H/h;g.drawImage(EPI,X,Y,w,h,-(a+b)/2*z,by-H,w*z,H)}
+// Loen original oak: season-only art substitution, same source dimensions and ground pivot.
+const OAKSEASON=['env_oak_spring_v1',null,'env_oak_autumn_v1','env_oak_winter_v1'];
+function oakSeasonD(g,r,k,H,by){if(r!==0||k!=='oak'||EW)return false;const n=OAKSEASON[SZN()];if(!n)return false;const m=vnIm(n),[X,Y,w,h,a,b]=EPP.oak;if(!m||m.naturalWidth!==w||m.naturalHeight!==h)return false;const z=H/h;g.drawImage(m,0,0,w,h,-(a+b)/2*z,by-H,w*z,H);return true;}
 // 나무는 사람보다 훨씬 크다: [그림, 키, 아래 여백]
 const TRH={oak:['oak',172,9],pin2:['pin2',186,9],pine:['pine',182,9],aut:['aut',168,9],dead:['dead',146,8],palm:['palm',168,9],cact:['cact',98,8],rock:['rock',64,11],ice:['ice',92,10]};
 const TRB=/^(oak|pin2|pine|aut|dead|palm|cact|rock|ice)$/,trBig=k=>TRB.test(k)&&k!=='rock'&&k!=='ice';
+// Astell original national tree: seasonal crown artwork, exact original stone/foot and alpha geometry.
+const ASTELL_TREE_SEASON=['env_astell_tree_spring_v1',null,'env_astell_tree_autumn_v1','env_astell_tree_winter_v1'];
+function astellTreeSeason(r,x,y,w,h,a,c){if(r!==2||x!==303||y!==1056||w!==173||h!==249||a!==1||c!==172)return null;const n=ASTELL_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
 {const t0=trD;trD=function(g,k,r,q,ro,X,Y){if(!PRR||!TRB.test(k)){t0(g,k,r,q,ro,X,Y);return}const b=NAT[r].bio,tw=ro===5||ro===1,sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5;let e=TRH[k];
  if(k==='rock'&&(b===3||b===4))e=['lava',68,11];else if((k==='dead'||k==='oak')&&b===6)e=['swmp',160,10];else if((k==='pin2'||k==='dead')&&b===7)e=['dark',158,10];
  g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
  // 나라마다 다른 나무
- if(r>0&&r<18&&!EW&&k!=='rock'&&k!=='ice'&&(tw||r!==2&&r!==5&&(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz*(r===16?.86:1),z=H/h;g.drawImage(m,x,y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}}
- epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ if(r>0&&r<18&&!EW&&k!=='rock'&&k!=='ice'&&(tw||r!==2&&r!==5&&(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz*(r===16?.86:1),z=H/h;const seasonal=astellTreeSeason(r,x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}}
+ if(!oakSeasonD(g,r,e[0],e[1]*sz,e[2]))epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 // 들풀과 덤불
 const GPL={0:[['flow',.022,17],['bush',.03,22]],1:[['bush',.026,24],['flow',.036,16]],6:[['reed',.04,30]],8:[['flow',.012,17],['reed',.018,26]]};
 function gndG(g,i,j,X,Y,m,ro,r,ds){if(m!==1||EW||TD[j*N+i]||!PRR)return;if(ro===4){if(hs(i,j,88)<.007)ds.push({d:i+j+.6,f:()=>epG(g,'drift',17,X,Y+18)});return}if(ro)return;const l=GPL[NAT[r].bio];if(!l)return;const h=hs(i,j,88);for(const[k,p,z]of l)if(h<p){ds.push({d:i+j+.6,f:()=>epG(g,k,z*(.85+hs(i,j,89)*.35),X+hs(i,j,90)*20-10,Y+20)});return}}
@@ -8431,5 +8437,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v82';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v83';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
