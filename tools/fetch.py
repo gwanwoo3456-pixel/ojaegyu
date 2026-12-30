@@ -35,7 +35,8 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
             # 공유 페이지이면 그 안의 영상 주소를 찾는다
             x=html.unescape(b.decode('utf-8','ignore')).replace('\\u002F','/').replace('\\/','/')
             m=[v for v in re.findall(r'https://[^\s"\'<>\\]+?\.mp4[^\s"\'<>\\]*',x) if allowed(v)]
-            if not m:raise ValueError('영상이 아님: '+t)
+            m+=['https://assets.grok.com/'+v for v in re.findall(r'users/[0-9a-f-]{36}/[^\s"\'<>\\]*?\.mp4',x)]
+            if not m:raise ValueError(f'페이지에 영상 주소가 없음 ({len(b)}바이트, mp4 글자 {x.count("mp4")}번, imagine_videos {x.count("imagine_videos")}번)')
             b,t=get(m[0])
         open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
         if not r:raise ValueError('열리지 않는 영상')
