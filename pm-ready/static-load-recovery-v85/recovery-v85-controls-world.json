@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "kind": "actual actor-only existing overlap",
+      "found": {
+        "id": "c1_0",
+        "k": "cit",
+        "x": 697.5,
+        "y": 1709.5,
+        "over": 1
+      },
+      "before": [
+        697.5,
+        1709.5
+      ],
+      "after": [
+        697.5,
+        1709.5
+      ],
+      "ret": false,
+      "ok": true
+    },
+    {
+      "kind": "actual new game button flow",
+      "callsBefore": 1,
+      "callsAfter": 1,
+      "mode": "play",
+      "ok": true
+    }
+  ],
+  "issues": []
+}

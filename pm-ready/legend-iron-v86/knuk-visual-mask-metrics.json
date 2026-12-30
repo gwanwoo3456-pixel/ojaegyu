@@ -1,0 +1,66 @@
+[
+  {
+    "frame": 5,
+    "item": "iron0",
+    "visibleGloveCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.538,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "iron1",
+    "visibleGloveCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.532,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "iron2",
+    "visibleGloveCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.529,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "iron3",
+    "visibleGloveCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.542,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "iron0",
+    "visibleGloveCoverage": 0.988,
+    "actualItemAlphaKeptAfterOcclusion": 0.585,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "iron1",
+    "visibleGloveCoverage": 0.988,
+    "actualItemAlphaKeptAfterOcclusion": 0.578,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "iron2",
+    "visibleGloveCoverage": 0.988,
+    "actualItemAlphaKeptAfterOcclusion": 0.575,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "iron3",
+    "visibleGloveCoverage": 0.988,
+    "actualItemAlphaKeptAfterOcclusion": 0.587,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  }
+]

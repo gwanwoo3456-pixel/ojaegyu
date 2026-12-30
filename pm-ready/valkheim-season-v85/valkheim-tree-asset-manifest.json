@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_valkheim_tree_autumn_v1.webp": [
+      "be1cccd23c",
+      34800
+    ],
+    "vn/env_valkheim_tree_spring_v1.webp": [
+      "2fe3d9c53d",
+      34442
+    ],
+    "vn/env_valkheim_tree_winter_v1.webp": [
+      "acb46059d2",
+      34716
+    ]
+  },
+  "core": [
+    "vn/env_valkheim_tree_autumn_v1.webp",
+    "vn/env_valkheim_tree_spring_v1.webp",
+    "vn/env_valkheim_tree_winter_v1.webp"
+  ]
+}
