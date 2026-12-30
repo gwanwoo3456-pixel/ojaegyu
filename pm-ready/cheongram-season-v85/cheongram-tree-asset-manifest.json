@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_cheongram_tree_autumn_v1.webp": [
+      "ed9b19d3c0",
+      88718
+    ],
+    "vn/env_cheongram_tree_spring_v1.webp": [
+      "72150d7805",
+      89624
+    ],
+    "vn/env_cheongram_tree_winter_v1.webp": [
+      "662db67ab2",
+      88604
+    ]
+  },
+  "core": [
+    "vn/env_cheongram_tree_autumn_v1.webp",
+    "vn/env_cheongram_tree_spring_v1.webp",
+    "vn/env_cheongram_tree_winter_v1.webp"
+  ]
+}
