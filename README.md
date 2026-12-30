@@ -1,0 +1,103 @@
+# Video room of the game "모쏠 용사 오재규"
+
+This branch (`grok`) holds one job: turn the still pictures of the opening into short video clips. The game itself is on the branch `main`, another worker uses the branch `art`. Never touch these two.
+
+## The job
+For every scene number NN from 04 to 71:
+- `scenes/NN.jpg` = the first frame (1536x1024)
+- `prompts/NN.txt` = the finished video prompt. Use the whole text, change nothing.
+- `out/NN.mp4` = your finished clip goes here
+
+Scenes 01, 02 and 03 are finished, skip them.
+
+## Steps for one scene
+1. Look which files already exist in `out/`. Take the lowest number that is missing.
+2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
+3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
+4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
+5. Commit the clip as `out/NN.mp4` on the branch `grok` with the message `video: NN`. One commit per clip.
+6. Go on with the next number.
+
+Before you start, look at the newest commit of `grok`. If it begins with `video:` and is younger than 20 minutes and not from your own run, another run is still working: stop.
+
+## Rules
+- Only add files in `out/`. Never change `scenes/`, `prompts/` or this file. Never force push.
+- A real MP4 video file only, no link, no text file, no placeholder. If you cannot make the video from the picture, or cannot commit an MP4 file, say so at once and stop. Never pretend.
+- If the video tool refuses a scene, skip it and name the number at the end.
+
+## Direct addresses (the repository is public)
+https://raw.githubusercontent.com/gwanwoo3456-pixel/ojaegyu/grok/scenes/NN.jpg
+https://raw.githubusercontent.com/gwanwoo3456-pixel/ojaegyu/grok/prompts/NN.txt
+
+## Scenes
+- 01 회사, 소개팅 제안 (FINISHED, skip)
+- 02 휴게실, 김 과장의 비법 (FINISHED, skip)
+- 03 자취방 거울 (FINISHED, skip)
+- 04 피규어 방에서 설레는 재규
+- 05 파스타집 앞에서 심호흡
+- 06 소개팅 첫 만남
+- 07 침묵
+- 08 취미가 어떻게 되세요?
+- 09 별빛소녀 루루 자랑
+- 10 그러시구나…
+- 11 케이크도 사 왔어요!
+- 12 좋은 분 같아요
+- 13 재규의 충격
+- 14 문이 닫혔다
+- 15 직원의 계산
+- 16 우산을 두고 가셨네요
+- 17 우산을 든 재규
+- 18 우산 들고 달리기
+- 19 커플이 왜 이렇게 많아
+- 20 우사아안!!!
+- 21 …재규 씨?
+- 22 트럭이 미끄러진다
+- 23 눈앞의 트럭
+- 24 방금 제 이름 불러 주셨…
+- 25 어둠 속에 혼자
+- 26 깨진 유리 속 42년
+- 27 다 내 탓이야
+- 28 빛이 내려왔다
+- 29 ???? 말하는 얼굴
+- 30 울면서 묻는 재규
+- 31 두 세계를 든 ????
+- 32 소용돌이로 떨어지기
+- 33 새 세계의 하늘
+- 34 짚더미에서 만난 루나
+- 35 루나의 얼굴
+- 36 저는 루나예요
+- 37 큰 지도 앞에서
+- 38 마을 사람들의 환영
+- 39 낚시
+- 40 왕이 된 상상
+- 41 빈집을 보며
+- 42 마차 타고 옆 마을로
+- 43 슬라임 경주 응원
+- 44 괭이에 맞은 재규
+- 45 광장의 저녁 식탁
+- 46 슬라임과 첫 싸움
+- 47 별 반창고
+- 48 반값 오리
+- 49 잠든 루나
+- 50 밤의 정원에서
+- 51 축제의 춤
+- 52 언덕에서 별 보기
+- 53 검은 군대
+- 54 카르자크
+- 55 카르자크와 마주 서다
+- 56 도망 안 칠 겁니다
+- 57 칼을 치켜든 카르자크
+- 58 루나의 방어막
+- 59 막았다!
+- 60 뒤에!!!
+- 61 등 뒤의 빛
+- 62 루나 씨!!!!!
+- 63 마지막 부탁
+- 64 수첩 속 국밥 두 그릇
+- 65 멀리 보내는 마법
+- 66 안 돼!!! 루나!!!!
+- 67 바람만 남았다
+- 68 남겨진 모자
+- 69 낯선 바닷가
+- 70 살아 볼게요
+- 71 이세계 생활의 시작

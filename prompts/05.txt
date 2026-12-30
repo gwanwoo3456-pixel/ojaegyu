@@ -1,0 +1,21 @@
+Animate this exact picture as a high quality Korean webtoon style TV anime clip. The first frame is this picture, unchanged. Keep the same drawing style, thick dark outlines, faces, hair, clothes, body sizes, place and colors from the first frame to the last.
+
+SCENE: Jaegyu (chubby 42 year old man, messy brown hair with a small tuft, black glasses, stubble, red checked shirt, green backpack) stands in front of a cosy pasta restaurant, holding a pink cake box. Christmas Eve night on a street in Seoul, wet road with colorful reflections. He is very nervous.
+
+MOTION, in this order:
+1. Seconds 0 to 2: He breathes in deeply, shoulders go up, he holds the box tight.
+2. Seconds 2 to 4: He breathes out slowly with pursed lips, a white cloud of breath drifts away, his shoulders sink.
+3. Seconds 4 to 6: He opens his eyes, looks at the restaurant door and gives one small brave nod.
+In the last half second the final pose is held still.
+
+The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
+
+BACKGROUND: Snow falls slowly. Lights on the trees twinkle.
+
+CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change.
+
+COLORS: Exactly the same colors as the picture, pure white highlights, clean vivid colors. Do not make it more yellow, beige, orange or sepia. No warm filter.
+
+DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay on and keep their shape. Faces do not change, melt or turn realistic. No 3D look.
+
+SOUND: silent. No speech, no music.

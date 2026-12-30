@@ -1,0 +1,21 @@
+Animate this exact picture as a high quality Korean webtoon style TV anime clip. The first frame is this picture, unchanged. Keep the same drawing style, thick dark outlines, faces, hair, clothes, body sizes, place and colors from the first frame to the last.
+
+SCENE: Jaegyu (chubby 42 year old man, messy brown hair with a small tuft, black glasses, stubble, red checked shirt, green backpack) sits alone at the table in a small pasta restaurant in Seoul on Christmas Eve, city lights and lit trees outside the window. The chair across from him is empty, only her blue umbrella hangs on it. The pink cake box stands on the table.
+
+MOTION, in this order:
+1. Seconds 0 to 2: He sits with lowered head and does not move, only a slow sad breath.
+2. Seconds 2 to 4: His shoulders sink deeper. He looks at the empty chair for a moment.
+3. Seconds 4 to 6: He looks down at his hands again and sighs.
+In the last half second the final pose is held still.
+
+The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
+
+BACKGROUND: Outside the window the lights twinkle softly and a few snowflakes fall. The candle flame flickers gently. Everything else stays perfectly still.
+
+CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change.
+
+COLORS: Exactly the same colors as the picture, pure white highlights, clean vivid colors. Do not make it more yellow, beige, orange or sepia. No warm filter.
+
+DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay on and keep their shape. Faces do not change, melt or turn realistic. No 3D look. The umbrella on the chair does not move.
+
+SOUND: silent. No speech, no music.

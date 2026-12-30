@@ -1,0 +1,21 @@
+Animate this exact picture as a high quality Korean webtoon style TV anime clip. The first frame is this picture, unchanged. Keep the same drawing style, thick dark outlines, faces, hair, clothes, body sizes, place and colors from the first frame to the last.
+
+SCENE: The destroyed village under a purple sky, dark watchtowers with red banners in the back. Luna's navy witch hat with gold stars lies on the ground in front. Nobody is there.
+
+MOTION, in this order:
+1. Seconds 0 to 2: The wind lifts the brim of the hat a little and lets it fall again.
+2. Seconds 2 to 4: The small gold star at the tip swings and stops.
+3. Seconds 4 to 6: The hat rolls a tiny bit and lies still.
+In the last half second the final pose is held still.
+
+The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
+
+BACKGROUND: Red banners move slowly, mist drifts, clouds move.
+
+CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change.
+
+COLORS: Exactly the same colors as the picture, pure white highlights, clean vivid colors. Do not make it more yellow, beige, orange or sepia. No warm filter.
+
+DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay on and keep their shape. Faces do not change, melt or turn realistic. No 3D look. No people.
+
+SOUND: silent. No speech, no music.

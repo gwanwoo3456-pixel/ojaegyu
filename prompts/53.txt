@@ -1,0 +1,21 @@
+Animate this exact picture as a high quality Korean webtoon style TV anime clip. The first frame is this picture, unchanged. Keep the same drawing style, thick dark outlines, faces, hair, clothes, body sizes, place and colors from the first frame to the last.
+
+SCENE: a small village by the sea at dusk, attacked by an army. Purple stormy sky, roofs smoulder in the distance. A long column of dark soldiers with red flags marches along the path toward the village.
+
+MOTION, in this order:
+1. Seconds 0 to 2: The soldiers march closer in step, red flags wave.
+2. Seconds 2 to 4: The smoke gets thicker, sparks fly past.
+3. Seconds 4 to 6: The first row comes nearer to the front, red eyes glow under the helmets.
+In the last half second the final pose is held still.
+
+The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
+
+BACKGROUND: Smoke drifts slowly, small sparks float, clouds move slowly. Houses, fence and cart stay still.
+
+CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change.
+
+COLORS: Exactly the same colors as the picture, pure white highlights, clean vivid colors. Do not make it more yellow, beige, orange or sepia. No warm filter.
+
+DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay on and keep their shape. Faces do not change, melt or turn realistic. No 3D look. Nobody is attacked in this picture.
+
+SOUND: silent. No speech, no music.
