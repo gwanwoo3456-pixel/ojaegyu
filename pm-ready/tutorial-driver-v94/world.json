@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual tutorial village",
+      "i": 126,
+      "name": "별밭마을",
+      "oldFemaleHash": 0.04795127082616091
+    },
+    {
+      "ok": true,
+      "label": "same actual driver ID, male sprite and region/role identity",
+      "id": "co126",
+      "name": "마부 바스",
+      "uk": 760253,
+      "sp": "cbm",
+      "sx": "m",
+      "job": "merc",
+      "cn": 3
+    },
+    {
+      "ok": true,
+      "label": "actual original atlas male gray hair and cap, brown curled moustache and cream vest",
+      "rec": {
+        "K": "760253|3|cbmmerc0g|td",
+        "n": 1,
+        "et": "w",
+        "sk": "#ffcfb4",
+        "b": 6,
+        "e": 6,
+        "h": "m2",
+        "hc": "#b7b0a7",
+        "bd": "b1",
+        "gl": 0,
+        "k": 0,
+        "hu": 0,
+        "hs": 0.870695244052913,
+        "bw": 1.056670396644622,
+        "bt": 0.9159220067443324,
+        "jw": 1,
+        "bc": "#67452e",
+        "a": "a8",
+        "ah": [
+          0,
+          0.08,
+          0.66
+        ],
+        "er": 0
+      }
+    },
+    {
+      "ok": true,
+      "label": "actual map sprite and dialogue share same XT object",
+      "x": 2252.4,
+      "y": 1066.5,
+      "pn": "마부 바스",
+      "sp": "cbm"
+    },
+    {
+      "ok": true,
+      "label": "stale female cache migrates in place, no save/economy/route change"
+    },
+    {
+      "ok": true,
+      "label": "same village real estate unmodified"
+    },
+    {
+      "ok": true,
+      "label": "25 other village drivers unchanged male/female original selection",
+      "other": 25
+    }
+  ],
+  "issues": []
+}
