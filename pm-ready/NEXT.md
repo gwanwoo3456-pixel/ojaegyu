@@ -15,3 +15,7 @@
 
 7. `boat-summoner-v75/`: AFTER boat-seven-v75 exact verified seven-outfit loader; adds 16 genuine summoner frames (8dir×2), total 128, 384 native draw/6 fallback. Three staged game files only, loader+manifest replacement/new WebP, compare delta and register latest version. Not all gear.
 8. `tutorial-resume-v76/`: exact v76 combined farm+fish reward persistence patch with source repro before/after and first30 QA evidence. Apply once only, compare latest official main and retest other tutorial steps; no duplicate farm/fish candidates. Verified old state remains unchanged. Actual phone/playthrough not verified.
+
+9. `rain-ground-v78/`: after ENV11, 2 actual rain contact sprites/patch 26,630B, full world 126 villages 48,510 draws invalid0, native mobile-sized QA, exact clean v78 apply+syntax. Device not verified.
+10. `gift-resume-v76/`: actual gift paid but affinity omitted if app reloads dialogue, fixes transaction and immediate save; actual v78 clean with farm-fish. Do not change other dialogue, payouts.
+11. `twin-extra-v78/`: magic and rare thief 8+8 narrow exact source corrections after common thief+monk, 4 patch chain clean on v78 (5 inline syntax). Do not claim all gear or auto-merge.

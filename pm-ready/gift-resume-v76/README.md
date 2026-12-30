@@ -1,0 +1,2 @@
+# Gift persistence candidate
+Exact v76 source repro: app hidden during gift dialogue saves payment (child8/adult15) and daily lock but affinity0 (expected +10/+15). Proposed small patch moves actual affinity and save to synchronous credit before dialogue. Actual original/modified extracted gvUI/gvD/fdUp tests, post-tutorial lnbAdd gift1 also stored, 5 inline syntax passes. Clean actual v78 application with farm-fish, no duplicate reward. Compare latest main before integrating. Actual phone not tested.

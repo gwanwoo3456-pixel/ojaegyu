@@ -1,0 +1,21 @@
+{
+  "baselineMs": {
+    "p50": 5.344322999999804,
+    "p95": 7.321077999999943,
+    "max": 21.032600999999886
+  },
+  "incrementP50": 3.442769000000226,
+  "viewportCSS": [
+    844,
+    390
+  ],
+  "nativePixels": [
+    1688,
+    780
+  ],
+  "frames": 120,
+  "p50": 8.78709200000003,
+  "p95": 13.623458000000028,
+  "max": 34.74972300000002,
+  "scope": "Native Skia raster on 2x mobile-sized canvas and dense tile fixture; includes bg copy; not browser/device fps; screenshot scene art backdrop only"
+}

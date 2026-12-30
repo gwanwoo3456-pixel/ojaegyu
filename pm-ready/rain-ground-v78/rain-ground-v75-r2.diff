@@ -1,0 +1,45 @@
+--- a/play.html
++++ b/play.html
+@@ -928,4 +928,5 @@
+  const px=sX(pl.x,pl.y),py=sY(pl.x,pl.y),pd=pl.x+pl.y,GO=gOn(),GKD=EW&&(EW.dg?gkDg(EW.dg.n):EW.jail&&EW.jm&&gkJL()?gkDg(EW.jn,1):0);if(GO){gDraw(g,hw-96,hh-90);wvDraw(g,hw-96,hh-90);mtD(ds,px,py,pd);dcD(ds,px,py,pd);dsD(ds,px,py,pd)}for(let j=pj-rg;j<pj+rg;j++)for(let i=pi-rg;i<pi+rg;i++){const ot=j<0||j>=N,q=ot?0:j*N+(i%N+N)%N,m=ot?4:M[q],ro=ot?3:RO[q],X=sX(i,j),Y=sY(i,j);if(Math.abs(X-camx)>hw||Y-camy>hh+(TD[q]||m===2?210:30)||Y-camy<-hh)continue;if(!m||EW&&EW.rc)continue;if(GKD){gkTile(g,GKD,i,j,m,X,Y,ds,px,py,pd);continue}const r=RG[q],T=tiles(NAT[r].bio),h=(((i*7+j*11+(i*j))%8)+8)%8,hk=T.k?((i%T.k+T.k)%T.k)+((j%T.k+T.k)%T.k)*T.k:-1;if(ro===3&&m===4&&!IN()){if(GO)seaS(g,i,j,X,Y,h,ds);else if(TXK&&j>12&&j<N-13)seaG(g,i,j,X,Y,h,ds);else g.drawImage(j<13||j>=N-13?tiles(2).f[h]:SEA()[(h+(T0*1.3|0))%6],X-33,Y-1,66,34);continue}if(m===2&&GO)rockC(i,j,q,X,Y,r,ds,px,py,pd);else if(m===2){const lo=at(i,j-1)!==2||at(i-1,j)!==2||at(i-1,j-1)!==2,H0=lo?15:46;ds.push({d:i+j+1,f:()=>g.drawImage((lo?T.s:T.w)[(i*3+j*5)%4],X-33,Y-1-H0,66,H0+34)})}else{if(!GO||(ro===2||ro===6)&&m===4)g.drawImage(m===4?T.wa[hk<0?(h+(T0*1.5|0))%4:hk]:ro===2?T.c[hk<0?h%3:hk]:ro===4?tiles(5).f[hk<0?h:((i%5+5)%5)+((j%5+5)%5)*5]:ro===1||ro===6?T.r[hk<0?h%4:hk]:T.f[hk<0?h:hk],X-33,Y-1,66,34);if(hk>=0)gndG(g,i,j,X,Y,m,ro,r,ds);if((ro===2||ro===6)&&!EW&&(!GO||m===4))kerb(g,i,j,X,Y,ro);if(TD[q]){const k=TK[TD[q]];const[X,Y]=GO?trJ(k,i,j):[sX(i,j),sY(i,j)];ds.push({d:i+j+1,f:()=>{const f=i+j+1>pd&&Math.abs(X-px)<(trBig(k)?78:34)&&Y+16-py<(trBig(k)?182:96)&&k!=='tomb'&&k!=='rock'||trHid(k,X,Y);if(f&&trBig(k)){for(const[y0,y1,al]of[[-260,-86,.42],[-86,-70,.55],[-70,-54,.68],[-54,-38,.82],[-38,40,1]]){g.save();g.beginPath();g.rect(X-130,Y+16+y0,260,y1-y0);g.clip();g.globalAlpha=al;trD(g,k,r,q,ro,X,Y);g.restore()}return}if(f)g.globalAlpha=.6;trD(g,k,r,q,ro,X,Y);g.globalAlpha=1}})}}}
+  shoreFlush(g);
++ wetgDraw(g,hw,hh,pi,pj,rg);
+  if(EW&&EW.sea)seaDeckPaint(g,false);
+  // 바닥 효과
+@@ -2453,4 +2454,36 @@
+ }
+ 
++
++// Actual transparent rain-contact sprites. World-space, below actors/props, existing weather clock only.
++const WETG_IMAGES={splash:['env_rain_splash_v1',512,128],puddle:['env_rain_puddle_v1',256,128]};
++const WETG_MAX_SPLASH=18,WETG_MAX_PUDDLE=8,WETG_RADIUS=18;
++function wetgImage(k){const a=WETG_IMAGES[k],m=vnIm(a[0]);return m&&m.complete&&m.naturalWidth===a[1]&&m.naturalHeight===a[2]?m:null}
++function wetgHash(i,j){let n=(Math.imul(i+1,0x9e3779b1)^Math.imul(j+1,0x85ebca6b))>>>0;n=Math.imul(n^(n>>>16),0x7feb352d)>>>0;return (n^(n>>>15))>>>0}
++const wetgBiome=b=>b!==2&&b!==3&&b!==4;
++function wetgGround(q,ot){if(ot||M[q]!==1||TD[q])return false;const ro=RO[q],n=NAT[RG[q]];return (ro===0||ro===1||ro===2||ro===5||ro===6)&&!!n&&wetgBiome(n.bio)}
++var wetgDraw=function(g,hw,hh,pi,pj,rg){
++ if(!D||EW||mode!=='play'||pl.sail||D.act===14||D.bs&&D.bs.i===14||glv()>=2||!Number.isFinite(T1)||T1<0||!NAT[D.act]||!wetgBiome(NAT[D.act].bio))return;
++ const w=wxWeights(wxNow()),wet=Math.min(1,w[2]+w[4]);if(!(wet>.05))return;
++ const still=!!(wxReduce&&wxReduce.matches),pim=wetgImage('puddle'),sim=still?null:wetgImage('splash');if(!pim&&!sim)return;
++ const ps=[],ss=[],rad=Math.min(WETG_RADIUS,Math.max(0,Math.ceil(rg)));
++ for(let j=pj-rad;j<=pj+rad;j++){if(j<13||j>=N-13)continue;for(let i=pi-rad;i<=pi+rad;i++){
++  const x=(i%N+N)%N,q=j*N+x;if(!wetgGround(q,false))continue;
++  const h=wetgHash(x,j),p=pim&&(h%100<((RO[q]===2||RO[q]===6||RO[q]===1)?6:3)),f=sim&&((h>>>8)%100<18)?Math.floor((T1+(h>>>16)%137*.013)*10)%18:-1;
++  if(!p&&(f<0||f>=4))continue;
++  const X=sX(i+.5,j+.5),Y=sY(i+.5,j+.5);if(Math.abs(X-camx)>hw||Math.abs(Y-camy)>hh)continue;
++  const d=(X-camx)**2+(Y-camy)**2,hit={X,Y,d,q,h};
++  if(p)ps.push(hit);if(f>=0&&f<4)ss.push({...hit,f});
++ }}
++ const order=(a,b)=>a.d-b.d||a.q-b.q;
++ ps.sort(order);ss.sort(order);
++ g.save();g.imageSmoothingEnabled=true;
++ // Puddles sit within a 64x32 ground diamond; true art, 44px cell, thin wet reflection.
++ g.globalAlpha*=.55*wet;for(const p of ps.slice(0,WETG_MAX_PUDDLE))g.drawImage(pim,(p.h>>>24)%2*128,0,128,128,p.X-22,p.Y-22,44,44);
++ g.restore();if(!ss.length)return;
++ g.save();g.imageSmoothingEnabled=true;g.globalAlpha*=.85*wet;
++ // Splash image contact pivot (64,96), 34px cell. Four genuine frames, 10fps / 1.8s repeat.
++ for(const p of ss.slice(0,WETG_MAX_SPLASH))g.drawImage(sim,p.f*128,0,128,128,p.X-17,p.Y-25.5,34,34);
++ g.restore();
++};
+ 
+ // 계절과 붉은 하늘 / 지역 날씨

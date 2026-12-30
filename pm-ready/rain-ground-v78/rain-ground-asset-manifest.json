@@ -1,0 +1,16 @@
+{
+  "files": {
+    "vn/env_rain_puddle_v1.webp": [
+      "3735a75fcf",
+      8348
+    ],
+    "vn/env_rain_splash_v1.webp": [
+      "13acc38fb6",
+      18282
+    ]
+  },
+  "core": [
+    "vn/env_rain_puddle_v1.webp",
+    "vn/env_rain_splash_v1.webp"
+  ]
+}

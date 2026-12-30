@@ -1,0 +1,9 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world generation start
+world generation done 176981.643644 127 11807
+world harness ready
+ACTUAL WORLD WET GROUND {"villages":126,"wetVillages":105,"dryVillages":7,"groundDraws":48510,"splash":33390,"puddle":15120,"blocked":0,"wrongBiome":0,"wrongRoad":0,"zeroWeight":0,"maxDraw":26,"errors":[]}

@@ -1,0 +1,18 @@
+PASS actual hook below terrain, after existing shore and before actors
+PASS rain genuine draw caps and proper atlas cell coordinates
+PASS same time same world same exact frame calls
+PASS all four true frames occur with deterministic simulation time
+PASS thunder weight and transition fade
+PASS clear/cloud/snow no ground effect or load
+PASS indoor, sailing, title, demon region/boss, global danger skip
+PASS cold volcanic demon biome skip
+PASS missing assets and invalid dimensions skip cleanly
+PASS reduced motion only static puddles
+PASS ground classifier exact M/RO/TD, water, beach and hazard biome
+PASS all blocked or ocean terrain => zero draws
+PASS world X wrap and polar bounds safe
+PASS no game state writes after drawing
+native scene raster ms incl background {"p50":1.2932309999999916,"p95":2.036346999999978,"max":2.3029539999999997}
+PASS native image actual scene raster
+native dense wet-ground only ms {"p50":2.9561710000000403,"p95":4.299205000000029,"max":19.539699000000155}
+PASS total 15
