@@ -27,6 +27,7 @@ def comp(n,i,p):
     if i>1 and ch<.5:e.append(f'almost nothing moves ({ch:.1f} %)')
     if i>1 and ch>45:e.append(f'too much changed, background is not the same ({ch:.0f} %)')
     print(('BAD  ' if e else 'ok   ')+t+': '+('; '.join(e) if e else f'{ch:.1f} % moves'));bad+=bool(e)
+D=re.findall(r'^(\w+\.png)',open(os.path.join(R,'part_d.txt'),encoding='utf-8').read(),re.M)
 only=int(sys.argv[1]) if len(sys.argv)>1 else None
 for n,bl in C.items():
     if only is not None and n!=only:continue
@@ -36,5 +37,5 @@ for n,bl in C.items():
         if os.path.exists(p):comp(n,i,p)
         else:miss.append(f'{n}_{i}')
 if only is None:
-    miss=[x+'.png' for x in A if not os.path.exists(os.path.join(O,x+'.png'))]+[x for x in B if not os.path.exists(os.path.join(O,x))]+[x+'.png' for x in miss];print(f'{len(miss)} pictures missing, next:',', '.join(miss[:8]) or 'none, the job is done')
+    miss=[x+'.png' for x in A if not os.path.exists(os.path.join(O,x+'.png'))]+[x for x in D+B if not os.path.exists(os.path.join(O,x))]+[x+'.png' for x in miss];print(f'{len(miss)} pictures missing, next:',', '.join(miss[:8]) or 'none, the job is done')
 sys.exit(1 if bad else 0)

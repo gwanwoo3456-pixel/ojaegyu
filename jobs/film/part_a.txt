@@ -22,9 +22,17 @@ File: out/<number>.png, 1536x1024
   Must be NIGHT now: the festival night of 50 with lanterns and stars, Jaegyu dreams with his hands on his cheeks.
 51.png  SAME ACTION base/51.jpg  SAME PLACE base/30.jpg
   The open notebook in the hands, but at NIGHT on the hill of 30: dark blue grass, moonlight, a small lantern.
-77.png 78.png 79.png 81.png 82.png  SAME ACTION base/<same number>.jpg  SAME PLACE base/33.jpg and base/34.jpg
-  Five pictures. The same burning village as in 33 and 34: the same thatched house on the left, broken cart on the right, fence, windmill far away, muted dark purple sky, brown earth. NOT bright violet. In 79 Karzak stands BEHIND Luna and hits her back. No blood.
+77.png 78.png 79.png 81.png  SAME ACTION base/<same number>.jpg  SAME PLACE base/33.jpg and base/34.jpg
+  Four pictures. The same burning village as in 33 and 34: the same thatched house on the left, broken cart on the right, fence, windmill far away, muted dark purple sky, brown earth. NOT bright violet. In 79 Karzak stands BEHIND Luna and hits her back. No blood.
 80.png  SAME ACTION base/80.jpg  SAME PLACE base/33.jpg
   Screaming face of Jaegyu, background muted dark purple with white rays and a little fire glow. NOT blue.
 83.png  SAME ACTION base/83.jpg  SAME PLACE base/41.jpg
   The same green coast as in 40 and 41, same soft light and colors. He walks along it toward the town, far away. A bag on his shoulder.
+
+NEW, the owner asked for changes in three more pictures:
+82.png  SAME ACTION base/82.jpg  SAME PLACE base/33.jpg and base/34.jpg
+  The open notebook on the brown earth of the burning village, place and colors of 33 (NOT bright violet). On the open page Luna's childlike drawing: she with her witch hat and Jaegyu with glasses, happy, and in front of them TWO BOWLS OF GUKBAP, big and easy to see: Korean rice soup in black earthenware bowls, milky soup, rice, green onion rings, steam, a spoon. Not two bowls of plain rice.
+73.png  SAME ACTION base/73.jpg  SAME PLACE base/73.jpg
+  Keep everything, change only the old man: he must be the chief from ref/chief.png. Long wavy gray hair, big long orange nose, big ear, short gray beard, navy coat with white waves and a heavy silver chain. No bald head, no big white moustache, no green cape, no stick.
+75.png  SAME ACTION base/75.jpg  SAME PLACE base/75.jpg
+  Same road and landscape, but now a real little passenger coach, like a country bus: green wooden coach with a roof, open windows and two benches, luggage and wheat sacks on the roof. A COACHMAN drives: man around 55, round red cheeks, huge brown walrus moustache, flat gray cap, brown vest, whip only as a decoration. Luna and Jaegyu are PASSENGERS, they look out of the window, Luna points at something, Jaegyu holds a wheat sack on his lap. One strong chestnut horse with a white blaze, cream mane, brown harness. The same coach, coachman and horse as in part D.

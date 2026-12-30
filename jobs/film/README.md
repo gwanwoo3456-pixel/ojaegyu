@@ -2,7 +2,7 @@
 
 The owner's words: "The colors are mixed, it looks like different places. And in every scene arms should move and eyes should blink like an anime. The slime race has too few pictures."
 
-Order: **part A, then part B, then part C** in the order of the list. Read `part_a.txt`, `part_b.txt`, `part_c.txt` before you start.
+Order: **part A, then part D, then part B, then part C** in the order of the list. Read all four files `part_a.txt`, `part_b.txt`, `part_c.txt`, `part_d.txt` before you start.
 Only drawing and uploading to `jobs/film/out/`. Do not touch `main`. Push to `art` after every 2 to 4 pictures with a message that begins with `film:`. Look which files exist before every picture, never redo finished ones. If one run is not enough, the next run goes on.
 
 ## The most important rule for part C: ONLY THE PEOPLE MOVE

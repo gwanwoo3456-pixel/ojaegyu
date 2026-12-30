@@ -1,0 +1,18 @@
+PART D - game drawings on flat magenta #FF00FF. No shadow, no grid, no text, no letters. Thick dark brown outline, soft cartoon shading, the same style as ref/chief.png. The game shows them small, so clear shapes. Every figure stays inside its cell, wheels and hooves on the same ground line 14 px above the bottom of the cell, same size in all cells.
+View: the game looks from above at an angle (isometric). "FRONT" = three-quarter view, moving to the lower right, we see the face. "BACK" = three-quarter view, moving to the upper right, we see the back.
+File: out/<name>.png, 1536x1024
+
+horse.png   A strong friendly chestnut horse with a white blaze, cream mane and tail, brown saddle and bridle, NO rider. 4 rows of 8 cells, 192x256 each.
+  Row 1 FRONT gallop, one complete round of 8. Row 2 FRONT: walk 4 pictures, then standing 2 (tail swings), then eating grass 2. Row 3 BACK gallop, 8. Row 4 BACK: walk 4, standing 2, then 2 cells empty.
+coach.png   The passenger coach of picture 75 with one horse and the coachman on his seat. 3 rows of 4 cells, 384x341 each.
+  Row 1 FRONT driving, 4 pictures: legs of the horse and spokes of the wheels move, the coach swings. Row 2 BACK driving, 4 pictures. Row 3: coach standing FRONT with an open door, coach standing FRONT horse lowers the head, the coachman standing next to nothing and waving (like the people in ref/chief.png, about 250 px tall), a coach stop: small wooden shelter with a bench and a round sign that shows only a horse head.
+fish.png    20 fish, one picture each, side view, looking to the LEFT, shiny and a little funny. 4 rows of 5 cells, 307x256 each. In this order:
+  minnow, crucian carp, big brown carp, catfish with long whiskers, silver salmon,
+  golden carp with a crown-like fin, sardine, mackerel, red sea bream, octopus,
+  tuna, blue marlin with a long nose, ghost ray (half transparent, pale blue), ice trout with frost, lava eel with glowing cracks,
+  swamp snapping turtle, moonlight jellyfish, an old leather boot, a green glass bottle with a letter, huge king of the sea with a golden crown and white beard.
+tackle.png  Fishing things as icons. 4 rows of 6 cells, 256x256 each.
+  Row 1, five fishing rods from poor to splendid: crooked stick, bamboo rod, varnished rod with a reel, blue rod with silver rings, golden legendary rod with a dragon head. Cell 6: red and white float.
+  Row 2, five baits: bread crumbs, earthworm, small shrimp, shiny lure, glowing star bait. Cell 6: hook with a line.
+  Row 3: water splash in 4 pictures, big bubble, small bubbles.
+  Row 4: heart full, heart half, heart empty, golden star, round fishing net, bucket with fish.
