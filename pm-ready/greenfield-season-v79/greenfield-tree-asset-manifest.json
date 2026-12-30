@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_greenfield_tree_autumn_v1.webp": [
+      "99c0442156",
+      111176
+    ],
+    "vn/env_greenfield_tree_spring_v1.webp": [
+      "da6db50daf",
+      108160
+    ],
+    "vn/env_greenfield_tree_winter_v1.webp": [
+      "cfffddac55",
+      106218
+    ]
+  },
+  "core": [
+    "vn/env_greenfield_tree_autumn_v1.webp",
+    "vn/env_greenfield_tree_spring_v1.webp",
+    "vn/env_greenfield_tree_winter_v1.webp"
+  ]
+}

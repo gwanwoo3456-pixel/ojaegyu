@@ -1,0 +1,34 @@
+{
+  "freshTitle": true,
+  "existingTitle": true,
+  "continued": {
+    "x": 123.5,
+    "y": 456.25,
+    "P": {
+      "q": {},
+      "bag": [
+        {
+          "id": 2,
+          "n": "장화"
+        }
+      ],
+      "gear": {
+        "w": {
+          "id": 9,
+          "n": "활"
+        }
+      },
+      "mor": 11,
+      "lv": 4,
+      "cls": "arc",
+      "px": 123.5,
+      "py": 456.25,
+      "gold": 123,
+      "fl": {
+        "note": 1
+      },
+      "log": []
+    }
+  },
+  "installerDoesNotTouchSave": true
+}

@@ -1,0 +1,382 @@
+{
+  "v": 79,
+  "core": 576,
+  "bytes": 262035553,
+  "rows": [
+    {
+      "name": "cold-min-230.94MB",
+      "initial": {
+        "quota": 230940000,
+        "bytes": 0,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 0,
+        "videoPresent": 0,
+        "allPresent": 0,
+        "coreMissing": 576,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 230940000,
+        "bytes": 229738542,
+        "requests": 560,
+        "network": 235339561,
+        "puts": 557,
+        "quotaErrors": 3,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 557,
+        "videoPresent": 71,
+        "allPresent": 557,
+        "coreMissing": 19,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": "230 / 262MB",
+        "error": {
+          "name": "Error",
+          "message": "폰 저장 공간이 모자라요. 공간을 비우고 다시 열어 주세요."
+        }
+      }
+    },
+    {
+      "name": "cold-full-270MB",
+      "initial": {
+        "quota": 270000000,
+        "bytes": 0,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 0,
+        "videoPresent": 0,
+        "allPresent": 0,
+        "coreMissing": 576,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 270000000,
+        "bytes": 262035553,
+        "requests": 580,
+        "network": 296138509,
+        "puts": 577,
+        "quotaErrors": 3,
+        "removed": 1,
+        "removedOldCore": null,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": "267 / 648MB",
+        "error": {
+          "name": "Error",
+          "message": "폰 저장 공간이 모자라요. 공간을 비우고 다시 열어 주세요."
+        }
+      }
+    },
+    {
+      "name": "cold-full-unlimited",
+      "initial": {
+        "quota": 900000000,
+        "bytes": 0,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 0,
+        "videoPresent": 0,
+        "allPresent": 0,
+        "coreMissing": 576,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 900000000,
+        "bytes": 648286743,
+        "requests": 871,
+        "network": 648223963,
+        "puts": 873,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 871,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": true
+        },
+        "location": "play.html",
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": "648 / 648MB",
+        "error": null
+      }
+    },
+    {
+      "name": "cold-min-unlimited",
+      "initial": {
+        "quota": 900000000,
+        "bytes": 0,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 0,
+        "videoPresent": 0,
+        "allPresent": 0,
+        "coreMissing": 576,
+        "committed": null,
+        "location": null,
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 900000000,
+        "bytes": 262098334,
+        "requests": 576,
+        "network": 262035553,
+        "puts": 578,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": null,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": false
+        },
+        "location": "play.html",
+        "prompts": [
+          "처음 한 번만 게임을 내려받아요. 와이파이를 추천해요. 전부 받기 약 648MB · 인터넷 없이도 돼요 꼭 필요한 것만 받기 약 262MB · 나머지는 하면서 받아요"
+        ],
+        "lastProgress": "262 / 262MB",
+        "error": null
+      }
+    },
+    {
+      "name": "old-v77-low-quota",
+      "initial": {
+        "quota": 255000000,
+        "bytes": 253885101,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": 0,
+        "corePresent": 566,
+        "videoPresent": 71,
+        "allPresent": 566,
+        "coreMissing": 10,
+        "committed": {
+          "v": 77,
+          "full": false
+        },
+        "location": null,
+        "prompts": [],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 255000000,
+        "bytes": 254880966,
+        "requests": 10,
+        "network": 17928252,
+        "puts": 5,
+        "quotaErrors": 5,
+        "removed": 1,
+        "removedOldCore": 1,
+        "corePresent": 571,
+        "videoPresent": 71,
+        "allPresent": 571,
+        "coreMissing": 5,
+        "committed": {
+          "v": 77,
+          "full": false
+        },
+        "location": null,
+        "prompts": [],
+        "lastProgress": "5 / 12MB",
+        "error": {
+          "name": "Error",
+          "message": "폰 저장 공간이 모자라요. 공간을 비우고 다시 열어 주세요."
+        }
+      }
+    },
+    {
+      "name": "old-v77-full-low-quota",
+      "initial": {
+        "quota": 640511376,
+        "bytes": 640073510,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": 0,
+        "corePresent": 566,
+        "videoPresent": 71,
+        "allPresent": 861,
+        "coreMissing": 10,
+        "committed": {
+          "v": 77,
+          "full": true
+        },
+        "location": null,
+        "prompts": [],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 640511376,
+        "bytes": 262098334,
+        "requests": 15,
+        "network": 23929228,
+        "puts": 12,
+        "quotaErrors": 5,
+        "removed": 296,
+        "removedOldCore": 1,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": false
+        },
+        "location": "play.html",
+        "prompts": [],
+        "lastProgress": "9 / 9MB",
+        "error": null
+      }
+    },
+    {
+      "name": "old-v77-intact-upgrade",
+      "initial": {
+        "quota": 900000000,
+        "bytes": 253885101,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": 0,
+        "corePresent": 566,
+        "videoPresent": 71,
+        "allPresent": 566,
+        "coreMissing": 10,
+        "committed": {
+          "v": 77,
+          "full": false
+        },
+        "location": null,
+        "prompts": [],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 900000000,
+        "bytes": 262098334,
+        "requests": 10,
+        "network": 12318270,
+        "puts": 11,
+        "quotaErrors": 0,
+        "removed": 1,
+        "removedOldCore": 1,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": false
+        },
+        "location": "play.html",
+        "prompts": [],
+        "lastProgress": "12 / 12MB",
+        "error": null
+      }
+    },
+    {
+      "name": "offline-intact",
+      "initial": {
+        "quota": 900000000,
+        "bytes": 262098334,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": 0,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": false
+        },
+        "location": null,
+        "prompts": [],
+        "lastProgress": ""
+      },
+      "r": {
+        "quota": 900000000,
+        "bytes": 262098334,
+        "requests": 0,
+        "network": 0,
+        "puts": 0,
+        "quotaErrors": 0,
+        "removed": 0,
+        "removedOldCore": 0,
+        "corePresent": 576,
+        "videoPresent": 71,
+        "allPresent": 576,
+        "coreMissing": 0,
+        "committed": {
+          "v": 79,
+          "full": false
+        },
+        "location": "play.html",
+        "prompts": [],
+        "lastProgress": "",
+        "error": null
+      }
+    }
+  ]
+}

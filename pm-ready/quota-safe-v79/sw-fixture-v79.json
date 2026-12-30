@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "case": "offline minimal title shell",
+      "shell": {
+        "size": 11,
+        "type": "text/html",
+        "data": "cached-index"
+      },
+      "play": {
+        "size": 4108557,
+        "type": "text/html",
+        "data": "play.html"
+      }
+    },
+    {
+      "case": "on-demand optional video",
+      "deferred": "op/46.mp4",
+      "unavailable": {
+        "error": "Error: offline"
+      },
+      "online": {
+        "size": 2072713,
+        "type": "video/mp4",
+        "data": "op/46.mp4"
+      },
+      "cached": {
+        "size": 2072713,
+        "type": "video/mp4",
+        "data": "op/46.mp4"
+      },
+      "networkDelta": 2072713
+    },
+    {
+      "case": "full offline all videos",
+      "count": 71,
+      "total": 107624683
+    },
+    {
+      "case": "old manifest fallback online/offline",
+      "oldVersion": 77,
+      "oldplay": {
+        "size": 4105683,
+        "type": "text/html",
+        "data": "play.html"
+      }
+    },
+    {
+      "case": "installer direct network bypass",
+      "count": 3
+    }
+  ],
+  "network": 2072713,
+  "netFiles": 1,
+  "skipped": true,
+  "claimed": true
+}

@@ -1,0 +1,13 @@
+{
+  "changed": 3450,
+  "spill": 0,
+  "spillMaxAlpha": 0,
+  "maxDelta": 99,
+  "p50": 1.0176369999999224,
+  "p95": 2.6465330000000904
+}
+static reduced motion PASS
+{"panErrors":0,"motionPixels":2808,"missingAssetNoDraw":true,"emptyOceanNoDraw":true,"chunkCacheMax":2}
+actual N=2688 longitude-wrap texture phase PASS
+{"seamCount":0,"seamMax":0,"outsideMismatch":0}
+{"dpr":2,"zoom":1.15,"dprChanged":15378,"dprSpill":0}

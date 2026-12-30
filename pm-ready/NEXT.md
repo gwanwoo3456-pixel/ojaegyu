@@ -32,3 +32,7 @@
 19. knuk-rare-v79/: rare monk 8 narrow cases, after common→magic monk, exact v79 independent. 56 total narrow correction cases across monk/thief. Old thief v75 contexts changed with v79 idle registry; do not blindly apply, exact consolidated v79 thief rebase in progress.
 
 20. weapon-v79-chain/: **REPLACES older common/magic/rare/legend thief patch variants**, official v79 single full chain preserving new idle registry, actual full source and 5 syntax. If previous thief fixes applied, compare before applying, no duplication. Legend monk separate exact patch after common→magic→rare monk. Combined actual v79 passes; 64 narrow combos, not all gear.
+
+21. greenfield-season-v79/: exact fourth national tree, 3 genuine assets, original alpha and 13,780 hard pixels preserved, 15 tests/5 syntax and all 4 country patches coapply. Verify latest main, use manifest delta.
+22. shore-rounded-v79/: replaces disabled zigzag foam with real original rounded mask and existing genuine 4-frame atlas. 18 actual world regions/83 chunks, 98,188 visible pixels/zero spill, 86,462 animated, native p95 3.995ms. Only play.html, original atlas unchanged; no phone. Do not reenable SHORE_ON; compare latest main first.
+23. quota-safe-v79/: exact index installer patch, controlled quota tests protect existing installed cache and saves and preserve existing full/minimum choices. No video or manifest removal, real physical phone not tested. Separate possible 34-video on-demand minimum-install change is REVIEW ONLY and not included here.

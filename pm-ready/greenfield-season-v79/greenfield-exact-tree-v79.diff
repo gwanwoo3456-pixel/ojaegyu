@@ -1,0 +1,12 @@
+--- a/play.html
++++ b/play.html
+@@ -3757,2 +3757,4 @@
+  if(k==='rock'&&(b===3||b===4))e=['lava',68,11];else if((k==='dead'||k==='oak')&&b===6)e=['swmp',160,10];else if((k==='pin2'||k==='dead')&&b===7)e=['dark',158,10];
++ // Greenfield only: exact seasonal apple tree uses the unchanged original transform/shadow and national fallback.
++ if(r===1&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=greenfieldTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
+  g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+@@ -3765,2 +3767,4 @@
+ function epG(g,k,H,x,y){g.save();g.translate(x,y);epD(g,k,H,0);g.restore()}
++const GREENFIELD_TREE_SEASON=['env_greenfield_tree_spring_v1',null,'env_greenfield_tree_autumn_v1','env_greenfield_tree_winter_v1'];
++function greenfieldTreeSeason(x,y,w,h,a,c){if(x!==887||y!==2||w!==265||h!==297||a!==17||c!==245)return null;const n=GREENFIELD_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+ // 바다: 물결 무늬 위로 반짝임이 지나간다

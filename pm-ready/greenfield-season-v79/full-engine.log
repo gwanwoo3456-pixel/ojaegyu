@@ -1,0 +1,8 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world harness ready
+ACTUAL V79 FULL ENGINE GREENFIELD SEASON [{"expected":"spring","actual":"spring","season":0},{"expected":null,"actual":null,"season":1},{"expected":"autumn","actual":"autumn","season":2},{"expected":"winter","actual":"winter","season":3},{"r0":null,"bad":null}]
+PASS actual classic-script closure, real SZN and scoped vnIm

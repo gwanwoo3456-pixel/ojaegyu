@@ -1,0 +1,13 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world generation start
+world generation done 178177.48963 127 11807
+world harness ready
+real shoreline candidate regions 1905 cases 18 chunks [
+  9, 3, 6, 4, 6, 6, 3,
+  4, 3, 4, 5, 5, 4, 4,
+  4, 5, 4, 4
+]
