@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -3812,2 +3812,8 @@
+ const shoreMod=(v,n)=>((v%n)+n)%n;
++// Frosthelm exact tundra spruce: isolated original national-tree wrapper; source hard parts and alpha remain exact.
++const FROSTHELM_TREE_SEASON=['env_frosthelm_tree_spring_v1','env_frosthelm_tree_summer_v1','env_frosthelm_tree_autumn_v1',null];
++function frosthelmTreeSeason(x,y,w,h,a,c){if(x!==1006||y!==402||w!==195||h!==293||a!==1||c!==193)return null;const n=FROSTHELM_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
++{const priorFrosthelmTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==12||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==2||!tw&&(q*2654435761>>>0)%100>=34){priorFrosthelmTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
++ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=frosthelmTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ function shoreFrameReset(){SHORE_Q.length=0;flameFrameDraws=0}

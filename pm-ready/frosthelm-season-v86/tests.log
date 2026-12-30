@@ -1,0 +1,20 @@
+PASS actual calendar spring exact national destination/pivot
+PASS actual calendar summer exact national destination/pivot
+PASS actual calendar autumn exact national destination/pivot
+PASS actual calendar null exact national destination/pivot
+PASS town road ro1 matches original exact transform and mirror
+PASS existing outdoor national hash and EPP fallback unchanged
+PASS other national tree untouched
+PASS deployed Loen/Astell seasons unchanged from actual v86 base
+PASS rock and ice excluded without new seasonal load
+PASS pin2/dead shadow and EPP fallback identical to original
+PASS missing original atlas uses existing EPP fallback
+PASS missing or corrupt seasonal image uses original atlas
+PASS metadata mismatch future atlas packing safely falls back
+PASS interiors and PRR off retain original behavior
+PASS actual atlas crop original alpha and every hard pixel exact native equality
+PASS future Frosthelm biome change falls back exact existing country branch
+PASS native actual four-season scene
+PASS manifest actual v86 adds only 3 files/core + play hash
+PASS deployed rain-ground and all previous source bytes preserved
+PASS total 19

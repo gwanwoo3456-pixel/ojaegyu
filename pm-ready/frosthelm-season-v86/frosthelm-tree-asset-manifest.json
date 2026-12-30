@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_frosthelm_tree_autumn_v1.webp": [
+      "0568c16574",
+      57526
+    ],
+    "vn/env_frosthelm_tree_spring_v1.webp": [
+      "814bc9e18c",
+      59334
+    ],
+    "vn/env_frosthelm_tree_summer_v1.webp": [
+      "0d93833470",
+      57364
+    ]
+  },
+  "core": [
+    "vn/env_frosthelm_tree_autumn_v1.webp",
+    "vn/env_frosthelm_tree_spring_v1.webp",
+    "vn/env_frosthelm_tree_summer_v1.webp"
+  ]
+}
