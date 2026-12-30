@@ -30,3 +30,5 @@
 17. boat-magic-war-v79/: AFTER boat-monk, 16 genuine magic warrior cuts, 10 outfits/160, v79 480 native/6 fallback, rank1 warrior only and preserve selector fallback. All gear incomplete.
 18. first-greet-v79/: elder1 choice only, v79 actual 8 viewport/safe and 16 touch passes, 9 other windows unchanged. Does not duplicate general dialogue/nation. Apply after checking current choice candidate.
 19. knuk-rare-v79/: rare monk 8 narrow cases, after common→magic monk, exact v79 independent. 56 total narrow correction cases across monk/thief. Old thief v75 contexts changed with v79 idle registry; do not blindly apply, exact consolidated v79 thief rebase in progress.
+
+20. weapon-v79-chain/: **REPLACES older common/magic/rare/legend thief patch variants**, official v79 single full chain preserving new idle registry, actual full source and 5 syntax. If previous thief fixes applied, compare before applying, no duplication. Legend monk separate exact patch after common→magic→rare monk. Combined actual v79 passes; 64 narrow combos, not all gear.

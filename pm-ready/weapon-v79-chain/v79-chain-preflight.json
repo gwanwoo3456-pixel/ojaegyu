@@ -1,0 +1,12 @@
+{
+  "commit": "6895aed025e3ea440ce59d4c5832454ab6ce4617",
+  "blob": "e9106f9bfb6d0d62cfcd2031d8b7088bcb8056d9",
+  "oldLineStart": 4032,
+  "oldCount": 11,
+  "newCount": 63,
+  "exactFullConnectorContext": 1,
+  "uniqueHeroHook": 1,
+  "helpers": 4,
+  "originalIdleRegistryPreserved": true,
+  "scope": "one exact v79 combined thief patch, no previous individual thief patches required or allowed"
+}
