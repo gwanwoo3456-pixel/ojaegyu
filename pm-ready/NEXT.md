@@ -10,3 +10,5 @@
 
 4. `npc-choice-v75/`: 대화 P0/나라창 이후 NPC 메뉴 중앙 정렬 및 320px 최소폭, 실제 88 상태·24터치 체크. R2 실제 적용/JS 구문 통과. 작은 화면 캐릭터 가림 tradeoff 명시. 최신 main 확인 후 적용.
 5. `talk-draft-review/`: 61개 반복 문구 교체 검토용 초안. board 문제 없음과 충돌하므로 **자동 적용 금지**, 최신 원문과 ID 대조 후 검수 결정.
+
+6. `twin-common-v75/`: common_thf 쌍검 twin0~3 f5/f11 8조건의 원본 근거 원화 겹침 수정. 기존 원화 뒤 draw, 신규 asset 없음. R2 patch와 공식 v75 대체 patch는 중복 적용 금지, 기존 monk 후보와 함께 실제 검증. 20,330 기타 경로 불변, 6 metadata fallback, 실제 iPhone 미검증. v76+의 실제 선행 변경이 모두 반영된 상태에서 최신 main 비교·rebase 후 적용. 전체 장비 완료 아님.

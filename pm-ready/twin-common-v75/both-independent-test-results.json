@@ -1,0 +1,70 @@
+{
+  "positiveExact": 8,
+  "forcedFieldExact": 2,
+  "unchanged": 20330,
+  "metadataGuardCases": 6,
+  "optionalDrawFailureFallback": 1,
+  "cases": [
+    [
+      "twin0",
+      11,
+      3,
+      false
+    ],
+    [
+      "twin0",
+      5,
+      7,
+      false
+    ],
+    [
+      "twin1",
+      11,
+      3,
+      false
+    ],
+    [
+      "twin1",
+      5,
+      7,
+      false
+    ],
+    [
+      "twin2",
+      11,
+      3,
+      false
+    ],
+    [
+      "twin2",
+      5,
+      7,
+      false
+    ],
+    [
+      "twin3",
+      11,
+      3,
+      false
+    ],
+    [
+      "twin3",
+      5,
+      7,
+      false
+    ],
+    [
+      "twin0",
+      11,
+      3,
+      true
+    ],
+    [
+      "twin0",
+      5,
+      7,
+      true
+    ]
+  ],
+  "source": "Exact source heroD/hFr/hFrN/hWp/gwHd/gwD/heroLandSheathed in VM. Actual original armor and weapon metadata; source-compatible base geometry fixture; actual raster compositing separate from instrumented Canvas"
+}

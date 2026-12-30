@@ -1,0 +1,40 @@
+[
+  {
+    "frame": 5,
+    "skinComponentPixels": 814,
+    "pixelBBox": [
+      308,
+      191,
+      335,
+      244
+    ],
+    "worldGripCenter": [
+      9.75,
+      -19.625
+    ],
+    "geometryOrigin": [
+      240,
+      380
+    ],
+    "zoom": 8
+  },
+  {
+    "frame": 11,
+    "skinComponentPixels": 837,
+    "pixelBBox": [
+      315,
+      118,
+      337,
+      169
+    ],
+    "worldGripCenter": [
+      10.625,
+      -29.5
+    ],
+    "geometryOrigin": [
+      240,
+      380
+    ],
+    "zoom": 8
+  }
+]
