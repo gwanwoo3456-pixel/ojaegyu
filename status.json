@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T00:48+09:00",
+ "updated": "2026-12-31T00:52+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 84,
-  "last_work": "2026-12-31T00:45+09:00",
-  "last_commit": "elf: elf2_16, elf2_act08",
+  "done": 86,
+  "last_work": "2026-12-31T00:51+09:00",
+  "last_commit": "elf: elf2_17, elf2_18",
   "jobs": [
    {
     "job": "elf1",
@@ -21,11 +21,9 @@
     "job": "elf2",
     "name": "아브 샘 (Abh Spring)",
     "total": 33,
-    "done": 24,
+    "done": 26,
     "broken": [],
     "open": [
-     "elf2_17.png",
-     "elf2_18.png",
      "elf2_19.png",
      "elf2_20.png",
      "elf2_21.png",
