@@ -260,6 +260,26 @@
   "last_work": "2026-12-30T22:08+09:00",
   "last_commit": "talk: 086-120 되풀이 고침"
  },
+ "houses": {
+  "worker": "그대리 (그록)",
+  "branch": "grok",
+  "guide": "env1/README.md",
+  "total": 8,
+  "done": 0,
+  "open": [
+   "n01_home2",
+   "n01_home3",
+   "n03_home2",
+   "n03_home3",
+   "n06_home2",
+   "n06_home3",
+   "n12_home2",
+   "n12_home3"
+  ],
+  "problems": [],
+  "last_work": null,
+  "last_commit": null
+ },
  "events": {
   "worker": "몽사원",
   "branch": "talk",

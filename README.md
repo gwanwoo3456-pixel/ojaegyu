@@ -7,8 +7,9 @@
 |---|---|---|---|---|---|
 | 주민 그림 | 쥐과장 | 54 / 218 | 164 | 12월 30일 22:46 | elf1_37.png |
 | 장면 영상 | 그대리 (그록) | 71 / 71 | 0 | 12월 30일 22:43 | 없음 (전부 완료) |
+| 새 민가 그림 | 그대리 (그록) | 0 / 8 | 8 | 없음 | n01_home2 |
 | 마을 사람 대사 | 몽사원 | 4075 / 4075명 | 0명 | 12월 30일 22:08 | 없음 (전부 완료) |
-| 마을 사건 시범작 | 몽사원 | 10 / 10편 | 0편 | 12월 30일 22:52 | 고친 뒤 대표님 결정 |
+| 마을 사건 시범작 | 몽사원 | 10 / 10편 | 0편 | 12월 30일 22:52 | 3편 시험 중, 대표님 결정 기다림 |
 
 ## 주민 그림 (쥐과장)
 지시서: `art` 가지의 [AGENTS.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/AGENTS.md)
@@ -22,6 +23,11 @@
 | elf5 | 아라 샘 (Ara Spring) | 0 / 23 | 23 | 없음 |
 | elf6 | 아브 빛골 (Abh Light Valley) | 0 / 23 | 23 | 없음 |
 | elf7 | 엘라 숲 (Ella Forest) | 0 / 23 | 23 | 없음 |
+
+## 새 민가 그림 (그대리)
+지시서: `grok` 가지의 [env1/README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/env1/README.md)
+남은 그림: n01_home2, n01_home3, n03_home2, n03_home3, n06_home2, n06_home3, n12_home2, n12_home3
+고칠 것: 없음
 
 ## 장면 영상
 지시서: `grok` 가지의 [README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/README.md)
