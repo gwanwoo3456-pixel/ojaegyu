@@ -32,5 +32,4 @@ Same faces and clothes as in the references? Everything important inside the mid
 
 If you cannot generate images or cannot push, say so at once and do not pretend. Then give the owner the PNG files instead.
 
-## Redo (after s71 to s76)
-These two are beautiful, only one thing is wrong. Draw them again as close as possible to the finished picture, use it as reference, and overwrite the file. When done, delete the line here.
+This job is FINISHED. Nothing to do here.
