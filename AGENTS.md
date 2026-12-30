@@ -21,9 +21,9 @@ You draw all 23 people new with your own image generation tool, cut them with th
    `python tools/apply.py star --check`
    It names missing drawings, wrong sizes and yellowish whites. Draw those images again.
 4. When all 18 images are there and the check shows no problem, put them into the game. Take a fresh checkout of the newest `main` into a second folder:
-   `git fetch origin && git worktree add ../game origin/main`
+   `git fetch origin main:refs/remotes/origin/main && git worktree add ../game origin/main`
    `python tools/apply.py star --game ../game`
-5. In `../game` commit ONLY these three files and push them to `main`: `rn/3_50.bin`, `rnx.js`, `ver.json`. The app on the phone then updates itself.
+5. In `../game` commit ONLY these three files and push them with `git push origin HEAD:main`: `rn/3_50.bin`, `rnx.js`, `ver.json`. The app on the phone then updates itself.
    If `main` has moved in the meantime, take the newest `main` and run the tool again. Never force push. Never merge `ver.json` by hand.
 6. Commit the images in `jobs/star/out/` and `preview.png` on this branch `art`.
 
