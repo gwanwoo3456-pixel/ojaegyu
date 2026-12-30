@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T06:53+09:00",
+ "updated": "2026-12-31T07:07+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 118,
-  "last_work": "2026-12-31T06:51+09:00",
-  "last_commit": "elf: elf3_act08, elf3_17",
+  "done": 120,
+  "last_work": "2026-12-31T07:05+09:00",
+  "last_commit": "elf: elf3_18, elf3_act09",
   "jobs": [
    {
     "job": "elf1",
@@ -29,14 +29,12 @@
     "job": "elf3",
     "name": "아네 숲 (Ane Forest)",
     "total": 32,
-    "done": 25,
+    "done": 27,
     "broken": [],
     "open": [
-     "elf3_18.png",
      "elf3_19.png",
      "elf3_20.png",
      "elf3_21.png",
-     "elf3_act09.png",
      "elf3_act10.png",
      "elf3_act11.png"
     ]
