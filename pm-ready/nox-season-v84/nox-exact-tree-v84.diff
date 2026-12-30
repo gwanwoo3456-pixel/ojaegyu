@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -3805,2 +3805,8 @@
+ // 바다: 물결 무늬 위로 반짝임이 지나간다
++// Nox / Moonshade exact national dark-forest tree: isolated wrapper after national tree wrappers.
++const NOX_TREE_SEASON=['env_nox_tree_spring_v1',null,'env_nox_tree_autumn_v1','env_nox_tree_winter_v1'];
++function noxTreeSeason(x,y,w,h,a,c){if(x!==608||y!==770||w!==302||h!==295||a!==62||c!==242)return null;const n=NOX_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
++{const priorNoxTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==13||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==7||!tw&&(q*2654435761>>>0)%100>=34){priorNoxTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=(k==='pin2'||k==='dead')?['dark',158,10]:TRH[k];
++ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=noxTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ let SEAT=null;const SGL=[];

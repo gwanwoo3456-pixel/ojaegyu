@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_nox_tree_autumn_v1.webp": [
+      "9920fa709e",
+      84044
+    ],
+    "vn/env_nox_tree_spring_v1.webp": [
+      "620f556f43",
+      84650
+    ],
+    "vn/env_nox_tree_winter_v1.webp": [
+      "d8a97fda7b",
+      89526
+    ]
+  },
+  "core": [
+    "vn/env_nox_tree_autumn_v1.webp",
+    "vn/env_nox_tree_spring_v1.webp",
+    "vn/env_nox_tree_winter_v1.webp"
+  ]
+}
