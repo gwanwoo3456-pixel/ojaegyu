@@ -3,7 +3,7 @@ import glob,html,json,os,re,subprocess,urllib.request
 from urllib.parse import urlparse
 UA={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 MAX=60*1024*1024
-HOSTS=('x.ai','grok.com','grokusercontent.com','video.twimg.com')   # 여기서만 받는다
+HOSTS=('litter.catbox.moe','tmpfiles.org','uguu.se')   # 여기서만 받는다
 def allowed(u):
     p=urlparse(u);h=(p.hostname or '').lower()
     return p.scheme=='https' and (any(h==a or h.endswith('.'+a) for a in HOSTS) or u.startswith('https://raw.githubusercontent.com/gwanwoo3456-pixel/ojaegyu/'))
@@ -23,25 +23,25 @@ def ok(p):
         d=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height:format=duration','-of','json',p],capture_output=True,text=True,timeout=60).stdout)
         s=d['streams'][0];t=float(d['format']['duration']);return f"{s['width']}x{s['height']} {t:.1f}s" if s['width']>=400 and 2<=t<=16 else ''
     except Exception:return ''
+def thumb(p):return subprocess.run(['ffmpeg','-v','error','-i',p,'-frames:v','1','-vf','scale=48:32,format=gray','-f','rawvideo','-'],capture_output=True,timeout=60).stdout
+def differ(v,n):
+    # 영상의 첫 화면이 그 장면 그림과 얼마나 다른가 (0 같음)
+    a,b=thumb(v),thumb(f'scenes/{n}.jpg')
+    return sum(abs(x-y) for x,y in zip(a,b))/len(b) if len(a)==len(b)>0 else 255
 log=[]
 for f in sorted(glob.glob('links/[0-9][0-9].txt')):
     n=os.path.basename(f)[:2];o=f'out/{n}.mp4';u=re.search(r'https://\S+',open(f,encoding='utf-8',errors='ignore').read())
     if not u:log.append(f'{n} 주소 없음');continue
-    u=u[0].rstrip('.,)>"\'`');tag=f'out/{n}.src'
+    u=u[0].rstrip('.,)>"\'`');u=re.sub(r'^https?://tmpfiles\.org/(?!dl/)','https://tmpfiles.org/dl/',u);tag=f'out/{n}.src'
     if os.path.exists(o) and os.path.exists(tag) and open(tag).read()==u:log.append(f'{n} 있음');continue
     try:
         b,t=get(u)
         if b'ftyp' not in b[:64]:
-            # 공유 페이지이면 그 안의 영상 주소를 찾는다
-            x=html.unescape(b.decode('utf-8','ignore')).replace('\\u002F','/').replace('\\/','/')
-            m=[v for v in re.findall(r'https://[^\s"\'<>\\]+?\.mp4[^\s"\'<>\\]*',x) if allowed(v)]
-            m+=['https://assets.grok.com/'+v for v in re.findall(r'users/[0-9a-f-]{36}/[^\s"\'<>\\]*?\.mp4',x)]
-            m=[v for v in dict.fromkeys(m) if '/users/' in v or 'imagine-public' in v or 'generated' in v]
-            ids=len(set(re.findall(r'generated/([0-9a-f-]{36})',x)))
-            if not m:raise ValueError(f'페이지에 우리 영상 주소가 없음 (그림 번호 {ids}개, imagine_videos {x.count("imagine_videos")}번)')
-            b,t=get(m[0])
+            raise ValueError('영상 파일이 아님: '+t)
         open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
         if not r:raise ValueError('열리지 않는 영상')
+        d=differ('/tmp/v.mp4',n)
+        if d>22:raise ValueError(f'장면 {n} 그림과 다른 영상 (차이 {d:.0f})')
         open(o,'wb').write(b);open(tag,'w').write(u);log.append(f'{n} 받음 {r}')
     except Exception as e:log.append(f'{n} 실패 {type(e).__name__} {str(e)[:120]}')
 open('out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))

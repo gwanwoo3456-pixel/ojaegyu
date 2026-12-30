@@ -7,19 +7,23 @@ For every scene number NN from 04 to 71:
 - `scenes/NN.jpg` = the first frame (1536x1024)
 - `prompts/NN.txt` = the finished video prompt. Use the whole text, change nothing.
 
-Scenes 01, 02 and 03 are finished, skip them.
+Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
 ## Steps for one scene
 1. The owner tells you the scene numbers.
 2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
 3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
 4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
-5. The GitHub connection cannot store MP4 files, so do NOT commit the MP4. Instead write its public address: create the text file `links/NN.txt` on the branch `grok` with exactly one line, the direct public https address of the finished video (for example an address of imagine-public.x.ai or the public share page of the video). It must open without login. A robot in this repository then fetches the video and saves it as `out/NN.mp4`.
-   Commit message: `link: NN`. One commit per scene.
-6. After about 2 minutes read `out/log.txt`. "NN 받음" means it worked. "실패" means the address did not work: say so.
+5. The GitHub connection cannot store MP4 files, so do NOT commit the MP4. Your workspace has internet access: upload the clip from the shell to a temporary file host, no account needed. Try them in this order until one works:
+   - `curl -s -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@NN.mp4" https://litterbox.catbox.moe/resources/internals/api.php` prints the address
+   - `curl -s -F "file=@NN.mp4" https://tmpfiles.org/api/v1/upload` prints JSON with the address
+   - `curl -s -F "files[]=@NN.mp4" "https://uguu.se/upload?output=text"` prints the address
+6. With the GitHub connection create the text file `links/NN.txt` on the branch `grok` with exactly one line: the address that was printed. Commit message `link: NN`. One commit per scene, right after the clip is finished. A robot fetches the clip within 2 minutes and saves it as `out/NN.mp4`.
+7. `out/log.txt` shows the result: "NN 받음" means it worked, "NN 실패" gives the reason. Then upload again and change `links/NN.txt`.
 
 ## Rules
 - Only add files `links/NN.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- Upload only the clips of this job, nothing else. Never put a password, key or token anywhere.
 - Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
 
