@@ -47,7 +47,7 @@ t=f"""# 모쏠 용사 오재규 현황판
 | 주민 그림 | 쥐과장 | {I['done']} / {I['total']} | {I['total']-I['done']} | {hm(ta)} | {nx or '없음 (전부 완료)'} |
 | 장면 영상 | {W['worker']} | {W['done']} / {W['total']} | {len(vo)} | {hm(tv)} | {vo[0]+'번' if vo else '없음 (전부 완료)'} |
 | 마을 사람 대사 | 몽사원 | {st['talk']['done']} / {st['talk']['total']}명 | {st['talk']['total']-st['talk']['done']}명 | {hm(tk)} | {kn['f']+' '+kn['v'] if kn else '없음 (전부 완료)'} |
-| 마을 사건 시범작 | 몽사원 | {len(ev)} / 10편 | {max(0,10-len(ev))}편 | {hm(st['events']['last_work'])} | {'클부장 검토' if len(ev)>=10 else '초안 쓰기'} |
+| 마을 사건 시범작 | 몽사원 | {len(ev)} / 10편 | {max(0,10-len(ev))}편 | {hm(st['events']['last_work'])} | {'고친 뒤 대표님 결정' if len(ev)>=10 else '초안 쓰기'} |
 
 ## 주민 그림 (쥐과장)
 지시서: `art` 가지의 [AGENTS.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/AGENTS.md)
