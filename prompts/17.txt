@@ -10,12 +10,12 @@ In the last half second the final pose is held still.
 
 The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
 
-BACKGROUND: City lights outside the window twinkle, blurred. Snow falls slowly.
+BACKGROUND: City lights outside the window twinkle, blurred. Snow falls slowly. The place behind the people is like a painted backdrop: same window, same buildings, same trees, same furniture from the first to the last frame. Nothing new appears there, also not where it was hidden for a moment. There is no wind in this room, hair only follows the head softly.
 
 CAMERA: Completely fixed. No zoom, no pan, no shake, no cut, no scene change.
 
 COLORS: Exactly the same colors as the picture, pure white highlights, clean vivid colors. Do not make it more yellow, beige, orange or sepia. No warm filter.
 
-DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay on and keep their shape. Faces do not change, melt or turn realistic. No 3D look.
+DO NOT: no new text, no letters, no subtitles, no speech bubbles. No new people, no new objects. No extra fingers, hands or legs, every hand has five fingers. Glasses stay exactly as in the first frame: they keep their shape, and a person without glasses never gets glasses. Nobody changes hair, earrings or clothes. Faces do not change, melt or turn realistic. No 3D look.
 
 SOUND: silent. No speech, no music.

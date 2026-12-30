@@ -17,9 +17,9 @@ Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out
 
 ## Steps for one scene
 1. Take the scene numbers the owner tells you, otherwise the lowest open ones.
-2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
+2. Open `scenes/NN.jpg` and `prompts/NN.txt` fresh from the branch, the prompts have been improved.
 3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
-4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
+4. Look at several frames of the clip and compare them with the start picture. Make it once more if a person suddenly wears glasses, the place behind the people changes, hair blows in a closed room, a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
 5. The GitHub connection cannot store MP4 files, so do NOT commit the MP4. Your workspace has internet access: upload the clip from the shell to a temporary file host, no account needed. Try them in this order until one works:
    - `curl -s -F "file=@NN.mp4" https://tmpfiles.org/api/v1/upload` prints JSON with the address
    - `curl -s -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@NN.mp4" https://litterbox.catbox.moe/resources/internals/api.php` prints the address
