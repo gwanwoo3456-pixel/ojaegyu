@@ -14,7 +14,7 @@ Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out
 Who does what and the live list of open scenes: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐팀장 (ChatGPT Dot) watches the progress and may ask you to go on.
 **ALL 71 SCENES ARE FINISHED (30 Dec, 22:55). Make no more videos.** Thank you, very good work.
 
-**THE 8 HOUSE PICTURES (`env1/`) ARE FINISHED TOO. No job is open. Make nothing, change nothing, stop.** The rest of this page is about the finished videos.
+**NEW JOB (31 Dec): 8 more house pictures. Everything is in [`env2/README.md`](env2/README.md). Read that file and work only by it.** (`env1/` is finished.) The rest of this page is about the finished videos.
 
 Take first 60, then 61, 62 and so on, one after the other. **Scene 60 has a NEW picture and a new prompt (30 Dec, 22:24): load `scenes/60.jpg` and `prompts/60.txt` fresh and make this clip again.** After each clip read `out/log.txt`: `NN 받음` = finished, go on. `NN 실패` = read the reason and repair it.
 

@@ -4,7 +4,7 @@ from urllib.parse import urlparse,urljoin
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-NAMES=[f'{a}_{b}' for a in('n01','n03','n06','n12') for b in('home2','home3')]
+SETS={'env1':('n01','n03','n06','n12'),'env2':('n04','n07','n10','n15')}
 UA={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 MAX=25*1024*1024;HOSTS=('litter.catbox.moe','tmpfiles.org','uguu.se');Image.MAX_IMAGE_PIXELS=40_000_000
 def allowed(u):
@@ -36,7 +36,7 @@ def fetch(u):
 def bgmask(a):
     f=a.astype(np.float32);return (np.minimum(f[...,0],f[...,2])-f[...,1]>120)&(np.abs(f[...,0]-f[...,2])<70)
 # 그 나라의 원래 집도 벽이 크림색일 수 있어 기준을 나라마다 둔다
-YEL={'n01':46,'n03':42}
+YEL={'n01':46,'n03':42,'n04':40,'n07':90,'n10':55,'n15':50}
 def check(im,nat=''):
     a=np.asarray(im);h,w=a.shape[:2];E=[]
     if min(w,h)<1000:E.append(f'너무 작음 {w}x{h}, 1024x1024 이상')
@@ -52,13 +52,13 @@ def check(im,nat=''):
         if len(br)>2000 and (br[:,0]-br[:,2]).mean()>YEL.get(nat,30):E.append(f'흰색이 누런색 ({(br[:,0]-br[:,2]).mean():.0f}, 기준 {YEL.get(nat,30)})')
     else:E.append('집이 없음')
     return E
-if __name__=='__main__':
+def run(E):
     log=[]
-    for n in NAMES:
-        o=f'env1/out/{n}.png';tag=f'env1/out/{n}.src';lk=f'env1/links/{n}.txt';dn=f'env1/b64/{n}.done';src=b=None
+    for n in [f'{a}_{b}' for a in SETS[E] for b in('home2','home3')]:
+        o=f'{E}/out/{n}.png';tag=f'{E}/out/{n}.src';lk=f'{E}/links/{n}.txt';dn=f'{E}/b64/{n}.done';src=b=None
         try:
             if os.path.exists(dn):
-                t=''.join(''.join(open(x,encoding='ascii',errors='ignore').read().split()) for x in sorted(glob.glob(f'env1/b64/{n}.[0-9][0-9][0-9].txt')));src=f'b64:{len(t)}:{t[-24:]}'
+                t=''.join(''.join(open(x,encoding='ascii',errors='ignore').read().split()) for x in sorted(glob.glob(f'{E}/b64/{n}.[0-9][0-9][0-9].txt')));src=f'b64:{len(t)}:{t[-24:]}'
             elif os.path.exists(lk):
                 u=re.search(r'https://\S+',open(lk,encoding='utf-8',errors='ignore').read())
                 if not u:raise ValueError('주소 없음')
@@ -71,15 +71,17 @@ if __name__=='__main__':
             if im.mode in('RGBA','LA','P'):
                 im=im.convert('RGBA');z=Image.new('RGBA',im.size,(255,0,255,255));z.alpha_composite(im);im=z
             im=im.convert('RGB');E=check(im,n[:3])
-            if E:im.resize((704,704)).save(f'env1/out/{n}.bad.jpg',quality=88)
+            if E:im.resize((704,704)).save(f'{E}/out/{n}.bad.jpg',quality=88)
             if E:raise ValueError(' / '.join(E))
             im.save(o);os.path.exists(o[:-4]+'.bad.jpg') and os.remove(o[:-4]+'.bad.jpg');open(tag,'w').write(src);log.append(f'{n} 받음 {im.width}x{im.height}')
         except Exception as e:log.append(f'{n} 실패 {str(e)[:400]}')
-    open('env1/out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
+    open(f'{E}/out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
     P=Image.new('RGB',(1290,4*330),(120,150,110))
-    for j,k in enumerate(('n01','n03','n06','n12')):
-        s=Image.open(f'env1/ref/{k}_style.png').convert('RGB');L=[s.crop((10,0,435,440)),s.crop((435,0,860,440))]+[Image.open(f'env1/out/{k}_{h}.png').convert('RGB') if os.path.exists(f'env1/out/{k}_{h}.png') else None for h in('home2','home3')]
+    for j,k in enumerate(SETS[E]):
+        s=Image.open(f'{E}/ref/{k}_style.png').convert('RGB');L=[s.crop((10,0,435,440)),s.crop((435,0,860,440))]+[Image.open(f'{E}/out/{k}_{h}.png').convert('RGB') if os.path.exists(f'{E}/out/{k}_{h}.png') else None for h in('home2','home3')]
         for i,q in enumerate(L):
             if q is None:continue
             m=~bgmask(np.asarray(q));y,x=np.where(ndi.binary_opening(m,iterations=1));q=q.crop((x.min(),y.min(),x.max()+1,y.max()+1));m=Image.fromarray((ndi.binary_erosion(m)[y.min():y.max()+1,x.min():x.max()+1]*255).astype('uint8'));z=min(300/q.width,310/q.height);sz=(int(q.width*z),int(q.height*z));P.paste(q.resize(sz),(i*322+10,j*330+320-sz[1]),m.resize(sz))
-    P.save('env1/preview.jpg',quality=88)
+    P.save(f'{E}/preview.jpg',quality=88)
+if __name__=='__main__':
+    for E in SETS:run(E)
