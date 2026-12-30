@@ -34,5 +34,3 @@ If you cannot generate images or cannot push, say so at once and do not pretend.
 
 ## Redo (after s71 to s76)
 These two are beautiful, only one thing is wrong. Draw them again as close as possible to the finished picture, use it as reference, and overwrite the file. When done, delete the line here.
-- s78: Karzak's two pairs of big black horns are missing. They must be clearly visible, as in s79.
-- s68: the umbrella must be CLOSED, he only carries it in his hand to bring it back, like in the picture jaegyu.png (navy blue, wooden handle).
