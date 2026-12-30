@@ -35,7 +35,9 @@ def fetch(u):
     raise ValueError('그림 파일이 아님 (주소가 끝났을 수 있음)')
 def bgmask(a):
     f=a.astype(np.float32);return (np.minimum(f[...,0],f[...,2])-f[...,1]>120)&(np.abs(f[...,0]-f[...,2])<70)
-def check(im):
+# 그 나라의 원래 집도 벽이 크림색일 수 있어 기준을 나라마다 둔다
+YEL={'n01':46,'n03':42}
+def check(im,k=''):
     a=np.asarray(im);h,w=a.shape[:2];E=[]
     if min(w,h)<1000:E.append(f'너무 작음 {w}x{h}, 1024x1024 이상')
     m=bgmask(a);c=np.concatenate([m[:8].ravel(),m[-8:].ravel(),m[:,:8].ravel(),m[:,-8:].ravel()])
@@ -47,7 +49,7 @@ def check(im):
         y,x=np.where(l==k);bw=(x.max()-x.min())/w;bh=(y.max()-y.min())/h
         if max(bw,bh)<.55:E.append('집이 너무 작게 그려짐')
         q=a[(l==k)].astype(np.float32);br=q[(q.min(1)>205)]
-        if len(br)>2000 and (br[:,0]-br[:,2]).mean()>30:E.append('흰색이 누런색')
+        if len(br)>2000 and (br[:,0]-br[:,2]).mean()>YEL.get(k,30):E.append('흰색이 누런색')
     else:E.append('집이 없음')
     return E
 if __name__=='__main__':
@@ -68,7 +70,7 @@ if __name__=='__main__':
             im=Image.open(io.BytesIO(b));im.load()
             if im.mode in('RGBA','LA','P'):
                 im=im.convert('RGBA');z=Image.new('RGBA',im.size,(255,0,255,255));z.alpha_composite(im);im=z
-            im=im.convert('RGB');E=check(im)
+            im=im.convert('RGB');E=check(im,n[:3])
             if E:raise ValueError(' / '.join(E))
             im.save(o);open(tag,'w').write(src);log.append(f'{n} 받음 {im.width}x{im.height}')
         except Exception as e:log.append(f'{n} 실패 {str(e)[:400]}')
