@@ -10,6 +10,8 @@
 :root{color-scheme:dark;--ink:#0d0a0c;--pan:#1a1416;--ln:#5c4632;--gold:#dcb468;--bone:#efe4cd;--dim:#a8977f;--red:#b8281f;--ti:"Song Myung","Nanum Myeongjo",serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;min-width:0}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font:500 15px/1.5 "Gothic A1","Apple SD Gothic Neo",sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
+/* 아이폰 홈 화면 앱: 뿌리 높이를 100vh로 잡아야 화면 끝의 검은 띠가 사라진다 */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #g{position:fixed;inset:0;overflow:hidden}
@@ -7068,5 +7070,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v39';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v40';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
