@@ -1,7 +1,7 @@
 # 모쏠 용사 오재규 현황판
 
 로봇이 `art`, `grok`, `talk` 가지에 새 결과가 올라올 때마다 새로 씁니다. **손으로 고치지 마세요.**
-마지막 갱신: 12월 30일 23:26 (한국 시간)
+마지막 갱신: 12월 30일 23:27 (한국 시간)
 
 | 작업 | 담당 | 완료 | 남음 | 마지막으로 올린 때 | 다음 할 일 |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 ## 새 민가 그림 (그대리)
 지시서: `grok` 가지의 [env1/README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/env1/README.md)
 남은 그림: n01_home2, n01_home3, n03_home2, n03_home3, n06_home2, n06_home3, n12_home2, n12_home3
-고칠 것: 없음
+고칠 것: n01_home2 실패 허용 안 된 주소: example.com
 
 ## 장면 영상
 지시서: `grok` 가지의 [README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/README.md)

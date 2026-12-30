@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:26+09:00",
+ "updated": "2026-12-30T23:27+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -276,7 +276,9 @@
    "n12_home2",
    "n12_home3"
   ],
-  "problems": [],
+  "problems": [
+   "n01_home2 실패 허용 안 된 주소: example.com"
+  ],
   "last_work": null,
   "last_commit": null
  },
