@@ -23,3 +23,24 @@ jobs:
           git config user.email "video-bot@users.noreply.github.com"
           git add out
           git diff --cached --quiet || { git commit -qm "video: 받음"; git pull -q --rebase origin grok; git push -q origin HEAD:grok; }
+      - uses: actions/checkout@v4
+        with:
+          ref: art
+          fetch-depth: 300
+          path: a
+      - name: board
+        run: |
+          cd a
+          git config user.name "board-bot"
+          git config user.email "board-bot@users.noreply.github.com"
+          git fetch -q --depth=300 origin +refs/heads/art:refs/remotes/origin/art +refs/heads/grok:refs/remotes/origin/grok
+          python3 tools/board.py . /tmp/board
+          for i in 1 2 3; do
+            git fetch -q origin +refs/heads/board:refs/remotes/origin/board
+            git worktree remove --force ../b 2>/dev/null || true
+            git worktree add -q --detach ../b origin/board
+            cp /tmp/board/README.md /tmp/board/status.json ../b/
+            (cd ../b && git add README.md status.json && { git diff --cached --quiet || git commit -qm "board"; } && git push -q origin HEAD:board) && exit 0
+            sleep 4
+          done
+          exit 1

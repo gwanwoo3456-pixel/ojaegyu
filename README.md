@@ -9,9 +9,11 @@ For every scene number NN from 04 to 71:
 
 Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
-## WHO WORKS HERE NOW (30 Dec, 20:15)
-The first worker (Grok) has used up its limit. **The new worker is Muse ("몽실이").** Everything below is for you. Scenes 01 to 55 are finished, except 49.
-**Open: 49, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71.**
+## WHO WORKS HERE NOW (30 Dec, 21:00)
+The video workers are **Grok** and **Muse ("몽실이")**, never both at the same time. Who does what, when a clip counts as finished, and the live list of open scenes: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐차장 (ChatGPT Dot) watches the progress and may ask you to go on.
+**Open: 49 and 56 to 71**, as long as `out/NN.mp4` does not exist. A file in `out/` is finished, never make it again. If the programmer deletes it, it was rejected: make it again.
+
+**Claim a scene before you make it**, so that nobody makes the same clip twice: commit the text file `claim/NN.txt` with one line, your name (Grok or Muse), commit message `claim: NN`. If `claim/` or `links/` got a commit from the OTHER worker in the last 30 minutes, he is working: stop at once and change nothing. Older claims without a clip do not count, write your own name over it.
 
 **The test with scene 32 worked: it arrived in 1152x768 and is already in the game. Very good.** Hand over the other clips in exactly the same way: first 49, then 56, 57 and so on, one after the other. After each clip read `out/log.txt`: `NN 받음` = finished, go on. `NN 실패` = read the reason and repair it.
 
@@ -45,7 +47,7 @@ The first worker (Grok) has used up its limit. **The new worker is Muse ("몽실
 7. `out/log.txt` shows the result: "NN 받음" means it worked, "NN 실패" gives the reason. Then upload again and change `links/NN.txt`.
 
 ## Rules
-- Only add files `links/NN.txt`, `b64/NN.*` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- Only add files `claim/NN.txt`, `links/NN.txt`, `b64/NN.*` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
 - Upload only the clips of this job, nothing else. Never put a password, key or token anywhere.
 - Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
