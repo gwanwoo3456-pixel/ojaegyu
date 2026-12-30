@@ -70,9 +70,9 @@ def run(E):
             im=Image.open(io.BytesIO(b));im.load()
             if im.mode in('RGBA','LA','P'):
                 im=im.convert('RGBA');z=Image.new('RGBA',im.size,(255,0,255,255));z.alpha_composite(im);im=z
-            im=im.convert('RGB');E=check(im,n[:3])
-            if E:im.resize((704,704)).save(f'{E}/out/{n}.bad.jpg',quality=88)
-            if E:raise ValueError(' / '.join(E))
+            im=im.convert('RGB');errs=check(im,n[:3])
+            if errs:im.resize((704,704)).save(f'{E}/out/{n}.bad.jpg',quality=88)
+            if errs:raise ValueError(' / '.join(errs))
             im.save(o);os.path.exists(o[:-4]+'.bad.jpg') and os.remove(o[:-4]+'.bad.jpg');open(tag,'w').write(src);log.append(f'{n} 받음 {im.width}x{im.height}')
         except Exception as e:log.append(f'{n} 실패 {str(e)[:400]}')
     open(f'{E}/out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
