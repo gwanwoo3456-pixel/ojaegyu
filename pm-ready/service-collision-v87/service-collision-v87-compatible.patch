@@ -1,0 +1,59 @@
+--- a/play.html
++++ b/play.html
+@@ -1309,11 +1309,11 @@
+ function gcNTrack(s,c){const last=s.trace[s.trace.length-1];if(!last||Math.hypot(c.x-last.x,c.y-last.y)>.28){s.trace.push({x:c.x,y:c.y});if(s.trace.length>32)s.trace.shift()}}
+ function gcNBodies(c){
+  if(gcNGridT!==T0||gcNGridRef!==props){gcNGridT=T0;gcNGridRef=props;gcNGrid=new Map();const seen=new Set();
+-  for(const p of props){if(!p||seen.has(p)||!['cit','ani','npc','trv'].includes(p.k)||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
++  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
+  }
+  const l=[],add=p=>{if(p===c||Math.abs(p.x-c.x)>2.7||Math.abs(p.y-c.y)>2.7)return;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))return;
+-  const a=gc_actorCollider(p,c.r||.3);if(a)l.push(Object.assign(a,{actor:p}))};
++  const a=gc_actorCollider(p,c.r||.3);if(a)l.push(Object.assign(a,{actor:p}));for(const q of gcServiceBodies(p))l.push(Object.assign(q,{actor:p}))};
+  const x=Math.floor(c.x/2),y=Math.floor(c.y/2);
+  for(let j=y-2;j<=y+2;j++)for(let i=x-2;i<=x+2;i++)for(const p of gcNGrid.get(i+','+j)||[])add(p);
+  if(Math.abs(pl.x-c.x)<2.7&&Math.abs(pl.y-c.y)<2.7)l.push({kind:'circle',r:pl.r||.3,x:pl.x,y:pl.y,soft:true,actor:pl});
+@@ -7996,6 +7996,7 @@
+  const k=p.k;
+  if(k==='cit'||k==='trv')return circle(p.job==='kid'?.23:.30,true);
+  if(k==='npc')return p.door||p.hd?null:circle(.31,true);
++ if(k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))return circle(.31,true); // stationary outdoor service person only
+  if(k==='ani')return circle(p.t==='dog'?.22:p.t==='cat'?.17:.13,true);
+  if(k==='crop'){
+   if(p.ft==='stub')return null; // bare harvested stubble is not a raised solid
+@@ -8014,6 +8015,17 @@
+  const old={stall:[.66,.55],bench:[.6,.2],well:[.95,0],plaza:[.96,0],way:[.85,0]}[k];
+  if(!old)return null;const [total,half]=old,r=Math.max(.05,total-playerRadius);
+  return half?{kind:'capsule',x:p.x,y:p.y,r,half}:circle(r);
++}
++// Service furniture is drawn relative to the same world anchor as its clerk/driver.
++// Convert screen anchor offsets using sX=(x-y)*32, sY=(x+y)*16; keep physical ground
++// footprints separate from tall transparent art and from the stationary person.
++function gcServiceBodies(p){
++ if(!p||p.k!=='jp'||p.a!=='st'||p.hid||p.dead||p.gone||!Number.isFinite(p.x)||!Number.isFinite(p.y))return [];
++ const art=VNI.env_services_v1,newReady=typeof t3ServiceImg==='function'&&art?.ok&&art.m.naturalWidth===1559&&art.m.naturalHeight===291;
++ if(!SPX||!SPX.sgn||!(VNI.sgn?.ok||newReady))return []; // match actual loaded new/legacy render, no invisible furniture
++ const a=VNI[EART.carriage[0]],carriage=!!(a?.ok&&a.m.naturalWidth===EART.carriage[1]&&a.m.naturalHeight===EART.carriage[2]||VNI.trp?.ok);
++ const shapes=p.t3==='re'?[[-52,6,.26,.63],[50,4,.17,.56]]:p.t3==='co'?(carriage?[[-26,8,.32,.68],[62,10,.19,.64]]:[[62,10,.19,.64]]):[];
++ return shapes.map(([sx,sy,r,half])=>({kind:'capsule',x:p.x+(sx/32+sy/16)/2,y:p.y+(sy/16-sx/32)/2,r,half}));
+ }
+ function gc_treeCollider(x,y,totalRadius,playerRadius){return {kind:'circle',x,y,r:Math.max(.05,totalRadius-playerRadius)};}
+ function gc_footprintMask(x,y,r,no){
+@@ -8096,6 +8108,7 @@
+   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||Math.abs(p.x-x)>margin||Math.abs(p.y-y)>margin)continue;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))continue;
+   const b=gc_actorCollider(p,r,gcVisibleVariant);if(b)list.push(b);
++  list.push(...gcServiceBodies(p));
+  }
+  const i0=Math.max(0,Math.floor(Math.min(x,x+dx))-2),i1=Math.min(N-1,Math.floor(Math.max(x,x+dx))+2);
+  const j0=Math.max(0,Math.floor(Math.min(y,y+dy))-2),j1=Math.min(N-1,Math.floor(Math.max(y,y+dy))+2);
+@@ -8152,7 +8165,7 @@
+  const valid=(x,y)=>!mask(x,y)&&ss.every(s=>gc_signedDistance(s,x,y,r)>=-gc_EPS);
+  const ix=i=>ox+(i%size-h)*step,iy=i=>oy+((i/size|0)-h)*step;
+  const s0=h*size+h,prev=new Int32Array(N0);prev.fill(-2);prev[s0]=-1;const queue=new Int32Array(N0);queue[0]=s0;let a=0,b=1,end=-1;
+- const goal=t.npc&&NPC[t.npc]?.p?(NPC[t.npc].p.hd?.94:1.6):.32;
++ const goal=t.npc&&NPC[t.npc]?.p?(NPC[t.npc].p.hd?.94:1.6):t.k==='jp'&&t.a==='st'&&(t.t3==='re'||t.t3==='co')?1.6:.32;
+  // Bounded local BFS on real world tile geometry and static/dynamic bodies.
+  // Only route where both ends and midpoint fit. Never treat occupancy as traversable.
+  while(a<b&&a<5000){const i=queue[a++],x=ix(i),y=iy(i);

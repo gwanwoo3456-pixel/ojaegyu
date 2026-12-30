@@ -1,0 +1,14 @@
+--- play.html
++++ play.html
+@@ -7111,7 +7111,10 @@
+ // ---- 그림 ---- (파일 vn/이름.webp)
+ function vnIm(n){let m=VNI[n];if(m){if(m.er&&performance.now()-m.er>5000){delete VNI[n];return vnIm(n)}m.t=performance.now();return m.ok?m.m:null}m=VNI[n]={m:new Image(),ok:0,t:performance.now()};m.m.onload=()=>(m.m.decode?m.m.decode():Promise.resolve()).catch(()=>0).then(()=>{m.ok=1});m.m.onerror=()=>{m.er=performance.now()};m.m.src='vn/'+n+'.webp';
+  const L=Object.keys(VNI).filter(k=>/^x|^are|^lob|^cr/.test(k)&&VNI[k].ok);if(L.length>4){const k=L.reduce((a,b)=>VNI[a].t<VNI[b].t?a:b);if(performance.now()-VNI[k].t>4000){VNI[k].m.src='';delete VNI[k]}}return null}
+-const vnPc=(g,k,fl)=>{const m=vnIm('pr'),q=VNJ.pr[k];if(!m||!q)return 0;const w=q[4],h=w*q[3]/q[2];g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(m,q[0],q[1],q[2],q[3],-w/2,-h+w*.24,w,h);g.restore();return h-w*.24};
++// Slime arena exterior facilities use genuine textured art, same source rectangles and footprint.
++const vnSlimeProps=new Set(['mbth','pies','stab']);
++const vnSlimePropImg=()=>{const im=vnIm('env_slime_facilities_v1');return im&&im.naturalWidth===1500&&im.naturalHeight===1243?im:null};
++const vnPc=(g,k,fl)=>{const m=(vnSlimeProps.has(k)?vnSlimePropImg():null)||vnIm('pr'),q=VNJ.pr[k];if(!m||!q)return 0;const w=q[4],h=w*q[3]/q[2];g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(m,q[0],q[1],q[2],q[3],-w/2,-h+w*.24,w,h);g.restore();return h-w*.24};
+ {const d0=drawProp;drawProp=function(g,p){if(p.k==='ven'){const J=VNJ['x'+p.b],m=vnIm('x'+p.b),x=sX(p.x,p.y),y=sY(p.x,p.y);if(!m)return;const z=J[4],px=sX(pl.x,pl.y)-x,py=sY(pl.x,pl.y)-y,hd=pl.x+pl.y<p.x+p.y&&Math.abs(px)<J[0]*z*.5&&py>-J[1]*z;const a=g.globalAlpha;if(hd)g.globalAlpha=.5;g.imageSmoothingQuality='high';g.drawImage(m,x-J[2]*z,y-J[3]*z,J[0]*z,J[1]*z);g.globalAlpha=a;return}
+  if(!p.vn){d0(g,p);return}const x=sX(p.x,p.y),y=sY(p.x,p.y);g.save();g.translate(x,y);g.lineJoin=g.lineCap='round';vnProp(g,p);g.restore()}}
+ function vnProp(g,p){const nr=pl.np===p;if(p.a==='vdr'){if(dist(p,pl)<9)later(g,()=>{tag(g,p.n,0,nr?-58:-50,nr?'#ffe27a':'#ffe3a0',nr?17:15);if(nr){const b=Math.sin(T0*5)*3;Pa(g,`M-8 ${-42+b}h16l-8 10z`,'#ffd84a',OL,1.6)}});return}

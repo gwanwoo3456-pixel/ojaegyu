@@ -1,0 +1,7 @@
+--- a/play.html
++++ b/play.html
+@@ -3919,2 +3919,4 @@
+ .ls.nar #topc{padding:2px 4px 0 8px}.ls.nar #topc .ta b{font-size:11px;letter-spacing:-.9px}.ls.nar #topc .ta span{font-size:10.5px}.ls.nar #topc em{margin-left:-2px;margin-right:-2px}.ls.nar #topc em b:nth-child(2){display:none}.ls.nar #topc .mor{gap:3px;font-size:10px}.ls.nar #topc .mor b{flex:none}.ls.nar #topc .mor span{min-width:0}.ls.nar #topc .tb2{margin-left:0;margin-right:0}.ls.nar #tnm i,.ls.nar2 #tnm b,.ls.nar2 #topc .mor b,.ls.nar2 #topc .mor .bar,.ls.nar2 #topc em b:first-child{display:none}.ls.nar2 #topc em b:before{display:none}.ls.nar2 #topc .mor span{white-space:nowrap;font-size:9.5px;letter-spacing:-.6px;margin-left:-3px}.ls.nar2 #topc .mor span:before{content:"선악 ";color:#cbb892}
++/* HUD display only: remove time bar and numeric morality; retain color marker even with compact layout. */
++#topc .tb2,#topc .mor>span{display:none!important}.ls.nar2 #topc .mor .bar{display:block}.ls.nar2 #topc .mor{gap:0}
+ #tbar,#tnm{display:none}
