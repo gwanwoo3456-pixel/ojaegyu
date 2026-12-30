@@ -22,7 +22,7 @@ jobs:
           cd a
           git config user.name "board-bot"
           git config user.email "board-bot@users.noreply.github.com"
-          git fetch -q --depth=300 origin +refs/heads/art:refs/remotes/origin/art +refs/heads/grok:refs/remotes/origin/grok
+          git fetch -q --depth=300 origin +refs/heads/art:refs/remotes/origin/art +refs/heads/grok:refs/remotes/origin/grok +refs/heads/talk:refs/remotes/origin/talk
           python3 tools/board.py . /tmp/board
           for i in 1 2 3; do
             git fetch -q origin +refs/heads/board:refs/remotes/origin/board
