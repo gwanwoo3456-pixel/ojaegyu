@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T00:35+09:00",
+ "updated": "2026-12-31T00:40+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -246,10 +246,19 @@
  "houses": {
   "worker": "그대리 (그록)",
   "branch": "grok",
-  "guide": "env1/README.md",
+  "guide": "env2/README.md",
   "total": 8,
-  "done": 8,
-  "open": [],
+  "done": 0,
+  "open": [
+   "n04_home2",
+   "n04_home3",
+   "n07_home2",
+   "n07_home3",
+   "n10_home2",
+   "n10_home3",
+   "n15_home2",
+   "n15_home3"
+  ],
   "problems": [],
   "last_work": "2026-12-30T23:32+09:00",
   "last_commit": "env: n01_home2"
