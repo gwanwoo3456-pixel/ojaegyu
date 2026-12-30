@@ -23,7 +23,6 @@ test('frame range and loop boundary', () => {
     const w = waterFrame(i * 0.7, i, i * 2);
     assert.ok(w >= 0 && w < 4, `water frame out of range: ${w}`);
   }
-  // large time should still wrap
   assert.ok(seaFrame(1e9, 1, 1) >= 0 && seaFrame(1e9, 1, 1) < 6);
 });
 
@@ -45,7 +44,6 @@ test('multi-object: no crash, consistent for many calls', () => {
     results.push(lampGlow(t, i % 20, i % 15));
   }
   assert.strictEqual(results.length, 2000);
-  // determinism check on first sea call
   assert.strictEqual(seaFrame(5, 0, 0), results[0]);
 });
 
