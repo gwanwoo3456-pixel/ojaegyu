@@ -1199,11 +1199,1784 @@
           }
         ]
       }
+    },
+    "common_pal": {
+      "file": "common_pal.webp",
+      "sha256": "39ce2ca6dcb7d0002509f3ceb1897000f7e5a6bdc70ce8eca59a99eac76ea985",
+      "bytes": 1609284,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              24,
+              59,
+              336,
+              394
+            ],
+            "o": [
+              168,
+              392
+            ],
+            "heading": "N",
+            "source_sha256": "d67cc4e8b21a7d3a9e9bd0f5c2c555aa262d339910ce03d0ea7ffafc7b692dca",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              20,
+              71,
+              336,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74172
+          },
+          {
+            "r": [
+              413,
+              60,
+              326,
+              391
+            ],
+            "o": [
+              171,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "8b54984f84cf5b3dd607229fad11c30ce04771152cfe624c768537cc78ed78fe",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              396,
+              68,
+              326,
+              391
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 74245
+          },
+          {
+            "r": [
+              806,
+              54,
+              308,
+              404
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "c079d69c9ddd2768aea0de697ee68ec731e9374eed8a337c54a92b9fa266aaac",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              794,
+              67,
+              308,
+              404
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 76145
+          },
+          {
+            "r": [
+              1181,
+              55,
+              326,
+              402
+            ],
+            "o": [
+              134,
+              398
+            ],
+            "heading": "SE",
+            "source_sha256": "16bb0329ea057dc08b158705eba10ab64f649e87f8a141c87cb204c905a96d31",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              1183,
+              62,
+              326,
+              402
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76866
+          },
+          {
+            "r": [
+              25,
+              558,
+              333,
+              419
+            ],
+            "o": [
+              167,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "ae372d5803235519a52fa5f4d23bf7a4cd6430ffa2b6774a9e8e20f2a64e2ce7",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              21,
+              548,
+              333,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 75716
+          },
+          {
+            "r": [
+              427,
+              565,
+              298,
+              406
+            ],
+            "o": [
+              168,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "8a5facf4e90d6ba5b5b4bd97f071da2fa5ee53899bf011b954776c8c74169e92",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              396,
+              549,
+              298,
+              406
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 76416
+          },
+          {
+            "r": [
+              808,
+              562,
+              304,
+              411
+            ],
+            "o": [
+              154,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "74a5291b092949f345edef37ca11f9fb72eec496a0fc5db61f506b678bb781bd",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              778,
+              549,
+              304,
+              411
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 76823
+          },
+          {
+            "r": [
+              1177,
+              571,
+              334,
+              394
+            ],
+            "o": [
+              154,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "0d27016072d5c01cdb496d19005a8e82f6d622e07359e4381833cf4af323a7af",
+            "sheet": "rowboat_common_pal_phase_a_v3.png",
+            "sheetSha256": "35138f503af22c8c6e816df263c2ec78d20f81385e051779f3346c30261968d7",
+            "sourceBbox": [
+              1166,
+              554,
+              334,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 75786
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              15,
+              1083,
+              353,
+              393
+            ],
+            "o": [
+              178,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "05a4b9066e7e522538049fbf0929fe54c733154b7920121014a51c4d31e3a99d",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              10,
+              72,
+              353,
+              393
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74553
+          },
+          {
+            "r": [
+              397,
+              1085,
+              357,
+              389
+            ],
+            "o": [
+              169,
+              389
+            ],
+            "heading": "NE",
+            "source_sha256": "12477e4a19e374bb08c0209400176af4874c89e482a1c9eda77492a14aa4f9ae",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              398,
+              69,
+              357,
+              389
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 76212
+          },
+          {
+            "r": [
+              786,
+              1088,
+              347,
+              384
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "91e2a1e1ed46932fd87393afdbdc9dbac8bf18fea3c91f8d2a0846ff139f93d2",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              794,
+              67,
+              347,
+              384
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 80745
+          },
+          {
+            "r": [
+              1173,
+              1081,
+              342,
+              397
+            ],
+            "o": [
+              133,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "735950c91eeb43c6fe7d2712530fefb89384dc546d245f92dbe70272754a3b12",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              1184,
+              63,
+              342,
+              397
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76933
+          },
+          {
+            "r": [
+              35,
+              1583,
+              313,
+              417
+            ],
+            "o": [
+              160,
+              419
+            ],
+            "heading": "S",
+            "source_sha256": "399f1e8f35fe3a550226216e77f216de1088240768c754e3ae113164eb8c0df2",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              28,
+              549,
+              313,
+              417
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 73620
+          },
+          {
+            "r": [
+              415,
+              1590,
+              321,
+              403
+            ],
+            "o": [
+              193,
+              401
+            ],
+            "heading": "SW",
+            "source_sha256": "126133721478a07af110c23a19ad8ffe08b4a992670f5a25fddf499c7e756915",
+            "sheet": "rowboat_common_pal_phase_b_v4.png",
+            "sheetSha256": "a7e25f24bf6b524ebab46de39f4d9218ce00c2196ac0dd9930c367969c69ee05",
+            "sourceBbox": [
+              371,
+              550,
+              321,
+              403
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 74845
+          },
+          {
+            "r": [
+              791,
+              1598,
+              338,
+              387
+            ],
+            "o": [
+              189,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "e1926e7006bd1133d133a980cc938bc0027df405d530dcfa97ad12e6816db44f",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              743,
+              549,
+              338,
+              387
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 80778
+          },
+          {
+            "r": [
+              1186,
+              1595,
+              316,
+              394
+            ],
+            "o": [
+              183,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "014e312163e0015d3904fe64c709e39914a1472072a47eb71a0e16cd7d542fe6",
+            "sheet": "rowboat_common_pal_phase_b_v3.png",
+            "sheetSha256": "a17966779235218f5870dbdfc547284922c4532f22e917667d2b987cc0082b29",
+            "sourceBbox": [
+              1137,
+              554,
+              316,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76656
+          }
+        ]
+      }
+    },
+    "common_thf": {
+      "file": "common_thf.webp",
+      "sha256": "f6880ac765a759c2b369ea88705d1caee85c3e9c2922a323b0e715359f47e3b9",
+      "bytes": 1528254,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              23,
+              59,
+              337,
+              393
+            ],
+            "o": [
+              169,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "da9723d219fefa93328eb63adfd6e0f9470c9a75840fdd33f307d4d034a01ba9",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              19,
+              72,
+              337,
+              393
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74340
+          },
+          {
+            "r": [
+              413,
+              61,
+              325,
+              390
+            ],
+            "o": [
+              171,
+              389
+            ],
+            "heading": "NE",
+            "source_sha256": "56f435c8a0adbe9894ae7b6d5d326ff4e258b6034501f86be90e63c81d1c0f51",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              396,
+              69,
+              325,
+              390
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 74658
+          },
+          {
+            "r": [
+              805,
+              53,
+              310,
+              405
+            ],
+            "o": [
+              155,
+              384
+            ],
+            "heading": "E",
+            "source_sha256": "6e3fd5ce7dd928b31beac453d338aa4ee4106aa3594c9e66109471570da96575",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              794,
+              66,
+              310,
+              405
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 76319
+          },
+          {
+            "r": [
+              1181,
+              55,
+              325,
+              402
+            ],
+            "o": [
+              133,
+              398
+            ],
+            "heading": "SE",
+            "source_sha256": "065e63b2c18d52c24a5ca0b6f901e360edc1a53c5bdb2afc8a1695a7a75b14ec",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              1184,
+              62,
+              325,
+              402
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76707
+          },
+          {
+            "r": [
+              25,
+              558,
+              333,
+              419
+            ],
+            "o": [
+              168,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "b0489f184e1ce993d030861d7ff0df2a3ea7df81876d4e8d3ddcd2300a815af5",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              20,
+              548,
+              333,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 76173
+          },
+          {
+            "r": [
+              427,
+              565,
+              298,
+              406
+            ],
+            "o": [
+              169,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "b3cd5cab1a1edb3f36b98a3da50e07c57c6898b397bf2b626750babd4db4797d",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              395,
+              549,
+              298,
+              406
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 76000
+          },
+          {
+            "r": [
+              807,
+              562,
+              305,
+              412
+            ],
+            "o": [
+              154,
+              386
+            ],
+            "heading": "W",
+            "source_sha256": "cd52f821269f5cbfebb78dbd12e063e68196f309b7e8595f4e5debdcb8f11166",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              778,
+              548,
+              305,
+              412
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 76770
+          },
+          {
+            "r": [
+              1176,
+              571,
+              336,
+              394
+            ],
+            "o": [
+              156,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "c740be3aceda5e4fc6a6b5e616e40ed24ad7dd46a6785f8f2279ca81572b69ee",
+            "sheet": "rowboat_common_thf_phase_a.png",
+            "sheetSha256": "bd2da4a68054cbea3648b890a2b8fb2a792d100b0aa218899e6b5d7495430637",
+            "sourceBbox": [
+              1164,
+              554,
+              336,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76195
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              15,
+              1083,
+              353,
+              393
+            ],
+            "o": [
+              177,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "8d68f78b5406519781464205c8ed7f816d6c9558b9c2f7f56ad95a283c435bb8",
+            "sheet": "rowboat_common_thf_phase_b.png",
+            "sheetSha256": "76446b90d1c34c3ef0702d5f51b1e6152bcde678ecb1c76eb47135be08e11984",
+            "sourceBbox": [
+              11,
+              72,
+              353,
+              393
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74734
+          },
+          {
+            "r": [
+              398,
+              1085,
+              355,
+              389
+            ],
+            "o": [
+              169,
+              389
+            ],
+            "heading": "NE",
+            "source_sha256": "55e5236f9b4c6e1c5ae14186feac6552a4e6d814b0ad44b2dec0567f5e23546b",
+            "sheet": "rowboat_common_thf_phase_b.png",
+            "sheetSha256": "76446b90d1c34c3ef0702d5f51b1e6152bcde678ecb1c76eb47135be08e11984",
+            "sourceBbox": [
+              398,
+              69,
+              355,
+              389
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 75987
+          },
+          {
+            "r": [
+              786,
+              1088,
+              347,
+              384
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "8e364cc82ef1f7d93d70d997c049e32b4de400c8397b0b2d14442387dc0fd614",
+            "sheet": "rowboat_common_thf_phase_b_v3.png",
+            "sheetSha256": "d2e495a65728ab889996270f06b4ce6ef0956a2cb20fd07e2cd352980052183c",
+            "sourceBbox": [
+              794,
+              67,
+              347,
+              384
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 80824
+          },
+          {
+            "r": [
+              1173,
+              1081,
+              341,
+              397
+            ],
+            "o": [
+              132,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "4dc111f2c8d025d638cce145f41a0b2b8e850389394c7d395a9f97d515210ca0",
+            "sheet": "rowboat_common_thf_phase_b_v4.png",
+            "sheetSha256": "5eed3ad53f890e2ae5ccabcb517eb6a4bc1b173c361fa29ccb3bbdccd31b5d97",
+            "sourceBbox": [
+              1185,
+              63,
+              341,
+              397
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76502
+          },
+          {
+            "r": [
+              36,
+              1583,
+              312,
+              417
+            ],
+            "o": [
+              159,
+              419
+            ],
+            "heading": "S",
+            "source_sha256": "f5fe13d6d8ccbd427f790b280912419bc9d4dc41b8e7550887bfc1b45be9eb5f",
+            "sheet": "rowboat_common_thf_phase_b_v3.png",
+            "sheetSha256": "d2e495a65728ab889996270f06b4ce6ef0956a2cb20fd07e2cd352980052183c",
+            "sourceBbox": [
+              29,
+              549,
+              312,
+              417
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 73796
+          },
+          {
+            "r": [
+              416,
+              1590,
+              320,
+              403
+            ],
+            "o": [
+              192,
+              401
+            ],
+            "heading": "SW",
+            "source_sha256": "e59e6b75da5ecfe25b29b35bc89b1c18e991cb8356772db6e0347c2604bb15e1",
+            "sheet": "rowboat_common_thf_phase_b_v3.png",
+            "sheetSha256": "d2e495a65728ab889996270f06b4ce6ef0956a2cb20fd07e2cd352980052183c",
+            "sourceBbox": [
+              372,
+              550,
+              320,
+              403
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 75166
+          },
+          {
+            "r": [
+              790,
+              1598,
+              339,
+              387
+            ],
+            "o": [
+              190,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "378844206812625e2cce542f5f78c5ca04e90bb77b144b5962553f83a66d4b59",
+            "sheet": "rowboat_common_thf_phase_b.png",
+            "sheetSha256": "76446b90d1c34c3ef0702d5f51b1e6152bcde678ecb1c76eb47135be08e11984",
+            "sourceBbox": [
+              742,
+              549,
+              339,
+              387
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 80650
+          },
+          {
+            "r": [
+              1187,
+              1595,
+              314,
+              394
+            ],
+            "o": [
+              182,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "374e0f4033c804d0b2640b4d38087042b4d2459ab4a386bad57edfcafcdfa176",
+            "sheet": "rowboat_common_thf_phase_b.png",
+            "sheetSha256": "76446b90d1c34c3ef0702d5f51b1e6152bcde678ecb1c76eb47135be08e11984",
+            "sourceBbox": [
+              1138,
+              554,
+              314,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76440
+          }
+        ]
+      }
+    },
+    "common_sum": {
+      "file": "common_sum.webp",
+      "sha256": "60c134e2fa3dd5e6ecf749ed7ce5da03de0396cec3e1a92077499d29aa199ec9",
+      "bytes": 1569184,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              23,
+              59,
+              337,
+              394
+            ],
+            "o": [
+              169,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "351e9aa063629969d4d440fd0bdb2cdee294cff14ec4858bd291a121ee0b6c98",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              19,
+              72,
+              337,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 75280
+          },
+          {
+            "r": [
+              413,
+              60,
+              326,
+              391
+            ],
+            "o": [
+              171,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "ca0e0a90dc55d0c8a578b6b777fdfba50146e4cc066772685cf4183a4a2fdd5e",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              396,
+              68,
+              326,
+              391
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 75279
+          },
+          {
+            "r": [
+              805,
+              53,
+              310,
+              405
+            ],
+            "o": [
+              155,
+              384
+            ],
+            "heading": "E",
+            "source_sha256": "3e1587a3ee7ee8f0ce9600b88b84c4cd5a1a5631b1f7607918ede28750d2f0f3",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              794,
+              66,
+              310,
+              405
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 77028
+          },
+          {
+            "r": [
+              1181,
+              55,
+              326,
+              402
+            ],
+            "o": [
+              134,
+              398
+            ],
+            "heading": "SE",
+            "source_sha256": "1c18c3d0a2d153c8d5926133eb063efeed682355859dbcef478501ad5a95b866",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              1183,
+              62,
+              326,
+              402
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 78316
+          },
+          {
+            "r": [
+              25,
+              558,
+              334,
+              419
+            ],
+            "o": [
+              168,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "ccbd0dcc76b14e160ed2b89bf93998aa219423a461d7c76dc052c4e4d3576f00",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              20,
+              548,
+              334,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 77996
+          },
+          {
+            "r": [
+              428,
+              564,
+              296,
+              407
+            ],
+            "o": [
+              168,
+              403
+            ],
+            "heading": "SW",
+            "source_sha256": "affd8ef98c62118806619ed0cd16d595a1224397032fe49443807eca6a2932a5",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              396,
+              548,
+              296,
+              407
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 77021
+          },
+          {
+            "r": [
+              807,
+              562,
+              305,
+              412
+            ],
+            "o": [
+              154,
+              386
+            ],
+            "heading": "W",
+            "source_sha256": "e50b2f100d2ebd5b9beb96676e6f6d647129d83bad34f94d49ec2098977d751c",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              778,
+              548,
+              305,
+              412
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 77577
+          },
+          {
+            "r": [
+              1176,
+              571,
+              335,
+              394
+            ],
+            "o": [
+              156,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "d3faac5a1b3e76c8032cbafa664ff51ee428b5a0bbfc1fb73d9c1f108c166905",
+            "sheet": "rowboat_common_sum_phase_a.png",
+            "sheetSha256": "ff1262882cfbfb67dd3e6fd9aa2f67294f7d41faa4ac732786946d1d9574178d",
+            "sourceBbox": [
+              1164,
+              554,
+              335,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76252
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              14,
+              1084,
+              355,
+              392
+            ],
+            "o": [
+              179,
+              390
+            ],
+            "heading": "N",
+            "source_sha256": "176d9dd3d8e92108effa23d7c3680c5a5293c1d1315726aa8ff42d28fe61cdd6",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              9,
+              73,
+              355,
+              392
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 75083
+          },
+          {
+            "r": [
+              397,
+              1085,
+              357,
+              389
+            ],
+            "o": [
+              170,
+              389
+            ],
+            "heading": "NE",
+            "source_sha256": "79b2290a1f2f743723aa02ef0da4b2c5867d3080ee7234b072ac79ac82134571",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              397,
+              69,
+              357,
+              389
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 76355
+          },
+          {
+            "r": [
+              786,
+              1088,
+              347,
+              384
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "6192e94ff56c3029afba6e72fd7c1cf729afaf38cac0f272c5a5d82fa1c96a40",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              794,
+              67,
+              347,
+              384
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 81803
+          },
+          {
+            "r": [
+              1173,
+              1081,
+              342,
+              397
+            ],
+            "o": [
+              133,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "31a475bb514d59f1c41e233bad6efd1ad3f779fc19bc3f66847e8d497716eed0",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              1184,
+              63,
+              342,
+              397
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 77733
+          },
+          {
+            "r": [
+              35,
+              1583,
+              313,
+              417
+            ],
+            "o": [
+              160,
+              419
+            ],
+            "heading": "S",
+            "source_sha256": "c2fe3405bcc231d02e6ffbaaff81483a171687f9d73c3264a360ab49fd7be723",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              28,
+              549,
+              313,
+              417
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 75036
+          },
+          {
+            "r": [
+              416,
+              1590,
+              320,
+              403
+            ],
+            "o": [
+              192,
+              401
+            ],
+            "heading": "SW",
+            "source_sha256": "87ea3f750116abe230ffbde22ccda9e11a976250545576040a9ebb4e2def86ee",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              372,
+              550,
+              320,
+              403
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 75636
+          },
+          {
+            "r": [
+              790,
+              1598,
+              339,
+              387
+            ],
+            "o": [
+              189,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "97379d690b0349b84e936c3b455209548c78dfeac3d6a51b62ef8c9a821f09c8",
+            "sheet": "rowboat_common_sum_phase_b.png",
+            "sheetSha256": "3dc7f06de39a7963d3aeb7b86ac7b29c7c79b34b2d24ea3d7b62782ecf4a94a0",
+            "sourceBbox": [
+              743,
+              549,
+              339,
+              387
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 81379
+          },
+          {
+            "r": [
+              1185,
+              1595,
+              317,
+              394
+            ],
+            "o": [
+              184,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "a0c194907183bae58a4a01e226c6540e9de09ec869e63141191e5fc5ad728282",
+            "sheet": "rowboat_common_sum_phase_b_v2.png",
+            "sheetSha256": "013c74c85c13d915f7db6ae416dedcbd760e98b0cd545c3d7aab8ea99d99f154",
+            "sourceBbox": [
+              1136,
+              554,
+              317,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 77905
+          }
+        ]
+      }
+    },
+    "common_mon": {
+      "file": "common_mon.webp",
+      "sha256": "ec7a3fbc6b4edfda85cc169a98f5bd423dc6faf642d7fe933b982037b73ba2fc",
+      "bytes": 1571474,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              24,
+              60,
+              336,
+              392
+            ],
+            "o": [
+              168,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "2bc6be0af4d26db4f633b84125b4dd332261a03a73bda8ad432457dc90406764",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              20,
+              72,
+              336,
+              392
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74177
+          },
+          {
+            "r": [
+              413,
+              60,
+              326,
+              391
+            ],
+            "o": [
+              172,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "a01e3cb4f6aa3b89c803e01354f9f53cc5987a1b189c490a8b71ad201b4ae6af",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              395,
+              68,
+              326,
+              391
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 74800
+          },
+          {
+            "r": [
+              805,
+              54,
+              310,
+              404
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "ac1ff55c1fe60588b628d05b5905e2bd8e6786e07eb5bc73abb1fbe5330ee0e8",
+            "sheet": "rowboat_common_mon_phase_a_v3.png",
+            "sheetSha256": "f3e2fafe90d46016f04880ca35bef4217f617268e311bb869c721912655fe607",
+            "sourceBbox": [
+              794,
+              67,
+              310,
+              404
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 75888
+          },
+          {
+            "r": [
+              1181,
+              55,
+              326,
+              402
+            ],
+            "o": [
+              134,
+              398
+            ],
+            "heading": "SE",
+            "source_sha256": "34b630ecb72b059146238512b9548b27f43a0c68a644c8d1410d473e3be47c7b",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              1183,
+              62,
+              326,
+              402
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76739
+          },
+          {
+            "r": [
+              25,
+              559,
+              334,
+              417
+            ],
+            "o": [
+              168,
+              419
+            ],
+            "heading": "S",
+            "source_sha256": "1308c34ab144475df19671060b4cb04cb993a89b5240e3bdd51a9958ba9617f5",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              20,
+              549,
+              334,
+              417
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 75811
+          },
+          {
+            "r": [
+              427,
+              565,
+              298,
+              406
+            ],
+            "o": [
+              169,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "0e0adcfc7304f0128fe0c65162c1d0d6aedb7683616e7a46710fa4407ba85308",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              395,
+              549,
+              298,
+              406
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 75513
+          },
+          {
+            "r": [
+              807,
+              562,
+              305,
+              411
+            ],
+            "o": [
+              154,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "5bf6d9849505cc91921ca6478909a03b829008406d532869da6ceae0a38eb47a",
+            "sheet": "rowboat_common_mon_phase_a_v3.png",
+            "sheetSha256": "f3e2fafe90d46016f04880ca35bef4217f617268e311bb869c721912655fe607",
+            "sourceBbox": [
+              778,
+              549,
+              305,
+              411
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 76320
+          },
+          {
+            "r": [
+              1176,
+              571,
+              336,
+              393
+            ],
+            "o": [
+              156,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "6d52bfe600e9a6c9f8d0d3fbb6ef09cbb6f7ae05a27d25acb26a81755ccebe89",
+            "sheet": "rowboat_common_mon_phase_a.png",
+            "sheetSha256": "4b808416374671cf732c60f39b8e8b6c0f5f4e23ce8fb8b83171c3879f66905f",
+            "sourceBbox": [
+              1164,
+              554,
+              336,
+              393
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76014
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              15,
+              1083,
+              353,
+              394
+            ],
+            "o": [
+              178,
+              392
+            ],
+            "heading": "N",
+            "source_sha256": "58e52f60d00e28b0e0d9dcf00322fa52da6b04077269514fb1e8a7f5fdc24b8f",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              10,
+              71,
+              353,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 75166
+          },
+          {
+            "r": [
+              398,
+              1085,
+              356,
+              390
+            ],
+            "o": [
+              169,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "3f8349661fc2fec7a9ad07dd8912d4eb43d26536f8119141a9439bda7ed3fd32",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              398,
+              68,
+              356,
+              390
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 75972
+          },
+          {
+            "r": [
+              786,
+              1088,
+              347,
+              383
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "c6695938d62e102d97ca5fb7d52e4795ec9de16618ab9ed05690465efafbb773",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              794,
+              67,
+              347,
+              383
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 81151
+          },
+          {
+            "r": [
+              1173,
+              1081,
+              342,
+              397
+            ],
+            "o": [
+              133,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "55acffa63d61844958175749cce5771454b02b0ff7feb6e5a6b6a1feb2e1d4f2",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              1184,
+              63,
+              342,
+              397
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 77171
+          },
+          {
+            "r": [
+              35,
+              1582,
+              313,
+              419
+            ],
+            "o": [
+              160,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "069cb717a282b73d8337444a0331f4b4beee6740408563cbbf5e804a269d0c64",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              28,
+              548,
+              313,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 74256
+          },
+          {
+            "r": [
+              416,
+              1590,
+              320,
+              404
+            ],
+            "o": [
+              192,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "c5bf54830edb85df04cce4767dd005a26b56a62e0a43604c9b3c17fb5765b97e",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              372,
+              549,
+              320,
+              404
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 75347
+          },
+          {
+            "r": [
+              790,
+              1598,
+              339,
+              387
+            ],
+            "o": [
+              189,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "209f9f197667f856c377d4c10c49e9c3121b469d69f71afb6c1bf3499a1ddfd3",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              743,
+              549,
+              339,
+              387
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 80674
+          },
+          {
+            "r": [
+              1186,
+              1594,
+              316,
+              395
+            ],
+            "o": [
+              183,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "44f9c86241330d74fb7abfb48ed9d6f8fc950275123e5735b59b23100d509b4a",
+            "sheet": "rowboat_common_mon_phase_b.png",
+            "sheetSha256": "c245a248f0d2ffb1f5138efbbb67e72c3b1b845da283b86e0dd534eee7d3772c",
+            "sourceBbox": [
+              1137,
+              554,
+              316,
+              395
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76867
+          }
+        ]
+      }
     }
   },
-  "excluded": {
-    "common_pal": "unapproved: frontal shoulder correction done, side views still inconsistent",
-    "common_thf": "unapproved: trouser patch flickers between A and B in some headings"
-  },
-  "sourceManifestSha256": "90f717a3000965fc467b38351ebab527bfe1364594b5b9a02bd32079a4a66d53"
+  "excluded": {},
+  "sourceManifestSha256": "90f717a3000965fc467b38351ebab527bfe1364594b5b9a02bd32079a4a66d53",
+  "paladinQA": "A v3 all 8; B v3 all except SW, B v4 SW genuine crop. Source atlas 4-direction mirrored single plate as camera-near. No code synthesis.",
+  "rogueQA": "A original all 8; B original N NE W NW; v3 E S SW; v4 SE (front knee patch correction). Source original cloth patch/pouch visible and consistent by direction; all distinct genuine ImageGen crops, no code synthesis.",
+  "summonerQA": "A all 8; B original 7; Bv2 NW restores second oar. Original fur collar, two ivory bone toggles on visible front, cream wraps, worn purple hem and brown boots. Exact source crop, no code synthesis.",
+  "monkQA": "A original 6, A v3 E/W restored brick-red knees; B all 8. Original sleeveless brick-red martial tunic, black sash, ivory wrist cuffs and tan stitched trouser patches. Exact source crop, no code synthesis."
 }
