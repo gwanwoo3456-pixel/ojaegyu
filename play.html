@@ -251,7 +251,7 @@ body:has(#ov.cv) #hud>*:not(#ban):not(#tst),body:has(#tk.on) #hud>*:not(#ban):no
 <div id="ov"></div>
 <div id="tt"></div>
 </div>
-<script async src="bgm.js"></script><script src="gear.js"></script><script src="fx.js"></script><script src="parts.js"></script><script src="lands.js"></script>
+<script src="rowboat/loader.js"></script><script async src="bgm.js"></script><script src="gear.js"></script><script src="fx.js"></script><script src="parts.js"></script><script src="lands.js"></script>
 <script>window.OPX={"0":1,"1":1,"10":1,"11":1,"13":1,"14":1,"15":1,"16":1,"18":1,"19":1,"2":1,"20":1,"21":1,"22":1,"23":1,"24":1,"25":1,"26":1,"27":1,"28":1,"29":1,"3":1,"30":1,"31":1,"32":1,"33":1,"34":1,"36":1,"37":1,"38":1,"39":1,"4":1,"40":1,"41":1,"42":1,"43":1,"44":1,"45":1,"46":1,"47":1,"48":1,"49":1,"5":1,"50":1,"51":1,"6":1,"60":1,"61":1,"62":1,"63":1,"64":1,"65":1,"66":1,"67":1,"68":1,"69":1,"7":1,"70":1,"71":1,"72":1,"73":1,"74":1,"75":1,"76":1,"77":1,"78":1,"79":1,"8":1,"80":1,"81":1,"82":1,"83":1}</script><script>window.OPV={"0":1,"1":1,"10":1,"11":1,"13":1,"14":1,"15":1,"16":1,"18":1,"19":1,"2":1,"20":1,"21":1,"22":1,"23":1,"24":1,"25":1,"26":1,"27":1,"28":1,"29":1,"3":1,"30":1,"31":1,"32":1,"33":1,"34":1,"36":1,"37":1,"38":1,"39":1,"4":1,"40":1,"41":1,"42":1,"43":1,"44":1,"45":1,"46":1,"47":1,"48":1,"49":1,"5":1,"50":1,"6":1,"60":1,"61":1,"62":1,"63":1,"64":1,"65":1,"66":1,"67":1,"68":1,"69":1,"7":1,"70":1,"71":1,"72":1,"73":1,"74":1,"75":1,"76":1,"77":1,"78":1,"79":1,"8":1,"80":1,"81":1,"82":1,"83":1}</script><script src="rnx.js"></script><script src="art/0.js"></script><script src="art/1.js"></script><script src="art/2.js"></script><script src="art/3.js"></script><script src="art/4.js"></script><script src="art/5.js"></script><script src="art/6.js"></script><script src="art/7.js"></script><script src="art/8.js"></script><script src="art/9.js"></script><script src="art/10.js"></script><script src="art/11.js"></script><script>
 {
 // ===== 데이터 =====
@@ -1842,13 +1842,14 @@ function rowRepair(){
  else {pl.sail=0;P.sl=0;P.dw=0;P.sx=P.sy=0;rowNeutral();homeP();toast('안전한 항로가 없어 육지로 돌아왔다.','#bfe4ff')}
  gather();wh0(1);popl();pads();camx=sX(pl.x,pl.y);camy=sY(pl.x,pl.y);save();return false
 }
-// 선택적 정식 이미지 연동: ROWBOAT_ART[직업||default][0..7] = {idle:Image,frames:[Image ...6]}.
-// 각 이미지는 실제 생성된 배+앉은 인물 합성 원본, 투명 배경, 공통 선체 기준 축. 로딩 전에는 기존 자산만 사용.
+// 공식 ROWBOAT_ART[직업||default][0..7] = {idle:Image,frames:[Image ...6]} 연동을 우선 유지한다.
+// 검수된 R2 원화 atlas는 별도 fallback: 지원 장비만, 원화 2장 반복으로 6 cadence 슬롯을 사용한다.
 function rowArtDraw(g,pose){
  const set=window.ROWBOAT_ART,d=set&&(set[P.cls]||set.default),p=d&&d[pose.dir],f=p&&(pose.rowing&&p.frames&&p.frames[pose.frame]||p.idle);
- if(!f||!f.complete||!(f.naturalWidth>0&&f.naturalHeight>0))return false;
- const W=147.5,H=W*f.naturalHeight/f.naturalWidth;
- g.drawImage(f,-W*.5,-H*.9,W,H);return true
+ if(f&&f.complete&&f.naturalWidth>0&&f.naturalHeight>0){const W=147.5,H=W*f.naturalHeight/f.naturalWidth;g.drawImage(f,-W*.5,-H*.9,W,H);return true}
+ const a=window.ROWBOAT_RUNTIME;
+ if(!a)return false;
+ return a.draw(g,pose,{gear:P.gear||{},cls:P.cls,face:fcS(),jail:!!JG(),storyOverride:!!WKN})
 }
 function board(){
  const s=P.ship&&Number.isFinite(P.sx)&&Number.isFinite(P.sy)&&(P.sx||P.sy),q=seaSpot(s?P.sx:pl.x,s?P.sy:pl.y);
@@ -8380,5 +8381,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v77';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v78';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
