@@ -276,9 +276,11 @@
    "n12_home2",
    "n12_home3"
   ],
-  "problems": [],
-  "last_work": "2026-12-30T23:29+09:00",
-  "last_commit": "env: n01_home2"
+  "problems": [
+   "n01_home2 실패 흰색이 누런색"
+  ],
+  "last_work": "2026-12-30T23:30+09:00",
+  "last_commit": "env: n03_home2"
  },
  "events": {
   "worker": "몽사원",
