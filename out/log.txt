@@ -1,1 +1,1 @@
-04 실패 InvalidURL URL can't contain control characters. '/dl/wfAzprN1zwJL/text/html; charset=UTF-8' (found at least ' ')
+04 받음 1152x768 6.0s
