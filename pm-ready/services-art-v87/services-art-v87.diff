@@ -1,0 +1,16 @@
+--- play.html
++++ play.html
+@@ -7659,7 +7659,12 @@
+  return T3P[K]={k:'jp',a:'st',t3:k,x,y,n:NM[id],xid:id,F:figOf(XT[id]),f:()=>k==='re'?estUI(v):stopUI(v)}}
+ let t3T=0,t3D=-1;function t3Tick(dt){t3T-=dt;if(t3T>0||EW||!P||!pl)return;t3T=.6;if(t3D!==Math.floor(day())){t3D=Math.floor(day());for(const w of VIL)if(hsB(w)&&(P.vis[w.i]||P.hs.includes(w.i)))hsLog(w)}const v=D.town;if(!v||v.hos)return;for(const k of['re','co']){if(k==='re'&&!v.bl.some(b=>b.tp==='sale'))continue;const p=t3Prop(k,v);if(!dyn.includes(p)){dyn=dyn.filter(q=>!q.t3||q===T3P['re'+v.i]||q===T3P['co'+v.i]);dyn.push(p);popl()}}}
+ // 앞에 세워 둔 것: 시세판, 정류장 팻말
+-{const j0=jArt;jArt=function(g,p){if(p.t3&&SPX&&SPX.sgn&&vnIm('sgn')){const Z=.33;if(p.t3==='re'){const v=VIL[t3Vi(p.xid)];spD(g,'sgn',(P.hr||{})[v.i]!=null?'ky':hsWk(v)>=0?'up':'dn',50,4,Z);spD(g,'sgn','ds',-52,6,Z)}else{t3Coach(g,'stop');spD(g,'sgn','ps',62,10,Z)}}j0(g,p)}}
++// Real estate and carriage service props: genuine textured art, original SPX dimensions/anchors.
++const t3ServiceImg=()=>{const im=vnIm('env_services_v1');return im&&im.naturalWidth===1559&&im.naturalHeight===291?im:null};
++function t3ServiceD(g,im,k,x,y,z){const q=SPX&&SPX.sgn&&SPX.sgn[k];if(!im||!q)return spD(g,'sgn',k,x,y,z);
++ g.imageSmoothingQuality='high';g.drawImage(im,q[0],q[1],q[2],q[3],x-q[4]*z,y-q[5]*z,q[2]*z,q[3]*z);return q}
++{const j0=jArt;jArt=function(g,p){if(p.t3&&SPX&&SPX.sgn){const im=p.t3==='re'||p.t3==='co'?t3ServiceImg():null;
++ if(im||vnIm('sgn')){const Z=.33;if(p.t3==='re'){const v=VIL[t3Vi(p.xid)];t3ServiceD(g,im,(P.hr||{})[v.i]!=null?'ky':hsWk(v)>=0?'up':'dn',50,4,Z);t3ServiceD(g,im,'ds',-52,6,Z)}else{t3Coach(g,'stop');t3ServiceD(g,im,'ps',62,10,Z)}}}j0(g,p)}}
+ // ---- 집값 ----
+ const hsB=v=>[0,900,1800,4000][v.s];
+ const hsIx=(v,d)=>{if(d==null)d=day();const a=hs(v.i,1,421)*TAU,b=hs(v.i,2,421)*TAU,n=x=>hs(v.i,Math.floor(x),423),k=Math.floor(d),f=d-k;return 1+.17*Math.sin(d/11+a)+.11*Math.sin(d/29+b)+(n(k)*(1-f)+n(k+1)*f-.5)*.07};
