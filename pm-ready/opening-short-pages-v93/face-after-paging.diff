@@ -1,0 +1,84 @@
+--- a/play.html
++++ b/play.html
+@@ -5904,24 +5904,56 @@
+ }
+ 
+ const OW45M=[[282,299],[301,302],[321,306],[335,309],[341,315],[348,317],[349,317],[346,315],[344,313],[340,312],[335,309],[319,305],[295,302],[282,302],[277,302],[277,306],[278,311],[268,288],[270,295],[270,295],[268,289],[269,293],[269,299],[268,299],[267,289]];
+-function ow45Mouth(o,cx,cy,toS){let x=378/1536,y=398/1024;if(Number.isFinite(o.ow45Time)){const t=cl(o.ow45Time*4,0,24),i=Math.floor(t),u=t-i,a=OW45M[i],b=OW45M[Math.min(i+1,24)];x=(a[0]+(b[0]-a[0])*u)/1152;y=(a[1]+(b[1]-a[1])*u)/768}if(o.g){x+=(cx-.5)*.05;y+=(cy-.333)*.05}return toS(x,y)}
++function ow45Mouth(o,cx,cy,toS){let x=378/1536,y=398/1536;if(Number.isFinite(o.ow45Time)){const t=cl(o.ow45Time*4,0,24),i=Math.floor(t),u=t-i,a=OW45M[i],b=OW45M[Math.min(i+1,24)];x=(a[0]+(b[0]-a[0])*u)/1152;y=(a[1]+(b[1]-a[1])*u)/1152}if(o.g){x+=(cx-.5)*.05;y+=(cy-.333)*.05}return toS(x,y)}
++// Actual source 65.mp4 mouth centres sampled every half-second; the figure moves
++// across Jaegyu, but the bubble stays tied to his mouth, not the figure.
++const OW65M=[[560,370],[560,365],[550,350],[520,350],[500,350],[500,350],[540,365],[550,370],[530,374],[540,368],[530,385],[500,385],[500,385]];
++function ow65Source(time){if(!Number.isFinite(time))return[752/1536,505/1536];const q=cl(time*2,0,12),i=Math.floor(q),u=q-i,a=OW65M[i],b=OW65M[Math.min(12,i+1)];return[(a[0]+(b[0]-a[0])*u)/1152,(a[1]+(b[1]-a[1])*u)/1152]}
++function ow65Mouth(o,cx,cy,toS){let[x,y]=ow65Source(o.ow65Time);if(o.g){x+=(cx-.5)*.05;y+=(cy-.333)*.05}return toS(x,y)}
++// Keep the six original faces clear in the two reported opening shots. Source units
++// are width-normalised (video 1152x768, poster 1536x1024), just like the actual camera.
++function owFaceZones(cut,o,toS){
++ const src=cut===45?[[.04,.355,.202,.495],[.373,.264,.565,.418],[.587,.191,.735,.344],[.771,.294,.912,.435]]:cut===65?(Number.isFinite(o.ow65Time)?[[.27,.153,.617,.418],[.21,.055,.74,.225]]:[[.313,.151,.582,.398],[.624,.117,.715,.211]]):[];
++ if(!src.length)return [];
++ let dx=0,dy=0,anchor=null;
++ if(cut===45){let ax=378/1536,ay=398/1536;if(Number.isFinite(o.ow45Time)){const q=cl(o.ow45Time*4,0,24),i=Math.floor(q),u=q-i,a=OW45M[i],b=OW45M[Math.min(i+1,24)];ax=(a[0]+(b[0]-a[0])*u)/1152;ay=(a[1]+(b[1]-a[1])*u)/1152}
++  const base=toS(ax,ay);anchor=o.ow45XY||base;dx=anchor[0]-base[0];dy=anchor[1]-base[1];
++  src.push([ax-.066,ay-.085,ax+.047,ay+.032]);
++ }
++ if(cut===65&&o.ow65XY){const base=toS(...ow65Source(o.ow65Time));dx=o.ow65XY[0]-base[0];dy=o.ow65XY[1]-base[1]}
++ return src.map(r=>{const a=toS(r[0],r[1]),b=toS(r[2],r[3]);return[a[0]+dx-5,a[1]+dy-5,b[0]+dx+5,b[1]+dy+5]});
++}
++function owFaceSafe(cx,cy,w,h,nw,sh,tb,lo,hi,top,bot,faces,speaker){
++ if(!faces.length)return[cx,cy];
++ const hw=w*(sh||tb?.575:.54)+4,hh=h*(sh||tb?.59:.54)+5,tag=nw?20:0;
++ const cost=(x,y)=>faces.reduce((sum,b)=>sum+Math.max(0,Math.min(x+hw,b[2])-Math.max(x-hw,b[0]))*Math.max(0,Math.min(y+hh,b[3])-Math.max(y-hh-tag,b[1])),0);
++ if(cost(cx,cy)===0)return[cx,cy];
++ const xs=[cx,lo,hi,W*.2,W*.35,W*.5,W*.65,W*.8],ys=[cy,top,bot,H*.16,H*.3,H*.48,H*.66,H*.83];
++ if(speaker)xs.push(speaker[0]);
++ for(const b of faces){xs.push(b[0]-hw-1,b[2]+hw+1);ys.push(b[1]-hh-1,b[3]+hh+tag+1)}
++ let best=[cx,cy],score=Infinity;
++ for(const tx of xs)for(const ty of ys){const x=cl(tx,lo,hi),y=cl(ty,top,bot),over=cost(x,y),d=(x-cx)**2+(y-cy)**2+(speaker?.[0]!=null?Math.abs(x-speaker[0])*12:0),v=over*10000+d+(x>W*.7&&y-hh-tag<52?1000000:0);if(v<score){score=v;best=[x,y]}}
++ return best;
++}
+ function owBub(g,b,toS,al){const[,k,raw,T,f,,e0]=b.S,s=b.pages?.[b.page]??raw,e=e0||{},a=b.a,pt=W<H,o=OW,pop=x=>x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2;g.save();g.globalAlpha=al;g.textAlign='center';g.lineJoin='round';
+  if(k==='f'){const z=(e.z||48)*Math.min(W/760,1.15)*(pt?1.5:1),q=e.go?1+a*.28:pop(Math.min(1,a/.2));g.translate(W*f[0]+rr(-1,1)*(e.go?5:1.4),H*f[1]+rr(-1,1)*(e.go?5:1.4));g.rotate(e.r||0);g.scale(q,q);g.font=`900 ${z}px "Gothic A1",sans-serif`;g.lineWidth=z*.3;g.strokeStyle='#1a0c0c';g.strokeText(s,0,0);g.lineWidth=z*.14;g.strokeStyle='#fff';g.strokeText(s,0,0);g.fillStyle=e.c||'#ffd98a';g.fillText(s,0,0);g.restore();return}
+- const sh=k==='h',nr=k==='n',tb=k==='t',z0=(sh?21:nr?17:16.5)*Math.max(1,Math.min(1.2,W/760));
++ const sh=k==='h',nr=k==='n',tb=k==='t',z0=(sh?21:nr?17:16.5)*Math.max(1,Math.min(1.2,W/760))*(W<=640&&(o.cut===45||o.cut===65)?(sh?.70:tb?.78:.90):1);
+  g.font=`${sh?900:700} ${z0}px "Gothic A1",sans-serif`;let z=z0,lh=z*1.42,L,w,h;
+  if(nr){L=owBl(g,s,Math.min(W*.8,560));w=Math.max(...L.map(q=>g.measureText(q).width))+44;h=L.length*lh+20}
+  else{({z,lh,L,w,h}=owFitBubble(g,k,s,pt,z0,e.nm));g.font=`${sh?900:700} ${z}px "Gothic A1",sans-serif`}
+  const aunt=b.S[0]===45&&k==='s'&&e.nm==='아주머니'&&o.cut===45&&o.ow45XY,follow=aunt||(b.S[0]===69&&k==='s'&&o.cut===69&&o.ow69XY);
+  let cx=pt?W/2:W*f[0],cy=pt&&!nr?H*(f[1]>.5?.8:.17):H*f[1];
+  if(follow){const [mx,my]=follow,side=mx+w*.78+26<W-12?1:-1;cx=mx+side*(w*.27+26);cy=my+(my>=h+42?-1:1)*(h/2+28);if(aunt){cx=mx+w*.13;cy=my-h/2-Math.min(H*.24,88)}}else if(!nr&&!e.o&&T){const [mx,my]=toS(T[0]*OWQ,T[1]*OWQ);if(Math.abs(cx-mx)<w/2+13&&Math.abs(cy-my)<h/2+24){cy=my+(my>H*.43?-1:1)*(h/2+Math.min(H*.14,54))}}
+- const grow=(sh||tb?1.05:1)*1.07,padx=nr?(pt?10:44):Math.max(follow?12:pt?10:44,(grow-1)*w/2+8),pady=nr?14:Math.max(14,((sh||tb?1.08:1)*1.07-1)*h/2+8);
++ const grow=(sh||tb?1.05:1)*1.07,padx=nr?(pt?10:44):Math.max(follow||o.cut===45||o.cut===65?12:pt?10:44,(grow-1)*w/2+8),pady=nr?14:Math.max(14,((sh||tb?1.08:1)*1.07-1)*h/2+8);
+  let nw=0;if(e.nm&&!nr){g.save();g.font='900 14px "Gothic A1",sans-serif';nw=g.measureText(e.nm).width+20;g.restore()}
+  // The name plate is outside the bubble, so reserve its own top/side space at max pop and wobble.
+  const tagTop=nw?Math.max(pady,(1.075-1)*h/2+17*1.075+11):pady,tagLo=nw?Math.max(w/2+padx,10+1.075*Math.max(0,w/2-12)):w/2+padx,tagHi=nw?Math.min(W-w/2-padx,W-10-1.075*Math.max(0,nw-w/2+12)):W-w/2-padx;
+- cx=cl(cx,tagLo,tagHi);cy=cl(cy,h/2+(follow?tagTop:Math.max(tagTop,nr||cx<W*.7?14:58)),H-h/2-pady);b.R=[cx-w/2,cy-h/2-(nw?17:0),Math.max(w,nw?12+nw:0),h+(nw?17:0)];
++ cx=cl(cx,tagLo,tagHi);const yLo=h/2+(follow?tagTop:Math.max(tagTop,nr||cx<W*.7?14:58)),yHi=H-h/2-pady;cy=cl(cy,yLo,yHi);
++ if(!nr&&(o.cut===45||o.cut===65)){const sf=owFaceZones(o.cut,o,toS),sp=aunt||(!e.o&&T?toS(T[0]*OWQ,T[1]*OWQ):null);[cx,cy]=owFaceSafe(cx,cy,w,h,nw,sh,tb,tagLo,tagHi,yLo,yHi,sf,sp)}
++ b.R=[cx-w/2,cy-h/2-(nw?17:0),Math.max(w,nw?12+nw:0),h+(nw?17:0)];
+  if(nr){const q=Math.min(1,a/.35),y=(1-q)*(1-q)*18;g.globalAlpha=al*q;g.translate(cx,cy+y);g.fillStyle='#120c12e6';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2,-h/2,w,h,4);g.fill();g.stroke();g.fillStyle='#fff3d8';L.forEach((l,i)=>g.fillText(l,0,-h/2+10+lh*(i+.74)));g.restore();return}
+  const q=pop(Math.min(1,a/.22));g.translate(cx+(sh&&a<.5?rr(-2,2):0),cy+Math.sin(o.t*1.7+cx)*1.6);g.scale(q,q);
+- let[tx,ty]=follow?follow:e.o?[T[0]>800?W+40:-40,T[1]/1024*H]:toS(T[0]*OWQ,T[1]*OWQ);tx-=cx;ty-=cy;const bk=.42*z/16.5*(sh?.79:1);const sd=follow?bubSd(w,h,tx,ty):b.sd||(b.sd=pt&&!e.o?[false,1,ty<-h*.5?-1:1]:bubSd(w,h,tx,ty));bubA(g,sh?1:tb?2:0,w,h,0,0,tx,ty,bk,sh?46:42,0,sd);g.fillStyle=k==='t'?'#5a4a58':'#1a1012';L.forEach((l,i)=>g.fillText(l,0,-L.length*lh/2+lh*(i+.73)));if(e.nm){g.font='900 14px "Gothic A1",sans-serif';const nw=g.measureText(e.nm).width+20;g.fillStyle='#140e1af2';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2+12,-h/2-17,nw,23,6);g.fill();g.stroke();g.fillStyle='#ffe3a0';g.fillText(e.nm,-w/2+12+nw/2,-h/2-.5)}g.restore()}
++ let[tx,ty]=follow?follow:o.cut===65?(o.ow65XY||toS(752*OWQ,505*OWQ)):e.o?[T[0]>800?W+40:-40,T[1]/1024*H]:toS(T[0]*OWQ,T[1]*OWQ);tx-=cx;ty-=cy;const bk=.42*z/16.5*(sh?.79:1);const sd=follow||o.cut===45||o.cut===65?bubSd(w,h,tx,ty):b.sd||(b.sd=pt&&!e.o?[false,1,ty<-h*.5?-1:1]:bubSd(w,h,tx,ty));bubA(g,sh?1:tb?2:0,w,h,0,0,tx,ty,bk,sh?46:42,0,sd);g.fillStyle=k==='t'?'#5a4a58':'#1a1012';L.forEach((l,i)=>g.fillText(l,0,-L.length*lh/2+lh*(i+.73)));if(e.nm){g.font='900 14px "Gothic A1",sans-serif';const nw=g.measureText(e.nm).width+20;g.fillStyle='#140e1af2';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2+12,-h/2-17,nw,23,6);g.fill();g.stroke();g.fillStyle='#ffe3a0';g.fillText(e.nm,-w/2+12+nw/2,-h/2-.5)}g.restore()}
+ const owFC={};function owC(c){const C=OWC[c];if(c<60&&!owHas(c))return C;return owFC[c]||(owFC[c]={p:[[0,0]],s:C.s,tw:0,bg:C.bg,fl:C.fl,hope:C.hope,quake:C.quake})}
+ function owDraw(dt){const o=OW,c=$('sc'),g=scx;if(!$('sc').offsetWidth)return;if(c.width!==W*DP||c.height!==H*DP){c.width=W*DP;c.height=H*DP}const gd=Math.min(DP,1.5),gw=Math.round(W*gd),gh=Math.round(H*gd);if(o.c.width!==gw||o.c.height!==gh){o.c.width=gw;o.c.height=gh}
+  // 컷 넘기기
+@@ -5936,8 +5968,8 @@
+  const toS=(x,y)=>{const dx=(x-cx)/hw,dy=(y-cy)/hh;return[(dx+1)*W/2,(dy+1)*H/2]};
+  const ts=S[6]&&S[6].w!=null&&o.st>.1&&o.st<.25+S[2].length*.085?S[6].w:-1,mth=Math.abs(Math.sin(t*11))*.75+Math.abs(Math.sin(t*17.3))*.25;
+  o.bl-=dt;if(o.bl<0)o.bl=2+R()*2.6;const bk=o.bl<.2?1-Math.abs(o.bl-.1)/.1:0;let blk=bk>0?Math.min(1,bk*1.7):0;if(o.cut===26&&o.ct<1.5&&!o.eye)blk=Math.max(blk,cl(1.5-o.ct*1.1,0,1));
+- const fr=C.run&&!(window.OPV&&OPV[o.cut])?Math.floor(t*7.5)%2:0,ik=OWI(o.cut)+fr;if(o.cut===69)o.ow69Time=null;if(o.cut===45)o.ow45Time=null;
+- if(o.g){const G=o.g,u=o.u,X=owTex(ik),X0=owTex(OWI(o.cut));G.viewport(0,0,gw,gh);const fj=X.f?owFr(o,X.f):0,vv_=owVid(o,ik,X),fx_=vv_||fj&&X.f[fj];if(o.cut===69&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow69Time=o.im[ik].vt;if(o.cut===45&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow45Time=o.im[ik].vt;[fx_||X.i,fx_||X0.p,X.m].forEach((x,i)=>{G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,x)});
++ const fr=C.run&&!(window.OPV&&OPV[o.cut])?Math.floor(t*7.5)%2:0,ik=OWI(o.cut)+fr;if(o.cut===69)o.ow69Time=null;if(o.cut===45)o.ow45Time=null;if(o.cut===65)o.ow65Time=null;
++ if(o.g){const G=o.g,u=o.u,X=owTex(ik),X0=owTex(OWI(o.cut));G.viewport(0,0,gw,gh);const fj=X.f?owFr(o,X.f):0,vv_=owVid(o,ik,X),fx_=vv_||fj&&X.f[fj];if(o.cut===69&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow69Time=o.im[ik].vt;if(o.cut===45&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow45Time=o.im[ik].vt;if(o.cut===65&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow65Time=o.im[ik].vt;[fx_||X.i,fx_||X0.p,X.m].forEach((x,i)=>{G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,x)});
+   const cxi=C.f?1-cx:cx;G.uniform1f(u('mx'),C.f?-1:1);G.uniform4f(u('V'),cxi,cy,hw,hh);G.uniform1f(u('roll'),roll);G.uniform1f(u('t'),t%600);G.uniform1f(u('F'),C.F||0);G.uniform1f(u('R'),0);G.uniform1f(u('tw'),C.tw);const px=(cxi-.5)*.05,py=(cy-.333)*.05;G.uniform2f(u('bo'),-px,-py);
+   const Tt=new Float32Array([0,0,1,0,0,0,1,0]),Kk=new Float32Array(8);C.p.forEach((p,i)=>{const s=Math.sin(t*(i?1.9:2.1)+i*2),y=C.run||C.dead?0:.007+.004*(ts===i?1:0);Kk.set([p[0]*OWQ,p[1]*OWQ,0,0],i*4)});
+   if(C.run){const b=Math.abs(Math.sin(t*7.5*Math.PI/1));Tt.set([Math.sin(t*1.3)*.012,-b*.013,1,Math.sin(t*7.5*Math.PI)*.018-.01])}if(C.fall)Tt.set([Math.sin(t*.9)*.014,Math.sin(t*1.3)*.018,1+Math.sin(t*.8)*.025,Math.sin(t*.7)*.05]);if(C.truck){const k=1+Math.min(.1,o.ct*.014)+(go?o.st*o.st*.75:0);Tt.set([rr(-1,1)*.0012,rr(-1,1)*.0012,k,rr(-1,1)*.002],4);Tt[0]=rr(-1,1)*.0012;if(go)Tt[1]=-.01}if(o.cut===5)Tt.set([Math.sin(t*3.1)*.012,-Math.abs(Math.sin(t*6))*.012,1,Math.sin(t*3.1)*.03]);if(o.cut===6)Tt[1]=-Math.abs(Math.sin(t*5))*.007;if(vv_)Tt.set([0,0,1,0,0,0,1,0]);
+@@ -5957,7 +5989,7 @@
+  // 눈꺼풀이 열리듯
+  if(o.cut===26&&o.ct>=2.1)o.eye=1;if(o.cut===26&&o.ct<2.1&&!o.eye){const k=o.ct<.5?o.ct*.24:o.ct<.8?.12-(o.ct-.5)*.3:cl((o.ct-.8)/1.2,0,1)**1.6,y=H*.5*(1-k*1.35);if(y>0){g.fillStyle='#0b0810';for(const s of[0,1]){g.beginPath();const Y=s?H:0,d=s?-1:1;g.moveTo(0,Y-d*4);g.lineTo(0,Y+d*y*.72);g.quadraticCurveTo(W/2,Y+d*y*1.28,W,Y+d*y*.72);g.lineTo(W,Y-d*4);g.fill()}}}
+  // 말풍선
+- if(o.cut===69)o.ow69XY=ow69Mouth(o,cx,cy,toS);if(o.cut===45)o.ow45XY=ow45Mouth(o,cx,cy,toS);
++ if(o.cut===69)o.ow69XY=ow69Mouth(o,cx,cy,toS);if(o.cut===45)o.ow45XY=ow45Mouth(o,cx,cy,toS);if(o.cut===65)o.ow65XY=ow65Mouth(o,cx,cy,toS);
+  if(!(o.wp>0&&o.wp<.5&&0)&&(o.cut!==26||o.eye||o.ct>1.5||o.i>0&&OWS[o.i-1][0]===26)){if(o.bb&&!o.eye&&o.cut===26&&o.i&&OWS[o.i-1][0]!==26&&!o.w9){o.w9=1;o.bb.a=0;o.st=0}if(o.ol&&o.ol.R){const a=o.ol.R,b=o.bb&&o.bb.R;if(o.ol.S[6]&&o.ol.S[6].w===e.w||b&&a[0]<b[0]+b[2]+12&&b[0]<a[0]+a[2]+12&&a[1]<b[1]+b[3]+12&&b[1]<a[1]+a[3]+12)o.ol=null;else{const al=cl(1.6-o.st,0,1);if(al>0)owBub(g,o.ol,toS,al);else o.ol=null}}if(o.bb)owBub(g,o.bb,toS,1)}else if(o.bb){o.bb.a=0;o.st=0}
+  if(o.st>.9&&!o.wp&&!go){g.globalAlpha=.55+.35*Math.sin(t*4);g.font='700 12px "Gothic A1",sans-serif';g.textAlign='right';g.shadowColor='#000';g.shadowBlur=4;g.fillStyle='#fff';g.fillText('톡 하면 다음 ▶',W-(pt?14:46),H-10);g.shadowBlur=0;g.globalAlpha=1}
+  // 컷과 컷 사이: 비스듬한 흰 여백이 지나간다

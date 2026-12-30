@@ -1,0 +1,18 @@
+pages 321 rows 151 multi 119 missing [] max chars 24
+568 geometry 321 0
+667 geometry 642 0
+844 geometry 963 0
+932 geometry 1284 0
+390 geometry 1605 0
+{
+  rows: 151,
+  pageCount: 321,
+  multi: 119,
+  missing: 0,
+  tests: 1605,
+  errors: [],
+  maxW: 0.8307372793354101,
+  maxH: 0.398875,
+  minZ: 12.870000000000001,
+  areaReduction: 0.2687466043089418
+}

@@ -1,0 +1,44 @@
+--- a/play.html
++++ b/play.html
+@@ -1310,11 +1310,11 @@
+ function gcNTrack(s,c){const last=s.trace[s.trace.length-1];if(!last||Math.hypot(c.x-last.x,c.y-last.y)>.28){s.trace.push({x:c.x,y:c.y});if(s.trace.length>32)s.trace.shift()}}
+ function gcNBodies(c){
+  if(gcNGridT!==T0||gcNGridRef!==props){gcNGridT=T0;gcNGridRef=props;gcNGrid=new Map();const seen=new Set();
+-  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.legacyActor||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co')||gcFestivalMemorialKind(p))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
++  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.legacyActor||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co')||gcFestivalMemorialKind(p)||gcVenueKind(p))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
+  }
+  const l=[],add=p=>{if(p===c||Math.abs(p.x-c.x)>2.7||Math.abs(p.y-c.y)>2.7)return;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))return;
+-  const a=gc_actorCollider(p,c.r||.3);if(a)l.push(Object.assign(a,{actor:p}));for(const q of gcServiceBodies(p))l.push(Object.assign(q,{actor:p}))};
++  const a=gc_actorCollider(p,c.r||.3);if(a)l.push(Object.assign(a,{actor:p}));for(const q of [...gcServiceBodies(p),...gcVenueBodies(p)])l.push(Object.assign(q,{actor:p}))};
+  const x=Math.floor(c.x/2),y=Math.floor(c.y/2);
+  for(let j=y-2;j<=y+2;j++)for(let i=x-2;i<=x+2;i++)for(const p of gcNGrid.get(i+','+j)||[])add(p);
+  if(Math.abs(pl.x-c.x)<2.7&&Math.abs(pl.y-c.y)<2.7)l.push({kind:'circle',r:pl.r||.3,x:pl.x,y:pl.y,soft:true,actor:pl});
+@@ -8146,6 +8146,18 @@
+  const shapes=p.t3==='re'?[[-52,6,.26,.63],[50,4,.17,.56]]:p.t3==='co'?(carriage?[[-26,8,.32,.68],[62,10,.19,.64]]:[[62,10,.19,.64]]):[];
+  return shapes.map(([sx,sy,r,half])=>({kind:'capsule',x:p.x+(sx/32+sy/16)/2,y:p.y+(sy/16-sx/32)/2,r,half}));
+ }
++// Exact lower visible ground supports of the eight confirmed outdoor facility gaps.
++// Existing vnRes tile blocks still own the main bodies. These small extensions never
++// change venue entrances, indoor furniture, walkable docks or the art's alpha policy.
++const gcVenueFoot={stab:[[27,34,.22,0]],mbth:[[-23,17,.23,.44]],shp:[[0,15,.20,.60]],rope:[[0,15,.14,.71]],bord:[[35,15,.20,0]],hut:[[-23,17,.23,.50],[0,29,.20,0]],kenn:[[23,34,.26,.50]],soup:[[-29,11,.23,0]]};
++function gcVenueKind(p){return !!(!EW&&p&&p.k==='jp'&&p.vn&&p.a==='vp'&&Object.hasOwn(gcVenueFoot,p.p));}
++function gcVenueBodies(p){
++ if(!gcVenueKind(p)||p.hid||p.dead||p.gone||!Number.isFinite(p.x)||!Number.isFinite(p.y))return [];
++ const a=VNI.env_slime_facilities_v1,newReady=typeof vnSlimePropImg==='function'&&(p.p==='mbth'||p.p==='stab')&&a?.ok&&a.m.naturalWidth===1500&&a.m.naturalHeight===1243;
++ if(!(VNI.pr?.ok||newReady))return [];
++ const bases=gcVenueFoot[p.p],shapes=p.p==='stab'&&newReady?[...bases,[-27,16,.18,0]]:bases; // replacement artwork's extra left wooden post only
++ return shapes.map(([sx,sy,r,half])=>{if(p.fl)sx=-sx;return{kind:half?'capsule':'circle',x:p.x+(sx/32+sy/16)/2,y:p.y+(sy/16-sx/32)/2,r,half}});
++}
+ function gc_treeCollider(x,y,totalRadius,playerRadius){return {kind:'circle',x,y,r:Math.max(.05,totalRadius-playerRadius)};}
+ function gc_footprintMask(x,y,r,no){
+  const k=r*.75,off=[[0,0],[r,0],[-r,0],[0,r],[0,-r],[k,k],[k,-k],[-k,k],[-k,-k]];
+@@ -8336,7 +8348,7 @@
+   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||Math.abs(p.x-x)>margin||Math.abs(p.y-y)>margin)continue;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))continue;
+   const b=gc_actorCollider(p,r,gcVisibleVariant);if(b)list.push(b);
+-  list.push(...gcServiceBodies(p));
++  list.push(...gcServiceBodies(p),...gcVenueBodies(p));
+  }
+  const i0=Math.max(0,Math.floor(Math.min(x,x+dx))-2),i1=Math.min(N-1,Math.floor(Math.max(x,x+dx))+2);
+  const j0=Math.max(0,Math.floor(Math.min(y,y+dy))-2),j1=Math.min(N-1,Math.floor(Math.max(y,y+dy))+2);

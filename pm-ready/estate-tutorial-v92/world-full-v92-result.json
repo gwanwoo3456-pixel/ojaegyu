@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual 별밭마을 includes mayor and sale house",
+      "v": 126,
+      "name": "별밭마을",
+      "door": [
+        2241.5,
+        1044.375
+      ]
+    },
+    {
+      "ok": true,
+      "label": "actual mayor interaction completes preceding instruction"
+    },
+    {
+      "ok": true,
+      "label": "actual village realty NPC visible after exit",
+      "p": [
+        2253.6,
+        1050.81875
+      ],
+      "g": {
+        "x": 2251.659852981726,
+        "y": 1050.0151147920333
+      },
+      "door": [
+        2251.5,
+        1049.71875
+      ]
+    },
+    {
+      "ok": true,
+      "label": "actual realty guide reachable from mayor exit"
+    },
+    {
+      "ok": true,
+      "label": "walking past real vacant door cannot skip lesson"
+    },
+    {
+      "ok": true,
+      "label": "auto action and direct prop callback blocked"
+    },
+    {
+      "ok": true,
+      "label": "actual manual realtor explains seven lines then real menu"
+    },
+    {
+      "ok": true,
+      "label": "real price graph + explicit completion"
+    },
+    {
+      "ok": true,
+      "label": "no accidental property purchase"
+    },
+    {
+      "ok": true,
+      "label": "closing menu preserves same day"
+    },
+    {
+      "ok": true,
+      "label": "actual saved lesson state"
+    },
+    {
+      "ok": true,
+      "label": "resume opens menu"
+    },
+    {
+      "ok": true,
+      "label": "manual explicit completion requests next day"
+    }
+  ],
+  "issues": []
+}
