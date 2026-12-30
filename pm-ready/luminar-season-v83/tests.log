@@ -1,0 +1,19 @@
+PASS actual calendar spring exact national destination/pivot
+PASS actual calendar null exact national destination/pivot
+PASS actual calendar autumn exact national destination/pivot
+PASS actual calendar winter exact national destination/pivot
+PASS town road ro1 matches original exact transform and mirror
+PASS no Luminar EPP tree outside existing tw branch
+PASS other national tree untouched
+PASS deployed Loen/Astell seasons unchanged from actual v83 base
+PASS rock and ice excluded without new seasonal load
+PASS missing original atlas uses existing EPP fallback
+PASS missing or corrupt seasonal image uses original atlas
+PASS metadata mismatch future atlas packing safely falls back
+PASS interiors and PRR off retain original behavior
+PASS actual atlas crop original alpha and every hard pixel exact native equality
+PASS future Luminar biome change falls back exact existing country branch
+PASS native actual four-season scene
+PASS manifest actual v83 adds only 3 files/core + play hash
+PASS deployed rain-ground and all previous source bytes preserved
+PASS total 18

@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_luminar_tree_autumn_v1.webp": [
+      "bc042f4b66",
+      79438
+    ],
+    "vn/env_luminar_tree_spring_v1.webp": [
+      "1bc99864a7",
+      79834
+    ],
+    "vn/env_luminar_tree_winter_v1.webp": [
+      "29230d3fdd",
+      80244
+    ]
+  },
+  "core": [
+    "vn/env_luminar_tree_autumn_v1.webp",
+    "vn/env_luminar_tree_spring_v1.webp",
+    "vn/env_luminar_tree_winter_v1.webp"
+  ]
+}

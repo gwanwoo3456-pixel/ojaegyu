@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -3803,2 +3803,8 @@
+ function gndG(g,i,j,X,Y,m,ro,r,ds){if(m!==1||EW||TD[j*N+i]||!PRR)return;if(ro===4){if(hs(i,j,88)<.007)ds.push({d:i+j+.6,f:()=>epG(g,'drift',17,X,Y+18)});return}if(ro)return;const l=GPL[NAT[r].bio];if(!l)return;const h=hs(i,j,88);for(const[k,p,z]of l)if(h<p){ds.push({d:i+j+.6,f:()=>epG(g,k,z*(.85+hs(i,j,89)*.35),X+hs(i,j,90)*20-10,Y+20)});return}}
++// Luminar exact national evergreen olive: narrow original town-tree branch; original hard parts and alpha preserved.
++const LUMINAR_TREE_SEASON=['env_luminar_tree_spring_v1',null,'env_luminar_tree_autumn_v1','env_luminar_tree_winter_v1'];
++function luminarTreeSeason(x,y,w,h,a,c){if(x!==864||y!==393||w!==239||h!==307||a!==37||c!==203)return null;const n=LUMINAR_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
++{const priorLuminarTree=trD;trD=function(g,k,r,q,ro,X,Y){if(r!==5||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||(ro!==5&&ro!==1)||NAT[r].bio!==0){priorLuminarTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*.8,fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
++ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=luminarTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+ function epG(g,k,H,x,y){g.save();g.translate(x,y);epD(g,k,H,0);g.restore()}
