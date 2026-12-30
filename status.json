@@ -265,12 +265,9 @@
   "branch": "grok",
   "guide": "env1/README.md",
   "total": 8,
-  "done": 0,
+  "done": 3,
   "open": [
    "n01_home2",
-   "n01_home3",
-   "n03_home2",
-   "n03_home3",
    "n06_home2",
    "n06_home3",
    "n12_home2",
@@ -279,8 +276,8 @@
   "problems": [
    "n01_home2 실패 흰색이 누런색"
   ],
-  "last_work": "2026-12-30T23:30+09:00",
-  "last_commit": "env: n03_home3"
+  "last_work": "2026-12-30T23:31+09:00",
+  "last_commit": "env: n06_home3"
  },
  "events": {
   "worker": "몽사원",
