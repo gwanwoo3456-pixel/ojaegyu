@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:55+09:00",
+ "updated": "2026-12-30T20:58+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -283,7 +283,7 @@
   ]
  },
  "videos": {
-  "worker": "그록 또는 몽실이 (한 번에 한 명)",
+  "worker": "그록",
   "branch": "grok",
   "guide": "README.md",
   "total": 71,
@@ -310,5 +310,16 @@
   "skipped": [],
   "last_work": "2026-12-30T20:22+09:00",
   "last_commit": "link: 32"
+ },
+ "talk": {
+  "worker": "몽사원",
+  "branch": "talk",
+  "guide": "README.md",
+  "total": 4075,
+  "done": 0,
+  "next": "001",
+  "problems": [],
+  "last_work": null,
+  "last_commit": null
  }
 }
