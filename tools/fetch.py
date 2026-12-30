@@ -42,11 +42,12 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
             pg=u.replace('tmpfiles.org/dl/','tmpfiles.org/');seen=[]
             for base in dict.fromkeys([u,pg]):
                 x=html.unescape(get(base)[0].decode('utf-8','ignore')).replace('\\/','/')
-                for v in re.findall(r'''(?:href|src|action|data-url|content)=["']([^"']+)''',x)+re.findall(r'https://[^\s"\'<>]+',x):
+                for v in re.findall(r'''(?:href|src|action|data-url)=["']([^"']+)''',x)+re.findall(r'https://[^\s"\'<>]+',x):
                     v=urljoin(base,v)
-                    if v not in seen and allowed(v) and re.search(r'/dl/|\.mp4|download',v):seen.append(v)
+                    if v not in seen and not re.search(r'\s',v) and allowed(v) and re.search(r'/dl/|\.mp4|download',v):seen.append(v)
             for v in seen:
-                b,t=get(v,pg)
+                try:b,t=get(v,pg)
+                except Exception as e:last=str(e);continue
                 if b'ftyp' in b[:64]:break
             else:
                 x=re.sub(r'<(script|style).*?</\1>',' ',x,flags=re.S);raise ValueError('영상 파일이 아님: '+t+f' 후보 {len(seen)} / '+' '.join(re.sub(r'<[^>]+>',' ',x).split())[:300]+' / '+' '.join(urlparse(v).path[:60] for v in seen[:5]))
