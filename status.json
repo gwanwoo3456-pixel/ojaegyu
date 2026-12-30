@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T07:21+09:00",
+ "updated": "2026-12-31T07:31+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 124,
-  "last_work": "2026-12-31T07:19+09:00",
-  "last_commit": "elf: elf3_act10, elf3_21",
+  "done": 126,
+  "last_work": "2026-12-31T07:29+09:00",
+  "last_commit": "elf: elf3_act11, elf4_01",
   "jobs": [
    {
     "job": "elf1",
@@ -29,20 +29,17 @@
     "job": "elf3",
     "name": "아네 숲 (Ane Forest)",
     "total": 32,
-    "done": 31,
+    "done": 32,
     "broken": [],
-    "open": [
-     "elf3_act11.png"
-    ]
+    "open": []
    },
    {
     "job": "elf4",
     "name": "나리 빛골 (Nari Light Valley)",
     "total": 24,
-    "done": 0,
+    "done": 1,
     "broken": [],
     "open": [
-     "elf4_01.png",
      "elf4_02.png",
      "elf4_03.png",
      "elf4_04.png",
