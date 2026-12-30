@@ -27,7 +27,7 @@
 ## 새 민가 그림 (그대리)
 지시서: `grok` 가지의 [env1/README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/env1/README.md)
 남은 그림: n01_home2, n01_home3, n03_home2, n03_home3, n06_home2, n06_home3, n12_home2, n12_home3
-고칠 것: n01_home2 실패 허용 안 된 주소: example.com
+고칠 것: 없음
 
 ## 장면 영상
 지시서: `grok` 가지의 [README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/README.md)

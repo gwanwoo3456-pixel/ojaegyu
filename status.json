@@ -276,9 +276,7 @@
    "n12_home2",
    "n12_home3"
   ],
-  "problems": [
-   "n01_home2 실패 허용 안 된 주소: example.com"
-  ],
+  "problems": [],
   "last_work": null,
   "last_commit": null
  },
