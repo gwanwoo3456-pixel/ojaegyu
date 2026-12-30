@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual final market UI opens in home"
+    },
+    {
+      "ok": true,
+      "label": "close home without wheat stays same stage"
+    },
+    {
+      "ok": true,
+      "label": "actual custom handler trv"
+    },
+    {
+      "ok": true,
+      "label": "home cannot sell last reserved wheat (actual final sell handler)"
+    },
+    {
+      "ok": true,
+      "label": "harvested wheat accepted, no forced purchase"
+    },
+    {
+      "ok": true,
+      "label": "direct coach callback does not depart"
+    },
+    {
+      "ok": true,
+      "label": "automatic coach action does not depart"
+    },
+    {
+      "ok": true,
+      "label": "manual actual coach creates real journey with saved carried stock"
+    },
+    {
+      "ok": true,
+      "label": "actual coGo arrival callback marks intended village only"
+    },
+    {
+      "ok": true,
+      "label": "actual room() generated shopkeeper and valid approach",
+      "p": [
+        44.5,
+        42.5
+      ],
+      "g": {
+        "x": 45.65,
+        "y": 42.5
+      }
+    },
+    {
+      "ok": true,
+      "label": "auto merchant denied"
+    },
+    {
+      "ok": true,
+      "label": "actual interior merchant manual opens final market"
+    },
+    {
+      "ok": true,
+      "label": "actual custom handler trb"
+    },
+    {
+      "ok": true,
+      "label": "buying in destination never qualifies"
+    },
+    {
+      "ok": true,
+      "label": "destination close after purchase never advances"
+    },
+    {
+      "ok": true,
+      "label": "reopen destination market"
+    },
+    {
+      "ok": true,
+      "label": "actual custom handler trv"
+    },
+    {
+      "ok": true,
+      "label": "other product sale cannot qualify"
+    },
+    {
+      "ok": true,
+      "label": "actual custom handler trv"
+    },
+    {
+      "ok": true,
+      "label": "actual net wheat proceeds and exact weighted basis captured on final sale callback",
+      "net": 23,
+      "basis": 13,
+      "receipt": 23,
+      "cost": 13
+    },
+    {
+      "ok": true,
+      "label": "sale atomic save persists proceeds + inventory"
+    },
+    {
+      "ok": true,
+      "label": "close only after real intended sale advances"
+    },
+    {
+      "ok": true,
+      "label": "completion duplicate blocked"
+    }
+  ],
+  "issues": []
+}
