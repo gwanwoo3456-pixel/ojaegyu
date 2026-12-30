@@ -1,0 +1,66 @@
+[
+  {
+    "frame": 5,
+    "item": "twin0",
+    "visibleFarDaggerAlphaFraction": 0.695,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 3211
+  },
+  {
+    "frame": 5,
+    "item": "twin1",
+    "visibleFarDaggerAlphaFraction": 0.693,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 3590
+  },
+  {
+    "frame": 5,
+    "item": "twin2",
+    "visibleFarDaggerAlphaFraction": 0.691,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 3649
+  },
+  {
+    "frame": 5,
+    "item": "twin3",
+    "visibleFarDaggerAlphaFraction": 0.702,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 3615
+  },
+  {
+    "frame": 11,
+    "item": "twin0",
+    "visibleFarDaggerAlphaFraction": 0.588,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 2722
+  },
+  {
+    "frame": 11,
+    "item": "twin1",
+    "visibleFarDaggerAlphaFraction": 0.578,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 1,
+    "visiblePixels": 3012
+  },
+  {
+    "frame": 11,
+    "item": "twin2",
+    "visibleFarDaggerAlphaFraction": 0.581,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 1,
+    "visiblePixels": 3090
+  },
+  {
+    "frame": 11,
+    "item": "twin3",
+    "visibleFarDaggerAlphaFraction": 0.606,
+    "opaqueOriginalPixelsChangedBeyondRounding1": 0,
+    "maxOpaqueRoundingDifference": 0,
+    "visiblePixels": 3137
+  }
+]

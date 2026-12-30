@@ -1,0 +1,262 @@
+{
+  "flags": [
+    {
+      "n": 0,
+      "name": "로엔 왕국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "01729a7ae1b15fb7cb01c77cc8ae2eb09769301ffdec9ab5b3de594c33314f68",
+      "symbolHash": "9f79c95e3a43409482f2513a7fe8af72cdac57ee183171412f30d5a2e486bba6"
+    },
+    {
+      "n": 1,
+      "name": "그린필드 공화국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "536a4fd96663ae8949f81ee1ae13275567bcf9105543542a3ef7f5e45a6001e5",
+      "symbolHash": "a3b9917a6ae3be96d23ffc27b7aaa9aa8312e0075342f086575ce8ae254273d9"
+    },
+    {
+      "n": 2,
+      "name": "아스텔 공국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "ec780b7f8e7339d1cc68fa90295f4ccf9724b9fb622aabcdd5d8655951d7175c",
+      "symbolHash": "a2202c32c848bb38a9c979f7ed0312aa657613f3409470c9c6578c0f9553245c"
+    },
+    {
+      "n": 3,
+      "name": "벨로나 공화국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "6537670d7f0464928a34cb48ee0365205467d9aebd9d61abe228c5b9fadc66ac",
+      "symbolHash": "5b91de004d12f5c20b811f0e142499b6db6d810c069899ba60be95bf552d2ccb"
+    },
+    {
+      "n": 4,
+      "name": "실바네스 엘프왕국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "d0365e9efa4106fb91b7d36153ec76db8b03d2e49f3b65c7b003748365670c65",
+      "symbolHash": "93d15dca9174c8736e893bcbb5d9d1621f2545380a1d119cab014bbeb9b3e053"
+    },
+    {
+      "n": 5,
+      "name": "루미나르 성국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "e1946cb8e5b8ab7daebd7bd88752d1eec9667e6b97dcb0babea430f93d332de0",
+      "symbolHash": "8d0c7e128eb734137840e2ef621830889da6afd2307e748a42eb29346e4c13f1"
+    },
+    {
+      "n": 6,
+      "name": "발크하임 제국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "0a4eb559def4c5a46edbe292e171f5af5702b2863a86ff7537d8f4ed9831bc7c",
+      "symbolHash": "d4baabd37eb701a605507a9167f6dfafca1f69aa1c270ab06ce52d8a41d1b97d"
+    },
+    {
+      "n": 7,
+      "name": "샤흐라 술탄국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "6cabc38b097045a8f2559345798a380c16e9237e8d4887a05d6c9ad72ee0e191",
+      "symbolHash": "80b17d0d3d92ebaeee1fd7663c9e94f3a56a63879b0d24b6d49228cac5842ff0"
+    },
+    {
+      "n": 8,
+      "name": "그로쉬 오크연맹",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "4a7203024f47b09198919a254424b0f644f71e44909c80a293e2e66b5714bced",
+      "symbolHash": "187836c58facd2f934e32fedb512896d68922ab955a00705bafd25ecf382e04a"
+    },
+    {
+      "n": 9,
+      "name": "우르간 트롤령",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "64209d6db6ccb5e2a3561161abea1b407678cf6240da57e2462dd17e2a8d1c6a",
+      "symbolHash": "e876652991e940815c72b3fa27c004ccabe645da555d929f733b69618265ffe0"
+    },
+    {
+      "n": 10,
+      "name": "카라둠 드워프왕국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "16d3ef795a96a194421cf189cf7de32db0fc9042f3ff03c6921f6b5f5e184efc",
+      "symbolHash": "e1b2289ebba947158addd627f6caec960b5a98fcdbc48521154a8c94ab5f9289"
+    },
+    {
+      "n": 11,
+      "name": "하르칸 수인칸국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "c50ba7fc54cee4a840f7e4392efaa4351b2ec8ce1e934f29e78be61f4a5858a6",
+      "symbolHash": "0eb9a1f017c49d96b0cd28c5a7ff08cd132dff8ded9b3396c8c60b37f6c3fbbb"
+    },
+    {
+      "n": 12,
+      "name": "프로스트헬름",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "f1cd51c9059c1384eacb38df1c4bde6af36fb1890fb85411719a1e46a385e140",
+      "symbolHash": "cc2680f9b4e113c5fe03bd6ef4a478b0d2cfbcdeb65e752674596ee3305e8519"
+    },
+    {
+      "n": 13,
+      "name": "녹스 대공국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "b14638e5c4a4ae630857c21f91c550009263ecf0339c1a383c855d9cc362b451",
+      "symbolHash": "41e1881038248d2384a5aaf50bcd96fcd6cdb3764015697608b552fe84e25ec5"
+    },
+    {
+      "n": 14,
+      "name": "네크로스 마왕령",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "c72656073882cd196fda718be13b09027a18cbc92e396bfba7862331b50c808a",
+      "symbolHash": "04c2dcd4a5ef7421e1c237565a88ed7227c14556745f12071dc0150975fd6f89"
+    },
+    {
+      "n": 15,
+      "name": "청람국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "8f240aa1bd819ae7707605a676faa0af45f15324368c71538bc25f42ab065366",
+      "symbolHash": "762cc3a29135db155c20033e4aeb34ee99c7a135874af9b90a0d58e6148c1d3a"
+    },
+    {
+      "n": 16,
+      "name": "금룡제국",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "d21ffe2485253d7437b0e1adf52192c57b03aee3f2339fe6f96fdd56e832be2e",
+      "symbolHash": "5eecb1f769a1d19dd2a4573fccb7338fb55526df375e4157ecd7a2bbf2924e1f"
+    },
+    {
+      "n": 17,
+      "name": "월영막부",
+      "horizontalAnimated": true,
+      "verticalAnimated": true,
+      "reducedMotion": true,
+      "frameHash": "9b3e0a7a1b71a5f090713b5396b1e15caa3f1eccc26c94f0fc0083a1f101213f",
+      "symbolHash": "b5f5d6d5545bb7283487074fa45d538e4ec30c4811b9b178dc9d359253553c03"
+    }
+  ],
+  "fire": {
+    "warmFrames": 5,
+    "reducedMotion": true,
+    "blueVioletMotion": true,
+    "missingWarmFallback": true,
+    "capNoExtraDraw": true
+  },
+  "lamps": [
+    {
+      "n": 0,
+      "dayMotion": true,
+      "dayNightDifferent": true,
+      "dayHash": "c2740babc611a4eabe00e80de644d4875989f2310b849494e3147a646a3260d5",
+      "nightHash": "7c97bf48244efd1eb82a748819e6d0c0c6752f085ca5067aef7a8f7605fc4237"
+    },
+    {
+      "n": 15,
+      "dayMotion": true,
+      "dayNightDifferent": true,
+      "dayHash": "4f8e3a545eca11c4cc21c553faf742f9384271fb2635ea44b3b214fe941181f9",
+      "nightHash": "13ae0054893f3e60b269fbf1d0aaf55dd75bf938ac9d6b9a04f14e2b13a375b2"
+    },
+    {
+      "n": 16,
+      "dayMotion": true,
+      "dayNightDifferent": true,
+      "dayHash": "b88f6c175ac4d68539dda78661b2ae9d8fda631a8612fdb6d565eb011f01f0e7",
+      "nightHash": "2f8deb9f42532711992a924a4cac4352ca2e99003398874c43f92d0af11859e3"
+    },
+    {
+      "n": 17,
+      "dayMotion": true,
+      "dayNightDifferent": true,
+      "dayHash": "a36676db15f07964eb863c8a47f77345394ea384c652637f74bfaee4cbf215b5",
+      "nightHash": "4c1af0c67722841cbbb40ef86369057744e9b7ea3f97e930e54ee1fa3c2c106e"
+    }
+  ],
+  "torchMotion": true,
+  "torchHash": "30c94e164a4b73128656b2e84c14b3554d3df2b54e7c37f1529525fcb8cae141",
+  "n16": {
+    "dayFireDraws": 0,
+    "lowerMotion": 0,
+    "upperMotion": 647,
+    "lowerNightChange": 0,
+    "upperNightChange": 6506
+  },
+  "nights": [
+    [
+      0,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      0.5
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      17,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      19,
+      0.5
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      23,
+      1
+    ]
+  ]
+}

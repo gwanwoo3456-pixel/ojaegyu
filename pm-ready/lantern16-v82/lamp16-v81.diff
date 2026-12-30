@@ -1,0 +1,23 @@
+--- a/play.html
++++ b/play.html
+@@ -3724,8 +3724,10 @@
+ {const t0=trD;trD=function(g,k,r,q,ro,X,Y){if(PRR&&r>14&&r<18&&k[0]==='t'&&k[1]==='w'&&k[2]==='3'){g.save();g.translate(X,Y+16);prD(g,'e_t'+r,r===17?120:112,26);g.restore();return}if(PRR&&r>14&&r<18&&k==='gt3')return trD(g,(q%N&&TD[q-1]===TK.indexOf('fy3')||TD[q+N]===TK.indexOf('fy3')||TD[q-N]===TK.indexOf('fy3'))?'fy3':'fx3',r,q,ro,X,Y);t0(g,k,r,q,ro,X,Y)};
+ const w0=wallArt;wallArt=function(g,k,r){const t=k.slice(0,2),s=+k[2];if(!PRR||r<15||r>17||s<2||t!=='fx'&&t!=='fy'){w0(g,k,r);return}const q=PRP['e_w'+r],H=s===3?84:62,c=prI('e_w'+r,1);g.save();if(t==='fy')g.scale(-1,1);g.transform(32/q[2],16/q[2],0,H/q[3],-16,-8-H+6);g.drawImage(c,0,0,q[2]+.8,q[3]);if(t==='fy'){g.globalCompositeOperation='source-atop';g.fillStyle='#0a081a33';g.fillRect(0,0,q[2]+1,q[3])}g.restore()}}
+ // 거리의 소품
++// Gold-dragon paper lantern centers measured in the actual e_l16 atlas crop.
++const lamp16Centers=()=>{const q=PRP.e_l16,z=50/(q[5]-q[4]);return [[18,54],[82,72]].map(([x,y])=>[(x-(q[4]+q[5])/2)*z,9+(y-q[6])*z])};
+ {const l0=PK.lamp,p0=PK.plaza,nr=p=>{const n=RG[(p.y|0)*N+(p.x|0)];return n>14&&n<18&&!EW?n:0};
+-PK.lamp=function(g,p){const n=nr(p);if(!n){l0(g,p);return}prD(g,'e_l'+n,n===16?50:32,9);const q=night();if(q>.2){g.save();g.globalCompositeOperation='lighter';for(const[x,y]of n===16?[[-17,-52],[14,-44]]:[[0,-34]]){const e=g.createRadialGradient(x,y,1,x,y,26);e.addColorStop(0,n===16?'#ff6a3a':'#ffb84a');e.addColorStop(1,'#0000');g.globalAlpha=q*.75;g.fillStyle=e;g.fillRect(x-26,y-26,52,52)}g.restore()}};
++PK.lamp=function(g,p){const n=nr(p);if(!n){l0(g,p);return}prD(g,'e_l'+n,n===16?50:32,9);const q=night();if(q>.2){g.save();g.globalCompositeOperation='lighter';for(const[x,y]of n===16?lamp16Centers():[[0,-34]]){const e=g.createRadialGradient(x,y,1,x,y,26);e.addColorStop(0,n===16?'#ff6a3a':'#ffb84a');e.addColorStop(1,'#0000');g.globalAlpha=q*(n===16?.45:.75);g.fillStyle=e;g.fillRect(x-26,y-26,52,52)}g.restore()}};
+ PK.plaza=function(g,p){const n=nr(p);if(!n){p0(g,p);return}g.fillStyle='#0004';g.beginPath();g.ellipse(4,0,54,24,0,0,TAU);g.fill();if(n===15){g.save();g.translate(-40,-6);prD(g,'e_a15',56,10);g.restore();prD(g,'e_b15',88,24)}else if(n===16){g.save();g.translate(-46,-6);prD(g,'e_a16',58,14);g.restore();g.save();g.translate(24,4);prD(g,'e_b16',66,14);g.restore()}else{g.save();g.translate(10,-8);prD(g,'e_a17',112,16);g.restore();g.save();g.translate(-44,8);prD(g,'e_b17',62,12);g.restore()}
+  const c=NAT[own(VIL[p.v])].col,f=Math.sin(T0*3)*3;g.save();g.translate(-78,2);flgP(g,0,4,152,'#7a5a3a');flgDA(g,own(VIL[p.v]),3,-134,75,50,flgB(p));g.restore();g.save();g.translate(82,6);prD(g,'sign',42,9);g.restore()}}
+ // 뱃사람 이름도 그 나라 말로
+@@ -8082,7 +8084,7 @@
+ P_.shrine=function(g,p){s0(g,p);if(!p.used)lfFire(g,-3,-24,15,22,1,sd(p))};
+ // 분수: 떨어지는 물줄기와 번지는 물무늬
+ P_.plaza=function(g,p){f0(g,p);const A=g.globalAlpha;g.save();for(let i=0;i<8;i++){const a=i*.785+.3,x1=Math.cos(a)*15,x2=Math.cos(a)*27,y1=-52+Math.sin(a)*5,y2=-22+Math.sin(a)*12;for(let k=0;k<4;k++){const q=(T0*1.35+k*.25+i*.13)%1;g.globalAlpha=A*.75*Math.sin(q*Math.PI);g.fillStyle='#e8f8ff';g.fillRect(x1+(x2-x1)*q-.8,y1+(y2-y1)*q*q-1,1.7,4.6)}}g.lineWidth=1.3;g.strokeStyle='#d8f2ff';for(let i=0;i<4;i++){const q=(T0*.55+i*.25)%1;g.globalAlpha=A*(1-q)*.75;g.beginPath();g.ellipse(Math.sin(i*2.1)*20,-19+Math.cos(i*3)*4,3+q*15,1.2+q*5.5,0,0,TAU);g.stroke()}g.restore()}}
+-{const l1=PK.lamp;PK.lamp=function(g,p){l1(g,p);const n=RG[(p.y|0)*N+(p.x|0)];if(!(n>14&&n<18)||EW)return;const s=(p.x*3+p.y*5)%7,k=lfN(s),nt=night();for(const[x,y]of n===16?[[-17,-52],[14,-44]]:[[0,-34]]){lfGlow(g,x,y,12+nt*20,n===16?'#ff5a30':'#ffb84a',k*(.6+nt*.35));lfFire(g,x,y+6,7,12,1,s+x)}}}
++{const l1=PK.lamp;PK.lamp=function(g,p){l1(g,p);const n=RG[(p.y|0)*N+(p.x|0)];if(!(n>14&&n<18)||EW)return;const s=(p.x*3+p.y*5)%7,k=lfN(s),nt=night();for(const[x,y]of n===16?lamp16Centers():[[0,-34]]){lfGlow(g,x,y,12+nt*20,n===16?'#ffad56':'#ffb84a',k*(n===16?.35+nt*.25:.6+nt*.35));if(n!==16)lfFire(g,x,y+6,7,12,1,s+x);}}}
+ // 집 안 벽난로와 화로
+ {const n0=nfD;nfD=function(g,p){const r=n0(g,p);if(p.a==='hearth'){const c=EW.nt===4?2:EW.nt===13?3:1;g.save();if(p.fl)g.scale(-1,1);lfFire(g,-8,-5,27,32,c,EW.nt+p.x);lfGlow(g,-8,-16,34+Math.sin(T0*9)*3,LVC[c][0],.32*lfN(p.x));g.restore()}return r}}
+ // 우물과 샘: 물이 보이는 것은 잔물결과 반짝임. [가운데 y, 너비 반, 높이 반, 색]

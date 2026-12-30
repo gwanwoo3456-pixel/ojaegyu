@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -8211,6 +8211,8 @@
+ // 창
+ function win(h){mode='ui';hold=false;jend();$('ov').innerHTML=`<div class="win${/class="inv"/.test(h)?" bagw":/id="wm"/.test(h)?" mapw":/height="720"/.test(h)?" fishw":/bt cls/.test(h)?" clsw":""}">${h}</div>`;$('ov').className='on';$('ov').style.visibility='';if(!TEST){const w=$('ov').firstChild;w.style.pointerEvents='none';setTimeout(()=>w.style.pointerEvents='',220)}const x=$('ov').querySelector('.x');if(x)x.onclick=closeUI}
+ function closeUI(){sfx('ui');$('ov').style.visibility='';$('ov').className='';$('ov').innerHTML='';mode='play';hud(1);save()}
++// 넓은 화면: 오른쪽 캐릭터의 표정 효과가 닫기 버튼을 덮지 않게 왼쪽으로 둔다
++{const s=document.createElement('style');s.textContent='@media (min-width:800px){.ls #ov.cv .win.ez>.x{right:44px}}';document.head.appendChild(s)}
+ const X='<button class="x" aria-label="닫기">×</button>',on=(i,f)=>{const e=$(i);if(e)e.onclick=()=>{au();f()}};
+ const cell=(it,id,sl)=>it?`<button class="it r${it.r}${sl===it?' sel':''}" data-i="${id}" aria-label="${it.n}">${itI(it,RC[it.r])}${typeof id==='number'&&calc({...P.gear,[it.s]:it}).P>S.P?'<em>▲</em>':''}${it.up?`<s>+${it.up}</s>`:''}</button>`:`<button class="it" data-i="${id}" disabled aria-label="빈 칸">${typeof id==='string'?svg(IC[id],'#40332a'):''}</button>`;
+ function det(it,eq){if(!it)return'<div class="det">아이템을 누르면 능력치를 볼 수 있어요.</div>';const l=LEG.find(q=>q.k===it.pow),u=1+(it.up||0)*.12,d=eq?0:calc({...P.gear,[it.s]:it}).P-S.P;return`<div class="det"><b class="c${it.r}">${it.n}${it.up?' +'+it.up:''}</b><br>${RN[it.r]} ${SL[it.s]} · 아이템 레벨 ${it.lv}<br>${it.s==='w'?'무기 공격력':it.s==='r'?'공격력 %':'방어력'} ${Math.round(it.m*u)}${it.af.map(([k,v])=>`<br>${AF[k][0]} +${v}${AF[k][3]}`).join('')}${l?`<br><i>${l.d}</i><br><span style="color:var(--dim)">"${l.t}"</span>`:''}${eq?'<br>장착 중':`<br><span class="${d>0?'up':'dn'}">전투력 ${d>=0?'+':''}${d}</span>`}</div>`}

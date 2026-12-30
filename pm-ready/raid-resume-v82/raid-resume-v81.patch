@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -5912,7 +5912,7 @@
+ setInterval(()=>{const e=$('tuH');if(e)e.style.display=mode==='play'?'':'none'},120);
+ function tuMobs(){const n=3;mkParty();for(let i=0;i<n;i++){const a=i*2.1+.6,[x,y]=luAt(pl.x+Math.cos(a)*4.2,pl.y+Math.sin(a)*4.2);const e=mon('slime',x,y,{ml:0,st:'go',tut:1});e.hx=pl.x;e.hy=pl.y;e.dm*=.5;e.hp=e.mh=e.mh*2}LNA.arm=1;tuShow()}
+ // ---- 습격 ----
+-function tuBat(){tuHint();toonPlay(()=>{bgm('boss');const p=LNA.p||(LNA.p=luPts());T1=(Math.floor(T1/DAYL)+1)*DAYL+DAYL*.43;warp(...p.F);D.town=null;mkParty();pl.hp=S.HP;pl.mp=S.MP;pl.inv=1.2;ens=[];const[x,y]=luAt(pl.x+3.4,pl.y-3.4),e=mon('brute',x,y,{ml:3,st:'go',nm:'카르자크',gx:1,tut:1});e.af=['','#ff5a4a'];e.hx=x;e.hy=y;e.mh=e.hp=99999;e.dm=S.HP*.12*(150+S.DF)/150;e.sp=2.5;e.r=.5;for(const s of[-1,1,-2,2]){const[a,b]=luAt(x+s*1.5,y+s*1.1),q=mon('gobl',a,b,{ml:0,st:'go',tut:1,gx:s===2?3:2}),dq=q.dm*=.35;q.hx=a;q.hy=b}LNA.bt=.01;LNA.g=e;banner('마왕군의 습격','루나와 마을을 지켜라');tuHint('마을을 지켜라','칼과 스킬, 발걸음 단추를 모두 써 봐요')},'C')}
++function tuBat(){tuHint();toonPlay(()=>{bgm('boss');const p=LNA.p||(LNA.p=luPts()),u=P.tu;if(u&&!u.raidStarted){u.raidStarted=1;T1=(Math.floor(T1/DAYL)+1)*DAYL+DAYL*.43}warp(...p.F);D.town=null;mkParty();pl.hp=S.HP;pl.mp=S.MP;pl.inv=1.2;ens=[];const[x,y]=luAt(pl.x+3.4,pl.y-3.4),e=mon('brute',x,y,{ml:3,st:'go',nm:'카르자크',gx:1,tut:1});e.af=['','#ff5a4a'];e.hx=x;e.hy=y;e.mh=e.hp=99999;e.dm=S.HP*.12*(150+S.DF)/150;e.sp=2.5;e.r=.5;for(const s of[-1,1,-2,2]){const[a,b]=luAt(x+s*1.5,y+s*1.1),q=mon('gobl',a,b,{ml:0,st:'go',tut:1,gx:s===2?3:2}),dq=q.dm*=.35;q.hx=a;q.hy=b}LNA.bt=.01;LNA.g=e;banner('마왕군의 습격','루나와 마을을 지켜라');tuHint('마을을 지켜라','칼과 스킬, 발걸음 단추를 모두 써 봐요')},'C')}
+ function tuLose(){if(!LNA.bt)return;LNA.bt=0;tuHint();pl.inv=99;ens=[];prj=[];zn=[];shake=16;sfx('crit');setTimeout(()=>{hold=false;toonPlay(tuEnd,'D')},TEST?0:500)}
+ function tuEnd(){const v=LV();P.own[v.i]=14;v.of=null;v.ct=null;try{mkBF();polMap()}catch(e){}P.tu=0;P.fl.luna=day();P.fl.note=1;LNA.tg=null;tuHint();T1=(Math.floor(T1/DAYL)+1)*DAYL;const h=stPick();P.home=h.i;P.sr=h.rg;P.vis[h.i]=1;pl.inv=1;warp(h.x+2.5,h.y+5.5);mkParty();pl.hp=S.HP;pl.mp=S.MP;P.pot=Math.max(P.pot,P.pm);bgm('town');
+  lg('별밭마을에서 루나와 일주일을 보냈다. 세상을 배웠고, 웃는 법을 배웠다.');lg('마왕군 군단장 카르자크가 별밭마을을 불태웠다. 루나가 나를 살리고 떠났다. 수첩 하나가 남았다.');news('마왕군이 벨로나의 별밭마을을 점령했다',1);

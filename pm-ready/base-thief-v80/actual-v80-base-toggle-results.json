@@ -1,0 +1,51 @@
+{
+  "armedWithAtlas": 282,
+  "armedNoAtlas": 0,
+  "sheathedNoAtlas": 282,
+  "sheathedUnexpected": 0,
+  "byClass": {
+    "war": {
+      "armed": 48,
+      "sheathed": 48,
+      "forcedField": 48,
+      "noArmed": 0
+    },
+    "mag": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    },
+    "arc": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    },
+    "sum": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    },
+    "pal": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    },
+    "thf": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    },
+    "mon": {
+      "armed": 39,
+      "sheathed": 39,
+      "forcedField": 39,
+      "noArmed": 0
+    }
+  },
+  "missingArmed": []
+}
