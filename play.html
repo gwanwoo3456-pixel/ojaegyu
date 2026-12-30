@@ -250,7 +250,7 @@ body:has(#ov.cv) #hud>*:not(#ban):not(#tst),body:has(#tk.on) #hud>*:not(#ban):no
 <div id="tt"></div>
 </div>
 <script async src="bgm.js"></script><script src="gear.js"></script><script src="fx.js"></script><script src="parts.js"></script><script src="lands.js"></script>
-<script>window.OPX={60:1,61:1,62:1,63:1,64:1,65:1,66:1,67:1,68:1,69:1,70:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1}</script><script src="rnx.js"></script><script src="art/0.js"></script><script src="art/1.js"></script><script src="art/2.js"></script><script src="art/3.js"></script><script src="art/4.js"></script><script src="art/5.js"></script><script src="art/6.js"></script><script src="art/7.js"></script><script src="art/8.js"></script><script src="art/9.js"></script><script src="art/10.js"></script><script src="art/11.js"></script><script>
+<script>window.OPX={60:1,61:1,62:1,63:1,64:1,65:1,66:1,67:1,68:1,69:1,70:1,71:1,72:1,73:1,74:1,75:1,76:1,77:1,78:1,79:1,80:1,81:1,82:1,83:1}</script><script src="rnx.js"></script><script src="art/0.js"></script><script src="art/1.js"></script><script src="art/2.js"></script><script src="art/3.js"></script><script src="art/4.js"></script><script src="art/5.js"></script><script src="art/6.js"></script><script src="art/7.js"></script><script src="art/8.js"></script><script src="art/9.js"></script><script src="art/10.js"></script><script src="art/11.js"></script><script>
 {
 // ===== 데이터 =====
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],cl=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2;
@@ -5028,17 +5028,19 @@ OWE1=[
 // 하루하루의 그림: F 농사, P 이웃, K 전투, H 반창고, M 장터, G 서재
 const OWW={
 A:[[71,'n','별밭마을 사람들이 하나둘 모여들었다.',0,[.5,.12],[768,520,1.03],{on:71}],
- [71,'s','다들 인사해요! 하늘에서, 아니 짚더미에서 떨어진 재규 아저씨예요!',[1130,430],[.5,.13],[960,500,1.12],{on:71,w:4,nm:'루나',sx:['25',.5]}],
+ [71,'s','다들 인사해요! 하늘에서, 아니 짚더미에서 떨어진 재규 아저씨예요!',[1130,430],[.5,.86],[960,470,1.1],{on:71,w:4,nm:'루나',sx:['25',.5]}],
  [71,'t','(다들 쳐다본다. 숨고 싶다. …그런데 다들, 웃고 있네.)',[560,470],[.34,.13],[640,520,1.15],{on:71}]],
-W:[[72,'n','해가 기우는 별밭마을 앞바다.',0,[.5,.12],[768,520,1.03],{on:72}],
- [72,'h','왔다!! 뭐가 왔어요, 루나 씨!!',[500,430],[.3,.14],[620,500,1.14],{on:72,w:4,sx:['45',.8],v:'zoom'}],
- [72,'s','당겨요, 아저씨! 놓치면 저녁이 감자뿐이에요!',[1130,430],[.62,.14],[960,500,1.12],{on:72,w:4,nm:'루나'}]],
+W:[[72,'n','해가 기우는 별밭마을 앞바다.',0,[.5,.87],[768,400,1.02],{on:72}],
+ [72,'h','왔다!! 뭐가 왔어요, 루나 씨!!',[500,430],[.24,.82],[640,390,1.08],{on:72,w:4,sx:['45',.8],v:'zoom'}],
+ [72,'s','당겨요, 아저씨! 놓치면 저녁이 감자뿐이에요!',[1130,430],[.78,.84],[900,390,1.08],{on:72,w:4,nm:'루나'}]],
+S:[[73,'n','셋째 날 아침, 촌장님 댁.',0,[.5,.88],[768,460,1.03],{on:73}],
+ [73,'t','(왕관을 쓴 나…? 아니, 아니. 상상만 해도 어깨가 아프다.)',[430,480],[.5,.86],[640,450,1.1],{on:73}]],
 R:[[74,'n','마을 끝에, 작은 빈집이 있었다.',0,[.5,.12],[768,520,1.03],{on:74}],
  [74,'t','(내 집…. 42년 동안 한 번도 가져 본 적 없는 말이다.)',[560,520],[.34,.14],[680,520,1.12],{on:74}]],
-T:[[75,'n','밀 자루를 싣고, 둘은 옆 마을로 떠났다.',0,[.5,.12],[768,520,1.03],{on:75}],
- [75,'s','짐이 무거우면 걸음도 느려져요. 욕심은 배낭만큼만!',[1000,400],[.6,.13],[880,480,1.14],{on:75,w:4,nm:'루나'}]],
-Z:[[76,'h','가라, 감자벌레!! 힘내!!',[430,400],[.34,.13],[640,520,1.08],{on:76,w:4,v:'focus',sx:['48',.6]}],
- [76,'s','아저씨, 목소리 그렇게 큰 거 처음 들어요!',[1130,420],[.62,.13],[960,500,1.12],{on:76,w:4,nm:'루나',sx:['25',.5]}]],
+T:[[75,'n','밀 자루를 싣고, 둘은 옆 마을로 떠났다.',0,[.5,.88],[768,440,1.02],{on:75}],
+ [75,'s','짐이 무거우면 걸음도 느려져요. 욕심은 배낭만큼만!',[1000,400],[.79,.16],[840,420,1.06],{on:75,w:4,nm:'루나'}]],
+Z:[[76,'h','가라, 가라!! 힘내!!',[430,400],[.36,.82],[660,440,1.05],{on:76,w:4,v:'focus',sx:['48',.6]}],
+ [76,'s','아저씨, 목소리 그렇게 큰 거 처음 들어요!',[1130,420],[.7,.84],[920,440,1.06],{on:76,w:4,nm:'루나',sx:['25',.5]}]],
 F:[[44,'f','딱!!',0,[.42,.2],[430,430,1.2],{fx:'crit',r:-.08,z:62,c:'#ffd24a',sx:['44',1.1]}],
  [44,'h','으악!! 이, 이 괭이 저를 쳤어요!!',[330,380],[.52,.14],[520,480,1.12],{w:0}],
  [44,'s','푸하하! 괭이는 밟는 게 아니라 드는 거예요!',[1170,400],[.45,.16],[1060,480,1.14],{w:1}],
@@ -5261,14 +5263,14 @@ function tuFish(){tuPlay('W',()=>luT([['lun','찌가 쑥 들어가면 누르는 
 function tuCast(n){const f=FSH[6],fin=(ok,by)=>{P.fsh=P.fsh||{};P.fsh[6]=Math.max(P.fsh[6]||0,24);if(!by)P.jb.fish=(P.jb.fish||0)+.4;recalc();save();luT([...(by?[['lun','짠! 제가 한 마리 잡았어요. 낚시는 기다리는 연습이래요. 다음엔 아저씨 차례예요!','joy']]:[['jg','자, 잡았다! 루나 씨, 저 물고기 잡았어요!!','joy'],['lun','우와! 오늘 저녁은 정어리구이다!','joy']]),['sys','물가 어디서든 낚시 단추가 나온다. 잡은 물고기는 여관이나 상인에게 팔고, 처음 잡은 것은 "낚시 도감"에 적힌다. 바다 멀리에는 전설의 물고기도 있다.']],tuNext)};
  if(TEST||!window.WKD){fin(1);return}wkFish([f[0],0,f[2],f[3]],6,true,3,ok=>{if(ok)fin(1);else if(n>=1)fin(0,1);else luT([['jg','…물고기한테도 차였어요.','sad'],['lun','한 번 더! 이번에는 찌만 봐요, 찌만!','joy']],()=>tuCast(n+1))})}
 // ---- 촌장, 귀족, 왕 그리고 집 ----
-function tuSeat(){const v=LV(),e='e'+v.i;luT([[e,'허허, 루나가 말한 그 양반이구먼. 그래, 이 세계에서 어떻게 높은 자리에 오르는지 궁금하다고?','joy'],['jg','제, 제가 궁금하다고는 안 했는데요….','flat'],
+function tuSeat(){const v=LV(),e='e'+v.i;tuPlay('S',()=>luT([[e,'허허, 루나가 말한 그 양반이구먼. 그래, 이 세계에서 어떻게 높은 자리에 오르는지 궁금하다고?','joy'],['jg','제, 제가 궁금하다고는 안 했는데요….','flat'],
  [e,'촌장이나 시장은 마을 사람이 뽑는다네. 일을 돕고 부탁을 들어주면 민심이 오르지. 그게 50을 넘으면 자네도 나설 수 있어.','joy'],
  [e,'귀족은 왕이 내리는 자리일세. 이름을 떨치거나 전장에서 공을 세우고, 수도에 가서 왕을 만나 작위를 청하면 되네.','flat'],
  ['jg','그럼 왕은요? 왕은 태어나는 거 아니에요?','wow'],
  [e,'꼭 그렇지도 않아. 공을 크게 세워 자리를 물려받은 이도, 사람을 모아 왕좌를 빼앗은 이도 있지. 왕이 없는 나라에서는 선거로 대통령을 뽑고.','flat'],
  ['jg','(…평사원에서 왕까지. 이직치고는 너무 크다.)','flat'],
  ['sys','"메뉴"의 "내 자리"에서 촌장, 귀족, 왕, 대통령이 되는 방법을 언제든 볼 수 있다. 아무것도 되지 않고 농부나 상인, 낚시꾼으로 살아도 된다.'],
- ['lun','촌장님, 그 집도 보여 줘도 돼요? 마을 끝에 있는 빈집이요!','joy'],[e,'허허, 그럼. 주인을 오래 기다린 집이지.','joy']],()=>{const u=P.tu;u.st=1;LNA.nx=0;save();tuR();tuShow()})}
+ ['lun','촌장님, 그 집도 보여 줘도 돼요? 마을 끝에 있는 빈집이요!','joy'],[e,'허허, 그럼. 주인을 오래 기다린 집이지.','joy']],()=>{const u=P.tu;u.st=1;LNA.nx=0;save();tuR();tuShow()}))}
 function tuHouse(){const v=LV();tuPlay('R',()=>luT([['lun','이 집이에요! 팻말 보이죠? 돈만 모으면 누구든 살 수 있어요.','joy'],['jg','집이요? 저 서울에서는 전세도 못 구했는데….','sad'],['lun',`여기는 ${houseP(v).toLocaleString()}골드면 돼요. 벽난로도 있고, 침대도 있어요!`,'joy'],['sys','마을마다 "팝니다" 팻말이 붙은 빈집이 있다. 집을 사면 공짜로 자고, 쉬고, 친해진 사람에게 청혼해 가족과 함께 살 수도 있다.'],['jg','(언젠가… 돌아올 집이 생기면 좋겠다.)','flat'],['lun','집들이하면 저 꼭 불러요! 국은 제가 끓일게요.','joy']],tuNext))}
 // ---- 축제 놀이마당 ----
 function tuFair(){const u=P.tu,n=u.gm||0,G=(f)=>()=>{closeUI();f(sc=>{u.gm=(u.gm||0)+1;const g=Math.round(4+sc*16);P.gold+=g;save();luT([['lun',pick(sc>.6?['우와아! 아저씨, 놀이에 재능 있는 거 아니에요?','일등! 일등이에요! 제가 다 자랑스럽네요!']:['푸하하! 괜찮아요, 저는 작년에 꼴찌였어요!','아깝다! 그래도 웃었으니까 이긴 거예요!']),'joy'],['sys',`놀이 상금 ${g}골드를 받았다.`]],()=>{tuShow();tuFair()})})};
@@ -6953,5 +6955,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v29';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v30';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
