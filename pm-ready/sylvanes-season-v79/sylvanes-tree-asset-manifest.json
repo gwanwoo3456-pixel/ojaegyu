@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_sylvanes_tree_autumn_v1.webp": [
+      "520d48e930",
+      117090
+    ],
+    "vn/env_sylvanes_tree_spring_v1.webp": [
+      "07beb3db24",
+      117616
+    ],
+    "vn/env_sylvanes_tree_winter_v1.webp": [
+      "ff65138e9f",
+      116842
+    ]
+  },
+  "core": [
+    "vn/env_sylvanes_tree_autumn_v1.webp",
+    "vn/env_sylvanes_tree_spring_v1.webp",
+    "vn/env_sylvanes_tree_winter_v1.webp"
+  ]
+}

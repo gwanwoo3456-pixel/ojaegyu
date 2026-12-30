@@ -1,0 +1,2 @@
+# Sylvanes national tree exact seasonal crown candidate
+Exact v79 6895aed... NBP[4] tuple (705,2,284,321,9,276). Real generated 3 seasonal crowns technically composited on original. Alpha100% exact, 33,038 original hardpart pixels including white trunk, crystals and root unchanged. Existing national branch/position only, 351,548B total. 15 native/VM, 5 scripts and actual 4-season closure, Loen/Astell/Sylvanes coapply test with nation0/2/4/6 branch passed. Register only 3 asset entries and current hash, no manifest preview overwrite. Real phone not verified.

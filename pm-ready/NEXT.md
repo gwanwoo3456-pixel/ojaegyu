@@ -25,3 +25,8 @@
 14. `weapon-extra-two-v78/`: after existing 4 narrow patches add legend thief then magic monk, total 48 verified cases. Latest main compare; all candidate code clean v78 combined 5 inline syntax, not full gear nor device.
 
 15. `legal-save-v79/`: paid fine old charge elimination, jail checkpoint persistence, unfinished court rollback three exact sequential patches. Actual original 5 failures→combined 32/32 full engine pass + all 18 prison maps, actual v79 local apply/5 syntax with farm+gift, no phone. P0 save/transaction regression priority; use only dependent court patch after jail, not standalone.
+
+16. sylvanes-season-v79/: 3 genuine seasonal crowns on exact national tree alpha/hardpart100%, actual 15tests/5syntax/4-season and coapply. After previous trees verify exact source, 3 assets only.
+17. boat-magic-war-v79/: AFTER boat-monk, 16 genuine magic warrior cuts, 10 outfits/160, v79 480 native/6 fallback, rank1 warrior only and preserve selector fallback. All gear incomplete.
+18. first-greet-v79/: elder1 choice only, v79 actual 8 viewport/safe and 16 touch passes, 9 other windows unchanged. Does not duplicate general dialogue/nation. Apply after checking current choice candidate.
+19. knuk-rare-v79/: rare monk 8 narrow cases, after common→magic monk, exact v79 independent. 56 total narrow correction cases across monk/thief. Old thief v75 contexts changed with v79 idle registry; do not blindly apply, exact consolidated v79 thief rebase in progress.

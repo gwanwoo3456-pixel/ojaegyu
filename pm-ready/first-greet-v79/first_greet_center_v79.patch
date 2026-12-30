@@ -1,0 +1,15 @@
+diff --git a/play.html b/play.html
+index d338869..ef2c58b 100644
+--- a/play.html
++++ b/play.html
+@@ -8015,7 +8015,9 @@ const lnbLn=(k,id)=>NBK[k].w.map(l=>{const i=l.indexOf(':'),[w,m]=l.slice(0,i).s
+ function lnbPlay(k,id,cb,re){const q=NBK[k],end=()=>{cb&&cb()};if(!q||!re&&!lnbOk(k)){end();return}AU.on=false;hold=false;
+  const fin=(i,e,r)=>{if(!re){if(!lnbOk(k)){end();return}P.nb[k]=[day(),i];P.nq=(P.nq||[]).filter(x=>x[0]!==k);lnbFx(e);lg(lnbTx(q.k,id));if(q.ks)toast(q.ks,'#8fe08a');save()}if(r)talk([['sys',lnbTx(r,id)]],end);else end()};
+  talk(lnbLn(k,id),()=>{if(!q.o){fin(0,q.e);return}if(re){const c=(P.nb[k]||[])[1]|0;fin(c,'',q.o[c][3]);return}
+-  if(TEST){fin(0,q.o[0][2],q.o[0][3]);return}wl(lnbTx(q.t,id),q.o.map((c,i)=>[c[0],c[1],()=>{closeUI();fin(i,c[2],c[3])},i?'':'p']),0)})}
++  if(TEST){fin(0,q.o[0][2],q.o[0][3]);return}wl(lnbTx(q.t,id),q.o.map((c,i)=>[c[0],c[1],()=>{closeUI();fin(i,c[2],c[3])},i?'':'p']),0);if(k==='elder1')$('ov').firstChild.classList.add('nbf')})}
++// 첫 인사 선택창은 좌우 세이프가 달라도 화면 가운데에 둔다
++{const s=document.createElement('style');s.textContent='.ls #ov:has(>.win.nbf){padding-left:calc(10px + max(var(--sal),var(--sar)));padding-right:calc(10px + max(var(--sal),var(--sar)))}';document.head.appendChild(s)}
+ // 그 자리에서 바로 트는 것 (촌장 첫인사, 여관 첫 밤)
+ function lnbDo(k,id,cb){if(lnbOk(k)&&!(D.town&&bty(D.town)>0))lnbPlay(k,id,cb);else cb()}
+ {const n0=npcUI;npcUI=function(id,...a){const c=NPC[id],v=c&&VIL[c.v];if(c&&c.sv==='elder'&&v&&!v.cap&&!c.cm&&lnbReady()&&lnbOk('elder1')){lnbDo('elder1',id,()=>n0(id,...a));return}return n0(id,...a)};

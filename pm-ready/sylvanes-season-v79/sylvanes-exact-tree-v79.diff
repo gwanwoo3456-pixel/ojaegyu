@@ -1,0 +1,12 @@
+--- a/play.html
++++ b/play.html
+@@ -3758,2 +3758,4 @@
+  g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
++ // Sylvanes only: exact national tree season art, preserve original branch fallback and hard-part geometry.
++ if(r===4&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=sylvanesTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
+  // 나라마다 다른 나무
+@@ -3763,2 +3765,4 @@
+ const GPL={0:[['flow',.022,17],['bush',.03,22]],1:[['bush',.026,24],['flow',.036,16]],6:[['reed',.04,30]],8:[['flow',.012,17],['reed',.018,26]]};
++const SYLVANES_TREE_SEASON=['env_sylvanes_tree_spring_v1',null,'env_sylvanes_tree_autumn_v1','env_sylvanes_tree_winter_v1'];
++function sylvanesTreeSeason(x,y,w,h,a,c){if(x!==705||y!==2||w!==284||h!==321||a!==9||c!==276)return null;const n=SYLVANES_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+ function gndG(g,i,j,X,Y,m,ro,r,ds){if(m!==1||EW||TD[j*N+i]||!PRR)return;if(ro===4){if(hs(i,j,88)<.007)ds.push({d:i+j+.6,f:()=>epG(g,'drift',17,X,Y+18)});return}if(ro)return;const l=GPL[NAT[r].bio];if(!l)return;const h=hs(i,j,88);for(const[k,p,z]of l)if(h<p){ds.push({d:i+j+.6,f:()=>epG(g,k,z*(.85+hs(i,j,89)*.35),X+hs(i,j,90)*20-10,Y+20)});return}}

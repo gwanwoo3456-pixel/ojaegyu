@@ -1,0 +1,2 @@
+# First notebook greeting choice centering
+v79 actual reported Chromium 4 widths x 2 asymmetric safe cases: center error ±23.5→0, 16/16 real emulated button touches, 9 other windows unchanged, no clipping. Exact isolated elder1 only. Root v79+legal/farmgift git apply check clean. Apply together with NPC choice candidate (already staged; check actual current main first). Other 3 notebook choices pending; not a full playthrough or actual device.

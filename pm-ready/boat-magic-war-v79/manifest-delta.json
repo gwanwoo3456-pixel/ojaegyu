@@ -1,0 +1,39 @@
+{
+  "expectedOfficialV79PlaySha256": "55d53bebe9c671e4a1d9f08f9a478c65df1ffbceee2a8859ec99d9faabb9d107",
+  "files": {
+    "rowboat/loader.js": {
+      "old9": [
+        "0de0330b48",
+        9814
+      ],
+      "new": [
+        "65bd208de0",
+        10718
+      ],
+      "sha256": "d787c035ddb0d32898678e17aa9b3eb0c3c00ce02177020a563566c4e73dc3dd"
+    },
+    "rowboat/magic_war.webp": {
+      "old9": null,
+      "new": [
+        "5e2036667c",
+        1644226
+      ],
+      "sha256": "b186d3c0058d473a37f86703381c751e6be415fd0d90b7247c0dfd008348789e"
+    },
+    "rowboat/manifest.json": {
+      "old9": [
+        "86e883ea32",
+        75434
+      ],
+      "new": [
+        "a0d5418731",
+        87277
+      ],
+      "sha256": "731502ea47be4fd86903521bb77b464c6557476f6115cff3ac85e16579f206f1"
+    }
+  },
+  "coreAppend": [
+    "rowboat/magic_war.webp"
+  ],
+  "note": "Independent from 9-body base; official registration/version bump by Claude; no play change"
+}
