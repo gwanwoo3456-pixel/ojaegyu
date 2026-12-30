@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T01:23+09:00",
+ "updated": "2026-12-31T01:24+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 98,
-  "last_work": "2026-12-31T01:20+09:00",
-  "last_commit": "elf: elf3_03, elf3_04",
+  "done": 100,
+  "last_work": "2026-12-31T01:23+09:00",
+  "last_commit": "elf: elf3_act02, elf3_05",
   "jobs": [
    {
     "job": "elf1",
@@ -29,10 +29,9 @@
     "job": "elf3",
     "name": "아네 숲 (Ane Forest)",
     "total": 32,
-    "done": 5,
+    "done": 7,
     "broken": [],
     "open": [
-     "elf3_05.png",
      "elf3_06.png",
      "elf3_07.png",
      "elf3_08.png",
@@ -49,7 +48,6 @@
      "elf3_19.png",
      "elf3_20.png",
      "elf3_21.png",
-     "elf3_act02.png",
      "elf3_act03.png",
      "elf3_act04.png",
      "elf3_act05.png",
@@ -229,17 +227,8 @@
   "branch": "grok",
   "guide": "env2/README.md",
   "total": 8,
-  "done": 0,
-  "open": [
-   "n04_home2",
-   "n04_home3",
-   "n07_home2",
-   "n07_home3",
-   "n10_home2",
-   "n10_home3",
-   "n15_home2",
-   "n15_home3"
-  ],
+  "done": 8,
+  "open": [],
   "problems": [],
   "last_work": "2026-12-31T00:47+09:00",
   "last_commit": "env: n15_home3"
