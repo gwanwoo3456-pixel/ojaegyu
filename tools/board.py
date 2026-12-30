@@ -33,9 +33,13 @@ kn=next((r for r in TK if r['left'] or r['bad']),None);kb=[b for r in TK for b i
 ev=[]
 if os.path.exists(td+'/events/check.py'):
     ev=json.loads(subprocess.run([sys.executable,'-c','import sys,json;sys.path.insert(0,sys.argv[1]);import check;print(json.dumps(check.check()))',td+'/events'],capture_output=True,text=True,check=True).stdout)
+fr=[]
+if os.path.exists(td+'/first/check.py'):
+    fr=json.loads(subprocess.run([sys.executable,'-c','import sys,json;sys.path.insert(0,sys.argv[1]);import check;print(json.dumps(check.check()))',td+'/first'],capture_output=True,text=True,check=True).stdout)
+tf=last(K,r'first:')[0];fb=[[a,b] for a,b in fr if b]
 EN=[f'{a}_{b}' for a in('n01','n03','n06','n12') for b in('home2','home3')];ET=tree(G,'env1/out');eo=[n for n in EN if f'env1/out/{n}.png' not in ET];te,se=last(G,r'env:');el=git('show',G+':env1/out/log.txt') if 'env1/out/log.txt' in ET else '';ef=[l for l in el.splitlines() if ' 실패 ' in l]
 now=datetime.now(KST);ta,sa=last(A,r'(elf|film|art):');tv,sv=last(G,r'link:|b64|claim:')
-st=dict(updated=now.isoformat(timespec='minutes'),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in jobs),done=sum(j['done'] for j in jobs),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그대리 (그록)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv),talk=dict(worker='몽사원',branch='talk',guide='README.md',total=sum(r['n'] for r in TK),done=sum(r['done'] for r in TK),next=kn and kn['f'],problems=kb,last_work=tk,last_commit=sk2),houses=dict(worker='그대리 (그록)',branch='grok',guide='env1/README.md',total=len(EN),done=len(EN)-len(eo),open=eo,problems=ef,last_work=te,last_commit=se),events=dict(worker='몽사원',branch='talk',guide='events/README.md',total=10,done=len(ev),problems=[[a,b] for a,b in ev if b],last_work=last(K,r'event:')[0]))
+st=dict(updated=now.isoformat(timespec='minutes'),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in jobs),done=sum(j['done'] for j in jobs),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그대리 (그록)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv),talk=dict(worker='몽사원',branch='talk',guide='README.md',total=sum(r['n'] for r in TK),done=sum(r['done'] for r in TK),next=kn and kn['f'],problems=kb,last_work=tk,last_commit=sk2),first=dict(worker='몽사원',branch='talk',guide='first/README.md',total=10,done=len(fr)-len(fb),written=len(fr),problems=fb,last_work=tf),houses=dict(worker='그대리 (그록)',branch='grok',guide='env1/README.md',total=len(EN),done=len(EN)-len(eo),open=eo,problems=ef,last_work=te,last_commit=se),events=dict(worker='몽사원',branch='talk',guide='events/README.md',total=10,done=len(ev),problems=[[a,b] for a,b in ev if b],last_work=last(K,r'event:')[0]))
 I,W=st['images'],st['videos'];nx=next((x for j in jobs for x in j['broken']+j['open']),None);hm=lambda t:datetime.fromisoformat(t).strftime('%m월 %d일 %H:%M') if t else '없음'
 rows='\n'.join(f"| {j['job']} | {j['name']} | {j['done']} / {j['total']} | {j['total']-j['done']} | {', '.join(j['broken']) or '없음'} |" for j in jobs)
 t=f"""# 모쏠 용사 오재규 현황판
@@ -49,6 +53,7 @@ t=f"""# 모쏠 용사 오재규 현황판
 | 장면 영상 | {W['worker']} | {W['done']} / {W['total']} | {len(vo)} | {hm(tv)} | {vo[0]+'번' if vo else '없음 (전부 완료)'} |
 | 새 민가 그림 | 그대리 (그록) | {len(EN)-len(eo)} / {len(EN)} | {len(eo)} | {hm(te)} | {eo[0] if eo else '없음 (클부장 검수)'} |
 | 마을 사람 대사 | 몽사원 | {st['talk']['done']} / {st['talk']['total']}명 | {st['talk']['total']-st['talk']['done']}명 | {hm(tk)} | {kn['f']+' '+kn['v'] if kn else '없음 (전부 완료)'} |
+| 수첩 장면 | 몽사원 | {len(fr)-len(fb)} / 10 | {10-len(fr)+len(fb)} | {hm(tf)} | {'쓰는 중 (10개를 한 번에 올림)' if len(fr)<10 else '고칠 것 있음' if fb else '없음 (클부장 검수)'} |
 | 마을 사건 시범작 | 몽사원 | {len(ev)} / 10편 | {max(0,10-len(ev))}편 | {hm(st['events']['last_work'])} | {'3편 시험 중, 대표님 결정 기다림' if len(ev)>=10 else '초안 쓰기'} |
 
 ## 주민 그림 (쥐과장)
@@ -67,6 +72,10 @@ t=f"""# 모쏠 용사 오재규 현황판
 지시서: `grok` 가지의 [README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/grok/README.md)
 남은 장면: {', '.join(vo) or '없음'}
 건너뛴 장면: {', '.join(sk) or '없음'}
+
+## 수첩 장면 (몽사원)
+지시서: `talk` 가지의 [first/README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/talk/first/README.md)
+고칠 것: {'; '.join(a+' '+', '.join(b) for a,b in fb).replace('|',' ') or '없음'}
 
 ## 마을 사건 시범작 (몽사원)
 지시서: `talk` 가지의 [events/README.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/talk/events/README.md)
