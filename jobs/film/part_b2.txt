@@ -1,0 +1,19 @@
+PART B2 - the missing half of the race animals. The sheets slime_1 to slime_4 and wolf_1 to wolf_4 are good and stay, but each of them shows for every animal only HALF of what the game needs. These 9 sheets complete it.
+Reference: ref/slimes.png and ref/wolves.png (one animal per row, counted from the top) and the finished sheets in out/. Same characters, same colors, same outline, same size.
+File: out/<name>.png, 1536x1024, flat magenta #FF00FF background, no shadow, no grid, no text.
+LAYOUT: exactly 2 rows with 8 cells each (cell 192 wide). Row 1 in the upper half, row 2 in the lower half. ONE ROW = ONE ANIMAL. All look to the RIGHT, on the same ground line, never touching the neighbor.
+
+RUN row = one complete round of 8 pictures, cell 8 flows back into cell 1.
+  slimes: 1 round on the ground, 2 squashed flat, 3 stretches forward and pushes off, 4 leaves the ground stretched, 5 highest point, round, 6 falls, 7 touches the ground with the front, 8 wobbles back to round.
+  wolves: 1 front paws touch, 2 body gathers, back paws come forward, 3 back paws touch, 4 push off, 5 stretched in the air, longest, 6 front paws reach down, 7 front paws touch, 8 weight goes over the front paws. ALL 8 are running pictures: no sitting, no standing, no howling.
+SILLY+WIN row = cells 1-4 his silly habit as a small loop, cells 5-8 he wins: crouches, jumps up happily, highest point with a big smile, lands proudly.
+
+slime_5.png  row 1: the purple count with monocle and moustache, RUN.  row 2: the angry red chili, RUN.
+slime_6.png  row 1: the two turquoise ones grown together, RUN.  row 2: the orange one with white stars, RUN.
+slime_7.png  row 1: the green one with the flower, SILLY+WIN, silly = sleeps, a snot bubble grows and shrinks.  row 2: the worried light blue one, SILLY+WIN, silly = blows himself up like a balloon.
+slime_8.png  row 1: the shy white square one, SILLY+WIN, silly = hides his face inside himself.  row 2: the gray stone one, SILLY+WIN, silly = a small snail walks over his head.
+slime_9.png  row 1: the orange one with white stars, SILLY+WIN, silly = spins on his head, dizzy eyes, NO snail.  row 2: stays empty.
+wolf_5.png   row 1: the black one with the red scarf, RUN.  row 2: the red one with the green scarf, RUN, NO sausages.
+wolf_6.png   row 1: the WHITE FLUFFY one with the light blue scarf (row 3 of the reference, he is still missing completely), RUN.  row 2: the black and white one with two eye colors and the turquoise scarf, RUN.
+wolf_7.png   row 1: the WHITE FLUFFY one with the light blue scarf, SILLY+WIN, silly = fur hangs over his eyes, he looks the wrong way.  row 2: the silver one with the blue scarf, SILLY+WIN, silly = poses proudly.
+wolf_8.png   row 1: the old gray one with beard and purple scarf, SILLY+WIN, silly = sits and yawns.  row 2: the fat brown one with the white scarf, SILLY+WIN, silly = lies on his back with his round belly.

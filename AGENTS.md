@@ -4,7 +4,7 @@ This branch (`art`) holds drawing jobs. The game itself is on the branch `main`.
 
 ## Which job?
 The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
-1. **`jobs/film`: the current job.** Everything stands in `jobs/film/README.md`. The rules below are not for that job.
+1. **`jobs/film`: the current job.** Everything stands in `jobs/film/README.md`. Now: `part_e.txt`, then `part_b2.txt`. The rules below are not for that job.
 2. FINISHED. `jobs/opening`: 24 scene pictures.
 3. FINISHED. `jobs/star`: 23 villagers.
 

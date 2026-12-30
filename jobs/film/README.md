@@ -2,7 +2,7 @@
 
 The owner's words: "The colors are mixed, it looks like different places. And in every scene arms should move and eyes should blink like an anime. The slime race has too few pictures."
 
-**NEW ORDER (30 Dec, 16:00): part A, then part D, then part B. PART C IS PAUSED: do not draw any more `<number>_1 / _2 / _3` pictures, the owner tries video for these scenes. When A, D and B are complete, stop.** Read `part_a.txt`, `part_d.txt`, `part_b.txt` before you start. The checker still lists the paused pictures as missing, ignore those.
+**NEW ORDER (30 Dec, 17:30): part E, then part B2. Parts A, B and D are finished, do not redraw them. PART C IS STOPPED for good, these scenes become videos: draw no `<number>_1 / _2 / _3` pictures.** Read `part_e.txt` and `part_b2.txt` before you start. `python tools/film_check.py` lists what is missing. When E and B2 are complete, stop.
 Only drawing and uploading to `jobs/film/out/`. Do not touch `main`. Push to `art` after every 2 to 4 pictures with a message that begins with `film:`. Look which files exist before every picture, never redo finished ones. If one run is not enough, the next run goes on.
 
 ## The most important rule for part C: ONLY THE PEOPLE MOVE

@@ -1,0 +1,21 @@
+PART E - pictures that the programmer had drawn with code until now. The owner wants real drawings for all of them.
+File: out/<name>.png, 1536x1024. Style: exactly like ref/jaegyu_body.png and ref/game_view.png: thick dark brown outline, soft cartoon shading, clean vivid colors. No yellow veil. No text, no letters, no numbers.
+Sheets have a flat magenta #FF00FF background, no shadow, no grid, every figure inside its cell.
+Jaegyu = ref/jaegyu_body.png: same face, hair with the small tuft, black glasses, stubble, red checked shirt, beige trousers, brown shoes, same head size compared to the body. No backpack.
+
+rider.png     Jaegyu RIDING, without the horse (the horse of out/horse.png is put under him by the game). 4 rows of 4 cells, 384x256 each.
+  Row 1: FRONT, three-quarter view to the lower right like row 1 of horse.png. He sits as on a saddle: legs spread around the horse, only the near leg is fully visible, knee bent, shoe pointing forward. Both fists together in front of the belly, holding reins (no reins drawn). 4 pictures of one bounce: seat low, going up, high, going down. Hair tuft and shirt swing.
+  Row 2: BACK, three-quarter view to the upper right like row 3 of horse.png, we see his back. Same 4 pictures.
+  Row 3: ONLY THE LEGS of row 1, from the belt down, same 4 pictures at the same place in the cell.
+  Row 4: ONLY THE LEGS of row 2, same.
+angler.png    Jaegyu FISHING, side view, looking to the RIGHT, standing. He holds the grip of a fishing rod with both hands, but the rod itself is NOT drawn. 2 rows of 4 cells, 384x512 each, figures about 420 px tall.
+  Row 1: waiting calmly; waiting and yawning; surprised, something bites; strong pull backwards with one foot forward.
+  Row 2: pulling with all his strength, teeth together, leaning far back; pulling, other foot, eyes shut; happy, both arms up; disappointed, head and arms hang down.
+rods.png      Five fishing rods, each lying horizontal, grip at the LEFT, thin tip at the RIGHT, straight, no line, no hook. 5 rows, each rod about 1400 px long in the middle of its row. From top to bottom: crooked tree branch, bamboo rod, dark varnished rod with a reel, blue rod with silver rings, golden legendary rod with a dragon head at the grip.
+Backgrounds of the fishing game, full pictures without magenta, no people, no fish, no rod. Side view cut through the water: upper 40 % is sky and far shore, below we look INTO the water. At the left edge a piece of land where a person can stand: its top is flat at exactly 40 % of the height and it takes the left 25 % of the width, below it the earth goes down into the water. The middle and the right side stay calm and empty.
+fishing_sea.png    sunny day at the sea, blue water, light rays, a few corals and seaweed at the bottom.
+fishing_night.png  the same picture at night, moon and stars, dark blue water, glowing plankton. Camera and land at exactly the same place as in fishing_sea.png.
+fishing_lake.png   a green forest lake or river by day, reeds and water lilies, turquoise water.
+signs.png     Things for the village streets, isometric view like ref/game_view.png. 2 rows of 3 cells, 512x512 each.
+  Row 1: a price board of a real estate agent, wooden stand with a small red roof, on the board a simple picture of a house and a RED arrow going UP; the same board with a BLUE arrow going DOWN; the same board with a small key and a house.
+  Row 2: a wooden "house for sale" stand with a picture of a house and a coin; a small desk of a real estate agent with papers, keys and a model house; a hitching post for horses with a water trough.
