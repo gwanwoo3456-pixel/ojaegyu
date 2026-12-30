@@ -1,24 +1,21 @@
 {
- "updated": "2026-12-30T23:51+09:00",
+ "updated": "2026-12-30T23:52+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 58,
-  "last_work": "2026-12-30T23:47+09:00",
-  "last_commit": "elf: elf1_act19, elf1_39",
+  "done": 60,
+  "last_work": "2026-12-30T23:52+09:00",
+  "last_commit": "elf: elf1_40, elf1_act20",
   "jobs": [
    {
     "job": "elf1",
     "name": "은엽성 (Silverleaf Castle)",
     "total": 60,
-    "done": 58,
+    "done": 60,
     "broken": [],
-    "open": [
-     "elf1_40.png",
-     "elf1_act20.png"
-    ]
+    "open": []
    },
    {
     "job": "elf2",
