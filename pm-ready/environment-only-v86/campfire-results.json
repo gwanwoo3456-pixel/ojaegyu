@@ -1,0 +1,78 @@
+{
+  "unchangedOtherProps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "comparisonCount": 33,
+  "safeSourcePixels": 4700,
+  "sourceMotionPixels": 1863,
+  "sourceLeak": 0,
+  "uniqueGenuineFrames": 5,
+  "addedDrawsPerCampfire": 1,
+  "variantResults": [
+    {
+      "fl": false,
+      "z": 1,
+      "t": 0.1,
+      "changed": 1949,
+      "spill": 0,
+      "maxOutside": 0
+    },
+    {
+      "fl": false,
+      "z": 1,
+      "t": 0.35,
+      "changed": 1680,
+      "spill": 0,
+      "maxOutside": 0
+    },
+    {
+      "fl": true,
+      "z": 1,
+      "t": 0.1,
+      "changed": 1949,
+      "spill": 0,
+      "maxOutside": 0
+    },
+    {
+      "fl": true,
+      "z": 1,
+      "t": 0.35,
+      "changed": 1677,
+      "spill": 0,
+      "maxOutside": 0
+    },
+    {
+      "fl": false,
+      "z": 0.85,
+      "t": 0.25,
+      "changed": 1151,
+      "spill": 0,
+      "maxOutside": 0
+    },
+    {
+      "fl": true,
+      "z": 1.2,
+      "t": 0.44,
+      "changed": 2442,
+      "spill": 0,
+      "maxOutside": 0
+    }
+  ],
+  "reducedMotionAddedFlameStatic": true,
+  "existingGlowAndSparksPreserved": true,
+  "missingArtFallbackExact": true,
+  "capFallbackExact": true,
+  "cacheBytes": 397620,
+  "isolatedNativeFixtureP50ms": 0.12621599999965838,
+  "isolatedNativeFixtureP95ms": 0.2819259999996575
+}

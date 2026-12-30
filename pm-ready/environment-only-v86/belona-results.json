@@ -1,0 +1,49 @@
+{
+  "otherUnchanged": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "otherExactChecks": 51,
+  "astellAndUrganAll4CachedFramesExact": true,
+  "openingBottomSourceY": 161,
+  "removedWrongRipples": [
+    {
+      "t": 0.1,
+      "removedWrongRipplePixels": 706,
+      "sourceMinY": 164.92857142857144,
+      "sourceMaxY": 192.60714285714286,
+      "inOpening": 0
+    },
+    {
+      "t": 0.7,
+      "removedWrongRipplePixels": 740,
+      "sourceMinY": 162.71428571428572,
+      "sourceMaxY": 190.39285714285714,
+      "inOpening": 0
+    },
+    {
+      "t": 1.2,
+      "removedWrongRipplePixels": 642,
+      "sourceMinY": 166.03571428571428,
+      "sourceMaxY": 191.5,
+      "inOpening": 0
+    }
+  ],
+  "realBaseArtExact": true,
+  "addedDraws": 0
+}

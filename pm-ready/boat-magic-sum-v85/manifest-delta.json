@@ -1,0 +1,39 @@
+{
+  "expectedOfficialV85PlaySha256": "3b13f44e1f8865abffdb6dbb0581eed27ca2c4d9b4951e42e8bb0e3b9bef9a56",
+  "files": {
+    "rowboat/loader.js": {
+      "old13": [
+        "2cb2bcc8a5",
+        13438
+      ],
+      "new": [
+        "6ef07554b1",
+        14343
+      ],
+      "sha256": "db813cbbe7e34bdcb585ab8385eb2a2260cc756ecd964070a44f56d6508d554e"
+    },
+    "rowboat/magic_sum.webp": {
+      "old13": null,
+      "new": [
+        "22e8d5f10c",
+        1613440
+      ],
+      "sha256": "9bf6ae7bf01b0f3f41f5d9eb4810af628f0d7a2398fe1ac9edb7685bdecc70ef"
+    },
+    "rowboat/manifest.json": {
+      "old13": [
+        "9083e3432b",
+        122887
+      ],
+      "new": [
+        "e0fab361f4",
+        134705
+      ],
+      "sha256": "cd2ca9d67fc3f003070961cd290c4104b18ddb388ac4146ab145a036c4295247"
+    }
+  },
+  "coreAppend": [
+    "rowboat/magic_sum.webp"
+  ],
+  "note": "Independent from 13-body base; official registration/version bump by Claude; no play change"
+}

@@ -1,0 +1,41 @@
+{
+  "ranges": [
+    {
+      "rangeStart": "function render(dt){",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "349c5bb5df5cc05438a782b533b29bd38cfe33c5ed47f522c19cd4dba88013ed"
+    },
+    {
+      "rangeStart": "const GCW=384,GCM=96",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "a2b982a241d778068f8ef6e208d865a11ab889af531ac917bcf9c11766db089a"
+    },
+    {
+      "rangeStart": "let WVT=null,WVC=null,WVM=null;",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "e9496d5e5b74511471841030b5808c9b457b010417ae0ac7e6086142dc761e3f"
+    },
+    {
+      "rangeStart": "const FLI=new Image();",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "328fe1baad4ff09daa78dfe4c8d78e189d0c1af12d1236978e2f2b5ba71a9eaa"
+    },
+    {
+      "rangeStart": "const lamp16Centers=",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "cacfaefabcba4827ea89f1e28f60ab97d3c5fe5fbcb747980c964b76385724f2"
+    },
+    {
+      "rangeStart": "const DCK={},DCW=",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "29f6d9f3a3eac8737b4311e982f7864410e21940e86e06834ea5c90458e98bda"
+    },
+    {
+      "rangeStart": "const LVC=",
+      "sameAsAuditedCombinedV85Belona": true,
+      "sha256": "ee57907ee9a3a4c7a549cededc073c8dd125dbd9ba48b8b98f1ceab685cfd231"
+    }
+  ],
+  "renderExactOfficialV86": true,
+  "duplicatesNone": true
+}

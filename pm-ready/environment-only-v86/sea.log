@@ -1,0 +1,23 @@
+{
+  "changed": 3450,
+  "spill": 0,
+  "spillMaxAlpha": 0,
+  "maxDelta": 99,
+  "p50": 0.12475200000062614,
+  "p95": 0.503950000000259
+}
+static reduced motion PASS
+{"panErrors":0,"motionPixels":2808,"missingAssetNoDraw":true,"emptyOceanNoDraw":true,"chunkCacheMax":2}
+actual N=2688 longitude-wrap texture phase PASS
+{"seamCount":0,"seamMax":0,"outsideMismatch":0}
+{"dpr":2,"zoom":1.15,"dprChanged":15378,"dprSpill":0}
+source 147 147 15069
+patternmask 147 147 0
+watermask 147 147 19321
+final 147 147 0
+source 147 147 14972
+patternmask 147 147 0
+watermask 147 147 19321
+final 147 147 0
+{ seaMotion: 0, alpha1: 0, alpha2: 0 }
+{"exactNativeOpenSeaMotionPixels":0,"nativePatternDestinationInIncompatible":true,"equivalentCompositeMotionPixels":107930,"alphaPixels":86496,"sourceTexture":true}

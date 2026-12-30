@@ -1,0 +1,51 @@
+{
+  "otherUnchanged": {
+    "count": 15,
+    "nations": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "phasesPerNation": 3
+  },
+  "safeSourcePixelsByTier": [
+    14,
+    1114,
+    3536
+  ],
+  "sourceMotionPixelsByTier": [
+    14,
+    1096,
+    3525
+  ],
+  "sourceLeak": 0,
+  "dpr": 2,
+  "changedPixels": 4460,
+  "outsidePixels": 0,
+  "maxOutsideDelta": 0,
+  "phaseChanges": 4570,
+  "screenMotionByTier": [
+    18,
+    1072,
+    3480
+  ],
+  "reducedMotion": true,
+  "missingTextureFallback": true,
+  "missingArtNoOverlay": true,
+  "cacheFrames": 4,
+  "cacheBytes": 1186816,
+  "fullWellRenderP50ms": 3.140295000000151,
+  "fullWellRenderP95ms": 5.925007000000733
+}

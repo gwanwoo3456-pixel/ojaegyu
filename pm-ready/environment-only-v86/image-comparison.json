@@ -1,0 +1,90 @@
+{
+  "images": [
+    {
+      "file": "astell-after-phase1.png",
+      "exact": true,
+      "sha256": "7627622f309cd35b3ba556fff9a28d5295908411b17c033d271afd619ff7094b"
+    },
+    {
+      "file": "astell-after-phase2.png",
+      "exact": true,
+      "sha256": "395aafcb6986be47dd574e04a1fef9bcd61ef0f73bbd43f91ca2c9b031612872"
+    },
+    {
+      "file": "urgan-after-phase1.png",
+      "exact": true,
+      "sha256": "9a718592f243f6222621cf417d23ba7271b07506ac1a5b45967e11bcf5269c98"
+    },
+    {
+      "file": "urgan-after-phase2.png",
+      "exact": true,
+      "sha256": "205730692fb90a09329af9f0e35d57fdb66f255cf933188ef49ff604741d1850"
+    },
+    {
+      "file": "campfire-after-phase1.png",
+      "exact": true,
+      "sha256": "935321fdcd89df1fa68484a4a0ee097a54d5187962367a314c1918a0fd232846"
+    },
+    {
+      "file": "campfire-after-phase2.png",
+      "exact": true,
+      "sha256": "2f8aa966091c14c00002307baa7da9808775a79c9b2b7b042424fd26a26f23bb"
+    },
+    {
+      "file": "plaza-after-15.png",
+      "exact": true,
+      "sha256": "ad50be9b491f90ecbd5fef891fb5233874fd104fd59f4fe6ab596c4d78decda1"
+    },
+    {
+      "file": "plaza-after-16.png",
+      "exact": true,
+      "sha256": "058161b222345bcfaad86a82b29b195f9369d2e5fb7b7e12a28c00353759bf70"
+    },
+    {
+      "file": "plaza-after-17.png",
+      "exact": true,
+      "sha256": "e5c812c6b8670def9a676369e70f7c311eb8b5d14ff094f339b60517dcc8e862"
+    },
+    {
+      "file": "sea-candidate-day.png",
+      "exact": true,
+      "sha256": "9e53831f410aa5710e5f3d98edf29958a9a13fb1b67bba5fb66c5c1c581ffa32"
+    },
+    {
+      "file": "sea-candidate-phase2.png",
+      "exact": true,
+      "sha256": "a6c19d6b9a09329b69b148c8d41cd67b9161084cfe24a5885227b9b7b58886f3"
+    },
+    {
+      "file": "belona-before-0.1.png",
+      "exact": true,
+      "sha256": "d16c61f32c808d1a46e5edc7c0accc4527f41bc7c315903179f4bf6cf3b2158a"
+    },
+    {
+      "file": "belona-after-0.1.png",
+      "exact": true,
+      "sha256": "9131e3620ac74fcfb94cc546c5cbe5e959448d283e87c2c751f1188980703bf4"
+    },
+    {
+      "file": "belona-before-0.7.png",
+      "exact": true,
+      "sha256": "20f2464f4193139a68276ecff3ff850e0469b0e1552f85e73b5b18b345a2acf9"
+    },
+    {
+      "file": "belona-after-0.7.png",
+      "exact": true,
+      "sha256": "9131e3620ac74fcfb94cc546c5cbe5e959448d283e87c2c751f1188980703bf4"
+    },
+    {
+      "file": "belona-before-1.2.png",
+      "exact": true,
+      "sha256": "b6c7fd8d3bd9272b2869fe633f7b5ea0f71b11fde9eaf0a7e8faf9ffc11c1b69"
+    },
+    {
+      "file": "belona-after-1.2.png",
+      "exact": true,
+      "sha256": "9131e3620ac74fcfb94cc546c5cbe5e959448d283e87c2c751f1188980703bf4"
+    }
+  ],
+  "propsJSONExact": true
+}
