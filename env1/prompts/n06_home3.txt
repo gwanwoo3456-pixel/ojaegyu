@@ -1,0 +1,16 @@
+Draw ONE single house for an isometric fantasy role playing game, as a clean game sprite.
+
+STYLE: exactly the painted style of the attached picture n06_style.png (from left to right: the two homes that already exist, the inn, the shop of the same land). Same thin dark outline, same detail, same soft light from the upper left, same materials and colors, same amount of cute exaggeration. The new house must look as if it stands in the same street, but its SHAPE must be clearly different from the four houses in the picture. Do not copy one of them.
+
+LAND: Valkheim, a strict dark empire. Houses are built of dark grey stone blocks, with deep wine red roof tiles, black iron, pointed arch windows with iron bars, heavy buttresses at the corners.
+
+THE NEW HOUSE: A WORKER HOUSE: ground floor of dark stone, upper floor of black timber frame with grey plaster that sticks out a little over the ground floor. Low wine red roof, one thick brick chimney at the back (no smoke). Heavy dark door, a pile of black coal in a wooden box and a hand cart wheel leaning on the wall.
+
+CAMERA: the same isometric view from above as in the attached picture. We see the front wall on the left side, the other wall on the right side, and the roof. The front corner of the house points down to the viewer. No perspective, no other angle.
+DOOR: exactly ONE door, on the LEFT front wall, closed, easy to see, standing on the ground or on one to three low steps. Nothing stands in front of it. No second door anywhere.
+SIZE: the house fills about 80 percent of the picture. The whole house and all things around it are visible, with empty background on all four sides. The things around the house stand close to the walls, inside the diamond shape of the ground.
+
+BACKGROUND: one flat solid magenta #FF00FF, everywhere, also between the parts. No ground, street, lawn, sky, shadow on the background, glow or gradient. No pink, purple or magenta on the house, no pink flowers.
+COLORS: clean neutral daylight. White is really white. No yellow, sepia or beige tint over the picture.
+NOT ALLOWED: people, animals, signs of a shop, writing, letters, numbers, logos, frames, a second house, smoke.
+Square picture, at least 1024 x 1024.

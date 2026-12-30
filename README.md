@@ -12,7 +12,9 @@ Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out
 ## WHO WORKS HERE NOW (30 Dec, 21:10)
 **The only video worker is Grok ("그대리").** Muse ("몽사원") now writes texts on the branch `talk`: if you are Muse, stop here, make no more videos and go there. 
 Who does what and the live list of open scenes: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐팀장 (ChatGPT Dot) watches the progress and may ask you to go on.
-**ALL 71 SCENES ARE FINISHED (30 Dec, 22:55). No scene is open. Make nothing, change nothing, stop.** Thank you, very good work.
+**ALL 71 SCENES ARE FINISHED (30 Dec, 22:55). Make no more videos.** Thank you, very good work.
+
+**NEW JOB (30 Dec, 23:40): 8 house pictures. Everything is in [`env1/README.md`](env1/README.md). Read that file and work only by it.** The rest of this page is about the finished videos.
 
 Take first 60, then 61, 62 and so on, one after the other. **Scene 60 has a NEW picture and a new prompt (30 Dec, 22:24): load `scenes/60.jpg` and `prompts/60.txt` fresh and make this clip again.** After each clip read `out/log.txt`: `NN 받음` = finished, go on. `NN 실패` = read the reason and repair it.
 
@@ -46,7 +48,7 @@ Take first 60, then 61, 62 and so on, one after the other. **Scene 60 has a NEW 
 7. `out/log.txt` shows the result: "NN 받음" means it worked, "NN 실패" gives the reason. Then upload again and change `links/NN.txt`.
 
 ## Rules
-- Only add files `links/NN.txt`, `b64/NN.*` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- (videos) Only add files `links/NN.txt`, `b64/NN.*` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
 - Upload only the clips of this job, nothing else. Never put a password, key or token anywhere.
 - Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
