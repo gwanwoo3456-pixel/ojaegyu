@@ -1,0 +1,65 @@
+{
+  "commonUnchanged": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "commonPhaseChecks": 45,
+  "interiorFallbackChecks": 6,
+  "specialDryPlazas": [
+    {
+      "n": 15,
+      "removedMisplacedWaterPixelsAcross3Samples": 7409,
+      "baseArtFlagUnchanged": true
+    },
+    {
+      "n": 16,
+      "removedMisplacedWaterPixelsAcross3Samples": 7413,
+      "baseArtFlagUnchanged": true
+    }
+  ],
+  "japan": {
+    "safeOriginalWaterPixels": 275,
+    "sourceMotionPixels": 270,
+    "sourceLeak": 0,
+    "removedMisplacedWaterPixels": 2281,
+    "cases": [
+      {
+        "t": 0.1,
+        "changed": 226,
+        "spill": 0,
+        "maxOutside": 0
+      },
+      {
+        "t": 0.7,
+        "changed": 239,
+        "spill": 0,
+        "maxOutside": 0
+      },
+      {
+        "t": 1.3,
+        "changed": 229,
+        "spill": 0,
+        "maxOutside": 0
+      }
+    ],
+    "reducedMotion": true,
+    "missingTextureFallbackExact": true,
+    "cacheFrames": 4,
+    "cacheBytes": 13568
+  },
+  "nativeFullPlazaP50ms": 1.3743930000000546,
+  "nativeFullPlazaP95ms": 2.1632239999999
+}

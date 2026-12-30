@@ -1,0 +1,19 @@
+# Eastern plaza fountain dispatch repair — official v85
+Base official public v85 manifest verified, play.html SHA256 3b13f44e1f8865abffdb6dbb0581eed27ca2c4d9b4951e42e8bb0e3b9bef9a56. Original embedded lands.js and parts.js art manifests also verified. No remote write, new/generated image, original art replacement, save/collision/gameplay changes.
+Two equivalent patch forms: special-plaza-water-v85.diff applies to exact official v85 alone. special-plaza-after-staged-v85.diff applies with --fuzz=0 AFTER the five previously staged shore/lantern/Astell/Urgan/campfire patches; neighboring context changed due lantern patch, so use staged version for combined work. Exact byte replay and all 5 inline scripts parse on combined local v85. Before/after candidates' SHA256 and dependencies in SHA256SUMS.
+
+## Reproduced actual bug and repair
+Generic final P_.plaza wrapper applies a central fountain water jet and ripples even to eastern special plaza artwork. Native production-source renderer proves false water spurting over Cheongram n15 totems/jars, Gold Dragon n16 lion/drum and floating under Moon Shadow n17 torii. No physical fountain exists in n15/n16 special prop art. n17 has a genuine bamboo water basin off-center; actual e_b17 atlas crop [880,1375,137,134,1,136,134], rendered with 62 width at translate(-44,8), so real basin water is near world-local x=-49/y=-10. Generic central effect is misaligned.
+After existing base special plaza paint, skip generic water only when actual special branch n15–17 applies (!EW). n15/n16 draw exact existing dry art and animated flags, no false water. n17 uses the existing genuine wvT original texture masked to measured real source basin water crop x32..84/y62..77; color selection and one-pixel erosion preserves bowl/stone/bamboo, retains existing thin original bamboo stream and all other art, adds smooth water shimmer. Four frames in 53x16 crop only (13,568 raw bytes). Exact same existing prD transform; no procedural/new artwork. Rare missing original texture yields original special art only. Reduced motion freezes new water.
+All other common nation plaza effects and original indoor fallback unaffected.
+
+## Real-source native QA
+Production extracted PK.plaza / special wrapper / final overlay, actual EPI, PRI/DRI props, real FLGD and OBM pole, original terrain texture.
+- n15/n16 before generic false-water pixels removed across 3 phase samples: 7,409 / 7,413. Candidate equals original special base art/flag image byte-for-byte.
+- n17 removed 2,281 misplaced generic effect pixels in one fixture. Added genuine water source mask 275 pixels, 270 animate, zero source-mask leaks. DPR2 actual basin overlay 226/239/229 changed pixels across three phases, zero outside measured bowl mask. No changes to torii, bamboo, stones or flag.
+- Common 15 nations x3 = 45 exact image hashes unchanged. Six interior generic-fallback checks exact. Reduced motion equality; missing texture exact special base fallback.
+- Full native plaza fixture p50 1.374ms/p95 2.163ms over 120 warm frames (including existing flag animation and framebuffer creation), not actual iPhone performance.
+Actual images explicitly isolated prop fixture, not whole game scene. Real deployed combined-build/device testing still needed.
+
+## Files
+Both exact patch forms; build/QA scripts/logs and result; original asset gallery and actual before/after native output collage; measured bowl mask diagnostic; real source art inputs shared from earlier environmental audits. Reproduce from archive root with vitality-latest.html official v85, plaza/candidate.html after standalone patch, original envprops flags/PRI/DRI/EPI/prprops.json and terrain.webp, plaza/OBM.webp/OBP.json, @napi-rs/canvas. QA test instrumentation only exposes private cached frames for validation; production patch contains no test hooks.
