@@ -49,7 +49,7 @@ def check(im,k=''):
         y,x=np.where(l==k);bw=(x.max()-x.min())/w;bh=(y.max()-y.min())/h
         if max(bw,bh)<.55:E.append('집이 너무 작게 그려짐')
         q=a[(l==k)].astype(np.float32);br=q[(q.min(1)>205)]
-        if len(br)>2000 and (br[:,0]-br[:,2]).mean()>YEL.get(k,30):E.append('흰색이 누런색')
+        if len(br)>2000 and (br[:,0]-br[:,2]).mean()>YEL.get(k,30):E.append(f'흰색이 누런색 ({(br[:,0]-br[:,2]).mean():.0f}, 기준 {YEL.get(k,30)})')
     else:E.append('집이 없음')
     return E
 if __name__=='__main__':
@@ -71,8 +71,9 @@ if __name__=='__main__':
             if im.mode in('RGBA','LA','P'):
                 im=im.convert('RGBA');z=Image.new('RGBA',im.size,(255,0,255,255));z.alpha_composite(im);im=z
             im=im.convert('RGB');E=check(im,n[:3])
+            if E:im.resize((704,704)).save(f'env1/out/{n}.bad.jpg',quality=88)
             if E:raise ValueError(' / '.join(E))
-            im.save(o);open(tag,'w').write(src);log.append(f'{n} 받음 {im.width}x{im.height}')
+            im.save(o);os.path.exists(o[:-4]+'.bad.jpg') and os.remove(o[:-4]+'.bad.jpg');open(tag,'w').write(src);log.append(f'{n} 받음 {im.width}x{im.height}')
         except Exception as e:log.append(f'{n} 실패 {str(e)[:400]}')
     open('env1/out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
     P=Image.new('RGB',(1290,4*330),(120,150,110))
