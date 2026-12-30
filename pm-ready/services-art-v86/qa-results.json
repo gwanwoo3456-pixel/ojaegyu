@@ -1,0 +1,126 @@
+{
+  "dimensions": [
+    1559,
+    291
+  ],
+  "semanticVariants": [
+    {
+      "kind": "re",
+      "semantic": "up",
+      "exactAnchors": [
+        [
+          499,
+          0,
+          239,
+          284,
+          10.564999999999998,
+          -85.10000000000001,
+          78.87,
+          93.72
+        ],
+        [
+          983,
+          0,
+          293,
+          266,
+          -100.345,
+          -77.16000000000001,
+          96.69,
+          87.78
+        ]
+      ],
+      "NPCSameObject": true,
+      "fallbackExact": true,
+      "missingOldNewStillWorks": true
+    },
+    {
+      "kind": "re",
+      "semantic": "dn",
+      "exactAnchors": [
+        [
+          257,
+          0,
+          239,
+          285,
+          10.564999999999998,
+          -85.43,
+          78.87,
+          94.05000000000001
+        ],
+        [
+          983,
+          0,
+          293,
+          266,
+          -100.345,
+          -77.16000000000001,
+          96.69,
+          87.78
+        ]
+      ],
+      "NPCSameObject": true,
+      "fallbackExact": true,
+      "missingOldNewStillWorks": true
+    },
+    {
+      "kind": "re",
+      "semantic": "ky",
+      "exactAnchors": [
+        [
+          741,
+          0,
+          239,
+          284,
+          10.564999999999998,
+          -85.10000000000001,
+          78.87,
+          93.72
+        ],
+        [
+          983,
+          0,
+          293,
+          266,
+          -100.345,
+          -77.16000000000001,
+          96.69,
+          87.78
+        ]
+      ],
+      "NPCSameObject": true,
+      "fallbackExact": true,
+      "missingOldNewStillWorks": true
+    },
+    {
+      "kind": "co",
+      "semantic": "ps",
+      "exactAnchors": [
+        [
+          -55,
+          -121.11827956989248,
+          110,
+          121.11827956989248
+        ],
+        [
+          1279,
+          0,
+          280,
+          257,
+          15.799999999999997,
+          -70.19,
+          92.4,
+          84.81
+        ]
+      ],
+      "NPCSameObject": true,
+      "fallbackExact": true,
+      "missingOldNewStillWorks": true
+    }
+  ],
+  "unchangedSaleHouseSign": true,
+  "unchangedCarriageShelter": true,
+  "unchangedServiceOwnershipPricePosition": true,
+  "otherPropsUnchanged": true,
+  "NPCIdenticalCallback": true,
+  "noAssetsNoProps": true
+}

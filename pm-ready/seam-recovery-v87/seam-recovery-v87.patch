@@ -1,0 +1,101 @@
+--- a/play.html
++++ b/play.html
+@@ -8042,6 +8042,26 @@
+  // Micro-step only for existing overlap with multiple moving actors, no new static penetration.
+  return count>=2&&newSum<oldSum-gc_EPS&&newMax<=oldMax+.026;
+ }
++// A pre-existing static overlap may lie on a flat signed-distance seam (e.g. two crop boxes).
++// Admit only a requested non-worsening step with a bounded straight, wall-valid route to
++// reduced penetration. No new solid is entered; ordinary contact and collision stay strict.
++function gc_staticExitStep(from,dx,dy,solids,wallAdvance,radius){
++ const len=Math.hypot(dx,dy);if(len<=gc_EPS)return false;
++ const old=solids.filter(s=>!s.soft&&gc_signedDistance(s,from.x,from.y,radius)<-gc_EPS);
++ if(!old.length)return false;
++ const nonWorse=(a,b)=>solids.every(s=>{const d0=gc_signedDistance(s,a.x,a.y,radius),d1=gc_signedDistance(s,b.x,b.y,radius);return d1>=-gc_EPS||d0<-gc_EPS&&d1>=d0-gc_EPS});
++ const wallOK=(a,b)=>{const x=b.x-a.x,y=b.y-a.y;return ((!x||wallAdvance(a.x,a.y,x,0))&&(!y||wallAdvance(b.x,a.y,0,y)))||((!y||wallAdvance(a.x,a.y,0,y))&&(!x||wallAdvance(a.x,b.y,x,0)))};
++ const better=p=>old.some(s=>gc_signedDistance(s,p.x,p.y,radius)>gc_signedDistance(s,from.x,from.y,radius)+gc_EPS);
++ let p={x:from.x+dx,y:from.y+dy};
++ if(!nonWorse(from,p)||!wallOK(from,p))return false;
++ if(better(p))return true;
++ const ux=dx/len,uy=dy/len;
++ for(let d=len+.05;d<=1.25;d+=.05){const q={x:from.x+ux*d,y:from.y+uy*d};
++  if(!nonWorse(p,q)||!wallOK(p,q))return false;
++  if(better(q))return true;p=q;
++ }
++ return false;
++}
+ function gc_moveGroundAvatar(from,delta,solids,wallAdvance,radius=.30,step=.10){
+  if(![from.x,from.y,delta.x,delta.y,radius,step].every(Number.isFinite)||radius<=0||step<=0||step>.25)throw TypeError('invalid movement');
+  const count=Math.max(1,Math.ceil(Math.hypot(delta.x,delta.y)/step));if(count>1000)throw RangeError('move too large');
+@@ -8074,6 +8094,7 @@
+     if((wx||wy)&&allowed(start,{x:nx,y:ny})){x=nx;y=ny;tangent=true;break;}
+    }
+   }
++  if(!xm&&!ym&&!tangent&&(dx||dy)&&gc_staticExitStep(start,dx,dy,solids,wallAdvance,radius)){x=start.x+dx;y=start.y+dy;tangent=true;}
+   if(!xm&&!ym&&!tangent&&(dx||dy)){
+    const z=Math.min(1,.025/Math.hypot(dx,dy)),sx=dx*z,sy=dy*z,nx=start.x+sx,ny=start.y+sy;
+    const wx=(!sx||wallAdvance(start.x,start.y,sx,0))&&(!sy||wallAdvance(nx,start.y,0,sy));
+@@ -8122,7 +8143,8 @@
+   return Math.abs(e.x-x-dx)<1e-7&&Math.abs(e.y-y-dy)<1e-7;
+  }finally{e.x=ox;e.y=oy}
+ }
+-{const m0=mv;mv=function(e,dx,dy){
++let gcSavedBaseMv=null;
++{const m0=mv;gcSavedBaseMv=m0;mv=function(e,dx,dy){
+  // Preserve exact preexisting battle, sail, NPC, indoors and work paths including old static push.
+  if(!gcOutdoorPlayer(e)){
+   const r=m0(e,dx,dy);
+@@ -8136,6 +8158,44 @@
+  const a=gc_moveGroundAvatar({x:e.x,y:e.y},{x:dx,y:dy},list,(x,y,sx,sy)=>gcWallStep(e,m0,x,y,sx,sy,r),r,.10);
+  e.x=a.x;e.y=a.y;return a.blocked;
+ }}
++// Continue-only migration for a corrupted/legacy outdoor coordinate. Never used by
++// live movement, warp, auto travel, or a new game. A moving crowd alone cannot trigger it.
++function gcRecoverSavedOverlap(x,y){
++ if(!gcSavedBaseMv||!gcOutdoorPlayer(pl)||!Number.isFinite(x)||!Number.isFinite(y)||Math.hypot(pl.x-x,pl.y-y)>1e-7)return false;
++ const r=pl.r||.3,no=(a,b)=>at(a,b)!==1||shut(a,b),mask0=gc_footprintMask(x,y,r,no);
++ const solids=gcCollect(pl,0,0,r).filter(s=>!s.soft);
++ if(!mask0&&!solids.some(s=>gc_signedDistance(s,x,y,r)<-gc_EPS))return false;
++ if(at(x,y)!==1||shut(x,y)||inL(Math.floor(y)*N+Math.floor(x)))return false;
++ const wall=(a,b,dx,dy)=>gcWallStep(pl,gcSavedBaseMv,a,b,dx,dy,r);
++ // If any ordinary or seam-aware direction is available, let the player walk out.
++ const dirs=Array.from({length:64},(_,i)=>[Math.cos(i*Math.PI/32),Math.sin(i*Math.PI/32)]);
++ for(const q of solids)if(gc_signedDistance(q,x,y,r)<-gc_EPS){const n=gc_shapeNormal(q,x,y);if(n)dirs.push([n.x,n.y],[-n.y,n.x],[n.y,-n.x])}
++ for(const [dx,dy]of dirs)for(const step of [.025,.05,.10]){
++  const p=gc_moveGroundAvatar({x,y},{x:dx*step,y:dy*step},solids,wall,r,.10);
++  if(Math.hypot(p.x-x,p.y-y)>1e-7)return false;
++ }
++ const region=RG[Math.floor(y)*N+Math.floor(x)],town=D.town||null,island=D.isl||null;
++ const nearby=VIL.filter(v=>Math.abs(v.x+.5-x)<v.R+5&&Math.abs(v.y+.5-y)<v.R+5&&!nkV(v));
++ const townAt=(a,b)=>nearby.find(v=>Math.abs(v.x+.5-a)<v.R+2.4&&Math.abs(v.y+.5-b)<v.R+2.4)||null;
++ const islandAt=(a,b)=>ISL.find(o=>Math.hypot(o.x-a,o.y-b)<14)||null;
++ const land=(a,b)=>at(a,b)===1&&!shut(a,b)&&!inL(Math.floor(b)*N+Math.floor(a))&&RG[Math.floor(b)*N+Math.floor(a)]===region&&townAt(a,b)===town&&islandAt(a,b)===island;
++ // Choose nearest local land only. Stay on the same connected region; never cross
++ // a separate permanent obstacle or introduce a new wall footprint along the way.
++ for(let d=.10;d<=2.50001;d+=.10)for(let i=0;i<64;i++){
++  const a=x+d*Math.cos(i*Math.PI/32),b=y+d*Math.sin(i*Math.PI/32);
++  if(!land(a,b)||gc_footprintMask(a,b,r,no))continue;
++  const all=gcCollect(pl,a-x,b-y,r);
++  if(all.some(s=>gc_signedDistance(s,a,b,r)<-gc_EPS))continue;
++  const n=Math.ceil(d/.05);let ok=true;
++  for(let j=1;j<=n;j++){const u=x+(a-x)*j/n,v=y+(b-y)*j/n;
++   if(!land(u,v)||(gc_footprintMask(u,v,r,no)&~mask0)||all.some(s=>!s.soft&&gc_signedDistance(s,x,y,r)>=-gc_EPS&&gc_signedDistance(s,u,v,r)<-gc_EPS)){ok=false;break}
++  }
++  if(!ok||!nav(x,y,a,b))continue;
++  pl.x=a;pl.y=b;wh0(1);popl();gather();bfs(a,b,24);camx=sX(a,b);camy=sY(a,b);save();
++  toast('이전 저장 위치가 장애물과 겹쳐 가까운 안전한 곳에 섰다.','#bfe4ff');return true;
++ }
++ return false;
++}
+ // 도착 자리가 막힌 칸(가로등 등)이면 가장 가까운 빈자리에 내린다. 여섯 마을이 도착하자마자 끼었다
+ function slFree(x,y){const ok=(a,b)=>[[0,0],[.36,.36],[-.36,.36],[.36,-.36],[-.36,-.36]].every(([i,j])=>at(a+i,b+j)===1&&!inL(Math.floor(b+j)*N+Math.floor(a+i)));if(at(x,y)===1)return[x,y];for(let r=.5;r<=5;r+=.5)for(let a=0;a<16;a++){const X=x+Math.cos(a*.3927)*r,Y=y+Math.sin(a*.3927)*r;if(ok(X,Y))return[X,Y]}return[x,y]}
+ {const w0=warp;warp=function(x,y,...a){if(!EW)[x,y]=slFree(x,y);return w0(x,y,...a)}}
+@@ -8325,7 +8385,7 @@
+ const TBN={go:'모험 시작',on:'이어하기',re:'처음부터',ok:'새로 시작',no:'취소'};
+ function ttBt(id,k,sub){const[b,w,h]=TBI[k],p=k==='go'||k==='on';return`<button class="tb${p?' p':''}" id="${id}" aria-label="${TBN[k]}${sub?', '+sub:''}"><img src="data:image/webp;base64,${b}" width="${w}" height="${h}" alt="" draggable="false">${sub?`<span>${sub}</span>`:''}</button>`}
+ function title(){mode='title';if(D)save();AU.on=false;$('hud').style.visibility='hidden';const s=load(),t=$('tt');t.style.display='';t.innerHTML=`<canvas></canvas><div class="tx"><h1>오재규,<br>이세계에 가다</h1><p>소개팅에서 차인 날, 그는 용사가 되었다</p>${ROT?'<p class="rh">휴대폰을 왼쪽으로 눕혀서 즐기세요</p>':''}</div><div class="bb">${s?ttBt('t1','on',`레벨 ${s.lv} ${(CLS[s.cls]||CLS.war).n}`)+ttBt('t2','re'):ttBt('t2','go')}</div>`;drawTitle();
+- const go=(f)=>{const bb=t.querySelector('.bb');bb.innerHTML='<p class="tw">바다와 대륙을 만드는 중…</p>';setTimeout(()=>{t.style.display='none';t.innerHTML='';$('hud').style.visibility='';mode='play';setCls();recalc();pl={hp:S.HP,mp:S.MP};start(P.px,P.py);pads();hud(1);f&&f();if(P.jl){const j=P.jl;jailIn(VIL[j.v],j.d,j.exe,{re:1,w:j.w,dig:j.dig,sd:j.sd,key:j.key,open:j.open,box:j.box})}},TEST?0:60)};const st=()=>{P=fresh();go(opening)},bd=()=>{on('t1',()=>{P=s;go(P.cls?0:opening)});on('t2',()=>{if(!s){st();return}const bb=t.querySelector('.bb'),h=bb.innerHTML;sfx('ui');bb.innerHTML='<p class="tw">지금까지의 모험이 지워져요. 새로 시작할까요?</p>'+ttBt('t3','ok')+ttBt('t4','no');on('t3',st);on('t4',()=>{sfx('ui');bb.innerHTML=h;bd()})})};bd()}
++ const go=(f)=>{const bb=t.querySelector('.bb');bb.innerHTML='<p class="tw">바다와 대륙을 만드는 중…</p>';setTimeout(()=>{t.style.display='none';t.innerHTML='';$('hud').style.visibility='';mode='play';setCls();recalc();pl={hp:S.HP,mp:S.MP};const savedX=P.px,savedY=P.py,restore=!f&&P.wv===5&&!P.sl&&!P.jl;start(savedX,savedY);if(restore)gcRecoverSavedOverlap(savedX,savedY);pads();hud(1);f&&f();if(P.jl){const j=P.jl;jailIn(VIL[j.v],j.d,j.exe,{re:1,w:j.w,dig:j.dig,sd:j.sd,key:j.key,open:j.open,box:j.box})}},TEST?0:60)};const st=()=>{P=fresh();go(opening)},bd=()=>{on('t1',()=>{P=s;go(P.cls?0:opening)});on('t2',()=>{if(!s){st();return}const bb=t.querySelector('.bb'),h=bb.innerHTML;sfx('ui');bb.innerHTML='<p class="tw">지금까지의 모험이 지워져요. 새로 시작할까요?</p>'+ttBt('t3','ok')+ttBt('t4','no');on('t3',st);on('t4',()=>{sfx('ui');bb.innerHTML=h;bd()})})};bd()}
+ // ===== 루나의 수첩 18개국 HUD =====  저장은 P.fl.luHide 하나만 더한다
+ let luPin=null;
+ function luBase(){return!!(P&&D&&P.fl.note&&!P.tu&&!P.dk&&!EW&&!act1().length&&!(D.town&&bty(D.town)>0)&&luNat().size<18)}

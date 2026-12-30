@@ -1,0 +1,140 @@
+{
+  "sl": {
+    "sourceCrop": [
+      18,
+      123,
+      428,
+      593
+    ],
+    "size": [
+      254,
+      291
+    ],
+    "pivot": [
+      127.0,
+      277
+    ],
+    "newAlphaBounds": [
+      2,
+      1,
+      252,
+      289
+    ],
+    "originalDrawScale": 0.33
+  },
+  "dn": {
+    "sourceCrop": [
+      23,
+      126,
+      426,
+      593
+    ],
+    "size": [
+      239,
+      285
+    ],
+    "pivot": [
+      119.5,
+      271
+    ],
+    "newAlphaBounds": [
+      1,
+      10,
+      238,
+      283
+    ],
+    "originalDrawScale": 0.33
+  },
+  "up": {
+    "sourceCrop": [
+      20,
+      126,
+      424,
+      593
+    ],
+    "size": [
+      239,
+      284
+    ],
+    "pivot": [
+      119.5,
+      270
+    ],
+    "newAlphaBounds": [
+      2,
+      9,
+      237,
+      282
+    ],
+    "originalDrawScale": 0.33
+  },
+  "ky": {
+    "sourceCrop": [
+      5,
+      123,
+      403,
+      593
+    ],
+    "size": [
+      239,
+      284
+    ],
+    "pivot": [
+      119.5,
+      270
+    ],
+    "newAlphaBounds": [
+      2,
+      4,
+      238,
+      282
+    ],
+    "originalDrawScale": 0.33
+  },
+  "ds": {
+    "sourceCrop": [
+      6,
+      145,
+      442,
+      571
+    ],
+    "size": [
+      293,
+      266
+    ],
+    "pivot": [
+      146.5,
+      252
+    ],
+    "newAlphaBounds": [
+      11,
+      2,
+      280,
+      264
+    ],
+    "originalDrawScale": 0.33
+  },
+  "ps": {
+    "sourceCrop": [
+      39,
+      23,
+      1276,
+      1163
+    ],
+    "size": [
+      280,
+      257
+    ],
+    "pivot": [
+      140.0,
+      243
+    ],
+    "newAlphaBounds": [
+      1,
+      1,
+      278,
+      256
+    ],
+    "originalDrawScale": 0.33
+  }
+}
