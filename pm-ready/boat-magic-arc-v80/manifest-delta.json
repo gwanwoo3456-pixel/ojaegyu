@@ -1,0 +1,39 @@
+{
+  "expectedOfficialV80PlaySha256": "ec1314a41a6ed67279b417c01813a56e41d05c437fa989e16274198ee6613246",
+  "files": {
+    "rowboat/loader.js": {
+      "old10": [
+        "65bd208de0",
+        10718
+      ],
+      "new": [
+        "a42328482a",
+        11626
+      ],
+      "sha256": "bf087d0bf96d2acc8ad9665ff03b356b49368bf1353123a44f968862e34df037"
+    },
+    "rowboat/magic_arc.webp": {
+      "old10": null,
+      "new": [
+        "d80e402444",
+        1703362
+      ],
+      "sha256": "62817f1306df837d61ce9158872153c9c7e8903a24adea355a6f1820f3ee3688"
+    },
+    "rowboat/manifest.json": {
+      "old10": [
+        "a0d5418731",
+        87277
+      ],
+      "new": [
+        "86e74a1e38",
+        99159
+      ],
+      "sha256": "63a6b70180aeb10600e2aeb11114200e75156326595bfb5a98da46101deae331"
+    }
+  },
+  "coreAppend": [
+    "rowboat/magic_arc.webp"
+  ],
+  "note": "Independent from 10-body base; official registration/version bump by Claude; no play change"
+}
