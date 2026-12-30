@@ -1,0 +1,66 @@
+[
+  {
+    "frame": 5,
+    "item": "claw0",
+    "visibleSkinCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.482,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "claw1",
+    "visibleSkinCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.482,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "claw2",
+    "visibleSkinCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.48,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 5,
+    "item": "claw3",
+    "visibleSkinCoverage": 0.984,
+    "actualItemAlphaKeptAfterOcclusion": 0.5,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "claw0",
+    "visibleSkinCoverage": 0.98,
+    "actualItemAlphaKeptAfterOcclusion": 0.571,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "claw1",
+    "visibleSkinCoverage": 0.98,
+    "actualItemAlphaKeptAfterOcclusion": 0.57,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "claw2",
+    "visibleSkinCoverage": 0.98,
+    "actualItemAlphaKeptAfterOcclusion": 0.566,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  },
+  {
+    "frame": 11,
+    "item": "claw3",
+    "visibleSkinCoverage": 0.98,
+    "actualItemAlphaKeptAfterOcclusion": 0.578,
+    "leftOfSourceBoundaryPixels": 0,
+    "pixelsOutsideProfileY": 0
+  }
+]

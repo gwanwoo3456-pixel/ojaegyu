@@ -1,0 +1,21 @@
+{
+  "files": {
+    "vn/env_urgan_tree_autumn_v1.webp": [
+      "f420d993c3",
+      93548
+    ],
+    "vn/env_urgan_tree_spring_v1.webp": [
+      "76b48ae59d",
+      93206
+    ],
+    "vn/env_urgan_tree_winter_v1.webp": [
+      "7f94a99119",
+      91310
+    ]
+  },
+  "core": [
+    "vn/env_urgan_tree_autumn_v1.webp",
+    "vn/env_urgan_tree_spring_v1.webp",
+    "vn/env_urgan_tree_winter_v1.webp"
+  ]
+}
