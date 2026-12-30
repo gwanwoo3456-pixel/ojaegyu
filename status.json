@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:59+09:00",
+ "updated": "2026-12-31T00:03+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -254,10 +254,10 @@
   "branch": "talk",
   "guide": "first/README.md",
   "total": 10,
-  "done": 0,
-  "written": 0,
+  "done": 10,
+  "written": 10,
   "problems": [],
-  "last_work": null
+  "last_work": "2026-12-31T00:02+09:00"
  },
  "houses": {
   "worker": "그대리 (그록)",
