@@ -10,6 +10,12 @@ from PIL import Image
 ap=argparse.ArgumentParser();ap.add_argument('job');ap.add_argument('--game');ap.add_argument('--check',action='store_true');A_=ap.parse_args()
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));J=os.path.join(R,'jobs',A_.job);JB=json.load(open(os.path.join(J,'job.json'),encoding='utf-8'));MAP=JB['map'];GV=set(JB.get('guards',[]));KEEP=set(JB.get('keep_pink',[]))
 B=np.array([250,3,251],np.float32);S=.7;BAD=[];WARN=[]
+# pieces out/<name>.png.0, .1, .2 ... are joined to one file; a cut off file is reported and counts as missing
+for f in sorted(glob.glob(os.path.join(J,'out','*.png.0'))):
+    d=b'';i=0
+    while os.path.exists(f'{f[:-2]}.{i}'):d+=open(f'{f[:-2]}.{i}','rb').read();i+=1
+    if d.endswith(b'IEND\xaeB`\x82'):open(f[:-2],'wb').write(d)
+    else:BAD.append(os.path.basename(f)[:-2]+': the last piece is missing, upload the pieces again')
 def bad(f,m):BAD.append(f'{f}: {m}')
 def key(im):
     f=im.astype(np.float32);m=np.minimum(f[...,0],f[...,2])-f[...,1];core=(m>150).astype(np.uint8)
@@ -87,6 +93,7 @@ P={};todo=[]
 for f,ids in MAP.items():
     fn=os.path.join(J,'out',f)
     if not os.path.exists(fn):todo.append(f);continue
+    if not open(fn,'rb').read().endswith(b'IEND\xaeB`\x82'):bad(f,f'the file was cut off while uploading ({os.path.getsize(fn)} bytes), upload it again in pieces');todo.append(f);continue
     im=np.array(Image.open(fn).convert('RGB'))
     if im.shape!=(1024,1536,3):bad(f,f'size is {im.shape[1]}x{im.shape[0]}, must be 1536x1024');continue
     c=im[[2,2,-3,-3],[2,-3,2,-3]].astype(int)

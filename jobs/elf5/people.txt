@@ -1,0 +1,140 @@
+LIST 5 - Ara Spring - 29 people, 15 images
+Names in brackets are only for the owner. Never draw them.
+
+=== elf5_01.png
+TOP [상인 노엘아나] elf woman, 50s, lightly tanned skin, very long pointed ears, long horse-like face, nose with a deep notch at the top, brown big round eyes with tiny lashes, brows hanging down at the outer ends, big square front teeth, ears with curled tips, moss green hair, crown braid around the head; two scratches on the cheek; body long arms and narrow shoulders; wears deep violet long dress with a wide sash and money pouch. Character: hot tempered, jaw set.
+  body 6: holds a small scale. body 7: spreads both arms inviting customers.
+BOTTOM [농부 탈솔] elf man, 50s, light peach skin, very long pointed ears, shield shaped face, broad forehead and pointed chin, nose like a small ski jump, dark brown sleepy half closed eyes, brows pointing up at the outer ends, mouth like a bow, thin and long, ears leaning forward, dark brown hair, flat greasy fringe, dark brown full bushy beard; very long eyelashes; body tall and thin as a pole; wears cool gray bib overalls over a white shirt. Character: suspicious side glance.
+  body 6: holds a seed bag and reaches into it. body 7: throws seeds forward with an open hand.
+
+=== elf5_02.png
+TOP [농부 님엘] elf man, 30s, lightly tanned skin, very long pointed ears, cheese wedge shaped profile with no chin, long pointed nose, blue deep small eyes under a heavy brow, brows like two short dashes, long upper lip, small mouth, thick soft ears, platinum blond hair, short dreadlocks, clean shaven; birthmark like a leaf on the temple; body muscular; wears linen shirt, turquoise vest, patched trousers, muddy boots. Character: gruff, no smile.
+  body 6: raises a hoe above the shoulder. body 7: the hoe has hit the ground, body bent forward.
+BOTTOM [농부 유리릴] elf man, 40s, fair skin, very long pointed ears, cheese wedge shaped profile with no chin, ball nose with a dimple, hazel huge eyes behind heavy lashes, zigzag brows, wide thin mouth, ears with many small rings, chestnut brown hair, bald on top with a ring of hair, chestnut brown long curled moustache; smudge of flour on the face; body small and slight; wears autumn orange work smock with rolled sleeves, rope belt. Character: sly smirk.
+  body 6: holds a seed bag and reaches into it. body 7: throws seeds forward with an open hand.
+
+=== elf5_03.png
+TOP [농부 셀레티엘] elf woman, late 20s, light peach skin, very long pointed ears, long face with a sunken middle and a chin that sticks out, drop shaped nose, gray sunburnt squinting eyes with white wrinkles, brows like two caterpillars, mouth like a bow, thin and long, one ear up, one ear down, black hair, long fringe covering one eye; one gold tooth; body sturdy and compact; wears white with silver trim dress with white work apron and rolled sleeves. Character: gloomy, corners of the mouth down.
+  body 6: pushes a pitchfork low into a small hay bundle. body 7: lifts the pitchfork with hay up high.
+BOTTOM [짐꾼 엘라돈] orc man, 50s, olive green skin, two lower tusks, teardrop shaped face, tiny dot nose, green big round eyes with tiny lashes, brows bleached by the sun, very bushy, wide mouth with deep corners, ears like small wings, completely bald, bright ginger moustache with small chin tuft; deep smile wrinkles; body slightly stooped; wears sleeveless midnight blue tunic, wide leather belt, shoulder pad. Character: suspicious side glance.
+  body 6: bends and grips a wooden crate. body 7: stands with the crate on one shoulder.
+
+=== elf5_04.png
+TOP [농부 에아디스] elf woman, late 20s, light tan skin, very long pointed ears, long face with a sunken middle and a chin that sticks out, wide nose with a round tip and tiny nostrils, amber big round shiny eyes, brows like two caterpillars, mouth like a small letter w, ears pointing straight up, dark brown hair, messy bun with a pencil stuck in it; small pearl earrings; body average and tidy; wears leaf green bib overalls over a white blouse, cloth head wrap. Character: sunny, easy smile.
+  body 6: swings a small sickle back. body 7: the sickle swept forward, wheat bundle in the other arm.
+BOTTOM [농부 노엘스레] elf woman, 40s, fair skin, very long pointed ears, wide face with a cleft chin like two balls, nose like a small mushroom, light blue eyes very far apart, brows bleached by the sun, very bushy, big gap between the front teeth, ears hanging down at the sides, silver white hair, long straight hair to the waist; smudge of soot on the cheek; body big belly and thin legs; wears moonlight blue skirt, white blouse, laced bodice, muddy boots, cloth head wrap. Character: talkative, mouth ready to speak.
+  body 6: tips a watering can forward. body 7: lifts the watering can back up and wipes the forehead.
+
+=== elf5_05.png
+TOP [나무꾼 바린나르] elf man, 50s, fair skin, very long pointed ears, wide face with a cleft chin like two balls, sharp straight nose, dark brown narrow sly eyes, very thin round brows, high up, big square front teeth, ears bent backwards, bright blond hair, long hair tied in a low ponytail, bright blond goatee; flower behind the ear; body muscular; wears chestnut brown checked shirt, suspenders, heavy boots, knitted cap. Character: polite, soft closed smile.
+  body 6: raises a big axe over the head. body 7: the axe has come down, body bent.
+BOTTOM [농부 페아단] elf man, 30s, lightly tanned skin, very long pointed ears, thin bony face with hollow cheeks, round cherry nose, amber uneven eyes with one a bit larger, thin straight brows, small smirk far to the left, ears with tufts of hair on the tips, copper red hair, messy short tufts, copper red thick walrus moustache; round spectacles; body short and very round; wears forest green tunic, leather apron, knee patches, cloth head wrap. Character: gruff, no smile.
+  body 6: bends down and grips a cabbage. body 7: holds the big cabbage up proudly.
+
+=== elf5_06.png
+TOP [주민 레골온] elf man, 30s, fair skin, very long pointed ears, soft pear shaped face, big fig shaped nose, light blue long almond eyes with a dark lid line, one long brow over both eyes, mouth with a dimple on each side, thin blade-like ears, platinum blond hair, wavy quiff, platinum blond patchy thin beard; rosy red cheeks; body tall and heavy; wears teal house coat over a white shirt. Character: dreamy, looking into the distance.
+  body 6: stirs a pot held in the arm. body 7: tastes from the spoon.
+BOTTOM [농부 하나윈] elf woman, 50s, fair skin, very long pointed ears, cheese wedge shaped profile with no chin, long drooping nose, hazel one eye half closed, one wide open, very short thick brows, two big rabbit teeth showing, thick soft ears, platinum blond hair, two small side buns; ink stains on nose and fingers; body wide hips and strong arms; wears silver gray skirt, white blouse, laced bodice, muddy boots. Character: picky, pursed lips.
+  body 6: pushes a pitchfork low into a small hay bundle. body 7: lifts the pitchfork with hay up high.
+
+=== elf5_07.png
+TOP [농부 페린시엔] dwarf woman, 40s, lightly tanned skin, stocky short body, cheese wedge shaped profile with no chin, small button nose, blue wide set calm eyes, thin arched brows, long smile on one side only, ears like small shells, bright ginger hair, big loose waves; pale scar on the chin; body long arms and narrow shoulders; wears coral red dress with white work apron and rolled sleeves, straw hat with a red band. Character: polite, soft closed smile.
+  body 6: holds a seed bag and reaches into it. body 7: throws seeds forward with an open hand.
+BOTTOM [농부 니에로웬] elf woman, 50s, rosy light skin, very long pointed ears, potato shaped lumpy face, nose like a small mushroom, green large eyes looking slightly crossed, brows growing up into the forehead, buck tooth on one side, ears with many small rings, silver white hair, side braid over one shoulder; three moles in a line on the cheek; body tall and thin as a pole; wears white with green leaf embroidery skirt, white blouse, laced bodice, muddy boots. Character: polite, soft closed smile.
+  body 6: swings a small sickle back. body 7: the sickle swept forward, wheat bundle in the other arm.
+
+=== elf5_08.png
+TOP [농부 엘라윈] elf woman, 40s, fair skin, very long pointed ears, cheese wedge shaped profile with no chin, wide nose with big nostrils, gray hooded serious eyes, brows like two short dashes, wide mouth with one tooth pointing out, ears with tufts of hair on the tips, platinum blond hair, very short pixie cut; crooked spectacles mended with string; body broad shoulders and barrel chest; wears moss green skirt, white blouse, laced bodice, muddy boots. Character: dreamy, looking into the distance.
+  body 6: tips a watering can forward. body 7: lifts the watering can back up and wipes the forehead.
+BOTTOM [농부 나엘로웬] elf woman, late 20s, light peach skin, very long pointed ears, long face with a sunken middle and a chin that sticks out, wide nose with a round tip and tiny nostrils, brown long thin eyes, worried slanted brows, chewing mouth, pushed to the side, ears pointing straight up, light ash brown hair, sleek low ponytail over the shoulder; freckles over the nose; body big belly and thin legs; wears emerald green bib overalls over a white blouse, wide straw hat. Character: polite, soft closed smile.
+  body 6: raises a hoe above the shoulder. body 7: the hoe has hit the ground, body bent forward.
+
+=== elf5_09.png
+TOP [어부 니에이스] elf woman, 50s, light peach skin, very long pointed ears, apple round face with high red cheeks, nose curved up like a shoe tip, light blue wide set calm eyes, brows like seagull wings, lower lip covering the upper lip, ears bent backwards, black hair, two thick braids over the shoulders; mole beside the mouth; body average and tidy; wears sky blue striped shirt, oilskin apron, high boots, oilskin hat. Character: gloomy, corners of the mouth down.
+  body 6: carries a net over the shoulder. body 7: holds up a big fish.
+BOTTOM [우편배달부 미르돈] elf man, 50s, light peach skin, very long pointed ears, wide frog-like face, long nose hanging over the lip, amber bulging eyes, one brow always raised, mouth like a bow, thin and long, one ear up, one ear down, silver white hair, tight curls close to the head, clean shaven; wooden pendant on a string; body wide hips and strong arms; wears moonlight blue postman jacket and cap, big letter bag, blue postman cap. Character: always sleepy.
+  body 6: searches in the letter bag. body 7: holds out a letter.
+
+=== elf5_10.png
+TOP [아이 로렘] elf boy, child, 7 to 10 years old, light peach skin, very long pointed ears, round chubby face, button nose, green round owl eyes, zigzag brows, chewing mouth, pushed to the side, one ear with a notch, auburn hair, spiky hair with a cowlick; dimples in both cheeks; wears rose pink vest over a white shirt, patched knees. Character: mischievous grin.
+  body 6: hugs a rag doll. body 7: lifts the rag doll high.
+BOTTOM [농부 아엘나] elf woman, late 20s, lightly tanned skin, very long pointed ears, shield shaped face, broad forehead and pointed chin, wide nose with a round tip and tiny nostrils, hazel deep set eyes with dark circles, brows growing up into the forehead, chewing mouth, pushed to the side, ears with curled tips, bright blond hair, half up hair with a ribbon; bead necklace; body sturdy and compact; wears teal dress with white work apron and rolled sleeves, cloth head wrap. Character: suspicious side glance.
+  body 6: bends down and grips a cabbage. body 7: holds the big cabbage up proudly.
+
+=== elf5_11.png
+TOP [농부 에아비안] elf woman, 50s, light peach skin, very long pointed ears, square heavy jaw, nose like a small mushroom, gray cat-like eyes, brows high up on the forehead, small mouth very close to the nose, ears hanging down at the sides, dark brown hair, tall beehive bun; dimple in the chin; body tall and heavy; wears forest green skirt, white blouse, laced bodice, muddy boots, cloth head wrap. Character: suspicious side glance.
+  body 6: pushes a pitchfork low into a small hay bundle. body 7: lifts the pitchfork with hay up high.
+BOTTOM [농부 이드나라] elf woman, late 20s, light peach skin, very long pointed ears, wide flat face with full cheeks, two-humped camel nose, blue sad puppy eyes, brows like seagull wings, mouth like a bow, thin and long, thin blade-like ears, platinum blond hair, wavy hair under a tied kerchief; ribbon choker; body broad shoulders and barrel chest; wears coral red bib overalls over a white blouse, straw hat with a red band. Character: dreamy, looking into the distance.
+  body 6: swings a small sickle back. body 7: the sickle swept forward, wheat bundle in the other arm.
+
+=== elf5_12.png
+TOP [경비병 유나엔] elf woman, early 20s, lightly tanned skin, very long pointed ears, wide face with a cleft chin like two balls, nose like a parrot beak, dark brown huge eyes behind heavy lashes, very thin round brows, high up, big full lips, ears leaning forward, moss green hair, short curly hair with a hair band; silver hair pin shaped like a fish; body slightly stooped; wears Sylvanes soldier: silver helmet with a white feather wing on each side, breastplate and short skirt of layered silver leaves, crossed brown leather belts, silver boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft. Character: sunny, easy smile.
+  body 6: stands at attention, spear upright in one fist, the other hand saluting. body 7: thrusts the spear forward with both hands.
+BOTTOM [경비병 로리시엔] elf woman, 50s, rosy light skin, very long pointed ears, walnut-like wide face with folds, nose with a square tip, brown large eyes looking slightly crossed, brows like seagull wings, lower lip covering the upper lip, ears spread wide like wings, moss green hair, low round bun; monocle; body short and very round; wears Sylvanes soldier: silver helmet with a white feather wing on each side, breastplate and short skirt of layered silver leaves, crossed brown leather belts, silver boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft, a small flower stuck in the belt. Character: hot tempered, jaw set.
+  body 6: leans tired on the upright spear, eyes closed. body 7: snaps upright holding the spear, startled.
+
+=== elf5_13.png
+TOP [경비병 갈라니스] elf woman, 40s, fair skin, very long pointed ears, shield shaped face, broad forehead and pointed chin, wide nose with a round tip and tiny nostrils, green eyes very far apart, brows hanging down at the outer ends, wide mouth with one tooth pointing out, ears with tufts of hair on the tips, silver blue hair, tight cornrow braids; copper bracelet; body long arms and narrow shoulders; wears Sylvanes soldier: silver helmet with a white feather wing on each side, breastplate and short skirt of layered silver leaves, crossed brown leather belts, silver boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft. Character: gloomy, corners of the mouth down.
+  body 6: holds the upright spear, yawning. body 7: scratches the head, spear in the other fist.
+BOTTOM [촌장 갈라티엔] elf man, late 20s, lightly tanned skin, very long pointed ears, flat face with a wide forehead, broad strong nose, light blue small bead eyes close together, zigzag brows, mouth pulled far to one cheek, one ear up, one ear down, light ash brown hair, bowl cut, clean shaven; smudge of soot on the cheek; body small and slight; wears ice blue long coat with a silver mayor chain, white collar. Character: suspicious side glance.
+  body 6: leans on a carved cane. body 7: points the cane forward.
+
+=== elf5_14.png
+TOP [여관 주인 하엘온] elf man, 30s, lightly tanned skin, very long pointed ears, lemon shaped face with a pointed top and chin, very wide short nose, amber eyes tilted down at the outer corners, brows like two caterpillars, mouth like a bow, thin and long, ears spread wide like wings, moss green hair, thick mop falling over one eye, clean shaven; freckles over the nose; body tall and heavy; wears lavender vest, white shirt with rolled sleeves, white apron. Character: warm and gentle.
+  body 6: carries a tray with a steaming bowl. body 7: serves the tray forward with a bow.
+BOTTOM [길드 접수원 바린돈] elf man, 30s, fair skin, very long pointed ears, moon shaped face, long chin and forehead curving forward, crooked once-broken nose, green sleepy half closed eyes, brows with a gap in the middle, wide mouth with one tooth pointing out, ears bent backwards, chestnut brown hair, shaved sides with a topknot, chestnut brown short boxed beard; dimple in the chin; body sturdy and compact; wears cool gray guild vest with a white shirt and sleeve garters, badge. Character: brave and upright.
+  body 6: carries a tall pile of papers. body 7: hands one paper forward.
+
+=== elf5_15.png
+TOP [나무 할머니 루이엔] elf woman, looks 300 years old, brown bark-like wrinkled skin, round apple face sunken in, nose like a knot in wood, kind tiny black eyes, brows of moss, toothless smile, very long ears hanging down like leaves; white hair like a dandelion with small mushrooms; body tiny and bent; wears a dress of woven roots and flowers, a crooked living walking stick with leaves. Character: slow, wise, giggles.
+  body 6: leans on the living stick, humming. body 7: pulls a warm acorn out of the pocket and offers it.
+BOTTOM: leave empty, only magenta.
+
+
+ACTION IMAGES of list 5. Four people per image, one row each. Take each person exactly from the images named here.
+
+=== elf5_act01.png
+ROW 1: elf woman, moss green hair, crown braid around the head, deep violet long dress with a wide sash and money pouch = the TOP person of elf5_01.png. 1: short dagger drawn back. 2: dagger thrust forward. 4: holding the cheek, tears in the eyes.
+ROW 2: elf man, dark brown hair, dark brown full bushy beard, cool gray bib overalls over a white shirt = the BOTTOM person of elf5_01.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the stomach, bent forward.
+ROW 3: elf man, platinum blond hair, linen shirt, turquoise vest, patched trousers, muddy boots = the TOP person of elf5_02.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: holding the head with both hands.
+ROW 4: elf man, chestnut brown hair, bald on top with a ring of hair, chestnut brown long curled moustache, autumn orange work smock with rolled sleeves, rope belt = the BOTTOM person of elf5_02.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: hopping on one leg, holding the shin.
+
+=== elf5_act02.png
+ROW 1: elf woman, black hair, white with silver trim dress with white work apron and rolled sleeves = the TOP person of elf5_03.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the head with both hands.
+ROW 2: orc man, completely bald, bright ginger moustache with small chin tuft, sleeveless midnight blue tunic, wide leather belt, shoulder pad = the BOTTOM person of elf5_03.png. 1: crate lifted over the head. 2: crate thrown, both arms forward. 4: hopping on one leg, holding the shin.
+ROW 3: elf woman, dark brown hair, leaf green bib overalls over a white blouse, cloth head wrap = the TOP person of elf5_04.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: holding the cheek, tears in the eyes.
+ROW 4: elf woman, silver white hair, long straight hair to the waist, moonlight blue skirt, white blouse, laced bodice, muddy boots, cloth head wrap = the BOTTOM person of elf5_04.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: holding the head with both hands.
+
+=== elf5_act03.png
+ROW 1: elf man, bright blond hair, long hair tied in a low ponytail, chestnut brown checked shirt, suspenders, heavy boots, knitted cap = the TOP person of elf5_05.png. 1: axe raised. 2: axe chopped forward. 4: holding one shoulder, one eye shut.
+ROW 2: elf man, ears with tufts of hair on the tips, copper red hair, copper red thick walrus moustache, forest green tunic, leather apron, knee patches, cloth head wrap = the BOTTOM person of elf5_05.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the back, teeth clenched.
+ROW 3: elf man, platinum blond hair, platinum blond patchy thin beard, teal house coat over a white shirt = the TOP person of elf5_06.png. 1: rolling pin raised. 2: rolling pin swung down. 4: hopping on one leg, holding the shin.
+ROW 4: elf woman, platinum blond hair, silver gray skirt, white blouse, laced bodice, muddy boots = the BOTTOM person of elf5_06.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: holding the head with both hands.
+
+=== elf5_act04.png
+ROW 1: dwarf woman, bright ginger hair, big loose waves, coral red dress with white work apron and rolled sleeves, straw hat with a red band = the TOP person of elf5_07.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: hopping on one leg, holding the shin.
+ROW 2: elf woman, silver white hair, side braid over one shoulder, white with green leaf embroidery skirt, white blouse, laced bodice, muddy boots = the BOTTOM person of elf5_07.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: hopping on one leg, holding the shin.
+ROW 3: elf woman, ears with tufts of hair on the tips, platinum blond hair, crooked spectacles mended with string, moss green skirt, white blouse, laced bodice, muddy boots = the TOP person of elf5_08.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: hopping on one leg, holding the shin.
+ROW 4: elf woman, light ash brown hair, emerald green bib overalls over a white blouse, wide straw hat = the BOTTOM person of elf5_08.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the head with both hands.
+
+=== elf5_act05.png
+ROW 1: elf woman, black hair, two thick braids over the shoulders, sky blue striped shirt, oilskin apron, high boots, oilskin hat = the TOP person of elf5_09.png. 1: fishing harpoon pulled back. 2: harpoon thrust forward. 4: hopping on one leg, holding the shin.
+ROW 2: elf man, silver white hair, tight curls close to the head, moonlight blue postman jacket and cap, big letter bag, blue postman cap = the BOTTOM person of elf5_09.png. 1: letter bag swung back. 2: letter bag swung forward. 4: hopping on one leg, holding the shin.
+ROW 3: elf boy, auburn hair, spiky hair with a cowlick, rose pink vest over a white shirt, patched knees = the TOP person of elf5_10.png. 1: toy wooden sword raised, playing hero. 2: toy wooden sword swung in the air. CHILD: 3: has tripped, arms waving, surprised. 4: rubs a bumped knee, tears in the eyes. 5: plops down onto the bottom. 6: sits on the ground crying loudly.
+ROW 4: elf woman, bright blond hair, half up hair with a ribbon, teal dress with white work apron and rolled sleeves, cloth head wrap = the BOTTOM person of elf5_10.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: holding the head with both hands.
+
+=== elf5_act06.png
+ROW 1: elf woman, dark brown hair, forest green skirt, white blouse, laced bodice, muddy boots, cloth head wrap = the TOP person of elf5_11.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: holding the cheek, tears in the eyes.
+ROW 2: elf woman, platinum blond hair, wavy hair under a tied kerchief, coral red bib overalls over a white blouse, straw hat with a red band = the BOTTOM person of elf5_11.png. 1: shovel held back like a bat. 2: shovel swung forward. 4: holding the cheek, tears in the eyes.
+ROW 3: elf woman, moss green hair, silver hair pin shaped like a fish, Sylvanes soldier: silver helmet with a white feather wing on each side = the TOP person of elf5_12.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: holding the head with both hands.
+ROW 4: elf woman, moss green hair, Sylvanes soldier: silver helmet with a white feather wing on each side = the BOTTOM person of elf5_12.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: hopping on one leg, holding the shin.
+
+=== elf5_act07.png
+ROW 1: elf woman, ears with tufts of hair on the tips, silver blue hair, tight cornrow braids, Sylvanes soldier: silver helmet with a white feather wing on each side = the TOP person of elf5_13.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: holding one shoulder, one eye shut.
+ROW 2: elf man, light ash brown hair, ice blue long coat with a silver mayor chain, white collar = the BOTTOM person of elf5_13.png. 1: cane raised. 2: cane struck forward. 4: holding one shoulder, one eye shut.
+ROW 3: elf man, moss green hair, lavender vest, white shirt with rolled sleeves, white apron = the TOP person of elf5_14.png. 1: tray held back. 2: tray swung forward. 4: holding one shoulder, one eye shut.
+ROW 4: elf man, chestnut brown hair, chestnut brown short boxed beard, cool gray guild vest with a white shirt and sleeve garters, badge = the BOTTOM person of elf5_14.png. 1: thick ledger raised over the head. 2: ledger slammed down. 4: holding the stomach, bent forward.
+
+=== elf5_act08.png
+ROW 1: elf woman, white hair like a dandelion with small mushrooms, a dress of woven roots and flowers, a crooked living walking stick with leaves = the TOP person of elf5_15.png. 1: walking stick raised. 2: walking stick struck forward. 4: hopping on one leg, holding the shin.
+Other rows: leave empty, only magenta.
