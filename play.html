@@ -3795,23 +3795,83 @@ const TRB=/^(oak|pin2|pine|aut|dead|palm|cact|rock|ice)$/,trBig=k=>TRB.test(k)&&
 const ASTELL_TREE_SEASON=['env_astell_tree_spring_v1',null,'env_astell_tree_autumn_v1','env_astell_tree_winter_v1'];
 function astellTreeSeason(r,x,y,w,h,a,c){if(r!==2||x!==303||y!==1056||w!==173||h!==249||a!==1||c!==172)return null;const n=ASTELL_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
 {const t0=trD;trD=function(g,k,r,q,ro,X,Y){if(!PRR||!TRB.test(k)){t0(g,k,r,q,ro,X,Y);return}const b=NAT[r].bio,tw=ro===5||ro===1,sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5;let e=TRH[k];
+ // Harkan golden plains only: exact original golden tree crown, original transform/shadow and national fallback.
+ if(r===11&&b===8&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=harkanTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
  if(k==='rock'&&(b===3||b===4))e=['lava',68,11];else if((k==='dead'||k==='oak')&&b===6)e=['swmp',160,10];else if((k==='pin2'||k==='dead')&&b===7)e=['dark',158,10];
+ // Greenfield only: exact seasonal apple tree uses the unchanged original transform/shadow and national fallback.
+ if(r===1&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=greenfieldTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
  g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ // Sylvanes only: exact national tree season art, preserve original branch fallback and hard-part geometry.
+ if(r===4&&!EW&&k!=='rock'&&k!=='ice'&&(tw||(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=sylvanesTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore();return}
  // 나라마다 다른 나무
  if(r>0&&r<18&&!EW&&k!=='rock'&&k!=='ice'&&(tw||r!==2&&r!==5&&(q*2654435761>>>0)%100<34)){const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz*(r===16?.86:1),z=H/h;const seasonal=astellTreeSeason(r,x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}}
  if(!oakSeasonD(g,r,e[0],e[1]*sz,e[2]))epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
+// Valkheim exact dark spruce: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const VALKHEIM_TREE_SEASON=['env_valkheim_tree_spring_v1',null,'env_valkheim_tree_autumn_v1','env_valkheim_tree_winter_v1'];
+function valkheimTreeSeason(x,y,w,h,a,c){if(x!==942||y!==766||w!==153||h!==261||a!==20||c!==134)return null;const n=VALKHEIM_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorValkheimTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==6||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==8||!tw&&(q*2654435761>>>0)%100>=34){priorValkheimTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=valkheimTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 // 들풀과 덤불
+const HARKAN_TREE_SEASON=['env_harkan_tree_spring_v1',null,'env_harkan_tree_autumn_v1','env_harkan_tree_winter_v1'];
+function harkanTreeSeason(x,y,w,h,a,c){if(x!==669||y!==735||w!==383||h!==315||a!==67||c!==309)return null;const n=HARKAN_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
 const GPL={0:[['flow',.022,17],['bush',.03,22]],1:[['bush',.026,24],['flow',.036,16]],6:[['reed',.04,30]],8:[['flow',.012,17],['reed',.018,26]]};
+const SYLVANES_TREE_SEASON=['env_sylvanes_tree_spring_v1',null,'env_sylvanes_tree_autumn_v1','env_sylvanes_tree_winter_v1'];
+function sylvanesTreeSeason(x,y,w,h,a,c){if(x!==705||y!==2||w!==284||h!==321||a!==9||c!==276)return null;const n=SYLVANES_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
 function gndG(g,i,j,X,Y,m,ro,r,ds){if(m!==1||EW||TD[j*N+i]||!PRR)return;if(ro===4){if(hs(i,j,88)<.007)ds.push({d:i+j+.6,f:()=>epG(g,'drift',17,X,Y+18)});return}if(ro)return;const l=GPL[NAT[r].bio];if(!l)return;const h=hs(i,j,88);for(const[k,p,z]of l)if(h<p){ds.push({d:i+j+.6,f:()=>epG(g,k,z*(.85+hs(i,j,89)*.35),X+hs(i,j,90)*20-10,Y+20)});return}}
+// Luminar exact national evergreen olive: narrow original town-tree branch; original hard parts and alpha preserved.
+const LUMINAR_TREE_SEASON=['env_luminar_tree_spring_v1',null,'env_luminar_tree_autumn_v1','env_luminar_tree_winter_v1'];
+function luminarTreeSeason(x,y,w,h,a,c){if(x!==864||y!==393||w!==239||h!==307||a!==37||c!==203)return null;const n=LUMINAR_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorLuminarTree=trD;trD=function(g,k,r,q,ro,X,Y){if(r!==5||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||(ro!==5&&ro!==1)||NAT[r].bio!==0){priorLuminarTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*.8,fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=luminarTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 function epG(g,k,H,x,y){g.save();g.translate(x,y);epD(g,k,H,0);g.restore()}
+const GREENFIELD_TREE_SEASON=['env_greenfield_tree_spring_v1',null,'env_greenfield_tree_autumn_v1','env_greenfield_tree_winter_v1'];
+function greenfieldTreeSeason(x,y,w,h,a,c){if(x!==887||y!==2||w!==265||h!==297||a!==17||c!==245)return null;const n=GREENFIELD_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
 // 바다: 물결 무늬 위로 반짝임이 지나간다
+// Nox / Moonshade exact national dark-forest tree: isolated wrapper after national tree wrappers.
+const NOX_TREE_SEASON=['env_nox_tree_spring_v1',null,'env_nox_tree_autumn_v1','env_nox_tree_winter_v1'];
+function noxTreeSeason(x,y,w,h,a,c){if(x!==608||y!==770||w!==302||h!==295||a!==62||c!==242)return null;const n=NOX_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorNoxTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==13||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==7||!tw&&(q*2654435761>>>0)%100>=34){priorNoxTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=(k==='pin2'||k==='dead')?['dark',158,10]:TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=noxTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 let SEAT=null;const SGL=[];
+// Bellona exact Mediterranean cypress: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const BELLONA_TREE_SEASON=['env_bellona_tree_spring_v1',null,'env_bellona_tree_autumn_v1','env_bellona_tree_winter_v1'];
+function bellonaTreeSeason(x,y,w,h,a,c){if(x!==335||y!==701||w!==91||h!==296||a!==4||c!==86)return null;const n=BELLONA_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorBellonaTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==3||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==8||!tw&&(q*2654435761>>>0)%100>=34){priorBellonaTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=bellonaTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 const cPir=(i,j)=>{const a=i>>7,b=j>>7;return hs(a,b,55)<.5&&i===(a<<7)+20+(hs(a,b,56)*88|0)&&j===(b<<7)+20+(hs(a,b,57)*88|0)};
+// Cheongram exact Korean pine: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const CHEONGRAM_TREE_SEASON=['env_cheongram_tree_spring_v1',null,'env_cheongram_tree_autumn_v1','env_cheongram_tree_winter_v1'];
+function cheongramTreeSeason(x,y,w,h,a,c){if(x!==837||y!==358||w!==302||h!==295||a!==51||c!==233)return null;const n=CHEONGRAM_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorCheongramTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==15||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==0||!tw&&(q*2654435761>>>0)%100>=34){priorCheongramTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=cheongramTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 // 실제 해안 포말 4 프레임: 해당 바다 타일 안에서만 그린다. 기존 SGL/SEA/물 무늬는 그대로 둔다.
 const SHORE_ON=0, // 사각 타일 거품은 폐기: 둥근 해안 마스크의 shoreArtDraw에서 원본 그림 사용
   SHORE_CAP=64,FLAME_CAP=128,SHORE_Q=[];
+// Urgan exact swamp willow: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const URGAN_TREE_SEASON=['env_urgan_tree_spring_v1',null,'env_urgan_tree_autumn_v1','env_urgan_tree_winter_v1'];
+function urganTreeSeason(x,y,w,h,a,c){if(x!==589||y!==677||w!==257||h!==284||a!==19||c!==238)return null;const n=URGAN_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorUrganTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==9||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==6||!tw&&(q*2654435761>>>0)%100>=34){priorUrganTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=(k==='oak'||k==='dead')?['swmp',160,10]:TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=urganTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 let flameFrameDraws=0;
+// Shahra exact desert date palm: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const SHAHRA_TREE_SEASON=['env_shahra_tree_spring_v1',null,'env_shahra_tree_autumn_v1','env_shahra_tree_winter_v1'];
+function shahraTreeSeason(x,y,w,h,a,c){if(x!==993||y!==412||w!==262||h!==316||a!==84||c!==150)return null;const n=SHAHRA_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorShahraTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==7||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==5||!tw&&(q*2654435761>>>0)%100>=34){priorShahraTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=shahraTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 const shoreMod=(v,n)=>((v%n)+n)%n;
+// Frosthelm exact tundra spruce: isolated original national-tree wrapper; source hard parts and alpha remain exact.
+const FROSTHELM_TREE_SEASON=['env_frosthelm_tree_spring_v1','env_frosthelm_tree_summer_v1','env_frosthelm_tree_autumn_v1',null];
+function frosthelmTreeSeason(x,y,w,h,a,c){if(x!==1006||y!==402||w!==195||h!==293||a!==1||c!==193)return null;const n=FROSTHELM_TREE_SEASON[SZN()];if(!n)return null;const m=vnIm(n);return m&&m.complete&&m.naturalWidth===w&&m.naturalHeight===h?m:null;}
+{const priorFrosthelmTree=trD;trD=function(g,k,r,q,ro,X,Y){const tw=ro===5||ro===1;if(r!==12||!PRR||!TRB.test(k)||EW||k==='rock'||k==='ice'||NAT[r].bio!==2||!tw&&(q*2654435761>>>0)%100>=34){priorFrosthelmTree(g,k,r,q,ro,X,Y);return}const sz=(.86+hs(q%N,q/N|0,93)*.3)*(tw?.8:1),fl=hs(q%N,q/N|0,94)<.5,e=TRH[k];
+ g.save();g.translate(X,Y+16);{const w=e[1]*(k==='rock'?.72:.42)*sz,h=e[1]*(k==='rock'?.3:.17)*sz;g.globalAlpha*=.42;g.drawImage(glow('#000000'),6-w,-h,w*2,h*2);g.globalAlpha/=.42}g.imageSmoothingQuality='high';if(fl)g.scale(-1,1);
+ const m=nbG(r);if(m){const[x,y,w,h,a,c]=NBP[r].tree,H=Math.min(178,196*h/w)*sz,z=H/h,seasonal=frosthelmTreeSeason(x,y,w,h,a,c);g.drawImage(seasonal||m,seasonal?0:x,seasonal?0:y,w,h,-w*z/2,9-H+(c-a)*z*.06,w*z,H);g.restore();return}epD(g,e[0],e[1]*sz,e[2]);g.restore()}}
 function shoreFrameReset(){SHORE_Q.length=0;flameFrameDraws=0}
 function shoreLand(i,j){
  if(j<13||j>=N-13)return false;
@@ -8765,5 +8825,5 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v90';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v91';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script></body>
 </html>
