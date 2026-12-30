@@ -19,7 +19,7 @@
 // - 'proposal': 기획 지시서 기준 제안 검사 (수치 범위 등, 구현이 달라도 게임은 돈다)
 
 const RESIDENT_RE = /^c\d+_\d+$/;
-const EFFECT_TOKEN_RE = /^([A-Za-z])(-?\d+(?:\.\d+)?)?(?::(-?\d+))?$/;
+const EFFECT_TOKEN_RE = /^([A-Za-z])(-?(?:\d+(?:\.\d+)?|\.\d+))?(?::(-?\d+))?$/;
 const KNOWN_EFFECTS = new Set(['g', 'f', 'b', 'm', 'S', 'q', 'L', 'x', 'c', 'h', 'H', 'X', 'T', 'A', 'Y', 'Z', 'i', '=']);
 
 export const FIRST_TIMES = {
@@ -58,12 +58,17 @@ export function parseEffects(str) {
 // 선택 배열에서 효과 문자열들을 모은다.
 // 실제 선택 구조: [글, 부제, 판정?, [성공 효과, 성공 대사] | [실패 효과, 실패 대사]...]
 // 단순 형태 [글, 효과문자열]도 받아들인다 (기획 데이터 검사용).
+// 효과 문자열처럼 보이는지: 모든 토큰이 영문자로 시작하고 숫자/점/콜론을 포함
+function looksLikeEffects(str) {
+  const toks = str.trim().split(/\s+/).filter(Boolean);
+  return toks.length > 0 && toks.every(tok => /^[A-Za-z]/.test(tok) && /[\d.:-]/.test(tok));
+}
 function choiceEffectStrings(choice) {
   const out = [];
   if (!Array.isArray(choice)) return out;
   for (const part of choice.slice(1)) {
-    if (typeof part === 'string' && /^[A-Za-z][-\d.: ]*$/.test(part) && parseEffects(part)) out.push(part);
-    if (Array.isArray(part) && typeof part[0] === 'string') out.push(part[0]);
+    if (typeof part === 'string' && looksLikeEffects(part)) out.push(part);
+    else if (Array.isArray(part) && typeof part[0] === 'string' && looksLikeEffects(part[0])) out.push(part[0]);
   }
   return out;
 }
@@ -80,9 +85,9 @@ export function validateVillageEvents(events, ctx = {}) {
   if (!Array.isArray(events)) return [{ level: 'error', scope: 'actual', code: 'not-array', id: null, message: '사건 목록이 배열이 아닙니다' }];
 
   const villageResidents = new Map();
-  const rawVillages = ctx.villages instanceof Map ? ctx.villages : new Map(Object.entries(ctx.villages ?? {}).map(([k, v]) => [Number(k), v]));
-  for (const [k, v] of rawVillages) villageResidents.set(Number(k), new Set(v));
-  const allResidents = ctx.residents ? new Set(ctx.residents) : null;
+  const rawVillages = ctx?.villages instanceof Map ? ctx.villages : new Map(Object.entries(ctx?.villages ?? {}).map(([k, v]) => [Number(k), v]));
+  for (const [k, v] of rawVillages) villageResidents.set(Number(k), new Set(Array.isArray(v) || v instanceof Set ? v : []));
+  const allResidents = ctx?.residents && typeof ctx.residents[Symbol.iterator] === 'function' ? new Set(ctx.residents) : null;
 
   const seenIds = new Map();
   const seenGivers = new Map(); // vp[0] -> 사건 id (VES 덮어쓰기)
@@ -140,7 +145,7 @@ export function validateVillageEvents(events, ctx = {}) {
       if (m && Number(m[2]) >= vp.length) err(errors, 'actual', 'bad-task-target', id, `${ci + 1}장 대상 @${m[2]}가 중심 주민 수(${vp.length})를 넘습니다`);
       const choices = Array.isArray(chapter) ? chapter[3] : null;
       if (choices !== undefined && !Array.isArray(choices)) err(errors, 'actual', 'bad-choices', id, `${ci + 1}장 선택이 배열이 아닙니다`);
-      for (const choice of choices ?? []) checkChoiceEffects(errors, id, ci, choice, vp.length);
+      for (const choice of Array.isArray(choices) ? choices : []) checkChoiceEffects(errors, id, ci, choice, vp.length);
     });
 
     // 마지막 장 선택의 Z(결과 번호): 없으면 후일담이 나오지 않고, 중복되면 결말이 겹친다
@@ -222,7 +227,8 @@ export function validateFirstScenes(scenes) {
     if (lines.length < 6 || lines.length > 9) err(errors, 'proposal', 'scene-lines', id, `장면 ${lines.length}줄 (지시서 6~9줄)`);
     const allowed = new Set(['재규', '설명', '수첩', ...(spec.speaker ? [spec.speaker] : [])]);
     let notes = 0;
-    for (const line of lines) {
+    for (const rawLine of lines) {
+      const line = rawLine && typeof rawLine === 'object' ? rawLine : {};
       const who = String(line.who ?? '').split('.')[0];
       if (!allowed.has(who)) err(errors, 'actual', 'bad-speaker', id, `이 장면에 나올 수 없는 사람: ${line.who}`);
       const text = String(line.text ?? '');
@@ -236,13 +242,14 @@ export function validateFirstScenes(scenes) {
       }
     }
     if (notes < 1 || notes > 2) err(errors, 'proposal', 'note-count', id, `수첩 글 ${notes}줄 (1~2줄)`);
-    if (spec.speaker && !lines.some(l => String(l.who).split('.')[0] === spec.speaker)) {
+    if (spec.speaker && !lines.some(l => String(l?.who ?? '').split('.')[0] === spec.speaker)) {
       err(errors, 'actual', 'missing-speaker', id, `${spec.speaker}이 한 번은 말해야 합니다`);
     }
 
     const choices = Array.isArray(sc.choices) ? sc.choices : [];
     if (choices.length !== spec.choices) err(errors, 'actual', 'choice-count', id, `선택 ${choices.length}개 (이 장면은 정확히 ${spec.choices}개)`);
-    for (const c of choices) {
+    for (const rawC of choices) {
+      const c = rawC && typeof rawC === 'object' ? rawC : {};
       if (!c.text || c.text.length > 20) err(errors, 'proposal', 'choice-text', id, `선택 글은 20자까지: ${c.text}`);
       if (!c.result || c.result.length > 60) err(errors, 'proposal', 'choice-result', id, '선택 결과가 없거나 60자를 넘습니다');
       const effects = String(c.effect ?? '').split(',').map(s => s.trim()).filter(Boolean);
@@ -250,7 +257,7 @@ export function validateFirstScenes(scenes) {
         err(errors, 'actual', 'bad-first-effect', id, `없는 효과: ${c.effect}`);
       }
     }
-    if (!sc.record || sc.record.length > 50) err(errors, 'proposal', 'record', id, '기록은 한 줄 50자까지여야 합니다');
+    if (typeof sc.record !== 'string' || !sc.record || sc.record.length > 50) err(errors, 'proposal', 'record', id, '기록은 한 줄 50자까지여야 합니다');
   }
   return errors;
 }
@@ -263,9 +270,11 @@ export function validateFirstScenes(scenes) {
  */
 export function checkSaveState(sa, events, opts = {}) {
   const errors = [];
-  const byId = new Map((events ?? []).map(e => [e.id, e]));
+  const byId = new Map((Array.isArray(events) ? events : []).filter(e => e && typeof e === 'object').map(e => [e.id, e]));
   const questSg = new Set((opts.quests ?? []).map(q => q.sg).filter(Boolean));
-  for (const [id, s] of Object.entries(sa ?? {})) {
+  for (const [id, rawS] of Object.entries(sa && typeof sa === 'object' ? sa : {})) {
+    const s = rawS && typeof rawS === 'object' ? rawS : null;
+    if (!s) { err(errors, 'actual', 'bad-save-entry', id, '저장 상태가 객체가 아닙니다'); continue; }
     const ev = byId.get(id);
     if (!ev) { warn(errors, 'actual', 'orphan-save', id, '저장 상태는 있는데 사건 데이터가 없습니다 (삭제된 사건이거나 구버전 저장)'); continue; }
     const chapters = Array.isArray(ev.ch) ? ev.ch.length : 0;
@@ -283,6 +292,7 @@ export function checkSaveState(sa, events, opts = {}) {
 }
 
 export function summarize(errors) {
+  if (!Array.isArray(errors)) errors = [];
   return {
     ok: !errors.some(e => e.level === 'error'),
     errors: errors.filter(e => e.level === 'error').length,

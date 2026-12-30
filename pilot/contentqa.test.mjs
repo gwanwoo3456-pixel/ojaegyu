@@ -162,3 +162,95 @@ test('저장 재개: z 없는 완료, 장 범위 초과, 고아 저장을 잡는
   const errs2 = checkSaveState({ v_020: { c: 9, g: 'c12_10' } }, [validEvent()]);
   assert.ok(codes(errs2).includes('chapter-out-of-range'));
 });
+
+// 실제 v68 VEV 3편 축약 회귀: 소수점 선행 효과(x.12, h.95), 판정 없는 직접 선택
+// [글, 부제, 효과문자열, 대사] 구조를 그대로 쓴다.
+const realCtx = {
+  villages: {
+    12: ['c12_10', 'c12_17', 'c12_1', 'c12_6', 'c12_20', 'c12_11'],
+    76: ['c76_10', 'c76_13', 'c76_16', 'c76_1'],
+    97: ['c97_27', 'c97_25', 'c97_12', 'c97_0'],
+  },
+};
+const realEvents = () => ([
+  { id: 'v_020', v: 12, n: '저장고 꿀과 숟가락 자국', vp: ['c12_10', 'c12_17', 'c12_1'],
+    cl: { c12_6: '단서', c12_20: '단서', c12_11: '단서' },
+    ch: [
+      ['벌 회의', 'T@2', ['v:대사']],
+      ['뚜껑 수집가', 'T@1', ['v:대사'], [
+        ['뚜껑을 살펴본다', '', { k: '눈치', p: 0.6 }, ['x.12', '성공'], ['x.06', '실패']],
+        ['믿어 준다', '', 'm1 Y1:5', '대사'],
+      ]],
+      ['벌 세금', 'T@0', ['v:대사'], [
+        ['체면을 지켜 준다', '벌 세금', { k: '말', p: 0.62 }, ['m3 f2 S8 Y0:20 Y1:15 Y2:10 q1 L1 Z1', '성공'], ['m2 f1 S6 Y0:15 Y1:15 Y2:10 q1 Z1', '실패']],
+        ['범인을 공개한다', '', { k: '운', p: 0.55 }, ['g40 q1 f3 S-4 Y0:-25 Y1:10 Z2', '성공'], ['g20 f1 S-2 Y0:-10 Y1:10 Z2', '실패']],
+        ['못 본 걸로 한다', '', 'S-4 Y0:-5 Y1:-10 Z3', '대사'],
+      ]],
+    ],
+    af: { c12_10: ['a', 'b', 'c'], c12_17: ['a', 'b', 'c'], c12_1: ['a', 'b', 'c'], c12_11: ['a'] },
+    k: ['결말1', '결말2', '결말3'] },
+  { id: 'v_071', v: 76, n: '자기 손을 찾으러 온 어른들', vp: ['c76_10', 'c76_13', 'c76_16'],
+    cl: { c76_1: '단서', c76_13: '단서' },
+    ch: [
+      ['글방 선생', 'T@1', ['v:대사']],
+      ['무덤지기', 'T@2', ['v:대사'], [
+        ['먼지를 닦아 준다', '', 'm2 Y2:5', '대사'],
+        ['옮기기를 제안한다', '', { k: '지혜', p: 0.6 }, ['x.12', '성공'], ['x.06', '실패']],
+      ]],
+      ['질긴 풀', 'P5@1', ['v:대사']],
+      ['회의', 'T@0', ['v:대사'], [
+        ['손도장을 옮긴다', '', { k: '손', p: 0.62 }, ['m3 f2 S8 Y0:20 Y1:15 Y2:15 q1 Z1', '성공'], ['m2 f1 S6 Y0:15 Y1:10 Y2:10 q1 Z1', '실패']],
+        ['채굴을 돕는다', '', { k: '힘', p: 0.6 }, ['g150 m-2 S-6 Y0:-20 Y1:-10 Y2:-15 Z2', '성공'], ['g60 m-2 S-6 Y0:-20 Y1:-10 Y2:-15 Z2', '실패']],
+        ['마을에 맡긴다', '', 'S-3 Y0:-5 Y2:-5 Z3', '대사'],
+      ]],
+    ],
+    af: { c76_10: ['a', 'b', 'c'], c76_13: ['a', 'b', 'c'], c76_16: ['a', 'b', 'c'], c76_1: ['a'] },
+    k: ['결말1', '결말2', '결말3'] },
+  { id: 'v_099', v: 97, n: '낮잠 자는 박쥐와 장갑 한 짝', vp: ['c97_27', 'c97_25', 'c97_12', 'c97_0'],
+    cl: { c97_0: '단서', c97_25: '단서' },
+    ch: [
+      ['코르스', 'T@1', ['v:대사'], [
+        ['두드려 본다', '', { k: '눈치', p: 0.6 }, ['x.12 h.95', '성공'], ['x.06', '실패']],
+        ['맡긴다', '', 'm1', '대사'],
+      ]],
+      ['라비칸', 'T@2', ['v:대사'], [
+        ['기다려 준다', '', 'm2 Y2:10', '대사'],
+        ['말을 건다', '', { k: '말', p: 0.6 }, ['m1 Y2:8', '성공'], ['Y2:3', '실패']],
+      ]],
+      ['종이박쥐', 'T@0', ['v:대사'], [
+        ['종이박쥐로 낚는다', '', { k: '손', p: 0.62 }, ['m3 f2 S8 Y0:10 Y1:10 Y2:20 q1 Z1', '성공'], ['m2 f1 S6 Y0:5 Y1:8 Y2:15 q1 Z1', '실패']],
+        ['몰래 꺼내 사례를 받는다', '', { k: '말', p: 0.55 }, ['g80 f1 S2 Y0:5 Y2:-10 Z2', '성공'], ['g25 S1 Y0:5 Y2:-10 Z2', '실패']],
+        ['기다린다', '', 'Z3', '대사'],
+      ]],
+    ],
+    af: { c97_27: ['a', 'b', 'c'], c97_25: ['a', 'b', 'c'], c97_12: ['a', 'b', 'c'], c97_0: ['a', 0, 'c'] },
+    k: ['결말1', '결말2', '결말3'] },
+]);
+
+test('실제 v68 VEV 3편 축약 데이터는 actual 오류가 없다', () => {
+  const errs = validateVillageEvents(realEvents(), realCtx);
+  assert.deepEqual(errs.filter(e => e.level === 'error'), []);
+  // 제안 경고(중심 4명, 후속 대사 빈칸 등)는 actual 오류와 분리돼 있어야 한다
+  assert.ok(errs.every(e => e.scope === 'proposal' || e.level === 'warn'));
+});
+
+test('소수점 선행 효과를 읽는다', () => {
+  assert.deepEqual(parseEffects('x.12 h.95').map(t => [t.code, t.value]), [['x', 0.12], ['h', 0.95]]);
+});
+
+test('판정 없는 직접 선택의 여러 토큰 효과를 버리지 않는다', () => {
+  const ev = realEvents()[0];
+  ev.ch[2][3][2] = ['못 본 걸로 한다', '', 'S-4 Y0:-5 Y1:-10', '대사']; // Z3 제거
+  assert.ok(codes(validateVillageEvents([ev], realCtx)).includes('missing-z'));
+});
+
+test('잘못된 타입/null 입력도 오류 배열로 안전하게 반환한다', () => {
+  assert.ok(Array.isArray(validateVillageEvents([{ id: 'v_invalid', v: 1, vp: ['c1_1'], ch: [['x', 'T@0', [], 42]] }])));
+  assert.ok(Array.isArray(validateVillageEvents([null, 42, 'x'], null)));
+  assert.ok(Array.isArray(validateVillageEvents(null)));
+  assert.ok(Array.isArray(validateFirstScenes([{ no: '01', code: 'elder1', lines: [null] }])));
+  assert.ok(Array.isArray(validateFirstScenes([null])));
+  assert.ok(Array.isArray(checkSaveState({ v_020: null }, realEvents())));
+  assert.ok(codes(checkSaveState({ v_020: null }, realEvents())).includes('bad-save-entry'));
+  assert.ok(Array.isArray(checkSaveState(null, null)));
+});
