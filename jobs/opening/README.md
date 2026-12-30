@@ -31,3 +31,8 @@ No blood, no wounds, nothing romantic or sexual. Children are only friendly vill
 Same faces and clothes as in the references? Everything important inside the middle 70 %? FREE area calm? Whites white? No letters? In s78 and s79: is Karzak clearly BEHIND Luna, and does the sword hit her BACK? If not, draw it again.
 
 If you cannot generate images or cannot push, say so at once and do not pretend. Then give the owner the PNG files instead.
+
+## Redo (after s71 to s76)
+These two are beautiful, only one thing is wrong. Draw them again as close as possible to the finished picture, use it as reference, and overwrite the file. When done, delete the line here.
+- s78: Karzak's two pairs of big black horns are missing. They must be clearly visible, as in s79.
+- s68: the umbrella must be CLOSED, he only carries it in his hand to bring it back, like in the picture jaegyu.png (navy blue, wooden handle).
