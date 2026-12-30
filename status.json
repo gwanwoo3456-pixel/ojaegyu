@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:42+09:00",
+ "updated": "2026-12-30T23:43+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -273,13 +273,9 @@
   "branch": "grok",
   "guide": "env1/README.md",
   "total": 8,
-  "done": 7,
-  "open": [
-   "n01_home2"
-  ],
-  "problems": [
-   "n01_home2 실패 흰색이 누런색 (31, 기준 30)"
-  ],
+  "done": 8,
+  "open": [],
+  "problems": [],
   "last_work": "2026-12-30T23:32+09:00",
   "last_commit": "env: n01_home2"
  },
