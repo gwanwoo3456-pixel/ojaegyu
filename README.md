@@ -14,12 +14,13 @@ Scenes 01, 02 and 03 are finished, skip them.
 2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
 3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
 4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
-5. The GitHub connection cannot store MP4 files. Do NOT try to commit. Keep the clip in your workspace as `NN.mp4`.
-6. When the batch the owner asked for is finished, show every clip in the chat with its number, and pack them into one ZIP with the file names `NN.mp4` if you can offer a file for download.
+5. The GitHub connection cannot store MP4 files, so do NOT commit the MP4. Instead write its public address: create the text file `links/NN.txt` on the branch `grok` with exactly one line, the direct public https address of the finished video (for example an address of imagine-public.x.ai or the public share page of the video). It must open without login. A robot in this repository then fetches the video and saves it as `out/NN.mp4`.
+   Commit message: `link: NN`. One commit per scene.
+6. After about 2 minutes read `out/log.txt`. "NN 받음" means it worked. "실패" means the address did not work: say so.
 
 ## Rules
-- This repository is read only for you. Never change `scenes/`, `prompts/` or this file.
-- A real MP4 video file only, no link, no text file, no placeholder. If you cannot make the video from the picture, say so at once. Never pretend.
+- Only add files `links/NN.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
 
 ## Direct addresses (the repository is public)
