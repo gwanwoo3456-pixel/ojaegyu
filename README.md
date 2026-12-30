@@ -9,8 +9,14 @@ For every scene number NN from 04 to 71:
 
 Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
+## Scheduled runs
+- Only one run at a time. First look at the newest commit whose message begins with `link:`. If it is younger than 15 minutes and not from your own run, another run is still working: stop at once and change nothing.
+- A scene is open when `out/NN.mp4` does not exist. Take the lowest open numbers, at most 5 scenes in one run. Skip scenes named in `skip.txt`.
+- When a scene has been refused twice, add its number to `skip.txt` (text file on the branch `grok`).
+- When no scene is open, stop.
+
 ## Steps for one scene
-1. The owner tells you the scene numbers.
+1. Take the scene numbers the owner tells you, otherwise the lowest open ones.
 2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
 3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
 4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
@@ -22,7 +28,7 @@ Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out
 7. `out/log.txt` shows the result: "NN 받음" means it worked, "NN 실패" gives the reason. Then upload again and change `links/NN.txt`.
 
 ## Rules
-- Only add files `links/NN.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- Only add files `links/NN.txt` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
 - Upload only the clips of this job, nothing else. Never put a password, key or token anywhere.
 - Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
