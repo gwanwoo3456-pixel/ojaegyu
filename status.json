@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:32+09:00",
+ "updated": "2026-12-30T23:33+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -275,7 +275,7 @@
    "n01_home2 실패 흰색이 누런색"
   ],
   "last_work": "2026-12-30T23:32+09:00",
-  "last_commit": "env: n12_home3"
+  "last_commit": "env: n01_home2"
  },
  "events": {
   "worker": "몽사원",
