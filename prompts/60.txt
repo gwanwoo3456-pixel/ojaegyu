@@ -1,11 +1,11 @@
 Animate this exact picture as a high quality Korean webtoon style TV anime clip. The first frame is this picture, unchanged. Keep the same drawing style, thick dark outlines, faces, hair, clothes, body sizes, place and colors from the first frame to the last.
 
-SCENE: a small village by the sea at dusk, attacked by an army. Purple stormy sky, roofs smoulder in the distance. Jaegyu (chubby 42 year old man, messy brown hair with a small tuft, black glasses, stubble, red checked shirt) seen from behind on the left, Luna (young woman of 20, long silver lilac hair, blue eyes, small gold star in her hair, navy cape, brown skirt, no hat) smiles at him and does not notice anything. Behind her Karzak (tall demon general with black horns, long black hair, red eyes, black armor, torn red cape, huge black and red sword) rises out of the smoke with his sword.
+SCENE: a small village by the sea at dusk, attacked by an army. Purple stormy sky, roofs smoulder in the distance. Jaegyu (chubby 42 year old man, messy brown hair with a small tuft, black glasses, stubble, red checked shirt) seen from behind on the left, Luna (young woman of 20, long silver lilac hair, blue eyes, small gold star in her hair, navy cape, brown skirt, no hat) smiles at him and does not notice anything. Right behind her stands Karzak (tall demon general with black horns, very long black hair, red eyes, black armor, torn red cape). He already holds his huge black and red sword high above his head with both hands and shouts.
 
 MOTION, in this order:
-1. Seconds 0 to 2: Karzak rises slowly out of the dark smoke behind Luna, red eyes glow.
-2. Seconds 2 to 4: He lifts the sword higher. Luna still smiles at Jaegyu, she knows nothing.
-3. Seconds 4 to 6: Jaegyu stretches out his hand in panic. Luna's smile slowly turns into a questioning look.
+1. Seconds 0 to 2: Dark smoke curls around Karzak, his hair and torn cape blow in the wind, his red eyes glow stronger. The sword stays high.
+2. Seconds 2 to 4: He leans back a little and grips the sword tighter, the red lines on the blade light up. Luna still smiles at Jaegyu, she knows nothing.
+3. Seconds 4 to 6: Jaegyu stretches his hand further in panic. Luna's smile slowly turns into a questioning look.
 In the last half second the final pose is held still.
 
 The movement is clearly visible, smooth and lively like a TV anime, with soft follow-through in hair and clothes. Not jerky, no nervous shaking back and forth.
