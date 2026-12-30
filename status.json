@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T08:35+09:00",
+ "updated": "2026-12-31T08:43+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 144,
-  "last_work": "2026-12-31T08:32+09:00",
-  "last_commit": "elf: elf4_act06, elf4_13",
+  "done": 146,
+  "last_work": "2026-12-31T08:41+09:00",
+  "last_commit": "elf: elf4_14, elf4_act07",
   "jobs": [
    {
     "job": "elf1",
@@ -37,13 +37,11 @@
     "job": "elf4",
     "name": "나리 빛골 (Nari Light Valley)",
     "total": 24,
-    "done": 19,
+    "done": 21,
     "broken": [],
     "open": [
-     "elf4_14.png",
      "elf4_15.png",
      "elf4_16.png",
-     "elf4_act07.png",
      "elf4_act08.png"
     ]
    },
