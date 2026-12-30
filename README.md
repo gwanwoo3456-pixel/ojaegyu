@@ -6,23 +6,20 @@ This branch (`grok`) holds one job: turn the still pictures of the opening into 
 For every scene number NN from 04 to 71:
 - `scenes/NN.jpg` = the first frame (1536x1024)
 - `prompts/NN.txt` = the finished video prompt. Use the whole text, change nothing.
-- `out/NN.mp4` = your finished clip goes here
 
 Scenes 01, 02 and 03 are finished, skip them.
 
 ## Steps for one scene
-1. Look which files already exist in `out/`. Take the lowest number that is missing.
+1. The owner tells you the scene numbers.
 2. Open `scenes/NN.jpg` and `prompts/NN.txt`.
 3. Make an IMAGE TO VIDEO clip with your own video tool: this exact picture is the first frame, the text is the prompt. 6 seconds, aspect ratio 3:2 (if not possible 16:9), 720p. Never create the picture new from words.
 4. Look at the clip. Make it once more if a face changes, a hand has too many fingers, a new person appears, the camera moves or the picture turns yellow. After the second try keep the better one.
-5. Commit the clip as `out/NN.mp4` on the branch `grok` with the message `video: NN`. One commit per clip.
-6. Go on with the next number.
-
-Before you start, look at the newest commit of `grok`. If it begins with `video:` and is younger than 20 minutes and not from your own run, another run is still working: stop.
+5. The GitHub connection cannot store MP4 files. Do NOT try to commit. Keep the clip in your workspace as `NN.mp4`.
+6. When the batch the owner asked for is finished, show every clip in the chat with its number, and pack them into one ZIP with the file names `NN.mp4` if you can offer a file for download.
 
 ## Rules
-- Only add files in `out/`. Never change `scenes/`, `prompts/` or this file. Never force push.
-- A real MP4 video file only, no link, no text file, no placeholder. If you cannot make the video from the picture, or cannot commit an MP4 file, say so at once and stop. Never pretend.
+- This repository is read only for you. Never change `scenes/`, `prompts/` or this file.
+- A real MP4 video file only, no link, no text file, no placeholder. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.
 
 ## Direct addresses (the repository is public)
