@@ -9,6 +9,14 @@ for l in open(os.path.join(R,'part_c.txt'),encoding='utf-8'):
     if m and 'start' not in m[2][:8]:C[int(m[1])]=not m[2].startswith('no blink.') and 'closed already' not in m[2]
 A=re.findall(r'(\d+)\.png',open(os.path.join(R,'part_a.txt'),encoding='utf-8').read());B=re.findall(r'^((?:slime|wolf)_\d\.png)',open(os.path.join(R,'part_b.txt'),encoding='utf-8').read(),re.M)
 def rd(p):return cv2.imread(p)
+# pieces out/<name>.png.0, .1, .2 ... are joined to one file; a cut off file is reported and counts as missing
+for f in sorted(x for x in os.listdir(O) if x.endswith('.png.0')):
+    b=f[:-2];d=b'';i=0
+    while os.path.exists(os.path.join(O,f'{b}.{i}')):d+=open(os.path.join(O,f'{b}.{i}'),'rb').read();i+=1
+    if d[-12:]==b'\0\0\0\0IEND\xaeB`\x82':open(os.path.join(O,b),'wb').write(d);[os.remove(os.path.join(O,f'{b}.{j}')) for j in range(i)];print('joined',b)
+    else:print('BAD  '+b+': pieces are not complete');bad+=1
+broken=[f for f in os.listdir(O) if f.endswith('.png') and open(os.path.join(O,f),'rb').read()[-12:]!=b'\0\0\0\0IEND\xaeB`\x82']
+for f in broken:print('BAD  '+f+': THE FILE IS CUT OFF, upload it again');bad+=1
 def start(n):
     p=os.path.join(O,f'{n}.png');return rd(p) if os.path.exists(p) else rd(os.path.join(R,'base',f'{n}.jpg'))
 def comp(n,i,p):
@@ -37,5 +45,5 @@ for n,bl in C.items():
         p=os.path.join(O,f'{n}_{i}.png')
         if os.path.exists(p):comp(n,i,p)
 if only is None:
-    miss=[x+'.png' for x in A if not os.path.exists(os.path.join(O,x+'.png'))]+[x for x in D+B if not os.path.exists(os.path.join(O,x))]+[x+'.png' for x in miss];print(f'{len(miss)} pictures missing, next:',', '.join(miss[:8]) or 'none, the job is done')
+    miss=[x+'.png' for x in A if not os.path.exists(os.path.join(O,x+'.png'))]+[x for x in D+B if x in broken or not os.path.exists(os.path.join(O,x))]+[x+'.png' for x in miss];print(f'{len(miss)} pictures missing, next:',', '.join(miss[:8]) or 'none, the job is done')
 sys.exit(1 if bad else 0)
