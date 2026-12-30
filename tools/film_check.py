@@ -36,7 +36,7 @@ def comp(n,i,p):
     if i>1 and ch>45:e.append(f'too much changed, background is not the same ({ch:.0f} %)')
     print(('BAD  ' if e else 'ok   ')+t+': '+('; '.join(e) if e else f'{ch:.1f} % moves'));bad+=bool(e)
 D=re.findall(r'^(\w+\.png)',open(os.path.join(R,'part_d.txt'),encoding='utf-8').read(),re.M)
-for q in('part_e.txt','part_b2.txt'):D+=re.findall(r'^(\w+\.png)',open(os.path.join(R,q),encoding='utf-8').read(),re.M)
+for q in('part_e.txt','part_b2.txt','part_f.txt'):D+=re.findall(r'^(\w+\.png)',open(os.path.join(R,q),encoding='utf-8').read(),re.M)
 only=int(sys.argv[1]) if len(sys.argv)>1 else None
 for n,bl in C.items():
     if only is not None and n!=only:continue
