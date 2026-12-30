@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "all 34 actual legacy events fully classified",
+      "all": 34,
+      "people": 26
+    },
+    {
+      "ok": true,
+      "label": "actual timer visible original atlas actor",
+      "sp": "cbm",
+      "name": "괴짜 상인 넬로",
+      "d": 5
+    },
+    {
+      "ok": true,
+      "label": "moving citizens locally avoid event actor"
+    },
+    {
+      "ok": true,
+      "label": "far click rejected"
+    },
+    {
+      "ok": true,
+      "label": "auto action rejected"
+    },
+    {
+      "ok": true,
+      "label": "explicit action exact original dialogue"
+    },
+    {
+      "ok": true,
+      "label": "single original reward",
+      "gold": 1377,
+      "seen": 1
+    },
+    {
+      "ok": true,
+      "label": "actual stored resolved reward"
+    },
+    {
+      "ok": true,
+      "label": "late lore actor visible lu1",
+      "id": "lu1",
+      "actor": "eli",
+      "sp": "priest"
+    },
+    {
+      "ok": true,
+      "label": "late lore actor visible lu2",
+      "id": "lu2",
+      "actor": "eli",
+      "sp": "priest"
+    },
+    {
+      "ok": true,
+      "label": "late lore actor visible lu3",
+      "id": "lu3",
+      "actor": "x_old",
+      "sp": "cbm"
+    },
+    {
+      "ok": true,
+      "label": "late lore actor visible vow",
+      "id": "vow",
+      "actor": "eli",
+      "sp": "priest"
+    }
+  ],
+  "issues": []
+}

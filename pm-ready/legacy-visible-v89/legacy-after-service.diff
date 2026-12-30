@@ -1,0 +1,161 @@
+--- a/play.html
++++ b/play.html
+@@ -660,6 +660,7 @@
+  for(const l of loot){l.t+=dt;const d=dist(l,pl);if(l.t<.45||pl.dead)continue;if(l.k==='g'){if(d<3||D.done){const v=dt*9/(d||1);l.x+=(pl.x-l.x)*Math.min(1,v);l.y+=(pl.y-l.y)*Math.min(1,v)}if(d<.6){gainG(l.a);l.x=-99}}else if(l.k==='h'){if(d<1){l.x=-99;if(P.pot<P.pm){P.pot++;toast('물약을 주웠다','#8fe08a')}else pl.hp=Math.min(S.HP,pl.hp+S.HP*.15);sfx('pot')}}else if(l.nd){if(d>2.4)l.nd=0}else if(d<1.25||(D.done&&l.t>1.2)){if(tkG(l))l.x=-99}}loot=loot.filter(l=>l.x>-50&&l.t<(l.fw?600:150));
+  let np=null;for(const p of props){if(p.k==='cit')citizen(p,dt);else if(p.k==='trv')trav(p,dt);else if(p.k==='ani'){animal(p,dt);continue}if(mode!=='play')return;let d=dist(p,pl);if((p.k==='cit'||p.k==='trv')){if(p.hid||pl.cbt>0||AU.on||p.fl>0)continue;if(d<1.7&&(!np||d+1.6<np.d))np={p,d:d+1.6};continue}if(p.used&&T1-p.used>300)p.used=0;if(p.k==='barrel'&&p.gone&&(p.gt=(p.gt||0)+dt)>240)p.gone=p.gt=0;if(p.k==='node'){if(d<1&&!pl.dead)node(p);continue}if(p.k==='ship'){if(d<2.8&&!np)np={p,d:d+1};continue}if((p.k==='npc'&&(!p.hd||d<1.4)||p.k==='bdoor'&&d<1.35||p.k==='way'||p.k==='dgn'||p.k==='jp'&&!p.deco&&d<(p.F?2.3:1.5))&&d<2.3&&(p.k==='jp'||d<1.9)&&!(EV&&EV.duel)&&(!np||d<np.d))np={p,d};if(p.used||d>1.05)continue;if(p.k==='chest'){p.used=T1||1;sfx('item');for(let i=0;i<5;i++)dropGold(p.x,p.y,rr(6,14)*GT());for(let i=0;i<2;i++)dropItem(p.x,p.y,mkItem(itLv(),i?1:0));spk(p.x,p.y,'#ffd84a',20,4)}
+   if(p.k==='shrine'){p.used=T1||1;pl.buf=40;pl.hp=S.HP;pl.mp=S.MP;sfx('lv');ring(p.x,p.y,4,'#8fd8ff',.7);banner('고대의 제단','40초 동안 피해 +35%')}}
++ if(XV&&XV.legacy&&XV.party&&!XV.started&&legacySafe()&&legacyPartyActors(XV.e).length&&dist(XV.p,pl)<2.3&&(!np||dist(XV.p,pl)<np.d))np={p:XV.p,d:dist(XV.p,pl)};
+  if(pl.sail||P.dw&&(D.town||EW)||EW&&EW.fight||D.town&&D.town.hos)np=null;if((np&&np.p)!==pl.np){pl.np=np&&np.p;pads()}
+  sv+=dt;if(sv>12){sv=0;save()}ens=ens.filter(e=>!e.dead)}
+ const aggN=e=>{if(EW||e.boss||e.ev!=null)return true;let n=0;for(const q of ens)if(!q.dead&&q.st!=='idle'&&!q.fr&&q.sd==null&&q.vg==null&&dist(q,pl)<11)n++;return n<(P.lv<5?3:P.lv<12?4:5)+Math.min(2,PT.length>>1)};
+@@ -809,7 +810,7 @@
+ const mlOf=(rg,v)=>{const n=NAT[rg];return cl((P.lv-1)*.72+(v||0)*1.6-.6,rg===P.sr?0:n.lo,n.hi)};
+ function mon(k,x,y,o){o=o||{};const m=MON[k],rg=o.rg==null?D.act:o.rg,ml=o.ml==null?mlOf(rg,.5):o.ml,lv=ml,e=Object.assign({k,x,y,hx:x,hy:y,rg,ml,r:m.r,mh:m.hp*1.15*(1+.72*lv+.05*lv*lv)*(1+PT.length*.13),dm:m.dmg*(1+.56*lv),sp:m.sp*rr(.9,1.1),xp:m.xp*(1+.27*lv),dir:1,ph:R()*6,t:R()*9,st:'idle',cd:rr(.3,1),stun:0,slow:0},o);if(e.el){e.mh*=e.nm?5.5:3.6;e.dm*=1.35;e.xp*=e.nm?8:4;e.af=e.nm?['','#ff7ad0']:pick([['재빠른','#7fd4ff'],['불타는','#ff8a4a'],['거대한','#f0d458']]);if(e.af[0]==='재빠른')e.sp*=1.5;if(e.af[0]==='거대한'||e.nm){e.mh*=1.3;e.r*=1.25}}e.hp=e.mh;ens.push(e);return e}
+ function clr(){ens=[];prj=[];fx=[];zn=[];loot=[];flt=[];tms=[];combo=0;camps.forEach(c=>c.on=0);BF.forEach(b=>b.on=0)}
+-function start(x,y){T1=P.tm||0;if(P.jl&&P.jl.w&&!EW)0;if(EW){const o=EW.o;M=o.M;RG=o.RG;RO=o.RO;TD=o.TD;FFK=-1}world();if(!fixQM.d){fixQM.d=1;fixQM()}setCls();EV=null;wt=0;clr();EW=null;VIL.forEach(v=>{v.of=null;v.gt=0});if(!P.vis[P.home]&&!P.px)P.home=VST;VIL.forEach(v=>{v.ct=null;v.hos=0});LAIR.forEach(l=>l.cd=0);camps.forEach(c=>c.cd=0);for(const b of BKT)if(b)for(const p of b)p.used=0;D={act:0,town:null,open:false,fight:false,done:false,bs:LAIR[0]};pl=Object.assign({r:.28,dir:1,fx:1,fy:0,ph:0,t:0,cds:[0,0,0,0],dash:0,dcd:0,inv:0,pc:0,atk:0,an:null,wh:0,sh:0,shT:0,buf:0,hurt:0,cbt:0,hid:0,x,y},{hp:S.HP,mp:S.MP});let rowFix=0;if(P.wv!==5){P.wv=5;P.isg=null;P.sx=P.sy=0;P.px=P.py=0;P.sl=0;for(const k in P.q)if(P.q[k].d&&!/^c_/.test(k))delete P.q[k];x=-9}if(P.sl&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<N&&(rowSea(x,y)||x===P.px&&y===P.py)){const m=rowRestore(x,y);if(m>1)rowFix=m}else{if(P.sl){P.sl=0;rowFix=1}if(at(x,y)!==1||inL((y|0)*N+(x|0)))homeP()}if(P.ship&&!pl.sail&&(P.sx||P.sy)&&!rowShallow(P.sx,P.sy)){const q=rowHarbor(P.sx,P.sy);P.sx=q?q[0]:0;P.sy=q?q[1]:0;rowFix=rowFix||1}offApply();mkTiles();polMap();mkBF();mkParty();nodesDyn();wh0(1);popl();bfs(pl.x,pl.y,24);camx=sX(pl.x,pl.y);camy=sY(pl.x,pl.y);hud(1);if(rowFix){save();if(rowFix===2)toast('기존 나룻배를 안전한 항구 연안으로 옮겼다.','#bfe4ff');else if(rowFix===3)toast('안전한 항로가 없어 육지로 돌아왔다.','#bfe4ff')}}
++function start(x,y){if(XV){dyn=dyn.filter(p=>p!==XV.p&&p!==XV.q);XV=null}T1=P.tm||0;if(P.jl&&P.jl.w&&!EW)0;if(EW){const o=EW.o;M=o.M;RG=o.RG;RO=o.RO;TD=o.TD;FFK=-1}world();if(!fixQM.d){fixQM.d=1;fixQM()}setCls();EV=null;wt=0;clr();EW=null;VIL.forEach(v=>{v.of=null;v.gt=0});if(!P.vis[P.home]&&!P.px)P.home=VST;VIL.forEach(v=>{v.ct=null;v.hos=0});LAIR.forEach(l=>l.cd=0);camps.forEach(c=>c.cd=0);for(const b of BKT)if(b)for(const p of b)p.used=0;D={act:0,town:null,open:false,fight:false,done:false,bs:LAIR[0]};pl=Object.assign({r:.28,dir:1,fx:1,fy:0,ph:0,t:0,cds:[0,0,0,0],dash:0,dcd:0,inv:0,pc:0,atk:0,an:null,wh:0,sh:0,shT:0,buf:0,hurt:0,cbt:0,hid:0,x,y},{hp:S.HP,mp:S.MP});let rowFix=0;if(P.wv!==5){P.wv=5;P.isg=null;P.sx=P.sy=0;P.px=P.py=0;P.sl=0;for(const k in P.q)if(P.q[k].d&&!/^c_/.test(k))delete P.q[k];x=-9}if(P.sl&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<N&&(rowSea(x,y)||x===P.px&&y===P.py)){const m=rowRestore(x,y);if(m>1)rowFix=m}else{if(P.sl){P.sl=0;rowFix=1}if(at(x,y)!==1||inL((y|0)*N+(x|0)))homeP()}if(P.ship&&!pl.sail&&(P.sx||P.sy)&&!rowShallow(P.sx,P.sy)){const q=rowHarbor(P.sx,P.sy);P.sx=q?q[0]:0;P.sy=q?q[1]:0;rowFix=rowFix||1}offApply();mkTiles();polMap();mkBF();mkParty();nodesDyn();wh0(1);popl();bfs(pl.x,pl.y,24);camx=sX(pl.x,pl.y);camy=sY(pl.x,pl.y);hud(1);if(rowFix){save();if(rowFix===2)toast('기존 나룻배를 안전한 항구 연안으로 옮겼다.','#bfe4ff');else if(rowFix===3)toast('안전한 항로가 없어 육지로 돌아왔다.','#bfe4ff')}}
+ const safeV=()=>{const ok=v=>P.dk?own(v)===14:!foe(own(v))&&!nkV(v);if(P.home!=null&&ok(VIL[P.home]))return VIL[P.home];const l=VIL.filter(ok).sort((a,b)=>dist(a,pl)-dist(b,pl));return l.find(v=>P.vis[v.i])||l[0]||VIL[P.home]};
+ const homeP=()=>{const v=safeV();pl.x=v.x+2.5;pl.y=v.y+5.5};
+ function warp(x,y){EV=null;ens=[];prj=[];zn=[];tms=[];camps.forEach(c=>c.on=0);BF.forEach(b=>b.on=0);VIL.forEach(v=>{v.hos=0;v.cp=null});D.fight=false;pl.x=x;pl.y=y;pl.bk=0;pl.sail=0;pl.inv=1;P.dw=0;wh0(1);popl();gather();camx=sX(x,y);camy=sY(x,y);save()}
+@@ -1309,7 +1310,7 @@
+ function gcNTrack(s,c){const last=s.trace[s.trace.length-1];if(!last||Math.hypot(c.x-last.x,c.y-last.y)>.28){s.trace.push({x:c.x,y:c.y});if(s.trace.length>32)s.trace.shift()}}
+ function gcNBodies(c){
+  if(gcNGridT!==T0||gcNGridRef!==props){gcNGridT=T0;gcNGridRef=props;gcNGrid=new Map();const seen=new Set();
+-  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
++  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.legacyActor||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
+  }
+  const l=[],add=p=>{if(p===c||Math.abs(p.x-c.x)>2.7||Math.abs(p.y-c.y)>2.7)return;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))return;
+@@ -1661,8 +1662,81 @@
+ {id:'mir',c:()=>day()>=5&&!P.dk,t:'거울 조각',w:()=>[['sys','시장 바닥에서 주운 거울 조각에 눈 내리는 서울이 비쳤다. 병실에 누운 남자. 그 옆에서 조는 여자.'],['jg','…서연 씨?','wow'],['x_old','그 거울의 나머지는 대마왕의 성에 있지. 돌아가고 싶은 자는 다들 그리로 간다네.']],o:()=>[['돌아가겠다고 마음먹는다','',()=>{P.fl.mir='go';return'거울 조각에서 병실에 누운 나를 보았다. 돌아갈 길은 대마왕성에 있다.'}],['거울을 묻는다','',()=>{P.fl.mir='bury';mor(2);return'서울이 비치는 거울 조각을 땅에 묻었다. 여기서 살기로 했다.'}],['거울을 부순다','',()=>{P.fl.mir='hate';mor(-5);return'거울을 부쉈다. 23분 만에 일어난 사람이 이제 와서 왜.'}]]},
+ {id:'idle',c:()=>day()>=4&&P.log.length<4,t:'아무 일도 없는 날',w:[['jg','…오늘 뭐 했더라. 아무것도 안 했네.','flat'],['x_old','그게 제일 어려운 거야. 나는 칠십 년 걸렸어.']],o:()=>[['내일도 아무것도 안 하기로 한다','',()=>{mor(3);P.hx+=15;recalc();return'아무것도 하지 않은 며칠을 보냈다. 이상하게 건강해졌다.'}],['뭐라도 하자고 일어선다','',()=>{gainX(need(P.lv)*.5);return'더는 이렇게 살 수 없다며 벌떡 일어났다.'}]]}];
+ function amb(k,n,d){const g=[];for(let i=0;i<n*4&&g.length<n;i++){const a=R()*TAU,r=3+R()*3,x=pl.x+Math.cos(a)*r,y=pl.y+Math.sin(a)*r;if(at(x,y)===1&&los(pl.x,pl.y,x,y))g.push([x,y])}after(.3,()=>{g.forEach((q,i)=>mon(i%3===2&&k==='guard'?'garch':k,q[0],q[1],{st:'go',amb:1,ev:'amb',rg:D.act,ml:mlOf(D.act,.5)+d}));EV={id:'amb',duel:1,done:()=>{banner('끝났다','');save()}};pads();pl.cbt=3;banner('습격','')})}
+-let etk=0;function evTick(){if(!EW)polDay();if(mode!=='play'||pl.sail||EW||D.fight||EV||mode!=='play'||pl.dead||pl.cbt>0||D.town&&D.town.hos||D.town&&bty(D.town)>0&&D.town.al>T1||TEST&&!window.__ev)return;if(!P.et)P.et=T1+75;if(T1<P.et)return;P.et=T1+rr(85,140);const l=EVS.filter(e=>!P.se[e.id]&&e.c());if(!l.length)return;runEv(R()<.6?l[0]:pick(l))}
+-function runEv(e){P.se[e.id]=1;P.fl[e.id+'_d']=day();AU.on=false;J.x=J.y=0;pads();banner(e.t,'');talk(typeof e.w==='function'?e.w():e.w,()=>{const o=e.o();win(`<h2>${e.t}</h2>${o.map((q,i)=>`<button class="bt" data-l="${i}" ${q[3]?'disabled':''}>${q[0]}${q[1]?`<small>${q[1]}</small>`:''}</button>`).join('')}`);$('ov').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const q=o[+b.dataset.l];closeUI();const t=q[2]();if(t){lg(t);if(!TEST)talk([['sys',t]],save)}hud(1)})})}
++// Legacy personal encounters use the same visible world actor slot as EVX.
++const LEGACY_PERSON={umb:'x_mer',eli1:'eli',spy:'x_spy',rat:'x_spy',kid:'x_kid',kid2:'x_kid',pact:'x_env',knight:'x_kn',thx:'x_wom',fake:'x_fake',fake2:'x_fake',saint:'x_pop',sol1:'x_sol',pow:'x_sol',inv:'x_mer',fam:'x_wom',job1:'x_old',job3:'x_kid',riv:'x_kn',ref:'x_wom',mir:'x_old',idle:'x_old',lu1:'eli',lu2:'eli',lu3:'x_old',vow:'eli'};
++const LEGACY_ENV=new Set(['want','sol2','inv2','job2','env3']);
++const legacyPartyIds=e=>e.id==='camp'?[bestP()]:e.id==='fight'?[['sil','bor','ner','ade'].find(i=>P.pt.includes(i)),['gra','umb'].find(i=>P.pt.includes(i))]:[];
++function legacySafe(){return !!(P&&D&&pl&&mode==='play'&&!P.tu&&!pl.sail&&!EW&&!D.fight&&!EV&&!pl.dead&&!(pl.cbt>0)&&!(pl.atk>0)&&!P.dw&&!(D.town&&(D.town.hos||bty(D.town)>0&&D.town.al>T1)))}
++function legacyEligible(e){try{return !!(e&&!P.se[e.id]&&e.c())}catch(_){return false}}
++function legacyPartyActors(e){const ids=legacyPartyIds(e);if(!ids.length)return [];const a=ids.map(id=>PT.find(c=>c.id===id&&!c.ko&&!c.dead&&!c.hid));return a.every(c=>c&&dist(c,pl)<4&&los(pl.x,pl.y,c.x,c.y))?a:[]}
++function legacySpot(){
++ const town=!!D.town,ang=Math.atan2(pl.fy||0,pl.fx||1),ob=gcCollect(pl,8,8,.31);
++ for(let i=0;i<90;i++){
++  const a=ang+rr(-1.15,1.15)*(1+i/33),r=rr(4.5,7.5),x=Math.floor(pl.x+Math.cos(a)*r)+.5,y=Math.floor(pl.y+Math.sin(a)*r)+.5;
++  if(x<1||y<1||x>=N-1||y>=N-1)continue;
++  const q=(y|0)*N+(x|0);
++  if(flow[q]<0||flow[q]>16||town&&RO[q]!==2&&RO[q]!==6||!town&&RO[q]===5||gc_footprintMask(x,y,.31,(a,b)=>at(a,b)!==1||shut(a,b))||!wide(pl.x,pl.y,x,y))continue;
++  if(ob.some(o=>gc_signedDistance(o,x,y,.31)<.16)||props.some(p=>!p.hid&&dist(p,{x,y})<1.3)||[...PT,...ens].some(p=>!p.dead&&dist(p,{x,y})<1.8))continue;
++  const trial=gc_moveGroundAvatar({x:pl.x,y:pl.y},{x:x-pl.x,y:y-pl.y},ob,(a,b,dx,dy)=>gc_footprintMask(a+dx,b+dy,pl.r,(i,j)=>at(i,j)!==1||shut(i,j))===0,pl.r,.10);
++  if(Math.hypot(trial.x-x,trial.y-y)>.20)continue;
++  return {x,y};
++ }
++ return null;
++}
++function legacyOpen(v){
++ if(!v||XV!==v||v.started||T0-v.t<.4||!legacySafe()||!legacyEligible(v.e)||!v.p||dist(v.p,pl)>=2.3||!los(pl.x,pl.y,v.p.x,v.p.y))return false;
++ if(v.party&&(!legacyPartyActors(v.e).length||!PT.includes(v.p)))return false;
++ if(!v.party&&!props.includes(v.p))return false;
++ v.started=true;runEv(v.e,v);return true;
++}
++function legacyOffer(e){
++ if(!legacySafe()||!legacyEligible(e)||XV)return false;
++ const id=LEGACY_PERSON[e.id]||(Array.isArray(e.w)&&e.w.find(q=>q&&q[0]!=='jg'&&q[0]!=='sys'&&q[0]!=='bg'&&(XT[q[0]]||NPC[q[0]]))?.[0]);
++ if(!id){
++  if(e.id==='camp'||e.id==='fight'){
++   const a=legacyPartyActors(e);if(!a.length)return false;
++   XV={p:a[0],e,t:T0,legacy:true,party:true};toast('동료에게 할 이야기가 있다','#ffd8f0');return true;
++  }
++  if(e.id==='doubt')return false; // only a real audience with the king, never a roadside cutscene
++  if(!LEGACY_ENV.has(e.id))return false; // future unknown stories never pop invisibly
++  runEv(e);return true;
++ }
++ const o=XT[id]||NPC[id];if(!o)return false;
++ // Reuse the actual actor if nearby; never duplicate Elina beside her own world prop.
++ const actual=props.find(p=>!p.hid&&!p.dead&&!p.gone&&!p.door&&!p.hd&&(p.xid===id||p.id===id||p.nid===id)&&dist(p,pl)<14);
++ if(actual){
++  if(!los(pl.x,pl.y,actual.x,actual.y)||gone(id))return false;
++  XV={p:actual,e,t:T0,legacy:true,existing:true};toast(NM[id]+'에게 할 이야기가 있다','#ffd8f0');return true;
++ }
++ const spot=legacySpot();if(!spot)return false;
++ const f=id==='eli'?nfig(id):figOf(o);
++ // Same established art identity/atlas as the dialogue portrait, no replacement drawing.
++ if(!f||!f.sp&&!f.rid)return false;
++ if(RSI[id])f.rid=id;
++ const p={k:'jp',a:'st',xv:1,legacyActor:1,ph:0,dir:pl.x-pl.y>spot.x-spot.y?1:-1,...spot,F:f,n:NM[id],xid:id,f:()=>legacyOpen(XV)};
++ XV={p,e,t:T0,legacy:true};p.f=()=>{const v=XV;return !!(!AU.on&&v&&v.p===p&&legacyOpen(v))};
++ dyn.push(p);popl();toast('저쪽에 이야기를 나눌 사람이 있다','#ffd8f0');sfx('item');return true;
++}
++let etk=0;function evTick(){if(!EW)polDay();if(!legacySafe()||TEST&&!window.__ev||XV)return;if(!P.et)P.et=T1+75;if(T1<P.et)return;P.et=T1+rr(85,140);const l=EVS.filter(e=>e.id!=='doubt'&&legacyEligible(e));if(!l.length)return;if(!legacyOffer(R()<.6?l[0]:pick(l)))P.et=T1+8}
++function legacyAudience(id){const e=EVS.find(q=>q.id==='doubt');if(!EW||!EW.hall||!EW.v||P.tu||mode!=='play'||pl.dead||D.fight||EV||EW.n!==P.nat||id!=='e'+EW.v.i||!legacyEligible(e)||gone(id))return false;const p=EW.pr.find(p=>p.king&&p.qid===id&&!p.hid);if(!p||dist(p,pl)>=2.3||!los(pl.x,pl.y,p.x,p.y))return false;runEv(e,{audience:true});return true}
++function runEv(e,pending=null){
++ if(P.se[e.id])return;
++ let done=false;const mark=()=>{P.se[e.id]=1;P.fl[e.id+'_d']=day()};
++ if(!pending)mark();
++ AU.on=false;J.x=J.y=0;pads();banner(e.t,'');
++ talk(typeof e.w==='function'?e.w():e.w,()=>{
++  const o=e.o();
++  win(`<h2>${e.t}</h2>${o.map((q,i)=>`<button class="bt" data-l="${i}" ${q[3]?'disabled':''}>${q[0]}${q[1]?`<small>${q[1]}</small>`:''}</button>`).join('')}`);
++  $('ov').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
++   const q=o[+b.dataset.l];if(done||!q||q[3]||pending&&P.se[e.id])return;done=true;if(pending)mark();closeUI();
++   const t=q[2]();if(t)lg(t);
++   if(pending&&pending.legacy&&XV===pending)xGone();
++   // Persist the resolved choice once, before optional result narration.
++   hud(1);save();if(t&&!TEST)talk([['sys',t]],save);
++  })
++ })
++}
++
+ function logUI(){const A=act1(),t=trk();win(`${X}<h2>${life()}</h2><p>${day()}일째 · ${morT()} · ${rpN()} (${rpT()})</p>${A.length?`<p style="color:var(--gold);font-weight:700">하고 있는 일</p>${A.map(q=>`<button class="bt ${t&&t.id===q.id?'p':''}" data-t="${q.id}">${q.n}<small>${prg(q)}</small></button>`).join('')}`:''}<p style="color:var(--gold);font-weight:700;margin-top:14px">지금까지의 이야기</p>${P.log.slice().reverse().map(l=>`<p style="border-left:2px solid var(--ln);padding-left:10px"><span style="color:var(--dim)">${l[0]}일째</span><br>${l[1]}</p>`).join('')||'<p>아직 아무것도 적히지 않았다. 무엇을 하든 여기에 적힌다.</p>'}`);$('ov').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{P.tr=b.dataset.t;closeUI()})}
+ Object.assign(EN,{saint:['살아 있는 성자','더없이 선하게 살다가 성국의 부름을 받는다'],hang:['이름 없는 무덤','큰 죄를 짓고 붙잡혀 새벽을 맞는다']});
+ Object.assign(ST,{saint:[['bg','hall'],['sys','성도 루미나의 가장 높은 방. 매일 아침 사람들이 줄을 섰다. 그는 기도를 듣고, 대부분은 그냥 고개를 끄덕였다.'],['jg','소원을 이뤄 드리진 못하는데요. 들어 드리는 건 잘해요. 혼잣말을 오래 들어 온 사람이라서.','joy'],['sys','그의 방에는 의자가 두 개 있었다. 하나는 언제나 처음 온 사람의 것이었다.']],hang:[['sys','새벽은 조용했다. 광장에는 생각보다 사람이 많았다.'],['jg','…이렇게 많은 사람이 저를 보러 온 건 처음이네요.','flat'],['sys','비가 내리기 시작했다. 아무도 우산을 씌워 주지 않았다.'],['sys','성벽 밖, 비석 없는 무덤 하나. 누가 두고 갔는지 금 간 안경 하나가 놓여 있었다.']]});
+@@ -1998,7 +2072,7 @@
+ const palIn=v=>own(v);function hallIn(v){if(EW)return;if(!TEST&&!hallIn.f){hallIn.f=1;fade('',()=>{hallIn(v);hallIn.f=0});return}const n=own(v),t=pTier(n),hw=[5,6,7,8][t],hl=[12,14,17,20][t],o={M,RG,RO,TD,x:pl.x,y:pl.y},CX=JX+10,me=P.king===n&&!P.dk,kid='e'+v.i,K=NPC[kid],dead=gone(kid);EW={hall:1,o,v,n,pr:[],t};P.dw=0;M=new Uint8Array(N*N);RG=new Uint8Array(N*N).fill(27);RO=new Uint8Array(N*N);TD=new Uint8Array(N*N);FFK=-1;const add=(k,x,y,q)=>{const p=Object.assign({k,x:CX+x+.5,y:JY+y+.5},q);EW.pr.push(p);return p},jp=(a,x,y,nm,f,q)=>add('jp',x,y,Object.assign({a,n:nm,f:f||(()=>{})},q));for(let y=0;y<=hl+1;y++)for(let x=-hw-1;x<=hw+1;x++){const q=(JY+y)*N+CX+x;M[q]=y===0||Math.abs(x)===hw+1||y===hl+1&&x!==0?2:1;RO[q]=2}
+  add('carp',0,hl/2+.5,{hl,c:NAT[n].col});for(let y=3;y<hl;y+=3)for(const s of[-1,1]){add('colm',s*(hw-1),y,{c:NAT[n].col});M[(JY+y)*N+CX+s*(hw-1)]=3}for(const s of[-1,1])for(const y of[1,hl])add('torch',s*hw,y,{lt:'#ffcf70'});
+  add('jp',0,2,{a:'throne',n:'왕좌',col:NAT[n].col,f:()=>{if(me)govUI(n);else if(P.dk)talk([['jg','이 의자도 이제 내 거다.','cool']]);else if(dead)wl('빈 왕좌',['아무도 앉아 있지 않다. 근위병들도 눈치만 본다.',['앉아 본다','',()=>{closeUI();if(R()<.5+P.fame*.004){lg(`${NAT[n].n}의 빈 왕좌에 앉았다. 아무도 말리지 않았다.`);crown(n,v,'usurp')}else talk([['sys','"내려오시죠." 근위병이 창끝으로 의자를 톡톡 쳤다.']])}],['그냥 본다','',closeUI]]);else toast('임자가 있는 의자다')}});M[(JY+2)*N+CX]=3;
+- if(!dead||me){const p=jp('st',me?1.6:0,me?2.6:2.35,NM[kid],()=>npcUI(kid),{F:nfig(kid),king:!me,sit:!me,qid:kid})}
++ if(!dead||me){const p=jp('st',me?1.6:0,me?2.6:2.35,NM[kid],()=>{if(!legacyAudience(kid))npcUI(kid)},{F:nfig(kid),king:!me,sit:!me,qid:kid})}
+  const HI=isRep(n)?'각하':'폐하',F=Object.assign({},gdFig(n,'guard'),{sp:'royal'}),RL=me?HI+', 오늘도 무사합니다!':HI+' 앞이다. 허리를 펴라.';for(let i=0;i<4+t*2;i++){const s=i%2?1:-1;const p=jp('st',s*1.9,4+(i>>1)*2,'근위병',()=>folkUI(p,'rgd',[RL]),{F,rg:1,dir:-s})}XT.rgd={job:'guard',sp:'royal',race:NAT[n].race,s:'cap',h:'#a2aab2',b:NAT[n].col};NM.rgd='근위병';
+  const mins=[['재무 대신',['국고는… 묻지 말아 주십시오.','전쟁은 비쌉니다. 평화는 더 비싸고요.']],['전쟁 대신',['국경이 매일 바뀌니 지도 값이 더 듭니다.','적은 밖에만 있는 게 아니지요.']],['궁정 시녀',['오늘 윗분 기분이요? 셋 중에 둘이에요.','저 기둥 뒤에서 다들 울다 가요.']],['외교관',[`${pick(NAT.slice(0,NC)).n}에서 또 편지가 왔습니다.`,'웃으면서 화내는 법, 가르쳐 드릴까요?']],['궁정 화가',['윗분의 코는 실물보다 작게 그립니다.','당신은… 안경만 그려도 닮겠네요.']]].slice(0,2+t);mins.forEach((m,i)=>{const id='mn'+n+'_'+i;XT[id]={job:FJB[m[0]],race:NAT[v.rg].race,s:RACE[NAT[v.rg].race].skull?'none':['bald','cap','bun','short','long'][i],h:['#8a8680','#5a3a24','#7a4a28','#b5792f','#3a2a2a'][i],b:['#6a5a2a','#7a2a2a','#5a6a8a','#3a6a5a','#7a4a7a'][i]};if(['human','half'].includes(XT[id].race))XT[id].sp=['vm8','vm6','vw4','vm4','vw6'][i];NM[id]=m[0];if(P.mv&&P.mv[id])return;const p=jp('st',(i%2?1:-1)*(hw-2.2),4.6+(i>>1)*3,m[0],()=>folkUI(p,id,m[1]),{F:figOf(XT[id]),mid:id,xid:id,dir:i%2?-1:1})});
+  jp('exit',0,hl+1,'나가는 문',()=>hallOut());ens=[];prj=[];zn=[];loot=[];tms=[];fx=[];AU.on=!!AU.r;EW.am=AU.on;AU.r=0;pl.x=CX+.5;pl.y=JY+hl-.3;pl.fx=0;pl.fy=-1;pl.bk=0;D.town=null;D.act=27;D.fight=false;D.open=false;D.bs={i:0,x:0,y:0,cx:0,cy:0,bx:-99,by:-99,w:1,h:1};popl();gather();bfs(pl.x,pl.y,22);camx=sX(pl.x,pl.y);camy=sY(pl.x,pl.y);pads();sfx('ui');banner(palN(v),me?'어서 오십시오, '+HI:NAT[n].n)}
+@@ -3519,11 +3593,11 @@
+ function runX(e){AU.on=false;J.x=J.y=0;pads();P.se['x_'+e.id]=day();P.xn=(P.xn||0)+1;const A=xIds(e),L=e.w.flatMap(l=>xLn(l,A));banner(e.t,'');talk(L,()=>xAsk(e,A))}
+ function xAsk(e,A){const last=e.w[e.w.length-1].replace(/^[vujs](\.\w+)?:/,''),ls=e.o.map((o,oi)=>{const s=o[2],k=typeof s==='object'?s:0,cst=k?k.c||0:+((/(?:^| )c(\d+)/.exec(s)||[])[1]||0),no=cst&&P.gold<xG(cst),sub=[o[1],k?`${k.k} 판정 · 성공 ${Math.round(xOdd(k)*100)}%`:'',cst?`${xG(cst)}골드`:''].filter(Boolean).join(' · ');return[o[0],sub,()=>{closeUI();const bt=bnT(e,oi);bt?talk(xLn(bt,A),()=>xDo(e,A,o,k)):xDo(e,A,o,k)},'',!!no]});const who=A.v!=='sys'?A.v:A.u!=='sys'?A.u:0;if(who)cvw(who,NM[who]||e.t,['"'+(e.w.filter(l=>l[0]===(A.v!=='sys'?'v':'u')).pop()||last).replace(/^[vu](\.\w+)?:/,'').replace(/"/g,"'")+'"',...ls],0);else wl(e.t,[last,...ls],0)}
+ function xDo(e,A,o,k){let ef,tx,ok=null;if(k){if(k.c)P.gold-=xG(k.c);ok=R()<xOdd(k);[ef,tx]=ok?o[3]:o[4];sfx(ok?'leg':'no');toast(ok?`${k.k} 성공!`:`${k.k} 실패…`,ok?'#8fe08a':'#ff9a8a')}else[ef,tx]=[o[2],o[3]];const r=xEff(ef),end=()=>{if(r.fg)amb(r.fg[0],+r.fg[1],+r.fg[2]);if(r.nx){const n=EVX.find(x=>x.id===r.nx);if(n)runX(n)}hud(1);save()};if(!tx&&(e.v||e.p))xGone();if(tx){const f=tx.split('|').find(t=>t[0]==='s');if(!e.rp)lg(`「${e.t}」 ${(f||tx.split('|')[0]).replace(/^[vujs](\.\w+)?:/,'')}`);talk(xLn(tx,A),()=>{if(e.v||e.p)xGone();end()})}else end()}
+-function xGone(){if(XV){dyn=dyn.filter(p=>p!==XV.p&&p!==XV.q);XV=null;popl();if(pl.np&&pl.np.xv){pl.np=null;pads()}}}
++function xGone(){if(XV){const p=XV.p,q=XV.q;dyn=dyn.filter(a=>a!==p&&a!==q);XV=null;popl();if(pl.np&&(pl.np===p||pl.np===q||pl.np.xv)){pl.np=null;pads()}}}
+ const xOk=(e,at)=>{const l=P.se['x_'+e.id];if(l&&(!e.rp||day()<l+e.rp))return false;if(!at.includes(e.at))return false;try{return!e.c||!!e.c()}catch(x){return false}};
+ function xPick(at){let l=EVX.filter(e=>xOk(e,at));if(!l.length)return null;const f=l.filter(e=>e.c&&!e.p);return f.length&&R()<.6?pick(f):pick(l)}
+ function xSpawn(e){const tw=!!D.town;for(let i=0;i<90;i++){const a=Math.atan2(pl.fy||0,pl.fx||1)+rr(-1.3,1.3)*(1+i/30),r=rr(4.5,8.5),x=(pl.x+Math.cos(a)*r|0)+.5,y=(pl.y+Math.sin(a)*r|0)+.5,q=(y|0)*N+(x|0);if(at(x,y)!==1||flow[q]<0||flow[q]>16||tw&&RO[q]!==2||props.some(p=>Math.abs(p.x-x)<1.3&&Math.abs(p.y-y)<1.3))continue;const A=xIds(e),p={k:'jp',a:'st',xv:1,x,y,ph:0,dir:pl.x-pl.y>x-y?1:-1,f:()=>{if(XV&&XV.p===p)runX(e)}};if(Array.isArray(e.v)){p.F=figOf(XT[A.v]);p.F.sp=e.v[1];p.n=e.v[0]}else if(e.v&&e.v.F){p.F={sp:e.v.F,wp:0};p.n=e.v.n}else if(e.v){p.a='evo';p.art=e.v.art;p.aw=e.v.w;p.n=e.v.n}else return 0;p.xid=A.v;XV={p,e,t:T0};dyn.push(p);if(e.u&&A.u!=='sys'){const c=tkSpot(x,y,p);if(c){const p2={k:'jp',a:'st',x:c[0],y:c[1],ph:0,n:e.u[0],xid:A.u,F:figOf(XT[A.u]),dir:x-y>c[0]-c[1]?1:-1,f:p.f};p2.F.sp=e.u[1];p.dir=-p2.dir;XV.q=p2;dyn.push(p2)}}popl();if(e.hl){p.say=e.hl;p.st=T0+7}toast(e.hl?`"${e.hl}"`:'저쪽에 뭔가 있다','#ffd8f0');sfx('item');return 1}return 0}
+-let xtk=0;function xTick(dt){xtk-=dt;if(xtk>0)return;xtk=.5;if(XV){const d=dist(XV.p,pl);if(EW||d>26||T0-XV.t>200){xGone();return}if(XV.e.hl&&XV.p.F&&!(XV.p.st>T0)&&d<9&&R()<.12){XV.p.say=XV.e.hl;XV.p.st=T0+3.5}return}
++let xtk=0;function xTick(dt){xtk-=dt;if(xtk>0)return;xtk=.5;if(XV){const d=dist(XV.p,pl);if(XV.legacy){if(XV.started&&mode!=='play')return;if(EW||pl.sail||pl.dead||P.tu||D.fight||EV||D.town&&D.town.hos||d>26||T0-XV.t>200||!legacyEligible(XV.e)||XV.party&&!PT.includes(XV.p)||XV.existing&&!props.includes(XV.p)){xGone();return}if(XV.started){XV.started=false}return}if(EW||d>26||T0-XV.t>200){xGone();return}if(XV.e.hl&&XV.p.F&&!(XV.p.st>T0)&&d<9&&R()<.12){XV.p.say=XV.e.hl;XV.p.st=T0+3.5}return}
+  if(pl.sail&&!pl.dead&&mode==='play'&&!EV&&!(TEST&&!window.__xv)){if(P.xs==null||P.xs>T1+200)P.xs=T1+22;if(T1>=P.xs){P.xs=T1+rr(80,130);const e=xPick('s');if(e)runX(e)}return}
+  if(mode!=='play'||TEST&&!window.__xv||pl.sail||EW||D.fight||EV||pl.dead||pl.cbt>0||P.dk||JG()||D.town&&(D.town.hos||bty(D.town)>0&&D.town.al>T1))return;if(P.xt==null||P.xt>T1+90)P.xt=T1+14;if(T1<P.xt)return;P.xt=T1+rr(26,46);const nt=night()>.6,at=D.town?nt?'tk':'t':nt?'fn':'f',e=xPick(at+(nearSea()?'w':''));if(!e)return;if(e.p){runX(e);return}if(!xSpawn(e))P.xt=T1+6}
+ {const u0=update;update=function(dt){u0(dt);if(D&&P&&P.cls)xTick(dt)};
+@@ -3531,6 +3605,8 @@
+ const w0=warp;warp=function(x,y){xGone();w0(x,y)};
+ // 사건 표시
+ const j0=jArt;jArt=function(g,p){if(p.a==='evo'){const h=PRR&&PRP[p.art]?prD(g,p.art,p.aw,Math.round(p.aw*.2)):40;xMk(g,-h-10);if(pl.np===p)tag(g,p.n,0,-h-34,'#ffe3a0',13);return}j0(g,p);if(p.xv&&!(p.st>T0&&p.say))xMk(g,-(sprH(p.F)||50)*1.1-(pl.np===p?30:12))}}
++{const d0=drawC;drawC=function(g,p){d0(g,p);if(XV&&XV.legacy&&XV.party&&XV.p===p&&!XV.started){g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));xMk(g,-(sprH(p.F)||58)*1.1-10);g.restore()}};
++const p0=drawProp;drawProp=function(g,p){p0(g,p);if(XV&&XV.legacy&&XV.existing&&XV.p===p&&!XV.started){g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));xMk(g,-82);g.restore()}}}
+ function xMk(g,y){const b=Math.sin(T0*4)*3;g.font='900 30px "Gothic A1",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#3a1238';g.strokeText('?',0,y+b);g.fillStyle='#ff9ae0';g.fillText('?',0,y+b)}
+ {const m0=mini;mini=function(){m0();if(!XV||EW)return;const g=$('mm').getContext('2d'),p=XV.p,s=3,x=104+((p.x-pl.x)-(p.y-pl.y))*s,y=78+((p.x-pl.x)+(p.y-pl.y))*s*.55;if(x>4&&x<204&&y>4&&y<152)el(g,x,y,6,6,'#ff7ad8',OL,2)}}
+ // ===== 이름이 알려져야 만나 주는 사람들 =====
+@@ -8033,6 +8109,7 @@
+  const k=p.k;
+  if(k==='cit'||k==='trv')return circle(p.job==='kid'?.23:.30,true);
+  if(k==='npc')return p.door||p.hd?null:circle(.31,true);
++ if(k==='jp'&&p.legacyActor)return circle(.31,true);
+  if(k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))return circle(.31,true); // stationary outdoor service person only
+  if(k==='ani')return circle(p.t==='dog'?.22:p.t==='cat'?.17:.13,true);
+  if(k==='crop'){
+@@ -8546,7 +8623,7 @@
+ function pads(){const h=$('pad'),n=pl.np&&pl.np.k!=='x'&&pl.np||pl.sail&&pl.ln,tw=twF=!!(D&&D.town&&!D.town.hos&&!(EV&&EV.duel)||EW&&(EW.hall||EW.in)&&!EW.fight);h.innerHTML=`<button class="sk atk" id="ka" aria-label="${n?'대화':'공격'}">${svg(pl.sail?(ICK?'@banchor':'<path d="M12 3v18M12 3l8 9h-8M5 14c0 5 4 7 7 7s7-2 7-7"/>'):n?(n.k==='bdoor'||n.k==='dgn'||n.a==='dstair'||n.a==='dexit'||n.a==='dport'||n.door||n.a==='exit'?(ICK?'@bdoor':'<path d="M6 21V4l9-2v20zM15 5h4v16h-4M12 12v1M3 21h18"/>'):IC.talk):IC.atk)}</button>`+SK.map((s,i)=>`<button class="sk ${P&&P.sk[i]?'':'lock'}" id="k${i}" aria-label="${s.n}" style="right:${[104,108,64,3][i]}px;bottom:${[4,66,108,110][i]}px">${svg(P&&P.sk[i]?s.ic:'<path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/>')}<u></u><em>${P&&P.sk[i]?'':''}</em>${P&&P.sk[i]?'':`<b>${s.lv}</b>`}</button>`).join('')+`<button class="sk" id="kd" aria-label="구르기" style="right:164px;bottom:4px;background:#23343a">${svg(IC.dash)}<u></u></button><button class="sk" id="kp" aria-label="물약" style="right:167px;bottom:66px;background:#4a2a16">${svg(IC.pot)}<u></u><b></b></button><button class="sk au ${AU.on?'on':''}" id="kz" style="right:176px;bottom:128px">자동</button>${tw?`<button class="sk au ${P.dw?'dw':''}" id="kw" style="right:176px;bottom:182px">${P.dw?'칼 넣기':'칼 뽑기'}</button>`:''}`;on0('kz',tog);if(pl.nw){h.insertAdjacentHTML('beforeend','<button class="sk au" id="kf" style="right:120px;bottom:166px;background:#1f4a6a">'+(ICK?icH('bfish'):'낚시')+'</button>');on0('kf',()=>setTimeout(fishGo,60))}if(tw)on0('kw',()=>{P.dw=P.dw?0:1;sfx('sw');if(P.dw&&!P.seen.dw){P.seen.dw=1;toast('마을에서 사람을 때리면 현상금이 붙고 경비대가 온다','#ff9a8a')}pads()});
+  const on=on0;const a=$('ka');on('ka',()=>{if(pl.np||pl.sail)tkp=1;else{hold=true;if(JG()&&!EW.riot)toast('맨손으로는 무리다. 다른 방법을 찾자');else if(!armed()&&!P.seen.dt){P.seen.dt=1;toast('마을에서는 칼을 뽑아야 공격할 수 있어요','#ffe3a0')}}});for(const k of['pointerup','pointercancel','pointerleave'])a.addEventListener(k,()=>hold=false);for(let i=0;i<4;i++)on('k'+i,()=>P.sk[i]?skill(i):toast(`레벨 ${SK[i].lv}에 배워요: ${SK[i].n}`));on('kd',dash);on('kp',potion)}
+ const t0Q=()=>{const q=trk();return q?q.n+': '+prg(q):'문으로 나가면 밖이다'};let tkp=0;addEventListener('pointerup',()=>{hold=false;if(tkp){tkp=0;setTimeout(act,40)}});addEventListener('blur',()=>{hold=false;for(const k in keys)keys[k]=0});
+-function act(byA){AU.r=byA===1;if(mode==='play'&&pl.sail){hold=false;pl.ln?land():toast('땅에 더 가까이 가야 내릴 수 있다');return}if(!pl.np||mode!=='play')return;hold=false;if(pl.np.k==='ship'){board();return}if(pl.np.k==='jp')pl.np.f();else if(pl.np.k==='way')mapUI(1);else if(pl.np.k==='bdoor'){const v=VIL[pl.np.v];bIn(v,v.bl[pl.np.b])}else if(pl.np.k==='npc'){const p=pl.np;if(p.hd){const v=VIL[NPC[p.id].v];bIn(v,v.bl[p.b])}else p.door?palDoor(p.id):npcUI(p.id)}else citTalk(pl.np)}
++function act(byA){AU.r=byA===1;if(mode==='play'&&pl.sail){hold=false;pl.ln?land():toast('땅에 더 가까이 가야 내릴 수 있다');return}if(!pl.np||mode!=='play')return;hold=false;if(XV&&XV.legacy&&XV.p===pl.np){if(byA!==1)legacyOpen(XV);return}if(pl.np.k==='ship'){board();return}if(pl.np.k==='jp')pl.np.f();else if(pl.np.k==='way')mapUI(1);else if(pl.np.k==='bdoor'){const v=VIL[pl.np.v];bIn(v,v.bl[pl.np.b])}else if(pl.np.k==='npc'){const p=pl.np;if(p.hd){const v=VIL[NPC[p.id].v];bIn(v,v.bl[p.b])}else p.door?palDoor(p.id):npcUI(p.id)}else citTalk(pl.np)}
+ // 돌린 화면에서 창 밀기
+ {let d=null,v=0,mv=0;const ov=$('ov');ov.addEventListener('pointerdown',e=>{mv=0;v=0;if(!ROT||e.target.closest('canvas,input,.mgr'))return;const w=ov.querySelector('.win');if(w)d={id:e.pointerId,y:pXY(e)[1],s:w.scrollTop,w,l:pXY(e)[1],t:performance.now()}});
+ addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const y=pXY(e)[1],n=performance.now();if(Math.abs(y-d.y)>9)mv=1;if(mv)d.w.scrollTop=d.s-(y-d.y);v=(d.l-y)/Math.max(1,n-d.t)*16;d.l=y;d.t=n});

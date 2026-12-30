@@ -1,0 +1,60 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world generation start
+synthetic flat engine fixture
+world harness ready
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "two visible actors present before pop",
+      "p": "농부 바르고",
+      "q": "농부 네드",
+      "dist": 1.4000000000000057
+    },
+    {
+      "ok": true,
+      "label": "both physical actor bodies"
+    },
+    {
+      "ok": true,
+      "label": "remote direct action rejected"
+    },
+    {
+      "ok": true,
+      "label": "auto action rejected"
+    },
+    {
+      "ok": true,
+      "label": "manual interaction contains both exact speakers"
+    },
+    {
+      "ok": true,
+      "label": "both transient actors cleaned"
+    },
+    {
+      "ok": true,
+      "label": "party scene uses actual companion without duplicate"
+    },
+    {
+      "ok": true,
+      "label": "party auto rejected"
+    },
+    {
+      "ok": true,
+      "label": "party manual dialogue"
+    },
+    {
+      "ok": true,
+      "label": "party cleanup preserves actual companion"
+    },
+    {
+      "ok": true,
+      "label": "environmental object remains physically visible and no popup"
+    }
+  ],
+  "issues": []
+}

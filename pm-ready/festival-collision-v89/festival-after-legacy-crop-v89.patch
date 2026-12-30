@@ -1,0 +1,33 @@
+--- a/play.html
++++ b/play.html
+@@ -1310,7 +1310,7 @@
+ function gcNTrack(s,c){const last=s.trace[s.trace.length-1];if(!last||Math.hypot(c.x-last.x,c.y-last.y)>.28){s.trace.push({x:c.x,y:c.y});if(s.trace.length>32)s.trace.shift()}}
+ function gcNBodies(c){
+  if(gcNGridT!==T0||gcNGridRef!==props){gcNGridT=T0;gcNGridRef=props;gcNGrid=new Map();const seen=new Set();
+-  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.legacyActor||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
++  for(const p of props){if(!p||seen.has(p)||!(['cit','ani','npc','trv'].includes(p.k)||p.legacyActor||p.k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co')||gcFestivalMemorialKind(p))||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;seen.add(p);const k=Math.floor(p.x/2)+','+Math.floor(p.y/2);if(!gcNGrid.has(k))gcNGrid.set(k,[]);gcNGrid.get(k).push(p)}
+  }
+  const l=[],add=p=>{if(p===c||Math.abs(p.x-c.x)>2.7||Math.abs(p.y-c.y)>2.7)return;
+   if((p.k==='npc'||p.k==='cit')&&!p.door&&p.id&&gone(p.id))return;
+@@ -8101,6 +8101,13 @@
+  }
+  return true;
+ }
++// Persistent outdoor festival furniture and memorial only. No generic event/door/indoor jp.
++function gcFestivalMemorialKind(p){if(!p||p.k!=='jp')return '';
++ if(p.vn&&p.a==='vfg')return 'pole';if(p.vn&&p.a==='vst')return 'statue';
++ if(p.vn&&p.a==='st'&&p.F&&/^tn_v[0-5]$/.test(p.xid||''))return 'spectator';
++ if(p.a==='lgr'&&p.id==='lgr')return P&&P.fl.lq===1?'luna':SPX&&SPX.grv&&VNI.grv?.ok?'grave':'';
++ return '';
++}
+ function gc_actorCollider(p,playerRadius,visibleVariant=()=>true){
+  if(!p||p.hid||p.dead||p.gone||!Number.isFinite(p.x)||!Number.isFinite(p.y))return null;
+  const circle=(r,soft=false)=>({kind:'circle',x:p.x,y:p.y,r,soft});
+@@ -8109,6 +8116,7 @@
+  if(k==='npc')return p.door||p.hd?null:circle(.31,true);
+  if(k==='jp'&&p.legacyActor)return circle(.31,true);
+  if(k==='jp'&&p.a==='st'&&(p.t3==='re'||p.t3==='co'))return circle(.31,true); // stationary outdoor service person only
++ const fm=gcFestivalMemorialKind(p);if(fm==='pole')return circle(.14);if(fm==='statue')return circle(.70);if(fm==='spectator'||fm==='luna')return circle(.31,true);if(fm==='grave')return circle(.55);
+  if(k==='ani')return circle(p.t==='dog'?.22:p.t==='cat'?.17:.13,true);
+  if(k==='crop')return null; // plants are walkable; accepted player footfalls can trample them
+  if(k==='vobj'){

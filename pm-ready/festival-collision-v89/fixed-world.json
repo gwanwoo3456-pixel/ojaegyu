@@ -1,0 +1,1966 @@
+{
+  "counts": {
+    "chest": {
+      "all": 839,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 839,
+      "examples": []
+    },
+    "shrine": {
+      "all": 230,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 230,
+      "examples": []
+    },
+    "house": {
+      "all": 2479,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "bdoor": {
+      "all": 1883,
+      "centerLand": 1883,
+      "mask0": 1883,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1471.5,
+          "y": 221.65625,
+          "v": 90,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1471.5,
+          "y": 216.09375,
+          "v": 90,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1471.5,
+          "y": 199.09375,
+          "v": 90,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1471.5,
+          "y": 206.09375,
+          "v": 90,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1477.5,
+          "y": 214.125,
+          "v": 90,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "crop": {
+      "all": 1503,
+      "centerLand": 1410,
+      "mask0": 1402,
+      "collider": 1485,
+      "examples": [
+        {
+          "x": 1468.5,
+          "y": 201.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1471.5,
+          "y": 194.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1470.5,
+          "y": 195.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1497.5,
+          "y": 205.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1497.5,
+          "y": 207.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    },
+    "lamp": {
+      "all": 1332,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 1332,
+      "examples": []
+    },
+    "npc": {
+      "all": 701,
+      "centerLand": 614,
+      "mask0": 614,
+      "collider": 87,
+      "examples": [
+        {
+          "x": 1479.5,
+          "y": 207,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1492.5,
+          "y": 214.0625,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1482.5,
+          "y": 217.0625,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1228.5,
+          "y": 300,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1228.5,
+          "y": 309.0625,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "well": {
+      "all": 73,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 73,
+      "examples": []
+    },
+    "way": {
+      "all": 127,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 127,
+      "examples": []
+    },
+    "stall": {
+      "all": 379,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 379,
+      "examples": []
+    },
+    "bench": {
+      "all": 414,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 414,
+      "examples": []
+    },
+    "barrel": {
+      "all": 613,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 613,
+      "examples": []
+    },
+    "torch": {
+      "all": 72,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "plaza": {
+      "all": 54,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 54,
+      "examples": []
+    },
+    "dgn": {
+      "all": 18,
+      "centerLand": 18,
+      "mask0": 18,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1360.5,
+          "y": 392.5,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 2303.5,
+          "y": 566.5,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 408.5,
+          "y": 602.5,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 854.5,
+          "y": 782.5,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1760.5,
+          "y": 978.5,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "ven": {
+      "all": 4,
+      "centerLand": 2,
+      "mask0": 2,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1433,
+          "y": 425,
+          "v": 84,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1772,
+          "y": 2007,
+          "v": 21,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "jp:vdr:": {
+      "all": 4,
+      "centerLand": 4,
+      "mask0": 3,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1432.5224375,
+          "y": 431.8875625,
+          "v": 84,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1171.6821875,
+          "y": 1376.9134375,
+          "v": 42,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 767.61796875,
+          "y": 1896.07890625,
+          "v": 7,
+          "mask": 336,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1773.14,
+          "y": 2014.4475,
+          "v": 21,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "jp:vp:hut": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:kenn": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:soup": {
+      "all": 1,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "pal": {
+      "all": 18,
+      "centerLand": 18,
+      "mask0": 0,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1397,
+          "y": 450,
+          "v": 84,
+          "mask": 256,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 2237,
+          "y": 550,
+          "v": 98,
+          "mask": 256,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 436,
+          "y": 651,
+          "v": 56,
+          "mask": 256,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 837,
+          "y": 712,
+          "v": 63,
+          "mask": 256,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1696,
+          "y": 991,
+          "v": 91,
+          "mask": 256,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "banr": {
+      "all": 36,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 36,
+      "examples": []
+    },
+    "dock": {
+      "all": 18,
+      "centerLand": 18,
+      "mask0": 18,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 2025.1607414183243,
+          "y": 630.7546099429045,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1308.944356510164,
+          "y": 666.0556263473376,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 205.68118282605298,
+          "y": 734.2128737571527,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1052.2128657452229,
+          "y": 752.3188182286353,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1488.1607157737662,
+          "y": 1080.2453703794213,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "vobj:hay": {
+      "all": 6,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 6,
+      "examples": []
+    },
+    "vobj:tent": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "vobj:cart": {
+      "all": 1,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 1,
+      "examples": []
+    },
+    "vobj:debris": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "vobj:scare": {
+      "all": 2,
+      "centerLand": 1,
+      "mask0": 1,
+      "collider": 2,
+      "examples": [
+        {
+          "x": 2248,
+          "y": 1060,
+          "v": 126,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    },
+    "vobj:tower": {
+      "all": 2,
+      "centerLand": 1,
+      "mask0": 1,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 2247.5,
+          "y": 1064.5,
+          "v": 126,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "vobj:crate": {
+      "all": 1,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "vobj:cata": {
+      "all": 1,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:bth": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:skew": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:doll": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:bord": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:stab": {
+      "all": 1,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:mbth": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:pies": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:shp": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:plnt": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "jp:vp:rope": {
+      "all": 2,
+      "centerLand": 0,
+      "mask0": 0,
+      "collider": 0,
+      "examples": []
+    },
+    "egt": {
+      "all": 8,
+      "centerLand": 8,
+      "mask0": 8,
+      "collider": 0,
+      "examples": [
+        {
+          "x": 1298,
+          "y": 2424.5,
+          "v": 112,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1721,
+          "y": 2408.5,
+          "v": 105,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1756.5,
+          "y": 2432,
+          "v": 105,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1688.5,
+          "y": 2468,
+          "v": 105,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        },
+        {
+          "x": 1724,
+          "y": 2476.5,
+          "v": 105,
+          "mask": 0,
+          "m": 1,
+          "b": false
+        }
+      ]
+    },
+    "jp:vfg:": {
+      "all": 18,
+      "centerLand": 18,
+      "mask0": 18,
+      "collider": 18,
+      "examples": [
+        {
+          "x": 1163.5,
+          "y": 1379.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1165.5,
+          "y": 1379.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1167.5,
+          "y": 1379.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1169.5,
+          "y": 1379.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1172.5,
+          "y": 1379.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    },
+    "jp:st:": {
+      "all": 6,
+      "centerLand": 6,
+      "mask0": 6,
+      "collider": 6,
+      "examples": [
+        {
+          "x": 1164.5370425991714,
+          "y": 1378.601229658816,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1174.0392960901372,
+          "y": 1382.111260835547,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1177.9462510100566,
+          "y": 1377.472491974826,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1170.5102190324105,
+          "y": 1381.955215792288,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        },
+        {
+          "x": 1173.652051995974,
+          "y": 1377.385877684108,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    },
+    "jp:vst:": {
+      "all": 1,
+      "centerLand": 1,
+      "mask0": 1,
+      "collider": 1,
+      "examples": [
+        {
+          "x": 1163.5,
+          "y": 1378.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    },
+    "jp:lgr:": {
+      "all": 1,
+      "centerLand": 1,
+      "mask0": 1,
+      "collider": 1,
+      "examples": [
+        {
+          "x": 2237.5,
+          "y": 1047.5,
+          "mask": 0,
+          "m": 1,
+          "b": true
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "k": "jp:vp:mbth",
+      "x": 770.5,
+      "y": 1898.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "mbth",
+      "n": "솥뚜껑",
+      "prop": "mbth",
+      "meta": [
+        825,
+        0,
+        252,
+        286,
+        126
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:pies",
+      "x": 773.5,
+      "y": 1898.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "pies",
+      "n": "솥뚜껑",
+      "prop": "pies",
+      "meta": [
+        0,
+        304,
+        260,
+        277,
+        130
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:shp",
+      "x": 1776.5,
+      "y": 2018.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "shp",
+      "n": "벨로나 항",
+      "prop": "shp",
+      "meta": [
+        0,
+        842,
+        184,
+        222,
+        92
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:plnt",
+      "x": 1768.5,
+      "y": 2018.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "plnt",
+      "n": "벨로나 항",
+      "prop": "plnt",
+      "meta": [
+        489,
+        1067,
+        124,
+        158,
+        62
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:rope",
+      "x": 1773.5,
+      "y": 2018.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "rope",
+      "n": "벨로나 항",
+      "prop": "rope",
+      "meta": [
+        711,
+        1067,
+        184,
+        128,
+        92
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:bth",
+      "x": 1175.5,
+      "y": 1378.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "bth",
+      "n": "제도 발크",
+      "prop": "bth",
+      "meta": [
+        574,
+        0,
+        248,
+        289,
+        124
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:skew",
+      "x": 1178.5,
+      "y": 1378.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "skew",
+      "n": "제도 발크",
+      "prop": "skew",
+      "meta": [
+        211,
+        584,
+        256,
+        252,
+        128
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:doll",
+      "x": 1166.5,
+      "y": 1378.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "doll",
+      "n": "제도 발크",
+      "prop": "doll",
+      "meta": [
+        303,
+        0,
+        268,
+        299,
+        134
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:bord",
+      "x": 1169.5,
+      "y": 1378.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "bord",
+      "n": "제도 발크",
+      "prop": "bord",
+      "meta": [
+        1080,
+        0,
+        200,
+        284,
+        100
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:hut",
+      "x": 1437.5,
+      "y": 436.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "hut",
+      "n": "서리홀",
+      "prop": "hut",
+      "meta": [
+        558,
+        304,
+        300,
+        272,
+        150
+      ],
+      "cross": {
+        "testable": false
+      }
+    },
+    {
+      "k": "jp:vp:kenn",
+      "x": 1427.5,
+      "y": 436.5,
+      "m": 3,
+      "mask": 511,
+      "body": false,
+      "a": "vp",
+      "p": "kenn",
+      "n": "서리홀",
+      "prop": "kenn",
+      "meta": [
+        681,
+        584,
+        368,
+        240,
+        184
+      ],
+      "cross": {
+        "testable": false
+      }
+    }
+  ],
+  "dynamic": [
+    {
+      "k": "jp:vfg:",
+      "x": 1163.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1164.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1163.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1163.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1165.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1166.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1165.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1165.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1167.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1168.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1167.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1167.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1169.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1170.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1169.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1169.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1172.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1173.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1172.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1172.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1174.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1175.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1174.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1174.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1176.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1177.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1176.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1176.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1178.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1179.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1178.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1178.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1180.5,
+      "y": 1379.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1181.5,
+          "y": 1379.5
+        },
+        "end": {
+          "x": 1180.9500000000005,
+          "y": 1379.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1180.5,
+        "y": 1379.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1163.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1164.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1163.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1163.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1165.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1166.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1165.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1165.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1167.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1168.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1167.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1167.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1169.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1170.2071067811864,
+          "y": 1381.2071067811864
+        },
+        "end": {
+          "x": 1169.782842712474,
+          "y": 1380.8181980515333,
+          "d": 0.4257346591471745
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1169.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1172.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1173.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1172.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1172.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1174.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1175.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1174.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1174.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1176.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1177.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1176.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1176.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1178.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1179.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1178.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1178.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vfg:",
+      "x": 1180.5,
+      "y": 1380.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vfg",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1181.5,
+          "y": 1380.5
+        },
+        "end": {
+          "x": 1180.9500000000005,
+          "y": 1380.5,
+          "d": 0.4500000000005002
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1180.5,
+        "y": 1380.5,
+        "r": 0.14,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1164.5370425991714,
+      "y": 1378.601229658816,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1164.9197260315366,
+          "y": 1379.5251091913274
+        },
+        "end": {
+          "x": 1164.7508324192513,
+          "y": 1379.1542306764607,
+          "d": 0.5928880271061435
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1164.5370425991714,
+        "y": 1378.601229658816,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1174.0392960901372,
+      "y": 1382.111260835547,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1175.0392960901372,
+          "y": 1382.111260835547
+        },
+        "end": {
+          "x": 1174.6392960901376,
+          "y": 1382.111260835547,
+          "d": 0.6000000000003638
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1174.0392960901372,
+        "y": 1382.111260835547,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1177.9462510100566,
+      "y": 1377.472491974826,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1178.9462510100566,
+          "y": 1377.472491974826
+        },
+        "end": {
+          "x": 1178.546251010057,
+          "y": 1377.472491974826,
+          "d": 0.6000000000003638
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1177.9462510100566,
+        "y": 1377.472491974826,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1170.5102190324105,
+      "y": 1381.955215792288,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1171.5102190324105,
+          "y": 1381.955215792288
+        },
+        "end": {
+          "x": 1171.110219032411,
+          "y": 1381.955215792288,
+          "d": 0.6000000000003638
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1170.5102190324105,
+        "y": 1381.955215792288,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1173.652051995974,
+      "y": 1377.385877684108,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1174.652051995974,
+          "y": 1377.385877684108
+        },
+        "end": {
+          "x": 1174.2520519959744,
+          "y": 1377.385877684108,
+          "d": 0.6000000000003638
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1173.652051995974,
+        "y": 1377.385877684108,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:st:",
+      "x": 1162.3560043093748,
+      "y": 1378.7390707287705,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "st",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1162.9115745423944,
+          "y": 1379.570540341073
+        },
+        "end": {
+          "x": 1162.689346449187,
+          "y": 1379.2379524961516,
+          "d": 0.5999999999999195
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1162.3560043093748,
+        "y": 1378.7390707287705,
+        "r": 0.31,
+        "soft": true
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:vst:",
+      "x": 1163.5,
+      "y": 1378.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "vst",
+      "n": "제도 발크",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 1164.2071067811864,
+          "y": 1379.2071067811864
+        },
+        "end": {
+          "x": 1164.2071067811864,
+          "y": 1379.2071067811864,
+          "d": 0.9999999999998473
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 1163.5,
+        "y": 1378.5,
+        "r": 0.7,
+        "soft": false
+      },
+      "npc": true
+    },
+    {
+      "k": "jp:lgr:",
+      "x": 2237.5,
+      "y": 1047.5,
+      "m": 1,
+      "mask": 0,
+      "body": true,
+      "a": "lgr",
+      "n": "별밭마을",
+      "cross": {
+        "testable": true,
+        "start": {
+          "x": 2238.5,
+          "y": 1047.5
+        },
+        "end": {
+          "x": 2238.3499999999995,
+          "y": 1047.5,
+          "d": 0.8499999999994543
+        },
+        "entered": false
+      },
+      "shape": {
+        "kind": "circle",
+        "x": 2237.5,
+        "y": 1047.5,
+        "r": 0.55,
+        "soft": false
+      },
+      "npc": true
+    }
+  ],
+  "npcBodies": [
+    {
+      "k": "jp:vfg:",
+      "min": 0.020000000000491125,
+      "ok": true
+    },
+    {
+      "k": "jp:vfg:",
+      "min": 0.020000000000491125,
+      "ok": true
+    },
+    {
+      "k": "jp:vfg:",
+      "min": 0.020000000000491125,
+      "ok": true
+    },
+    {
+      "k": "jp:vfg:",
+      "min": 0.020000000000491125,
+      "ok": true
+    },
+    {
+      "k": "jp:vfg:",
+      "min": 0.020000000000491125,
+      "ok": true
+    }
+  ],
+  "interactions": [
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v0",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1165.009277297238,
+        "y": 1379.3079788292732,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v1",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1174.8892960901371,
+        "y": 1382.111260835547,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v2",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1178.7962510100565,
+        "y": 1377.472491974826,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v3",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1171.3602190324104,
+        "y": 1381.955215792288,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v4",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1174.502051995974,
+        "y": 1377.385877684108,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "st",
+      "xid": "tn_v5",
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1162.9570450733834,
+        "y": 1379.340111492779,
+        "d": 0.85
+      }
+    },
+    {
+      "n": "제도 발크",
+      "a": "vst",
+      "xid": null,
+      "ok": true,
+      "mode": "talk",
+      "approach": {
+        "x": 1162.7575378797542,
+        "y": 1377.7575378797542,
+        "d": 1.05
+      }
+    },
+    {
+      "n": "별밭마을",
+      "a": "lgr",
+      "xid": null,
+      "ok": true,
+      "mode": "ui",
+      "approach": {
+        "x": 2238.35,
+        "y": 1047.5,
+        "d": 0.85
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "actual festival generated",
+      "ok": true,
+      "count": 25
+    },
+    {
+      "name": "unloaded grave / Luna return",
+      "ok": true,
+      "a": null,
+      "b": {
+        "kind": "circle",
+        "x": 2237.5,
+        "y": 1047.5,
+        "r": 0.31,
+        "soft": true
+      }
+    },
+    {
+      "name": "unchanged jp:vdr",
+      "ok": true
+    },
+    {
+      "name": "unchanged dock:",
+      "ok": true
+    },
+    {
+      "name": "unchanged jp:st",
+      "ok": true
+    },
+    {
+      "name": "unchanged jp:st",
+      "ok": true
+    },
+    {
+      "name": "unchanged jp:vp",
+      "ok": true
+    }
+  ],
+  "issues": []
+}

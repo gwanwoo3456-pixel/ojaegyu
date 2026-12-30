@@ -1,0 +1,13 @@
+dialogues 151 total 198
+width done 568 failures 0 old 37
+width done 667 failures 0 old 76
+width done 844 failures 0 old 116
+width done 932 failures 0 old 162
+width done 390 failures 0 old 199
+SUMMARY {
+  tests: 755,
+  failures: 0,
+  oldFailures: 199,
+  maxMs: 254.04964800000016,
+  smallest: 16.5
+}
