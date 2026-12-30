@@ -1,5 +1,7 @@
 # env1: 8 new houses (그대리 / Grok)
 
+**ALL 8 PICTURES ARE FINISHED AND ACCEPTED (30 Dec), they are in the game since v68. Very good work. Make nothing more and stop.**
+
 **This is the official job.** Branch `grok`, folder `env1`. Owner's OK: 30 Dec 2026. Read this whole file first.
 
 ## Why
@@ -37,7 +39,7 @@ A picture is open when `env1/out/NAME.png` does not exist. Never draw a finished
 - Only 클부장 puts the houses into the game.
 
 ## Again
-(nothing yet)
+(nothing. The refusal of n01_home2 was a mistake of the robot, the picture is good.)
 
 ## Rules
 - Only write `env1/links/NAME.txt` and `env1/b64/NAME.*`. Never touch anything else, never the branches `main`, `art`, `talk`.
