@@ -4,5 +4,5 @@ n03_home2 있음
 n03_home3 있음
 n06_home2 있음
 n06_home3 있음
-n12_home2 받음 1408x1408
-n12_home3 받음 1408x1408
+n12_home2 있음
+n12_home3 있음
