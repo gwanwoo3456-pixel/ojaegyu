@@ -1,1 +1,1 @@
-04 실패 ValueError 영상 파일이 아님: text/html; charset=utf-8
+04 실패 InvalidURL URL can't contain control characters. '/dl/wfAzprN1zwJL/text/html; charset=UTF-8' (found at least ' ')
