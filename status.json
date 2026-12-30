@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:39+09:00",
+ "updated": "2026-12-30T22:40+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -247,11 +247,8 @@
   "branch": "grok",
   "guide": "README.md",
   "total": 71,
-  "done": 62,
+  "done": 65,
   "open": [
-   "63",
-   "64",
-   "65",
    "66",
    "67",
    "68",
