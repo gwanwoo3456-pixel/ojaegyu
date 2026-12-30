@@ -1,0 +1,10 @@
+--- a/play.html
++++ b/play.html
+@@ -6136,2 +6136,7 @@
+ function vlD(g,k,w,by,fl){const q=VLD.p[k];if(!q||!VLK)return 0;const h=w*q[3]/q[2];g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(VLI,q[0],q[1],q[2],q[3],-w/2,by-h,w,h);g.restore();return h-by}
++// Healthy windmill only: actual source rotor pixels and genuine repaired underlay. Original ruins and fallback remain static.
++{const originalMillD=vlD;vlD=function(g,k,w,by,fl){if(k!=='mill'||!VLK||!Number.isFinite(T0)||wxReduce&&wxReduce.matches)return originalMillD(g,k,w,by,fl);
++ const q=VLD.p.mill;if(!q||q.length!==4||q[0]!==2||q[1]!==2||q[2]!==372||q[3]!==431)return originalMillD(g,k,w,by,fl);
++ const body=vnIm('env_windmill_body_v1'),rotor=vnIm('env_windmill_rotor_v1');if(!body||!rotor||!body.complete||!rotor.complete||body.naturalWidth!==372||body.naturalHeight!==431||rotor.naturalWidth!==384||rotor.naturalHeight!==384)return originalMillD(g,k,w,by,fl);
++ const z=w/372,h=431*z;g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(body,-w/2,by-h,w,h);g.translate(-w/2+140*z,by-h+151*z);g.rotate((T0*.5)%(Math.PI*2));g.drawImage(rotor,-192*z,-192*z,384*z,384*z);g.restore();return h-by};}
+ const vlV=()=>VIL.length?VIL.find(v=>v.far):null,vlK=(v,tp,x,y)=>{x=Math.floor(x);y=Math.floor(y);if(!tp||tp==='home'){if(!v.ml)v.ml=[x,y];if(v.ml[0]===x&&v.ml[1]===y)return'mill';return hstr(x+'_'+y)%2?'home1':'home0'}return tp==='sale'?'home0':VLW[tp]?tp:'home0'},vlIn=(v,x,y)=>v&&Math.abs(x-v.x)<v.R+2&&Math.abs(y-v.y)<v.R+2;

@@ -1,0 +1,8 @@
+external metadata gear.js 35908
+external metadata fx.js 21143
+external metadata parts.js 88191
+external metadata lands.js 25740
+external metadata rnx.js 59964
+world harness ready
+ACTUAL V88 FULL ENGINE MILL [{"k":"mill","fl":false,"t":0,"ret":249.01612903225805,"calls":[["save"],["draw","body",-123,-249.01612903225805,246,285.01612903225805],["translate",-30.41935483870968,-149.16129032258064],["rotate",0],["draw","rotor",-126.96774193548387,-126.96774193548387,253.93548387096774,253.93548387096774],["restore"]]},{"k":"mill","fl":true,"t":2,"ret":249.01612903225805,"calls":[["save"],["scale",-1,1],["draw","body",-123,-249.01612903225805,246,285.01612903225805],["translate",-30.41935483870968,-149.16129032258064],["rotate",1],["draw","rotor",-126.96774193548387,-126.96774193548387,253.93548387096774,253.93548387096774],["restore"]]},{"k":"millR","fl":true,"t":2,"ret":247.79514824797843,"calls":[["save"],["scale",-1,1],["draw","atlas",378,2,371,428,-123,-247.79514824797843,246,283.79514824797843],["restore"]]}]
+PASS actual classic-script closure, actual VLD tuple/scoped vnIm, healthy T0 phases/ruined original

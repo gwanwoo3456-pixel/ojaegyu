@@ -1,0 +1,16 @@
+{
+  "files": {
+    "vn/env_windmill_body_v1.webp": [
+      "788857925b",
+      115276
+    ],
+    "vn/env_windmill_rotor_v1.webp": [
+      "663b953f5f",
+      38226
+    ]
+  },
+  "core": [
+    "vn/env_windmill_body_v1.webp",
+    "vn/env_windmill_rotor_v1.webp"
+  ]
+}

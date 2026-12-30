@@ -1,0 +1,60 @@
+{
+  "exactOriginalBodyVisible": 59853,
+  "exactOriginalRotorVisible": 22365,
+  "maxNativeWebPPremultipliedDelta": 1.992156862745098,
+  "sourceHub": [
+    140,
+    151
+  ],
+  "rotorHub": [
+    192,
+    192
+  ],
+  "actualScale": 0.6612903225806451,
+  "actualDraw": [
+    -123,
+    -249.01612903225805,
+    246,
+    285.01612903225805
+  ],
+  "results": [
+    {
+      "mirror": false,
+      "phaseHashes": [
+        "018baa11618b4666d404961eaba9cdab037a02f73a40f9b9d2488c64d6554e95",
+        "cbc35870617b197dc1c039e4350bef4c1612220e67a8ac72e13534d9e019be7a",
+        "e02ff9d3061be3002ec73b44d2d493b01bb938b9ee8f21181a396e3e880e5efe",
+        "43fcffdcb0bcf490bf0dc36e62de447b963f3d6b7fd3ee1555a004793ed156c9",
+        "2b467ff5ce2a75a865091db7f8d9c2894dc215d17f10d1f8fc6720828b3f3d1b"
+      ],
+      "ruinHashes": [
+        "4586d521dc593fa1e8520ea7a036a1f2a34d04588a431bf918fc8d70ac598d36",
+        "4586d521dc593fa1e8520ea7a036a1f2a34d04588a431bf918fc8d70ac598d36",
+        "4586d521dc593fa1e8520ea7a036a1f2a34d04588a431bf918fc8d70ac598d36"
+      ],
+      "hubWorld": [
+        -30.41935483870968,
+        -149.16129032258064
+      ]
+    },
+    {
+      "mirror": true,
+      "phaseHashes": [
+        "02ec49ad00b3a3cbb379edeb422041e8d9f121a050d724d4aad0fdaa43a9625a",
+        "dc06636a48beba6a74cbc96d74a10d525ea27d23d47ebf39cb2017e6be7adf2c",
+        "0f869440f651ba5d9e51330ab9d3c025ff953e46d2b4b0bf85a3fdb9ae3d8ab5",
+        "da1276676b774ec8ef853ce9fa9a41353bc565128ef303d0e1b24920e414d0ab",
+        "3aa3c3b7bb43c81e1746b59a90b74c7f5b19c9388684f2836ad0017cd8889254"
+      ],
+      "ruinHashes": [
+        "e52bd8ee31b8af16c783d9b10b5e89cfed9625ff574553687b11e86518f9649c",
+        "e52bd8ee31b8af16c783d9b10b5e89cfed9625ff574553687b11e86518f9649c",
+        "e52bd8ee31b8af16c783d9b10b5e89cfed9625ff574553687b11e86518f9649c"
+      ],
+      "hubWorld": [
+        30.41935483870968,
+        -149.16129032258064
+      ]
+    }
+  ]
+}
