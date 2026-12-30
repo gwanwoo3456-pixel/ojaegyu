@@ -1,0 +1,37 @@
+--- a/play.html
++++ b/play.html
+@@ -7954,6 +7954,26 @@
+  // Micro-step only for existing overlap with multiple moving actors, no new static penetration.
+  return count>=2&&newSum<oldSum-gc_EPS&&newMax<=oldMax+.026;
+ }
++// A pre-existing static overlap may lie on a flat signed-distance seam (e.g. two crop boxes).
++// Admit only a requested non-worsening step with a bounded straight, wall-valid route to
++// reduced penetration. No new solid is entered; ordinary contact and collision stay strict.
++function gc_staticExitStep(from,dx,dy,solids,wallAdvance,radius){
++ const len=Math.hypot(dx,dy);if(len<=gc_EPS)return false;
++ const old=solids.filter(s=>!s.soft&&gc_signedDistance(s,from.x,from.y,radius)<-gc_EPS);
++ if(!old.length)return false;
++ const nonWorse=(a,b)=>solids.every(s=>{const d0=gc_signedDistance(s,a.x,a.y,radius),d1=gc_signedDistance(s,b.x,b.y,radius);return d1>=-gc_EPS||d0<-gc_EPS&&d1>=d0-gc_EPS});
++ const wallOK=(a,b)=>{const x=b.x-a.x,y=b.y-a.y;return ((!x||wallAdvance(a.x,a.y,x,0))&&(!y||wallAdvance(b.x,a.y,0,y)))||((!y||wallAdvance(a.x,a.y,0,y))&&(!x||wallAdvance(a.x,b.y,x,0)))};
++ const better=p=>old.some(s=>gc_signedDistance(s,p.x,p.y,radius)>gc_signedDistance(s,from.x,from.y,radius)+gc_EPS);
++ let p={x:from.x+dx,y:from.y+dy};
++ if(!nonWorse(from,p)||!wallOK(from,p))return false;
++ if(better(p))return true;
++ const ux=dx/len,uy=dy/len;
++ for(let d=len+.05;d<=1.25;d+=.05){const q={x:from.x+ux*d,y:from.y+uy*d};
++  if(!nonWorse(p,q)||!wallOK(p,q))return false;
++  if(better(q))return true;p=q;
++ }
++ return false;
++}
+ function gc_moveGroundAvatar(from,delta,solids,wallAdvance,radius=.30,step=.10){
+  if(![from.x,from.y,delta.x,delta.y,radius,step].every(Number.isFinite)||radius<=0||step<=0||step>.25)throw TypeError('invalid movement');
+  const count=Math.max(1,Math.ceil(Math.hypot(delta.x,delta.y)/step));if(count>1000)throw RangeError('move too large');
+@@ -7986,6 +8006,7 @@
+     if((wx||wy)&&allowed(start,{x:nx,y:ny})){x=nx;y=ny;tangent=true;break;}
+    }
+   }
++  if(!xm&&!ym&&!tangent&&(dx||dy)&&gc_staticExitStep(start,dx,dy,solids,wallAdvance,radius)){x=start.x+dx;y=start.y+dy;tangent=true;}
+   if(!xm&&!ym&&!tangent&&(dx||dy)){
+    const z=Math.min(1,.025/Math.hypot(dx,dy)),sx=dx*z,sy=dy*z,nx=start.x+sx,ny=start.y+sy;
+    const wx=(!sx||wallAdvance(start.x,start.y,sx,0))&&(!sy||wallAdvance(nx,start.y,0,sy));
