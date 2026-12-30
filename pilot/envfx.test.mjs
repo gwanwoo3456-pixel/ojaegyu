@@ -45,8 +45,8 @@ test('multi-object: no crash, consistent for many calls', () => {
     results.push(lampGlow(t, i % 20, i % 15));
   }
   assert.strictEqual(results.length, 2000);
-  // spot-check determinism on a few
-  assert.strictEqual(seaFrame(5.5, 3, 7), results[0 + 4 * 3]); // rough index check skipped for speed
+  // determinism check on first sea call
+  assert.strictEqual(seaFrame(5, 0, 0), results[0]);
 });
 
 test('envParams dispatch', () => {
