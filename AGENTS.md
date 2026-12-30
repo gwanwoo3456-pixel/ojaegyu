@@ -2,7 +2,14 @@
 
 This branch (`art`) holds drawing jobs. The game itself is on the branch `main`. Read this whole file before you start.
 
-## Your job now: `jobs/star`
+## Which job?
+The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
+1. `jobs/opening`: 24 scene pictures for the opening. **Everything you need stands in `jobs/opening/README.md`. The rules below are not for that job.**
+2. `jobs/star`: 23 villagers. Everything below.
+
+Work without stopping and without asking. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.
+
+## Job `jobs/star`
 The village 별밭마을 (Star Field Village) in the sea republic Bellona still shows old drawings for its 23 people.
 You draw all 23 people new with your own image generation tool, cut them with the ready tool, and put them into the game.
 12 LOOK images + 6 ACTION images = 18 images.

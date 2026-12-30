@@ -1,0 +1,74 @@
+OPENING OF "모쏠 용사 오재규" - 24 new scene pictures
+Each file: jobs/opening/out/<name>.png, 1536x1024. "FREE" = keep this part calm, a speech bubble will be placed there.
+
+s60.png  REF: jaegyu
+Small bright office in Seoul on a December afternoon, desks, monitors, a small plant, snow outside the window. LEFT: Jaegyu at his desk, no backpack, turning around in shock, hands up, blushing. RIGHT: a cheerful department head, man in his 50s, short gray hair, round belly, navy suit and loosened green tie, pats Jaegyu's shoulder and shows a thumbs up. FREE: upper middle.
+
+s61.png  REF: jaegyu
+Office break room with a glowing vending machine and paper coffee cups. LEFT: section chief Kim, slim man around 45, side-parted black hair, thin silver glasses, light blue shirt, dark vest, lecturing like a strict coach, one finger raised. RIGHT: Jaegyu, no backpack, writes everything into a tiny memo pad, deadly serious, sweat drop. FREE: upper middle.
+
+s62.png  REF: jaegyu
+Jaegyu's small evening room, but now we see the other side: shelves full of comic books and little figures of an invented magical girl (see s65), a star-shaped lamp. CENTER RIGHT: Jaegyu, half body, checked shirt and green backpack, both hands on his cheeks, nervous and happy. FREE: left third.
+
+s63.png  REF: seoyeon
+The same Christmas restaurant, wide view from farther away. Jaegyu sits far LEFT and Seoyeon far RIGHT at the table, both stare down at the pasta, stiff and embarrassed. Big old wall clock above the middle. Cold steamless pasta, one sad candle. A comic feeling of endless silence. FREE: lower edge.
+
+s64.png  REF: seoyeon
+Same restaurant, anime close-up of Seoyeon. Her face fills the RIGHT half, kind, a little awkward smile, head slightly tilted, asking a question. Soft blurred lights behind. FREE: left third.
+
+s65.png  REF: jaegyu, seoyeon
+Same restaurant. Jaegyu in the LEFT half, eyes sparkling like stars, proudly holds out a small figure with both hands toward the viewer, big in the CENTER. The figure is an invented magical girl "Star Girl Lulu": short mint green bob hair, big golden star on a headband, white and orange dress with a short cape, star wand. She must not look like any existing anime character. Golden sparkles around the figure. FREE: right third.
+
+s66.png  REF: seoyeon
+Same restaurant, close-up of Seoyeon in the RIGHT half, frozen polite smile, one eyebrow twitching, big sweat drop, leaning back a little, pale blue gloom behind her. FREE: left third.
+
+s67.png  REF: truck
+Night street in the snow, dramatic low angle: the same white delivery truck rushes toward the viewer, slightly tilted, sliding on the icy road, snow spraying from the wheels, two huge blinding headlights with light rays. No person in the picture. No text on the truck.
+
+s68.png  REF: jaegyu, truck
+Night crosswalk. Extreme anime close-up of Jaegyu in the RIGHT half, looking back over his shoulder, eyes wide with wonder, a small hopeful smile, blue umbrella in his hand. Harsh white headlight glow from the left on his cheek and glasses. FREE: upper left.
+
+s69.png  REF: fall
+Breathtaking wide view of a fantasy world from high in the sky at sunrise: big green continents, blue sea, snowy mountains, a desert, a red glowing dark island far away, clouds below. In the UPPER LEFT tiny Jaegyu falls head first toward it, his backpack and umbrella flying behind him, a long trail of light. FREE: lower edge.
+
+s70.png  REF: luna
+Beautiful anime close-up of Luna, seen from below by someone lying in the straw. Her face with the big hat fills the CENTER and RIGHT, bright blue eyes, curious, sunlight through her silver lavender hair, blue sky, petals and straw flying. FREE: left third.
+
+s71.png  REF: jaegyu_village, luna, village
+Village square with thatched houses and flowers. LEFT OF CENTER: Jaegyu, shoulders pulled up, shy. RIGHT: Luna presents him with both arms like a showman. Around and behind them eight very different friendly villagers, old and young, a dwarf woman, an orc farmer woman, two children, all smiling and waving. FREE: upper middle.
+
+s72.png  REF: jaegyu_village, luna
+Wooden pier at the sea in late golden afternoon, blue water. LEFT: Jaegyu leans back with all his strength, the fishing rod bent, face red. RIGHT: Luna cheers behind him, holding his shirt. CENTER: a funny fat silver fish jumps out of the water with a splash. FREE: upper left and upper right corners.
+
+s73.png  REF: jaegyu_village, village
+Cozy house of the village chief. RIGHT: the chief, tiny old man with a huge white moustache and a walking stick, explains with a raised finger. LEFT: Jaegyu listens, and in a soft cloud above him he imagines himself with a crown, a red cape and a very embarrassed face. FREE: middle.
+
+s74.png  REF: jaegyu_village, luna
+Evening light. A small empty cottage with a round door, an overgrown flower garden and a wooden signboard without any letters. In front, seen from behind: Jaegyu CENTER LEFT and Luna CENTER RIGHT, looking at the house. One window seems to glow warmly as if in a dream. FREE: sky.
+
+s75.png  REF: jaegyu_village, luna
+A pony cart full of wheat sacks on a country road between green hills, mountains with a dwarf town far away. Luna drives on the RIGHT, laughing, holding the reins. Jaegyu sits LEFT between the sacks, bouncing, holding on to a sack. FREE: sky.
+
+s76.png  REF: jaegyu_village, luna, village
+Village festival in the daytime with paper garlands. In front four round slimes, green, pink, blue and yellow, race over a small track with funny faces. Behind the fence: LEFT Jaegyu screams and cheers with his fist in the air, happier than ever. RIGHT Luna laughs at him. Crowd behind. FREE: upper middle.
+
+s77.png  REF: luna_battle, jaegyu_village, dead_night
+Burning village at purple dusk, last blue light of a broken magic shield. RIGHT OF CENTER: Luna without her hat, hair loose and messy, exhausted, kneels down in front of Jaegyu and smiles with relief, turning her back to the dark side. LEFT: Jaegyu on the ground looks up at her with tears and a thankful smile. Behind Luna, on the far right, only dark smoke. FREE: upper left.
+
+s78.png  REF: luna_battle, karzak, jaegyu_village
+Same place, horror moment, camera low. CENTER: Luna, half body, still smiling toward the viewer's left, has not noticed anything. Directly BEHIND her, huge and dark, Karzak rises out of black smoke with glowing red eyes, his black and red sword lifted high over his head with both hands, ready to strike down at her back. LEFT FRONT: the dark back of Jaegyu's head and his reaching hand. FREE: upper left.
+
+s79.png  REF: luna_battle, karzak
+The climax, like the most dramatic frame of an anime film. Side view. RIGHT: Karzak, who stands BEHIND Luna, has just swung his sword. LEFT OF HIM: Luna, seen from the side with her back to Karzak, is thrown forward to the left, head back, eyes wide, mouth open, hair and cape flying. One huge curved white and pale blue slash of light runs across her BACK from the upper right to the lower left. Torn pieces of her cape and many small golden stars scatter. High contrast, dark background with white rays. It must be perfectly clear that he hits her from behind, on the back. ABSOLUTELY NO BLOOD, no wound, no red liquid.
+
+s80.png  REF: jaegyu_village, luna_battle
+Extreme anime close-up of Jaegyu's face, frontal, screaming, tears flying off his glasses. In both glasses lenses a small white slash of light is reflected. Dark blue background with white rays. The face is in the lower two thirds, FREE: upper edge.
+
+s81.png  REF: luna_battle, jaegyu_village
+Burning village, quiet now. CENTER: Jaegyu sits on the ground and holds Luna in his arms, he cries, she smiles weakly up at him and holds out her blue notebook with the golden star. Small blue and golden light particles rise from her. No blood, no wound. Sad and tender, like a father-like friend holding a friend, nothing romantic. FREE: upper left and upper right.
+
+s82.png  REF: luna_battle
+Close view of the ground at dusk: the blue notebook with the golden star lies open in the ashes, wind turns the pages, a child-like drawing of a girl with a witch hat and a man with glasses and two rice bowls on the page. One small golden star sticker glows next to it. No person. No letters.
+
+s83.png  REF: jaegyu_village, village
+New morning. Jaegyu seen from behind, CENTER LEFT, small, checked shirt, the blue notebook under his arm, a travel bag, stands on a hill. In front of him an unknown wide world: road, a town with walls, mountains, sea, the first big star still in the sky. Hopeful, end of a prologue. FREE: lower edge.
