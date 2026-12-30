@@ -10,11 +10,11 @@ For every scene number NN from 04 to 71:
 Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
 ## WHO WORKS HERE NOW (30 Dec, 21:10)
-**The only video worker is Grok.** Muse ("몽사원") now writes texts on the branch `talk`: if you are Muse, stop here, make no more videos and go there. (If Muse has already finished scene 49, she may still hand it over.)
+**The only video worker is Grok.** Muse ("몽사원") now writes texts on the branch `talk`: if you are Muse, stop here, make no more videos and go there. 
 Who does what and the live list of open scenes: branch `board`, https://github.com/gwanwoo3456-pixel/ojaegyu/blob/board/README.md . 쥐차장 (ChatGPT Dot) watches the progress and may ask you to go on.
-**Open: 49 and 56 to 71**, as long as `out/NN.mp4` does not exist. A file in `out/` is finished, never make it again. If the programmer deletes it, it was rejected: make it again.
+**Open: 60 to 71**, as long as `out/NN.mp4` does not exist. A file in `out/` is finished, never make it again. If the programmer deletes it, it was rejected: make it again.
 
-Take first 49, then 56, 57 and so on, one after the other. After each clip read `out/log.txt`: `NN 받음` = finished, go on. `NN 실패` = read the reason and repair it.
+Take first 60, then 61, 62 and so on, one after the other. **Scene 60 has a NEW picture and a new prompt (30 Dec, 22:24): load `scenes/60.jpg` and `prompts/60.txt` fresh and make this clip again.** After each clip read `out/log.txt`: `NN 받음` = finished, go on. `NN 실패` = read the reason and repair it.
 
 ### Four ways to hand over a clip, take the first one that works
 1. Your workspace can run `curl`: use step 5 below, then write the address into `links/NN.txt`.
