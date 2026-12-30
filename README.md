@@ -9,10 +9,22 @@ For every scene number NN from 04 to 71:
 
 Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out/NN.mp4` exists.
 
+## WHO WORKS HERE NOW (30 Dec, 20:15)
+The first worker (Grok) has used up its limit. **The new worker is Muse ("몽실이").** Everything below is for you. Scenes 01 to 55 are finished, except 32.
+**Open: 32, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71.**
+
+**TEST FIRST: make only scene 32 and hand it over. Wait 3 minutes and read `out/log.txt`.** If it says `32 받음`, go on with 56 and then one after the other. If it says `32 실패`, read the reason, repair it and try the next way of handing over. Do not make the other clips before 32 has arrived.
+
+### Four ways to hand over a clip, take the first one that works
+1. Your workspace can run `curl`: use step 5 below, then write the address into `links/NN.txt`.
+2. Your video tool gives a public address of the finished MP4 (for example on `fbcdn.net`): copy the COMPLETE address with everything after the `?` into `links/NN.txt`.
+3. You can read the MP4 as a file and commit text files from it: turn it into base64 with a program, cut it into text files of at most 700000 characters, `b64/NN.000.txt`, `b64/NN.001.txt` and so on, and commit an empty file `b64/NN.done` as the LAST step. Never write base64 yourself, never shorten it.
+4. None of these works: say so and stop. The owner then downloads the clip from the chat and gives it to the programmer.
+
 ## QUALITY: 720p ONLY (owner's order, 30 Dec, 18:25, this beats every older text)
 - **Every clip must be 720p, that is 1152x768.** Set 720p in the video tool for every clip and check width and height of the file before you upload it (`ffprobe`). A clip in 480p (672x448) is never uploaded, the robot refuses it.
 - **If 720p is not possible (limit reached, tool gives only 480p): STOP THE WHOLE RUN AT ONCE.** Do not go on in 480p, do not add the scene to `skip.txt`. Say in your report: "720p 한도, NN번에서 중단". The next scheduled run tries again with the same scene in 720p, and stops again if the limit is still there.
-- The scenes from 20 on were made in 480p. They have been deleted and are open again: make them new in 720p, lowest number first.
+- The picture shape is 3:2. If your tool cannot do 3:2, take 16:9 in 1280x720 and tell the owner.
 
 ## Scheduled runs
 - Only one run at a time. First look at the newest commit whose message begins with `link:`. If it is younger than 15 minutes and not from your own run, another run is still working: stop at once and change nothing.
@@ -33,7 +45,7 @@ Scenes 01, 02 and 03 are finished, skip them. A scene is also finished when `out
 7. `out/log.txt` shows the result: "NN 받음" means it worked, "NN 실패" gives the reason. Then upload again and change `links/NN.txt`.
 
 ## Rules
-- Only add files `links/NN.txt` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
+- Only add files `links/NN.txt`, `b64/NN.*` and `skip.txt`. Never change `scenes/`, `prompts/`, `tools/`, `.github/` or this file.
 - Upload only the clips of this job, nothing else. Never put a password, key or token anywhere.
 - Never invent an address. A path like /workspace/... is not a public address. If you cannot make the video from the picture, say so at once. Never pretend.
 - If the video tool refuses a scene, skip it and name the number at the end.

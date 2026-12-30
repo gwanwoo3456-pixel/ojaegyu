@@ -1,9 +1,9 @@
-# links/NN.txt 에 영상 주소가 올라오면 영상을 받아 out/NN.mp4 로 저장한다 (이 가지에만)
+# links/NN.txt 에 영상 주소가 올라오거나 b64/NN.done 이 올라오면 영상을 받아 out/NN.mp4 로 저장한다 (이 가지에만)
 name: fetch-video
 on:
   push:
     branches: [grok]
-    paths: ['links/*.txt']
+    paths: ['links/*.txt','b64/*.done']
 permissions:
   contents: write
 concurrency:

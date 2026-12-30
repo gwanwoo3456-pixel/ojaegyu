@@ -1,9 +1,9 @@
 # links/NN.txt 의 주소에서 영상을 받아 확인하고 out/NN.mp4 로 둔다. 결과는 out/log.txt
-import glob,html,http.cookiejar,json,os,re,subprocess,urllib.request
+import base64,glob,html,http.cookiejar,json,os,re,subprocess,urllib.request
 from urllib.parse import urlparse
 UA={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 MAX=60*1024*1024
-HOSTS=('litter.catbox.moe','tmpfiles.org','uguu.se')   # 여기서만 받는다
+HOSTS=('litter.catbox.moe','tmpfiles.org','uguu.se','fbcdn.net')   # 여기서만 받는다
 def allowed(u):
     p=urlparse(u);h=(p.hostname or '').lower()
     return p.scheme=='https' and (any(h==a or h.endswith('.'+a) for a in HOSTS) or u.startswith('https://raw.githubusercontent.com/gwanwoo3456-pixel/ojaegyu/'))
@@ -58,4 +58,18 @@ for f in sorted(glob.glob('links/[0-9][0-9].txt')):
         if d>22:raise ValueError(f'장면 {n} 그림과 다른 영상 (차이 {d:.0f})')
         open(o,'wb').write(b);open(tag,'w').write(u);log.append(f'{n} 받음 {r}')
     except Exception as e:log.append(f'{n} 실패 {type(e).__name__} {str(e)[:600]}')
+# 글자로 바꿔 올린 영상: b64/NN.000.txt, NN.001.txt … 다 올라오면 b64/NN.done
+for f in sorted(glob.glob('b64/[0-9][0-9].done')):
+    n=os.path.basename(f)[:2];L=sorted(glob.glob(f'b64/{n}.[0-9][0-9][0-9].txt'));t=''.join(''.join(open(x,encoding='ascii',errors='ignore').read().split()) for x in L);tag=f'out/{n}.src';h='b64:'+str(len(t))+':'+t[-24:]
+    if os.path.exists(f'out/{n}.mp4') and os.path.exists(tag) and open(tag).read()==h:continue
+    try:
+        b=base64.b64decode(t,validate=True)
+        if len(b)>MAX or b'ftyp' not in b[:64]:raise ValueError('영상 파일이 아님')
+        open('/tmp/v.mp4','wb').write(b);r=ok('/tmp/v.mp4')
+        if not r:raise ValueError('열리지 않는 영상 (잘린 조각이 있는지 확인)')
+        if int(r.split('x')[0])<1100:raise ValueError(f'720p가 아님 ({r})')
+        d=differ('/tmp/v.mp4',n)
+        if d>22:raise ValueError(f'장면 {n} 그림과 다른 영상 (차이 {d:.0f})')
+        open(f'out/{n}.mp4','wb').write(b);open(tag,'w').write(h);log.append(f'{n} 받음 {r}')
+    except Exception as e:log.append(f'{n} 실패 {type(e).__name__} {str(e)[:300]}')
 open('out/log.txt','w').write('\n'.join(log)+'\n');print('\n'.join(log))
