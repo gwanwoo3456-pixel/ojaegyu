@@ -1,0 +1,28 @@
+{
+  "kind": "QA candidate only",
+  "main_base_commit": "bdfbd793befd56d0666f632275bc382544398614",
+  "base_play_sha256": "ad1600f0d65c06982b53101adbb33aa2bb889cf26c8174fca858a667d91780ba",
+  "candidate_play_sha256": "1e1809bc1ee51480d7b3d636302f8d89a49c3a0c70447476c0f62e705c109cf4",
+  "quest_receipts_v142_local_base": "e0e56e3027fd3e412a46bebb5fb94b3e63d625a02755b72e7da5ac8fd24ba9a1",
+  "quest_receipts_local_coapply": "480f956870ec25deecc587d4e429038707539d66c766ec258bdf2ce9feab74ab",
+  "reverse_exact": true,
+  "syntax_pass": 5,
+  "native_assertions": 28,
+  "production_affected_files": [
+    "play.html"
+  ],
+  "files": {
+    "indoor-talk-v142.diff": {
+      "bytes": 2207,
+      "sha256": "a9636d89c9bdeb071fd920e83e51103a707ceac49bafd018d83ad2882076e840"
+    },
+    "README.md": {
+      "bytes": 2228,
+      "sha256": "d1e4e864b062077273772e65db1c8b78c9065f9bb2cb0ee501e288c13a1c71ad"
+    },
+    "qa-summary.json": {
+      "bytes": 57373,
+      "sha256": "9a4c0a610e77bfc15665fdbd24221de45b32df9a6ca585c1eb6fbdb02c71439b"
+    }
+  }
+}
