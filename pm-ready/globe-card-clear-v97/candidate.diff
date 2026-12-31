@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -6243,7 +6243,7 @@
+  o.push(`마을 ${mine.length}곳 · 세금 ${TAX(n)}%${got?` · 빼앗은 마을 ${got}곳`:''}${lost?` · 잃은 마을 ${lost}곳`:''}`);return o}
+ // 나라 목록·나라 설명 창도 좌우 세이프가 다를 때 화면 가운데에 둔다
+ {const s=document.createElement('style');s.textContent='.ls #ov:has(>.win.nlw){padding-left:calc(10px + max(var(--sal),var(--sar)));padding-right:calc(10px + max(var(--sal),var(--sar)))}';document.head.appendChild(s)}
+-const nlWin=(h,x)=>{win((x?'':X)+h);$('ov').firstChild.classList.add('nlw')};
++const nlWin=(h,x)=>{ncShow(-1);win((x?'':X)+h);$('ov').firstChild.classList.add('nlw')};
+ // 목록. tu: 루나 앞에서 고르는 중이면 다 듣고 부를 함수
+ function nlUI(tu){const g=CNM.map((c,k)=>{const L=[];for(let i=0;i<18;i++)if(CONT[i]===k)L.push(i);return L.length?`<div class="nlt">${c}</div><div class="nlg">${L.map(i=>`<button class="nlc${tu&&nlH(i)?' h':''}" data-n="${i}" style="--c:${NAT[i].col}">${nlF(i)}<span><b>${NAT[i].n}</b><small>${tu&&nlH(i)?'✔ 들었다':NLR[i].t}</small></span></button>`).join('')}</div>`:''}).join(''),v=P.fl.note?luNat():null;
+  nlWin(`<h2>엘디오라 18개 나라 이야기</h2><p>${tu?'루나가 두꺼운 책을 펼쳤다. 궁금한 나라를 고르면 루나가 이야기해 준다.':v?`루나가 빌려준 책. 내가 직접 가 본 나라는 ${v.size}/18.`:'루나의 책. 나라마다 특징과 역사, 지금 상황이 적혀 있다.'}</p><div class="nlb">${tu?'<button class="bt p" id="nl0">이제 됐어요<small>나중에 메뉴에서도 볼 수 있다</small></button>':''}<button class="bt" id="nl1">엘디오라의 역사<small>모두가 함께 겪은 일</small></button></div>${g}`,tu);

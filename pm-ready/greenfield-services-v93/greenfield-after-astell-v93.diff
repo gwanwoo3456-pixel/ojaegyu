@@ -1,0 +1,9 @@
+--- a/play.html
++++ b/play.html
+@@ -7947,5 +7947,5 @@
+ // Real estate and carriage service props: genuine textured art, original SPX dimensions/anchors.
+ // National service art follows the physical village, never the current occupier.
+-const T3_NATIONAL_SERVICE={0:'env_svc_n00_v1',2:'env_svc_n02_v1',3:'env_svc_n03_v1',4:'env_svc_n04_v1',8:'env_svc_n08_v1'};
++const T3_NATIONAL_SERVICE={0:'env_svc_n00_v1',1:'env_svc_n01_v1',2:'env_svc_n02_v1',3:'env_svc_n03_v1',4:'env_svc_n04_v1',8:'env_svc_n08_v1'};
+ const t3ServiceImg=r=>{const n=Number.isInteger(r)&&T3_NATIONAL_SERVICE[r];if(n){const m=vnIm(n);if(m&&m.complete&&m.naturalWidth===1559&&m.naturalHeight===291)return m}
+  const im=vnIm('env_services_v1');return im&&im.naturalWidth===1559&&im.naturalHeight===291?im:null};
