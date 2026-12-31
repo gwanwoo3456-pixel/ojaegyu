@@ -1,0 +1,15 @@
+--- a/play.html
++++ b/play.html
+@@ -7947,10 +7947,10 @@
+ // Real estate and carriage service props: genuine textured art, original SPX dimensions/anchors.
+ // National service art follows the physical village, never the current occupier.
+-const T3_NATIONAL_SERVICE={0:'env_svc_n00_v1',8:'env_svc_n08_v1'};
++const T3_NATIONAL_SERVICE={0:'env_svc_n00_v1',3:'env_svc_n03_v1',8:'env_svc_n08_v1'};
+ const t3ServiceImg=r=>{const n=Number.isInteger(r)&&T3_NATIONAL_SERVICE[r];if(n){const m=vnIm(n);if(m&&m.complete&&m.naturalWidth===1559&&m.naturalHeight===291)return m}
+  const im=vnIm('env_services_v1');return im&&im.naturalWidth===1559&&im.naturalHeight===291?im:null};
+ function t3ServiceD(g,im,k,x,y,z){const q=SPX&&SPX.sgn&&SPX.sgn[k];if(!im||!q)return spD(g,'sgn',k,x,y,z);
+  g.imageSmoothingQuality='high';g.drawImage(im,q[0],q[1],q[2],q[3],x-q[4]*z,y-q[5]*z,q[2]*z,q[3]*z);return q}
+-{const j0=jArt;jArt=function(g,p){if(p.t3&&SPX&&SPX.sgn){const v0=VIL[t3Vi(p.xid)],im=p.t3==='re'||p.t3==='co'?t3ServiceImg(v0&&v0.rg):null;
++{const j0=jArt;jArt=function(g,p){if(p.t3&&SPX&&SPX.sgn){const v0=VIL[t3Vi(p.xid)],im=p.t3==='re'||p.t3==='co'?t3ServiceImg(v0&&v0.rg===3&&v0.far?null:v0&&v0.rg):null;
+  if(im||vnIm('sgn')){const Z=.33;if(p.t3==='re'){const v=VIL[t3Vi(p.xid)];t3ServiceD(g,im,(P.hr||{})[v.i]!=null?'ky':hsWk(v)>=0?'up':'dn',50,4,Z);t3ServiceD(g,im,'ds',-52,6,Z)}else{t3Coach(g,'stop');t3ServiceD(g,im,'ps',62,10,Z)}}}j0(g,p)}}
+ // ---- 집값 ----
