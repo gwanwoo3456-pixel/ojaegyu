@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -7011,7 +7011,7 @@
+  if(EW){if(EW.jail)return BG.k==='boss'?'ba':'jl';if(EW.trial)return'vi';if(EW.hall)return EW.fight&&!EW.dn?'bo':'pa';if(EW.dg&&EW.dg.tw)return'dm';if(EW.dg)return['du','ru','ca','ca','ru','ca'][(DNM[EW.dg.n]||[])[1]]||'du';if(EW.in){const q=EW.b.tp;if(q==='temple')return'te';if(q==='inn'||q==='guild')return'in';return'n'+n2(EW.v.rg)+(EW.v.s>2?'k':EW.v.s>1?'c':'t')}if(EW.earth)return BG.k==='boss'?'wr':'dm'}
+  const h=VIL.find(v=>v.hos&&dist(v,pl)<v.R+16);if(h)return h.siege?'wr':'vi';if(EV&&EV.duel)return'ba';
+  if(t&&t.rg<18){if(muFst&&muFst.i===t.i&&muNow()<muFst.t)return'fe';if(own(t)===14&&t.rg!==14&&!P.dk)return'dm';return'n'+n2(t.rg)+(t.s>2?'k':t.s>1?'c':'t')}
+- if((muCb=muFight()?1:0))return'ba';if(pl.sail)return'sa';const a=D.act;if(a===14)return'dm';if(night()>.6)return'ni';
++ if((muCb=BG.k==='boss'&&(D.fight||EW?.fight)&&muFight()?1:0))return'ba';if(pl.sail)return'sa';const a=D.act;if(a===14)return'dm';if(night()>.6)return'ni';
+  return['pl','pl','pl','pl','fo','mo','mo','de','de','fo','mo','de','sn','fo','dm','ea','ea','ea'][a]||'pl'}
+ // 긴 곡도 폰 메모리를 덜 먹게 32kHz로 푼다
+ let muDC=null;try{muDC=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,32000)}catch(e){}
