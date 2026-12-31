@@ -1,0 +1,9 @@
+--- a/play.html
++++ b/play.html
+@@ -10456,5 +10456,5 @@
+ </style><style id="trade-fit">/* 돌린 화면에서도 칸 너비를 보고 여덟 가지를 한 줄에 편다. 말풍선은 판을 덮지 않는다 */
+ #g.ls #ov.trd_ .tr-split .trsections{container-type:inline-size}
+-@container (min-width:355px) and (max-width:620px){#g.ls #ov.trd_ .tr-split .trl{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(56px,100%);gap:3px}
++@container (min-width:376px) and (max-width:620px){#g.ls #ov.trd_ .tr-split .trl{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(56px,100%);gap:3px}
+ #g.ls #ov.trd_ .tr-split .trl button{min-width:0;padding:2px 0!important;max-height:84px}#g.ls #ov.trd_ .tr-split .trl button img{height:26px;max-height:26px}#g.ls #ov.trd_ .tr-split .trl button b{font-size:11.5px}#g.ls #ov.trd_ .tr-split .tr-scroll-cue{display:none}}
+ #g.ls #ov.trd_ .trs{left:calc(58% + 16px + var(--sal))}
