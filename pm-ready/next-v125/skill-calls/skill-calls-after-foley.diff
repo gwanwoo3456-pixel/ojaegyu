@@ -1,0 +1,76 @@
+--- a/play.html
++++ b/play.html
+@@ -7050,15 +7050,28 @@
+ const SF_TARGET_PRIME=['0m_slime_hit_v2','0m_flesh_hit','0m_sword_strike','0m_orc_wolf_attack','0m_beast_death','0p_player_guard',...RV_HERO,...RV_MON];
+ // User-approved recorded Foley composites: each unique cast; no generated tones.
+ const RF_CLASS_PRIME=Object.fromEntries(Object.keys(SF_CLASS_PRIME).map(c=>[c,[1,2,3,4].map(i=>'0f_'+c+'_'+i)]));
+-const SF_COMBAT_EXPECTED=[...new Set([...Object.values(SF_CLASS_PRIME).flat(),...SF_TARGET_PRIME,...Object.values(RF_CLASS_PRIME).flat()])];
++// Same Orion voice: exact Korean skill names, one utterance on accepted cast.
++const VS_CLASS_PRIME=Object.fromEntries(Object.keys(SF_CLASS_PRIME).map(c=>[c,[1,2,3,4].map(i=>'0vs_'+c+'_'+i)]));
++const SF_COMBAT_EXPECTED=[...new Set([...Object.values(SF_CLASS_PRIME).flat(),...SF_TARGET_PRIME,...Object.values(RF_CLASS_PRIME).flat(),...Object.values(VS_CLASS_PRIME).flat()])];
+ let sfLastNew=null,sfLastStock=null;
+ function sfMarkCombat(k){if(mode!=='play'||OW||ac?.state!=='running')return;if(SF_COMBAT_EXPECTED.includes(k))sfLastNew={k,t:performance.now()};else if(['21','22','23'].includes(k))sfLastStock={k,t:performance.now()}}
+ function sfWarm(ow=false){if(!ac||ac.state!=='running'||sfMute()||!window.SFD)return;const now=performance.now(),active=Object.values(SFB).filter(e=>e.pending).length;let free=2-active;if(free<=0)return;const cur=SF_CLASS_PRIME[P?.cls]||SF_CLASS_PRIME.war,opening=[];
+  if(OW&&OWT?.S){for(let i=OW.i;i<Math.min(OW.i+5,OWT.S.length);i++){const q=OWT.S[i],e=q?.[6],l=e?.sx;if(Array.isArray(l)){for(const a of Array.isArray(l[0])?l:[l])if(a[0])opening.push(a[0])}if(e?.car)opening.push('0o_car_approach','0o_car_horn','0o_car_crash','06','07','38')}}
+- const order=[...opening,cur[0],'21','22','0m_slime_hit_v2','0m_flesh_hit','23',RV_HERO[0],RV_MON[0],...cur.slice(1),...(RF_CLASS_PRIME[P?.cls]||RF_CLASS_PRIME.war),...RV_HERO,...RV_MON,...SF_TARGET_PRIME,...SF_COMBAT_EXPECTED,...Object.keys(SFD)];for(const k of new Set(order)){const q=SFD[k],e=SFB[k];if(!q||q[3]||(!ow&&!opening.includes(k)&&k>='30')||e?.b||e?.pending||e?.retryAt>now)continue;sfBuf(k);if(--free<=0)break}}
++ const order=[...opening,cur[0],'21','22','0m_slime_hit_v2','0m_flesh_hit','23',RV_HERO[0],RV_MON[0],...(VS_CLASS_PRIME[P?.cls]||VS_CLASS_PRIME.war),...cur.slice(1),...(RF_CLASS_PRIME[P?.cls]||RF_CLASS_PRIME.war),...RV_HERO,...RV_MON,...SF_TARGET_PRIME,...SF_COMBAT_EXPECTED,...Object.keys(SFD)];for(const k of new Set(order)){const q=SFD[k],e=SFB[k];if(!q||q[3]||(!ow&&!opening.includes(k)&&k>='30')||e?.b||e?.pending||e?.retryAt>now)continue;sfBuf(k);if(--free<=0)break}}
+ const sfMute=()=>!ac||!SND.on||TEST&&!window.__mu;
+ // 한 번 울린다: 이름, 크기, 높낮이, 뒤로 미룰 시간
+-function sfPlay(k,v=1,p=1,at=0){if(sfMute())return false;const b=sfBuf(k);if(!b)return false;const s=ac.createBufferSource(),g=ac.createGain(),n=ac.currentTime+at;s.buffer=b;s.playbackRate.value=p;g.gain.value=v;s.connect(g);g.connect(mst);s.start(n,SFB[k].o);sfMarkCombat(k);if(window.__sl)__sl.push([k,OW?OW.cut:-1,mode]);return true}
++let rvVoiceNode=null;
++function rvVoiceStop(){const q=rvVoiceNode;rvVoiceNode=null;if(!q)return false;try{const n=q.ac.currentTime;q.g.gain.cancelScheduledValues(n);q.g.gain.setValueAtTime(q.g.gain.value,n);q.g.gain.linearRampToValueAtTime(0,n+.008);q.s.stop(n+.008)}catch(_){}return true}
++function sfPlay(k,v=1,p=1,at=0){
++ if(sfMute())return false;const b=sfBuf(k);if(!b)return false;
++ const spoken=/^0vs_/.test(k),hero=/^0v_hero_/.test(k),voice=spoken||hero;
++ // A new accepted skill may interrupt the previous short call; never queue a late name.
++ // Basic attacks keep their original recordings but don't talk over a skill.
++ let n=ac.currentTime+at;if(voice){if(rvVoiceNode&&(rvVoiceNode.ac!==ac||rvVoiceNode.end<=ac.currentTime))rvVoiceNode=null;if(hero&&rvVoiceNode?.spoken)return false;if(rvVoiceNode){rvVoiceStop();n=Math.max(n,ac.currentTime+.010)}}
++ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=p;g.gain.value=v;s.connect(g);g.connect(mst);
++ s.start(n,SFB[k].o);if(voice){const q={s,g,ac,spoken,end:n+Math.max(0,b.duration-SFB[k].o)/p};rvVoiceNode=q;s.onended=()=>{if(rvVoiceNode===q)rvVoiceNode=null}}
++ sfMarkCombat(k);if(window.__sl)__sl.push([k,OW?OW.cut:-1,mode]);return true
++}
+ // Class-specific short combat foley layered over the original swing/cast. No new RNG or game state.
+ // [noise duration, gain, start/end filter Hz, Q, tone duration, gain, start/end Hz, wave]
+ const CS116_BASIC={
+@@ -7110,7 +7123,13 @@
+  if(!e){e=document.createElement('div');e.id='cs116SkillName';e.setAttribute('role','status');e.setAttribute('aria-live','polite');e.setAttribute('aria-atomic','true');e.hidden=true;hud.appendChild(e);const st=document.createElement('style');st.id='cs116SkillNameStyle';st.textContent='#g #cs116SkillName{position:absolute;left:50%;top:calc(149px + var(--sat,0px));transform:translateX(-50%);z-index:9;pointer-events:none;white-space:nowrap;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;padding:5px 12px;border:1px solid var(--cs116Accent,#e9c477);border-radius:6px;background:#16121de8;color:#fff4d6;font:700 15px/1.25 "Gothic A1",sans-serif;text-shadow:0 1px 2px #000;box-shadow:0 2px 5px #0007}#g.ls #cs116SkillName{top:auto;bottom:calc(44px + var(--sab,0px));max-width:calc(100% - 80px)}#g #cs116SkillName[hidden]{display:none!important}';document.head.appendChild(st)}
+  e.style.setProperty('--cs116Accent',(CLS[cls]&&CLS[cls].col)||'#e9c477');e.textContent=name;e.hidden=false;clearTimeout(cs116LabelTimer);cs116LabelTimer=setTimeout(()=>{e.hidden=true},1250);
+ }
+-function cs116Skill(cls,i,name){cs116SkillName(cls,i,name);cs116SkillSound(cls,i);rvHeroEffort(true)}
++function rvNamedSkill(cls,i,name){
++ if(!phase3Active()||!pl||pl.dead||pl.sail||P.cls!==cls||!Number.isInteger(i)||i<0||i>3||CLS[cls]?.sk?.[i]?.n!==name)return false;
++ const id=VS_CLASS_PRIME[cls]?.[i];if(!id||!window.SFD?.[id])return false;
++ // No substitute or delayed speech for a missing/cold exact name.
++ return sfPlay(id,.98,1)
++}
++function cs116Skill(cls,i,name){cs116SkillName(cls,i,name);rvNamedSkill(cls,i,name);cs116SkillSound(cls,i)}
+ 
+ function sfReal(k){if(k==='die')return!!(SFE&&SFE.k==='slime')&&sfPlay('23',.85,.92+R()*.16);if(k==='item'&&sfFarm&&($('mg')||WK))return sfPlay('24',.8,.9+R()*.2);if(k==='crit'){sfPlay('22',.8,.82);return false}const q=SFR[k];return!!q&&sfPlay(q[0],q[1],q[2]?1-q[2]/2+R()*q[2]:1)}
+ {const d0=die;die=function(e){const b=SFE;SFE=e;try{d0(e)}finally{SFE=b}}}
+@@ -7135,7 +7154,7 @@
+ 
+ // ===== 음악 듣기와 출처 =====
+ const SFN={30:'볼 짝짝',31:'배낭',32:'잡동사니',33:'귀뚜라미',34:'와장창',35:'구두',36:'계산대',37:'질주',38:'트럭 충돌',39:'심장',40:'유리',41:'빛',42:'추락',43:'짚더미',44:'괭이 딱',45:'물',46:'오리',47:'반창고',48:'폭죽',49:'연필',50:'땅울림',51:'도망',52:'군화',53:'대검',54:'돌격',55:'쓰러짐',56:'방패',57:'금 감',58:'마지막 마법',59:'사라짐',60:'다시 일어섬'};
+-function sfDiagLabel(k){if(!k)return '없음';const rf=/^0f_(war|mag|arc|sum|pal|thf|mon)_([1-4])$/.exec(k);if(rf)return CLS[rf[1]].sk[+rf[2]-1].n+' 실제 녹음 효과';const a={'0v_hero_1':'재규 녹음 기합','0v_hero_2':'재규 녹음 기합','0v_hero_3':'재규 녹음 기합','0v_hero_4':'재규 녹음 강한 기합','0v_slime_death':'슬라임 사망 녹음','0v_canine_death':'늑대 사망 녹음','0v_small_death':'소형 몬스터 음성','0v_monster_death':'몬스터 사망 녹음','0v_demon_death':'마족·보스 음성',21:'공통 휘두르기',22:'공통 타격',23:'슬라임 사망','0c_war_swing':'전사 검 휘두르기','0c_mag_launch':'마법 투사체','0c_arc_launch':'활 발사','0c_sum_launch':'소환 투사체','0c_pal_bash':'신성 타격','0c_thf_swish':'단검 휘두르기','0m_martial_impact':'권술 타격','0m_slime_hit_v2':'슬라임 피격','0m_flesh_hit':'육체 타격','0m_sword_strike':'금속 타격','0m_orc_wolf_attack':'오크·늑대 공격','0m_beast_death':'야수 사망','0p_player_guard':'보호막 방어'};if(a[k])return a[k];for(const c in CLS)for(let j=0;j<4;j++)if((c==='mag'&&j===1?'0c_mag_skill2':SW1_IDS[c+':'+j])===k)return CLS[c].sk[j].n;return '신규 전투음'}
++function sfDiagLabel(k){if(!k)return '없음';const vs=/^0vs_(war|mag|arc|sum|pal|thf|mon)_([1-4])$/.exec(k);if(vs)return CLS[vs[1]].sk[+vs[2]-1].n+' 기술명 음성';const rf=/^0f_(war|mag|arc|sum|pal|thf|mon)_([1-4])$/.exec(k);if(rf)return CLS[rf[1]].sk[+rf[2]-1].n+' 실제 녹음 효과';const a={'0v_hero_1':'재규 녹음 기합','0v_hero_2':'재규 녹음 기합','0v_hero_3':'재규 녹음 기합','0v_hero_4':'재규 녹음 강한 기합','0v_slime_death':'슬라임 사망 녹음','0v_canine_death':'늑대 사망 녹음','0v_small_death':'소형 몬스터 음성','0v_monster_death':'몬스터 사망 녹음','0v_demon_death':'마족·보스 음성',21:'공통 휘두르기',22:'공통 타격',23:'슬라임 사망','0c_war_swing':'전사 검 휘두르기','0c_mag_launch':'마법 투사체','0c_arc_launch':'활 발사','0c_sum_launch':'소환 투사체','0c_pal_bash':'신성 타격','0c_thf_swish':'단검 휘두르기','0m_martial_impact':'권술 타격','0m_slime_hit_v2':'슬라임 피격','0m_flesh_hit':'육체 타격','0m_sword_strike':'금속 타격','0m_orc_wolf_attack':'오크·늑대 공격','0m_beast_death':'야수 사망','0p_player_guard':'보호막 방어'};if(a[k])return a[k];for(const c in CLS)for(let j=0;j<4;j++)if((c==='mag'&&j===1?'0c_mag_skill2':SW1_IDS[c+':'+j])===k)return CLS[c].sk[j].n;return '신규 전투음'}
+ function sfDiagText(){const cur=SF_CLASS_PRIME[P?.cls]||SF_CLASS_PRIME.war,have=SF_COMBAT_EXPECTED.filter(k=>window.SFD?.[k]).length,ready=cur.filter(k=>SFB[k]?.b).length,last=sfLastNew?sfDiagLabel(sfLastNew.k):'아직 없음',stock=sfLastStock?sfDiagLabel(sfLastStock.k):'아직 없음';return '신규 전투음 '+have+'/'+SF_COMBAT_EXPECTED.length+'개 · 현재 직업 '+ready+'/'+cur.length+'개 준비 · '+(SND.on&&ac?.state==='running'?'재생 가능':SND.on?'소리 준비 중':'소리 꺼짐')+' · 최근 신규: '+last+' · 최근 공통: '+stock}
+ function muUI(){const nm={k:'수도',c:'큰 도시',t:'작은 마을'},ET={ed:'엔딩',go:'고르돈',dr:'용',bo:'보스',ba:'전투',wr:'전쟁',so:'슬픈 순간',pa:'왕궁',pl:'들판',fo:'숲',sn:'눈밭',de:'사막',mo:'산',dm:'마왕의 땅',ea:'동방 들판',sa:'바다',ni:'밤',du:'지하 던전',ca:'동굴',ru:'유적',in:'여관과 길드',te:'성당',jl:'감옥',wo:'일터',fe:'축제',vi:'추격전'};
+  const bt=(k,t)=>muHas(k)?`<button class="bt" data-m="${k}" style="flex:1 1 90px;min-width:0;margin:3px;padding:9px 4px">${t}</button>`:'',rw=h=>`<div style="display:flex;flex-wrap:wrap;margin:0 -3px 8px">${h}</div>`;
+@@ -10041,7 +10060,7 @@
+  if(jl){const T=D.town&&D.town.hos?D.town:VIL.filter(v=>bty(v)>0).sort((a,b)=>dist(a,pl)-dist(b,pl))[0]||safeV();lg(`${T.n}의 경비대에 제압당해 끌려갔다.`);win(`<h2>붙잡혔다</h2><p>쓰러진 재규의 손목에 차가운 쇠고랑이 채워졌다.</p><button class="bt p" id="u1">눈을 뜬다</button>`);on('u1',()=>{closeUI();pl.dead=0;pl.hp=S.HP*.5;ens=ens.filter(e=>e.vg==null);T.hos=0;T.ct=null;P.dw=0;trial(T)});return}
+  const l=Math.round(P.gold*.05);win(`<h2>쓰러졌다…</h2><p>"아직… 고백 한 번 못 해 봤는데…"</p><p>골드 ${l.toLocaleString()}을 잃어요. ${D.fight?'보스전은 다시 도전할 때마다 오기가 생겨 조금씩 강해져요.':'맡은 일은 그대로예요.'}</p><button class="bt p" id="u1">${EW&&EW.dg?'이 층 입구에서 다시 일어나기':EW?'그 자리에서 다시 일어나기':D.fight?'보스 방 앞에서 다시 일어나기':'가까운 마을에서 깨어나기'}</button>${D.fight&&!EW?'<button class="bt" id="u2">마을로 돌아가기</button>':''}`);on('u1',()=>{P.gold-=l;closeUI();revive()});on('u2',()=>{P.gold-=l;pl.dead=0;pl.hp=S.HP;closeUI();goTown()})}
+ function revive(){const f=D.fight;pl.dead=0;pl.hp=S.HP;pl.mp=S.MP;pl.inv=2.5;pl.wh=0;P.pot=Math.max(P.pot,4);PT.forEach(c=>{c.ko=0;c.hp=c.mh});if(f){D.rv=Math.min(6,(D.rv||0)+1);toast(`오기 발동 ${D.rv}단계: 공격과 방어가 올랐다`,'#ffb08a');const q=EW?{x:68.5,y:56.5}:D.out||homeP()||pl;D.mid=0;D.fight=false;ens=ens.filter(e=>!e.boss&&!e.min);prj=[];zn=[];tms=[];if(q!==pl){pl.x=q.x;pl.y=q.y}gather();bgm('dun');camx=sX(pl.x,pl.y);camy=sY(pl.x,pl.y)}else if(EW){ens.forEach(e=>{if(dist(e,pl)<6)e.stun=2.5})}else goTown()}
+-function menuUI(){const m=Math.round(P.time/60);win(`${X}<h2>잠시 숨 고르기</h2><p>플레이 ${m}분 · 처치 ${P.kills.toLocaleString()} · 최고 ${P.best}연속</p><p>왼쪽 화면을 누르고 끌면 이동, 오른쪽 큰 버튼을 누르고 있으면 계속 공격해요. 바닥이 붉어지면 구르기로 피하세요.</p><p>키보드: WASD 이동, 스페이스 공격, 1~4 스킬, Shift 구르기, Q 물약, M 지도, L 나의 이야기, R 자동</p><button class="bt p" id="u1">계속하기</button><button class="bt" id="u2">소리 ${SND.on?'끄기':'켜기'}</button>${!D.town&&!D.fight&&!EW?'<button class="bt" id="u3">마지막 마을로 귀환</button>':''}${EW&&EW.dg&&!D.fight?'<button class="bt" id="u6">던전에서 나가기</button>':''}<button class="bt" id="u5">화면을 ${ORI==='l'?'세로':'가로'}로 바꾸기</button><button class="bt" id="u4">저장하고 타이틀로</button>`);on('u5',()=>{setOri(ORI==='l'?'p':'l');menuUI()});on('u1',closeUI);on('u2',()=>{SND.on=!SND.on;try{localStorage.setItem('jg-snd',SND.on?'1':'0')}catch(e){}if(SND.on)au();menuUI()});on('u6',()=>{closeUI();fade('',dgOut)});on('u3',()=>{closeUI();goTown()});on('u4',()=>{closeUI();title()})}
++function menuUI(){const m=Math.round(P.time/60);win(`${X}<h2>잠시 숨 고르기</h2><p>플레이 ${m}분 · 처치 ${P.kills.toLocaleString()} · 최고 ${P.best}연속</p><p>왼쪽 화면을 누르고 끌면 이동, 오른쪽 큰 버튼을 누르고 있으면 계속 공격해요. 바닥이 붉어지면 구르기로 피하세요.</p><p>키보드: WASD 이동, 스페이스 공격, 1~4 스킬, Shift 구르기, Q 물약, M 지도, L 나의 이야기, R 자동</p><button class="bt p" id="u1">계속하기</button><button class="bt" id="u2">소리 ${SND.on?'끄기':'켜기'}</button>${!D.town&&!D.fight&&!EW?'<button class="bt" id="u3">마지막 마을로 귀환</button>':''}${EW&&EW.dg&&!D.fight?'<button class="bt" id="u6">던전에서 나가기</button>':''}<button class="bt" id="u5">화면을 ${ORI==='l'?'세로':'가로'}로 바꾸기</button><button class="bt" id="u4">저장하고 타이틀로</button>`);on('u5',()=>{setOri(ORI==='l'?'p':'l');menuUI()});on('u1',closeUI);on('u2',()=>{SND.on=!SND.on;try{localStorage.setItem('jg-snd',SND.on?'1':'0')}catch(e){}if(SND.on)au();else rvVoiceStop();menuUI()});on('u6',()=>{closeUI();fade('',dgOut)});on('u3',()=>{closeUI();goTown()});on('u4',()=>{closeUI();title()})}
+ // 시작 화면 단추 (그림은 tbdata.js)
+ const TBN={go:'모험 시작',on:'이어하기',re:'처음부터',ok:'새로 시작',no:'취소'};
+ function ttBt(id,k,sub){const[b,w,h]=TBI[k],p=k==='go'||k==='on';return`<button class="tb${p?' p':''}" id="${id}" aria-label="${TBN[k]}${sub?', '+sub:''}"><img src="data:image/webp;base64,${b}" width="${w}" height="${h}" alt="" draggable="false">${sub?`<span>${sub}</span>`:''}</button>`}
+@@ -10376,7 +10395,7 @@
+  const swing=mfSwing;mfSwing=function(...a){return combatMixActive()?combatMixWith('enemy',()=>swing(...a)):swing(...a)};
+  const hurt0=hurt;hurt=function(...a){const hp=pl?.hp,sh=pl?.sh,old=phase3Player;let r;phase3Player={hp,sh};try{r=hurt0(...a)}finally{phase3Player=old}if(combatMixActive()&&(pl.hp<hp||pl.sh<sh))combatMixDuck(.65);return r};
+ }
+-document.addEventListener('visibilitychange',()=>{if(document.hidden)combatMixReset()});
++document.addEventListener('visibilitychange',()=>{if(document.hidden){combatMixReset();rvVoiceStop()}});
+ 
+ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(mode==='title')drawTitle()});requestAnimationFrame(frame);
+ /*TEST*/
