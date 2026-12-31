@@ -8730,6 +8730,894 @@
           }
         ]
       }
+    },
+    "rare_mon": {
+      "file": "rare_mon.webp",
+      "sha256": "17865694751b8030ea794dcbb4ebbfd204f3c45ae7a97a7b93173f62e1bb5e1e",
+      "bytes": 1698014,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              23,
+              59,
+              337,
+              394
+            ],
+            "o": [
+              169,
+              392
+            ],
+            "heading": "N",
+            "source_sha256": "308127e83c278a2f40a8abb5e459ff3dc7f208f15d78b31660330543c6f2aceb",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              19,
+              71,
+              337,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 74452
+          },
+          {
+            "r": [
+              414,
+              61,
+              324,
+              390
+            ],
+            "o": [
+              170,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "f56ba4762a8ac71c5fcf40443467e45aabf9933e57f67a9ab3c17d25fbc1ffeb",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              397,
+              68,
+              324,
+              390
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 74664
+          },
+          {
+            "r": [
+              805,
+              54,
+              309,
+              404
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "3573f896fa6eaecb5d0e9edefc914f44500ae5c31c03a2bfc059bd5efc65116f",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              794,
+              67,
+              309,
+              404
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 76097
+          },
+          {
+            "r": [
+              1181,
+              55,
+              326,
+              401
+            ],
+            "o": [
+              134,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "ea94b7c072044cefb012d50a744ba1c5ee56daa8ee0aa4c3e70fdd3165406721",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              1183,
+              63,
+              326,
+              401
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 76781
+          },
+          {
+            "r": [
+              25,
+              558,
+              334,
+              419
+            ],
+            "o": [
+              168,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "a60c7e3456039c297e0d26d9dc175a6c29555ec0bb04ab27bdbaf5c72edb7cc3",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              20,
+              548,
+              334,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 76054
+          },
+          {
+            "r": [
+              427,
+              565,
+              297,
+              406
+            ],
+            "o": [
+              168,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "8a3c0ad53dcc19f3a63e7305e4b97a464ed2c0c733f520629e3708dc5f5e521e",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              396,
+              549,
+              297,
+              406
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 75741
+          },
+          {
+            "r": [
+              807,
+              562,
+              305,
+              412
+            ],
+            "o": [
+              154,
+              386
+            ],
+            "heading": "W",
+            "source_sha256": "4c349a32be5d73b2058496c89d4d1ba99e7ecd81f66a65699c15559a315b68c5",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              778,
+              548,
+              305,
+              412
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 77116
+          },
+          {
+            "r": [
+              1176,
+              570,
+              335,
+              395
+            ],
+            "o": [
+              156,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "e9dd5e042e437da6d3c7bbdf43378b9f801951a2b6e86e3ee58a39d6c1100adc",
+            "sheet": "rowboat_rare_mon_phase_a.png",
+            "sheetSha256": "87fbbb02093cfac93244b46803c0867ec4742f933cae2551e3bc10bfe487ea87",
+            "sourceBbox": [
+              1164,
+              554,
+              335,
+              395
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76170
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              12,
+              1083,
+              360,
+              394
+            ],
+            "o": [
+              182,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "c834d888fa8d61b61d29103c5d25488a840bd03c07bb04092b3bff48abd67c8b",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              6,
+              72,
+              360,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 73944
+          },
+          {
+            "r": [
+              391,
+              1085,
+              369,
+              389
+            ],
+            "o": [
+              180,
+              388
+            ],
+            "heading": "NE",
+            "source_sha256": "9f09cc9ec1f7a6ae6cec5ebba7556ee3fba2087c55bac4081aad60668c730993",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              387,
+              70,
+              369,
+              389
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 74719
+          },
+          {
+            "r": [
+              777,
+              1085,
+              366,
+              389
+            ],
+            "o": [
+              157,
+              382
+            ],
+            "heading": "E",
+            "source_sha256": "aa03a29981af73e6f67e7bb6f66e0efd5af7822c02742ab4de62717b6d7a576e",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              792,
+              68,
+              366,
+              389
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 79947
+          },
+          {
+            "r": [
+              1170,
+              1082,
+              347,
+              395
+            ],
+            "o": [
+              134,
+              396
+            ],
+            "heading": "SE",
+            "source_sha256": "ccb3b0879f8710a848c3b6d482c00fe8e3dffbeb40f43aa9890a08836b483010",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              1183,
+              64,
+              347,
+              395
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 78163
+          },
+          {
+            "r": [
+              0,
+              1582,
+              383,
+              419
+            ],
+            "o": [
+              192,
+              420
+            ],
+            "heading": "S",
+            "source_sha256": "f4a92790b647d058877226529e3fd78d13c14af28583c2b2931d9f977c879d2d",
+            "sheet": "rowboat_rare_mon_phase_b_solo.png",
+            "sheetSha256": "572ba5c5933d71f56e0bdd7e0bc4e6dd5e997909a3d959ea54a9fa4d403a712c",
+            "sourceBbox": [
+              206,
+              146,
+              840,
+              920
+            ],
+            "anchor": [
+              192,
+              420
+            ],
+            "foreGroundSourcePixels": 388635,
+            "foregroundPixels": 83339,
+            "technicalUniformScale": 0.45543478260869563
+          },
+          {
+            "r": [
+              410,
+              1590,
+              331,
+              404
+            ],
+            "o": [
+              201,
+              403
+            ],
+            "heading": "SW",
+            "source_sha256": "52e5769e86c93ac8ffb28ff6ec4547fbaf679d01f409aea1b75fcd79c9e695e8",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              363,
+              548,
+              331,
+              404
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 77696
+          },
+          {
+            "r": [
+              781,
+              1591,
+              358,
+              402
+            ],
+            "o": [
+              208,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "25a089b5475d2e08006616278b20115bd4f8ba1ed13ccf625d3fb9f21412eecb",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              724,
+              549,
+              358,
+              402
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 80276
+          },
+          {
+            "r": [
+              1169,
+              1594,
+              349,
+              395
+            ],
+            "o": [
+              214,
+              395
+            ],
+            "heading": "NW",
+            "source_sha256": "b3fadc566fe3761e5632d0f3916f9f12b8c4a4057684765003b1405c3ecc038e",
+            "sheet": "rowboat_rare_mon_phase_b.png",
+            "sheetSha256": "6af6272bd116c200dc63123a3647ded2d364c9210c51be534f874bb8ccb6b6be",
+            "sourceBbox": [
+              1106,
+              553,
+              349,
+              395
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 76159
+          }
+        ]
+      }
+    },
+    "legend_war": {
+      "file": "legend_war.webp",
+      "sha256": "f9daa5d777eb712f8ce22a1c839246b6865f1fbd532c418c47f3713ee6541837",
+      "bytes": 1681390,
+      "frames": {
+        "A": [
+          {
+            "r": [
+              23,
+              59,
+              337,
+              394
+            ],
+            "o": [
+              169,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "ecac682cbdc67b1002130d23f18898075bc8da77049cca8594b5bfb4549ee9e6",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              19,
+              72,
+              337,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 75962
+          },
+          {
+            "r": [
+              412,
+              61,
+              328,
+              390
+            ],
+            "o": [
+              172,
+              390
+            ],
+            "heading": "NE",
+            "source_sha256": "7b4a9aa2fba3ab3bb18f15e7992553c564078bbe900dc3bfdb4403986bb38e37",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              395,
+              68,
+              328,
+              390
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 76156
+          },
+          {
+            "r": [
+              806,
+              54,
+              308,
+              404
+            ],
+            "o": [
+              155,
+              383
+            ],
+            "heading": "E",
+            "source_sha256": "d1221adeb28aeab703ddfb940f9a8798cc93dd335f9ea21e378100a66e8cd3cf",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              794,
+              67,
+              308,
+              404
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 77141
+          },
+          {
+            "r": [
+              1180,
+              55,
+              328,
+              402
+            ],
+            "o": [
+              136,
+              397
+            ],
+            "heading": "SE",
+            "source_sha256": "9cbe478496429a859d0da7adfeafdbf663de8cda50e312dd5899a18f70256e8d",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              1181,
+              63,
+              328,
+              402
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 80537
+          },
+          {
+            "r": [
+              25,
+              558,
+              333,
+              419
+            ],
+            "o": [
+              168,
+              419
+            ],
+            "heading": "S",
+            "source_sha256": "5c2f94752a96252d81f96004c8473470fe748837d7a4d1f9fe4614a4bddcf16b",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              20,
+              549,
+              333,
+              419
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 80658
+          },
+          {
+            "r": [
+              428,
+              565,
+              296,
+              406
+            ],
+            "o": [
+              170,
+              402
+            ],
+            "heading": "SW",
+            "source_sha256": "59243d802f966393a76b6cab8d82dcaaebeee38dd430777370f895a608460935",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              394,
+              549,
+              296,
+              406
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 78253
+          },
+          {
+            "r": [
+              807,
+              562,
+              305,
+              411
+            ],
+            "o": [
+              155,
+              384
+            ],
+            "heading": "W",
+            "source_sha256": "2cfb278cb2d5c2962ccbc43138b35e2026154ffae549ae9fff79dc1f64b92ee8",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              777,
+              550,
+              305,
+              411
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 77791
+          },
+          {
+            "r": [
+              1176,
+              571,
+              336,
+              394
+            ],
+            "o": [
+              156,
+              394
+            ],
+            "heading": "NW",
+            "source_sha256": "dde3be0b6ad44048327f5e9b0c4d91869e568e9e2f3cc121e7d15834670ccf79",
+            "sheet": "rowboat_legend_war_phase_a.png",
+            "sheetSha256": "b29c132a42325ec20fab5088a0fd27fa0b90f7aecff2426f16c995532c34d5e8",
+            "sourceBbox": [
+              1164,
+              554,
+              336,
+              394
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 78718
+          }
+        ],
+        "B": [
+          {
+            "r": [
+              16,
+              1083,
+              351,
+              394
+            ],
+            "o": [
+              177,
+              391
+            ],
+            "heading": "N",
+            "source_sha256": "ab3435bb77dcc4af12d69eaf3eabf3837eaf8865f98db4150a2c990ec04e5551",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              11,
+              72,
+              351,
+              394
+            ],
+            "anchor": [
+              188,
+              463
+            ],
+            "foregroundPixels": 75480
+          },
+          {
+            "r": [
+              397,
+              1086,
+              358,
+              387
+            ],
+            "o": [
+              172,
+              387
+            ],
+            "heading": "NE",
+            "source_sha256": "512753ee58b3b06d3bbaa8e4fd6c7408a468c42ec6be8232ac851863b4839542",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              395,
+              71,
+              358,
+              387
+            ],
+            "anchor": [
+              567,
+              458
+            ],
+            "foregroundPixels": 76978
+          },
+          {
+            "r": [
+              786,
+              1089,
+              348,
+              382
+            ],
+            "o": [
+              157,
+              382
+            ],
+            "heading": "E",
+            "source_sha256": "459351fc927b88dfe0ca347a3f97f72b8b052e9c077081f87e4c1e94402b718e",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              792,
+              68,
+              348,
+              382
+            ],
+            "anchor": [
+              949,
+              450
+            ],
+            "foregroundPixels": 81094
+          },
+          {
+            "r": [
+              1173,
+              1082,
+              342,
+              396
+            ],
+            "o": [
+              133,
+              396
+            ],
+            "heading": "SE",
+            "source_sha256": "25151c8e2e056cc249b8bbfeabecec2d18478c64459961618ef28d0d0b2aebc2",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              1184,
+              64,
+              342,
+              396
+            ],
+            "anchor": [
+              1317,
+              460
+            ],
+            "foregroundPixels": 78364
+          },
+          {
+            "r": [
+              35,
+              1583,
+              314,
+              417
+            ],
+            "o": [
+              161,
+              418
+            ],
+            "heading": "S",
+            "source_sha256": "1e96973794be5c6c68bee9d3071335be186754e30a55c5a96d0ae57d25351607",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              27,
+              550,
+              314,
+              417
+            ],
+            "anchor": [
+              188,
+              968
+            ],
+            "foregroundPixels": 78638
+          },
+          {
+            "r": [
+              415,
+              1591,
+              321,
+              402
+            ],
+            "o": [
+              193,
+              401
+            ],
+            "heading": "SW",
+            "source_sha256": "e2246ef079bb5bc53321c41093e8491ce4cb93237ba50e590e4163f79736de3c",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              371,
+              550,
+              321,
+              402
+            ],
+            "anchor": [
+              564,
+              951
+            ],
+            "foregroundPixels": 76855
+          },
+          {
+            "r": [
+              791,
+              1598,
+              338,
+              388
+            ],
+            "o": [
+              190,
+              385
+            ],
+            "heading": "W",
+            "source_sha256": "2b99d8aa9b483e949056c75f78077344dcdbdf62d6f753a7f41850cd5e4e201c",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              742,
+              549,
+              338,
+              388
+            ],
+            "anchor": [
+              932,
+              934
+            ],
+            "foregroundPixels": 81436
+          },
+          {
+            "r": [
+              1183,
+              1594,
+              322,
+              395
+            ],
+            "o": [
+              184,
+              395
+            ],
+            "heading": "NW",
+            "source_sha256": "b2f6e343929048af8136ff7d010fd09b9dfb2251d886684aa02899c169becca9",
+            "sheet": "rowboat_legend_war_phase_b.png",
+            "sheetSha256": "c621194aad92b26f6f22bbd0d24a8e0bf2ef92a9e184f6b6c3cfee1aef8f1dfa",
+            "sourceBbox": [
+              1136,
+              553,
+              322,
+              395
+            ],
+            "anchor": [
+              1320,
+              948
+            ],
+            "foregroundPixels": 79555
+          }
+        ]
+      }
     }
   },
   "excluded": {},
@@ -8750,5 +9638,7 @@
   "rareArcQA": "A v2 and B all eight. Native forest green cloak, gold laurel, emerald clasp and bracers, stowed quiver in every heading. Exact source crop, no code synthesis.",
   "rarePalQA": "A and B all eight. Native white ivory and gold plate armor, emerald clasp, green gold-trimmed cape and tabard. Exact source crop, no code synthesis.",
   "rareThfQA": "A and B all eight. Native black and gold coat, green scarf, emerald gems, brown belt and gold curling ornament. Exact source crop, no code synthesis.",
-  "rareSumQA": "A and B all eight. Native green robe and olive leaf collar, gold skull and ribs, emerald brooch, round wrist jewels, gold flame curls. Exact source crop, no code synthesis."
+  "rareSumQA": "A and B all eight. Native green robe and olive leaf collar, gold skull and ribs, emerald brooch, round wrist jewels, gold flame curls. Exact source crop, no code synthesis.",
+  "rareMonQA": "A and B all eight. Native dark green sleeveless dragon tunic, gold dragon embroidery, gold belt with emerald, gold shin plates and white wraps. Exact source crop, no code synthesis.",
+  "legendWarQA": "A and B all eight. Native graphite dark armor with crimson trim, paired horned pauldrons, red winged breastplate and red collar/back scarf, crimson shin plates and gold circular gauntlet trim. Exact source crop, no code synthesis."
 }
