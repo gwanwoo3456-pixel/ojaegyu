@@ -6611,7 +6611,14 @@ const TUW=[['I','여관 앞까지 걷기','마을을 한 바퀴 돌아요'],['E'
 function tuWalk(){const u=P.tu,q=LNA.p[TUW[u.st][0]];LNA.tg={x:q[0],y:q[1]}}
 function tuMayorRoom(){return !!(EW&&EW.in&&EW.v&&EW.v.i===LV().i&&EW.b&&EW.b.tp==='elder')}
 function tuMayorActor(){if(!tuMayorRoom())return null;const id='e'+LV().i;return EW.pr.find(p=>p.nid===id&&p.k==='jp'&&p.F&&!p.hid&&!p.dead&&!gone(id))||null}
-function tuMayorSight(p,x=pl.x,y=pl.y){const d=Math.hypot(p.x-x,p.y-y),k=d>0?Math.max(0,1-.68/d):0;return los(x,y,x+(p.x-x)*k,y+(p.y-y)*k)}
+// Indoor service counters are solid for movement, but a customer can speak across the actual counter.
+function indoorCounterKind(p){if(!p||!EW?.in||!EW.v||!EW.b||!EW.pr.includes(p)||p.k!=='jp'||!p.F||p.hid||p.dead)return '';const tp=EW.b.tp,v=EW.v;
+ if(tp==='estate')return p.estateClerk&&p.xid==='re'+v.i?'desk':'';
+ const id={shop:'m',smith:'s',inn:'i',guild:'g',elder:'e'}[tp];if(!id||p.nid!==id+v.i||gone(p.nid))return '';return tp==='elder'?'desk':'cnt'}
+function tuMayorSight(p,x=pl.x,y=pl.y){const d=Math.hypot(p.x-x,p.y-y),k=d>0?Math.max(0,1-.68/d):0,a=x+(p.x-x)*k,b=y+(p.y-y)*k;if(los(x,y,a,b))return true;
+ const kind=indoorCounterKind(p);if(!kind||d>=2.3||at(x,y)!==1)return false;const n=Math.ceil(Math.hypot(a-x,b-y)/.35);
+ // Only the matching visible service furniture may interrupt the speaking ray; walls, other actors and all other obstacles still block it.
+ for(let i=1;i<n;i++){const px=x+(a-x)*i/n,py=y+(b-y)*i/n,t=at(px,py);if(t===1)continue;if(t!==3)return false;const L=EW.pr.filter(q=>q.k==='jp'&&!q.hid&&q.a!=='nfl'&&q.a!=='npt'&&(q.x|0)===(px|0)&&(q.y|0)===(py|0));if(!L.length||L.some(q=>!q.deco||q.a!==kind))return false}return true}
 function tuMayorGuide(p){let best=null,bd=Infinity;for(const r of[1.15,1.5,1.8])for(let i=0;i<16;i++){const a=i*Math.PI/8,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(gc_footprintMask(x,y,pl.r,(a,b)=>at(a,b)!==1)||!tuMayorSight(p,x,y))continue;const d=Math.hypot(x-pl.x,y-pl.y);if(d<bd){bd=d;best={x,y}}}return best}
 function tuR(){const u=P.tu;if(!u)return;LNA.rRoom=EW||null;
  if(EW){const p=u.st?tuEstateActor():tuMayorActor();if(p){LNA.tg=(u.st?tuEstateGuide(p):tuMayorGuide(p))||{x:p.x,y:p.y};return}
@@ -10563,7 +10570,7 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v142';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v143';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
 /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
 :root{
