@@ -1,0 +1,200 @@
+{
+  "vn/estate_n03_v1.webp": {
+    "bytes": 146614,
+    "sha1_10": "fd908070bf",
+    "sha256": "47f0bac69a697008f6a90e0dd680acfd60abaa6e3d3bcea83a6f304159589668",
+    "local": "estate-n08-integration/candidate/vn/estate_n03_v1.webp"
+  },
+  "vn/estate_far_v1.webp": {
+    "bytes": 157406,
+    "sha1_10": "751967cf4b",
+    "sha256": "78f04e9ca0a950fb74ddae4996a078512c5a148223cc59e86898d26b7ebdc3ae",
+    "local": "estate-n08-integration/candidate/vn/estate_far_v1.webp"
+  },
+  "vn/estate_n00_v1.webp": {
+    "bytes": 130804,
+    "sha1_10": "c776e00f16",
+    "sha256": "50ffb8e0b039ca9e8c717b4b09d66b1d086b07c7077ad135b8c499db6afb6a48",
+    "local": "estate-n08-integration/candidate/vn/estate_n00_v1.webp"
+  },
+  "vn/estate_n08_v1.webp": {
+    "bytes": 146822,
+    "sha1_10": "10e40d09d7",
+    "sha256": "93f0db923715a26bcd6d4ad8e3fbcf9351b40478e065a93aa15cdfa270ded9fd",
+    "local": "estate-n08-integration/candidate/vn/estate_n08_v1.webp"
+  },
+  "ui/skin_frame.webp": {
+    "bytes": 293518,
+    "sha1_10": "e8f2781181",
+    "sha256": "ddc0cc0bdfae9e8bbeb94f68da5cfb2d1e893aa7d7301f627d2820c0c3457a8c",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_frame.webp"
+  },
+  "ui/skin_button.webp": {
+    "bytes": 60230,
+    "sha1_10": "b610c8e167",
+    "sha256": "0aee90475b1251e40b3a672eed52a9bac4729b363465d7375dece92dfe89b110",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_button.webp"
+  },
+  "ui/skin_dialogue_red.webp": {
+    "bytes": 275950,
+    "sha1_10": "96afcc82a2",
+    "sha256": "4fee438a3702883efef36a701b0990713df19cf23051dc413364547305dee64e",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_dialogue_red.webp"
+  },
+  "ui/skin_name_blue.webp": {
+    "bytes": 59350,
+    "sha1_10": "383d4566f8",
+    "sha256": "34abea8702eb098d8ccc671bf792be4d3f6e4a1526bd67ce6f41a86f077ddc52",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_name_blue.webp"
+  },
+  "ui/skin_status_blue.webp": {
+    "bytes": 38842,
+    "sha1_10": "f2aa870823",
+    "sha256": "2bd0dfd11d4e404eb3705ea0a9eb362e50fa2250076c51a43b00736d1d3e9e06",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_status_blue.webp"
+  },
+  "ui/skin_pressed.webp": {
+    "bytes": 56306,
+    "sha1_10": "972969130d",
+    "sha256": "406b5c25c1bddf67bd4ccb3cc4937b5d10f3e3e2a7296e93f9d61317f43f6797",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_pressed.webp"
+  },
+  "ui/skin_close.webp": {
+    "bytes": 24902,
+    "sha1_10": "6101799b2e",
+    "sha256": "5e414abecb91c344e987832d811c6ce2324565ee3b38c737f8c4380b1420ea88",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_close.webp"
+  },
+  "ui/skin_slot.webp": {
+    "bytes": 274216,
+    "sha1_10": "dee6a83645",
+    "sha256": "abd57dbcccd316d7d66c037ef2a76eb00b3e20835ae5ac69dfcbc4012fa2cd1e",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot.webp"
+  },
+  "ui/skin_slot_neutral.webp": {
+    "bytes": 80358,
+    "sha1_10": "d69f0020f3",
+    "sha256": "3c56e886ee7b94ace7fdb8e359571f437789318b7cf29d60067181b6fdf4728b",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot_neutral.webp"
+  },
+  "ui/skin_selected.webp": {
+    "bytes": 66614,
+    "sha1_10": "9cc7f2d8e3",
+    "sha256": "c9d0fe8c8aa7ca1915f1b99f81c777319e551880f3dadf03e5fb7f4e773677a0",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_selected.webp"
+  },
+  "ui/skin_slot_uncommon.webp": {
+    "bytes": 80442,
+    "sha1_10": "c1201ae2ce",
+    "sha256": "c807bab40a4aa123b6af91f06f98501311b3be6fec59918c68ab876ba924e90b",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot_uncommon.webp"
+  },
+  "ui/skin_status_red.webp": {
+    "bytes": 39748,
+    "sha1_10": "1ebde18306",
+    "sha256": "5778b315332930a0aecdaa72409f3a60c9c6d665cb2b91ab29cff6c12c82ad99",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_status_red.webp"
+  },
+  "ui/skin_status_track.webp": {
+    "bytes": 72120,
+    "sha1_10": "fca953d729",
+    "sha256": "efdcf20c122239ec6f55ab7577fa9bf836e9bcc14dd86bedda0eaa9668dfc1e6",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_status_track.webp"
+  },
+  "ui/skin_name_gold.webp": {
+    "bytes": 59608,
+    "sha1_10": "95b91122c2",
+    "sha256": "c6bdd4f54d530ca2c14e3b6742c94a2c0dfae73715bd64b7d94b5702a400dc7c",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_name_gold.webp"
+  },
+  "ui/skin_header.webp": {
+    "bytes": 46366,
+    "sha1_10": "ce9f17024d",
+    "sha256": "e8c7f29da6a5f7ec862fa03c23e5e9b63eaf457ee45fb6340b8ed13c332143e3",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_header.webp"
+  },
+  "ui/skin_status_amber.webp": {
+    "bytes": 35940,
+    "sha1_10": "9839599432",
+    "sha256": "1eccce8c6fa04d03ce54b7b4ebdc4ddd6f16caed74b584945e29310e5d6e480a",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_status_amber.webp"
+  },
+  "ui/skin_minimap.webp": {
+    "bytes": 139914,
+    "sha1_10": "531e23c11f",
+    "sha256": "b27ff06e60c6f55f889dc333e36cd5e18cd858d79962694ae519fc56a9c4314d",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_minimap.webp"
+  },
+  "ui/skin_name_red.webp": {
+    "bytes": 59346,
+    "sha1_10": "753d5075c5",
+    "sha256": "a84b668b7fc881f2ebfa149cf6470c4d6d9776d21f183e797a3cb2c11dbe59be",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_name_red.webp"
+  },
+  "ui/skin_dialogue_gold.webp": {
+    "bytes": 254052,
+    "sha1_10": "beff473bfd",
+    "sha256": "7d331a062e9b3478d079893bf0591bf2481dd2c330779b4ff4482eb5a664961f",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_dialogue_gold.webp"
+  },
+  "ui/skin_slot_rare.webp": {
+    "bytes": 80666,
+    "sha1_10": "a76fbdd80f",
+    "sha256": "b83a5035ae564424d5485a0e0a5e7475ffeeca7bc011d045e4bb102da9685ce8",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot_rare.webp"
+  },
+  "ui/skin_badge.webp": {
+    "bytes": 50032,
+    "sha1_10": "12f58d628c",
+    "sha256": "872104b7e90ecf332a8667f7823b9e1bb177c8b495510603cc05eac4eab62768",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_badge.webp"
+  },
+  "ui/skin_slot_epic.webp": {
+    "bytes": 79380,
+    "sha1_10": "854423e895",
+    "sha256": "d23223b3aa0dff705d9070e8cde40c88994e41810093a8d44d51c1ecf39b68f4",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot_epic.webp"
+  },
+  "ui/skin_back.webp": {
+    "bytes": 24092,
+    "sha1_10": "fee6ad0391",
+    "sha256": "9810971467b7b85f411daadd4ecec80a27571647ec9429f39609dd9a2da84823",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_back.webp"
+  },
+  "ui/skin_slot_selected.webp": {
+    "bytes": 81096,
+    "sha1_10": "58edd5f74f",
+    "sha256": "24c05469c6a1ce030f69deeb0805e471994aa4513ee82611946940af34a4c626",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_slot_selected.webp"
+  },
+  "ui/skin_dialogue.webp": {
+    "bytes": 265966,
+    "sha1_10": "91e9a5d096",
+    "sha256": "28d98b921143749edbdf7baa3191aa221c8d71ee3f8de14172ff7e48bde72f3d",
+    "local": "shore-qa/ui-redesign/candidate/ui/skin_dialogue.webp"
+  },
+  "vn/env_trade_gold_dragon_v1.webp": {
+    "bytes": 336570,
+    "sha1_10": "0c837a525e",
+    "sha256": "ef65268542c365092dcbf4eed2b591c41a0bb22cfc96dab52c023d40215bdca9",
+    "local": "trade-art-v97/vn/env_trade_gold_dragon_v1.webp"
+  },
+  "vn/env_trade_bellona_v1.webp": {
+    "bytes": 412020,
+    "sha1_10": "1ee20c29a1",
+    "sha256": "766a536864be5566abae4f7a193f0cf42bda4c72775b99acde12187c0f7eda8f",
+    "local": "trade-art-v97/vn/env_trade_bellona_v1.webp"
+  },
+  "vn/env_trade_valkheim_v1.webp": {
+    "bytes": 339504,
+    "sha1_10": "30ef1e2b0a",
+    "sha256": "a4314ffb1d57999bf783c467c3b2f673520405327684c3ca5e8c2eb92e70abc7",
+    "local": "trade-art-v97/vn/env_trade_valkheim_v1.webp"
+  },
+  "vn/estate_n02_v1.webp": {
+    "bytes": 118296,
+    "sha1_10": "d7c4b9cb42",
+    "sha256": "ae602ebae8402cc1320d6a7cd2e4ec4ac8f23b3ce7780c89966d13ae69e098e5",
+    "local": "estate-n02-art/vn/estate_n02_v1.webp"
+  }
+}

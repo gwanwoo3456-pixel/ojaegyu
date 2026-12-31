@@ -1,0 +1,170 @@
+{
+  "rows": [
+    {
+      "ok": true,
+      "label": "actual legacy reload migrates wheat and non-wheat to stash"
+    },
+    {
+      "ok": true,
+      "label": "known carried stash only guides recovery; no physical phantom sale"
+    },
+    {
+      "ok": true,
+      "label": "guidance leads actual destination shop not back coach"
+    },
+    {
+      "ok": true,
+      "label": "automatic merchant still denied"
+    },
+    {
+      "ok": true,
+      "label": "actual manual merchant allows explicit recovery even full gear bag"
+    },
+    {
+      "ok": true,
+      "label": "actual sell handler no phantom in full migrated stash"
+    },
+    {
+      "ok": true,
+      "label": "explicit gear choice not automatic storage"
+    },
+    {
+      "ok": true,
+      "label": "before selection no gear moved"
+    },
+    {
+      "ok": true,
+      "label": "actual gear selection stores one reversibly, no gear loss/gold/progress"
+    },
+    {
+      "ok": true,
+      "label": "actual recovery button now allows wheat retrieval"
+    },
+    {
+      "ok": true,
+      "label": "targeted reclaim exact one wheat cost11, other goods untouched, no advancement"
+    },
+    {
+      "ok": true,
+      "label": "closing recovery market alone no advancement"
+    },
+    {
+      "ok": true,
+      "label": "actual save/reload idempotent gear and wheat costs"
+    },
+    {
+      "ok": true,
+      "label": "actual same merchant reopened after recovery reload"
+    },
+    {
+      "ok": true,
+      "label": "actual physical wheat sale exact net and legacy acquisition basis, gear preserved"
+    },
+    {
+      "ok": true,
+      "label": "actual sale completion takes priority over remaining stash"
+    },
+    {
+      "ok": true,
+      "label": "real sale permits day exactly once"
+    },
+    {
+      "ok": true,
+      "label": "duplicate completion blocked"
+    },
+    {
+      "ok": true,
+      "label": "unrelated stashed wheat with no carried marker still requires real home preparation"
+    },
+    {
+      "ok": true,
+      "label": "targeted restoration filters only wheat and limits units"
+    },
+    {
+      "ok": true,
+      "label": "ordinary no-arg recovery remains unchanged"
+    },
+    {
+      "ok": true,
+      "label": "old pending marker becomes persisted exact debt"
+    },
+    {
+      "ok": true,
+      "label": "actual first merchant opened in pending debt case"
+    },
+    {
+      "ok": true,
+      "label": "destination purchase physical but never counted as carried"
+    },
+    {
+      "ok": true,
+      "label": "debt survives reload after local purchase"
+    },
+    {
+      "ok": true,
+      "label": "actual merchant reopened after debt reload"
+    },
+    {
+      "ok": true,
+      "label": "actual local wheat sale frees cell but never qualifies carried tutorial"
+    },
+    {
+      "ok": true,
+      "label": "actual stash reclaim atomically reduces debt and authorizes one physical carried unit",
+      "count": 1,
+      "cost": [
+        1,
+        11
+      ],
+      "debt": 1,
+      "marker": 2,
+      "pending": 1,
+      "qual": 1,
+      "free": 0,
+      "stash": 1,
+      "btn": "튼튼한 배낭<small>250골드 · 운반 부담 완화</small>",
+      "mode": "ui",
+      "actor": true
+    },
+    {
+      "ok": true,
+      "label": "atomic save contains physical item and decreased debt",
+      "debt": 1,
+      "bag": [
+        {
+          "s": "cargo",
+          "g": 0,
+          "n": "밀",
+          "r": 0,
+          "lv": 1,
+          "m": 0,
+          "af": [],
+          "cost": 11,
+          "nw": 1,
+          "x": 9,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "label": "only reclaimed wheat exact basis is tutorial receipt; remaining debt preserved",
+      "u": {
+        "s": "m",
+        "i": 1,
+        "st": 1,
+        "tradeDest": 1,
+        "tradeArrived": 1,
+        "tradeCargo": 1,
+        "tradeStashDebt": 1,
+        "tradeSellTalk": 1,
+        "tradeQualified": 1,
+        "tradeSold": 1,
+        "tradeRevenue": 23,
+        "tradeCost": 11
+      },
+      "net2": 23
+    }
+  ],
+  "issues": []
+}

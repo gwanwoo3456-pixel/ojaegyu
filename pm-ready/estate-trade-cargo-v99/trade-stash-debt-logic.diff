@@ -1,0 +1,175 @@
+--- a/play.html
++++ b/play.html
+@@ -6415,7 +6415,15 @@
+ const tuCnt=()=>cargoCount(0);
+ // Fifth day: an actual carried wheat and an actual sale at the selected neighbor, not a UI close.
+ function tuTradeStage(){const u=P&&P.tu;return u&&u.s==='m'&&u.i?u:null}
+-const tuTradeCargo=u=>Math.max(0,Math.min(tuCnt(),u.tradeCargo||0));
++// Old carried wheat may have migrated into the visible stash. Track that
++// unrecovered part separately from the physical count so newly bought wheat
++// can never masquerade as previously carried cargo.
++const tuTradeDebt=u=>u?Math.max(0,Math.min(u.tradeCargo||0,Number.isSafeInteger(u.tradeStashDebt)?u.tradeStashDebt:Math.max(0,Math.min(cargoStashCount(0),(u.tradeCargo||0)-tuCnt())))):0;
++const tuTradeCargo=u=>Math.max(0,Math.min(tuCnt(),(u.tradeCargo||0)-tuTradeDebt(u)));
++const tuTradePendingCargo=u=>Math.max(0,Math.min(cargoStashCount(0),tuTradeDebt(u)));
++const tuTradeHasCargo=u=>!!(tuTradeCargo(u)||tuTradePendingCargo(u));
++function tuTradeDebtInit(u){if(!u||u.st!==1&&u.tradeRide!==1||Number.isSafeInteger(u.tradeStashDebt))return false;u.tradeStashDebt=tuTradeDebt(u);return true}
++function tuTradeRestoredWheat(u,n){if(u&&n>0&&u.tradeStashDebt>0)u.tradeStashDebt=Math.max(0,u.tradeStashDebt-n)}
+ function tuTradeNear(v){return !!(v&&pl&&!EW&&dist(pl,v)<v.R+12)}
+ function tuTradeDest(){
+  const u=tuTradeStage(),v=LV(),valid=w=>w&&w!==v&&NPC['m'+w.i]&&cOf(w.x+2.5,w.y+5.5)===cOf(v.x+2.5,v.y+5.5);
+@@ -6436,14 +6444,14 @@
+  if(EW){const m=!u.st?tuTradeMerchant(v):u.st===1&&u.tradeArrived&&tuTradeMerchant(w);p=m?(tuMayorGuide(m)||m):EW.pr.find(p=>p.k==='jp'&&p.a==='exit')}
+  else if(!u.st)p=tradeDoor(v)
+  else if(u.st===.5)p=tuTradeCoach(v);
+- else if(u.st===1){if(!tuTradeCargo(u)&&!u.tradeSold)p=tuTradeCoach(w);else p=tradeDoor(w)}
++ else if(u.st===1){if(!tuTradeHasCargo(u)&&!u.tradeSold)p=tuTradeCoach(w);else p=tradeDoor(w)}
+  LNA.tg=p?{x:p.x,y:p.y}:null;
+ }
+ function tuTradeHint(u){
+  const w=tuTradeDest(),name=w?.n||'옆 마을';
+- if(EW){if(!u.st&&tuTradeMerchant(LV()))return ['상인에게 말 걸기','밀을 한 개 이상 챙긴 뒤 준비 완료를 눌러요'];if(u.st===1&&u.tradeArrived&&tuTradeMerchant(w))return ['상인에게 말 걸기','밀을 골라 팔기 단추를 눌러요'];return ['밖으로 나가기','노란 화살표를 따라가요']}
++ if(EW){if(!u.st&&tuTradeMerchant(LV()))return ['상인에게 말 걸기','밀을 한 개 이상 챙긴 뒤 준비 완료를 눌러요'];if(u.st===1&&u.tradeArrived&&tuTradeMerchant(w))return ['상인에게 말 걸기',!tuTradeCargo(u)&&tuTradePendingCargo(u)?'보관 밀을 실제 가방에 찾은 뒤 팔아요':'밀을 골라 팔기 단추를 눌러요'];return ['밖으로 나가기','노란 화살표를 따라가요']}
+  if(u.st===.5)return ['마차 정류장으로 가기','마부 가까이 가서 대화 단추를 눌러요'];
+- if(u.st===1)return !tuTradeCargo(u)&&!u.tradeSold?['별밭에서 가져올 밀 준비','마부에게 말을 걸어 별밭마을로 돌아가요']:[name+' 교역소로 가기','상점 문을 열고 상인에게 밀을 팔아요'];
++ if(u.st===1)return !tuTradeHasCargo(u)&&!u.tradeSold?['별밭에서 가져올 밀 준비','마부에게 말을 걸어 별밭마을로 돌아가요']:[name+' 교역소로 가기',!tuTradeCargo(u)&&tuTradePendingCargo(u)?'상인에게 보관 밀을 찾으러 가요':'상점 문을 열고 상인에게 밀을 팔아요'];
+  return ['교역소로 가기','교역소 문으로 들어가 상인에게 말 걸어요']
+ }
+ function tuTradeMode(v){
+@@ -6455,11 +6463,11 @@
+ function tuTradeSellable(v,i,n){
+  const u=tuTradeStage();if(!u||i!==0)return true;
+  const k=tuTradeMode(v);
+- return k==='sell'&&tuTradeCargo(u)>0||k==='home'&&tuCnt()-n>=1
++ return k==='sell'&&(tuTradeCargo(u)>0||tuTradePendingCargo(u)>0&&tuCnt()>=n)||k==='home'&&tuCnt()-n>=1
+ }
+ function tuTradeRecord(v,i,n,coins,cost){
+  const u=tuTradeStage();if(!u||i!==0||tuTradeMode(v)!=='sell')return;
+- const carried=Math.min(n,u.tradeCargo||0);if(carried<=0)return;u.tradeCargo=Math.max(0,(u.tradeCargo||0)-carried);u.tradeQualified=(u.tradeQualified||0)+carried;u.tradeSold=(u.tradeSold||0)+n;u.tradeRevenue=(u.tradeRevenue||0)+coins;u.tradeCost=(u.tradeCost||0)+cost
++ const carried=Math.min(n,Math.max(0,(u.tradeCargo||0)-tuTradeDebt(u)));if(carried<=0)return;u.tradeCargo=Math.max(0,(u.tradeCargo||0)-carried);u.tradeQualified=(u.tradeQualified||0)+carried;u.tradeSold=(u.tradeSold||0)+n;u.tradeRevenue=(u.tradeRevenue||0)+coins;u.tradeCost=(u.tradeCost||0)+cost
+ }
+ function tuTradeHomeOpen(p){
+  const u=tuTradeStage(),v=LV(),w=tuTradeDest();if(!u||u.st||LNA.nx||mode!=='play'||!w||!tradeActorReady(v,p))return false;
+@@ -6476,13 +6484,13 @@
+ }
+ function tuTradeArrive(u,back){
+  if(P.tu!==u||u.s!=='m'||!u.tradeRide)return;
+- u.tradeRide=0;u.st=back?0:1;u.tradeArrived=back?0:1;if(back)u.tradeCargo=0;LNA.nx=0;LNA.arm=0;LNA.mRoom=null;save();tuTradeGuide();tuShow()
++ u.tradeRide=0;u.st=back?0:1;u.tradeArrived=back?0:1;if(back){u.tradeCargo=0;u.tradeStashDebt=0}else tuTradeDebtInit(u);LNA.nx=0;LNA.arm=0;LNA.mRoom=null;save();tuTradeGuide();tuShow()
+ }
+ // Failed station validation is not a departure. Release the saved ride request
+ // and invite a fresh manual action instead of retrying every frame or teleporting.
+ function tuTradeRideBlocked(u,back){
+  if(P.tu!==u)return false;
+- u.tradeRide=0;if(!back)u.tradeCargo=0;
++ u.tradeRide=0;if(!back){u.tradeCargo=0;u.tradeStashDebt=0}
+  LNA.nx=0;LNA.arm=0;LNA.mRoom=null;save();tuTradeGuide();tuShow();return false
+ }
+ function tuTradeResumeRide(){
+@@ -6493,22 +6501,37 @@
+  return true
+ }
+ function tuTradeCoachStart(p){
+- const u=tuTradeStage(),v=LV(),w=tuTradeDest(),back=u&&u.st===1&&u.tradeArrived&&!tuTradeCargo(u)&&!u.tradeSold,from=back?w:v;
++ const u=tuTradeStage(),v=LV(),w=tuTradeDest(),back=u&&u.st===1&&u.tradeArrived&&!tuTradeHasCargo(u)&&!u.tradeSold,from=back?w:v;
+  if(!u||LNA.nx||mode!=='play'||EW||pl.dead||!w||!(u.st===.5||back)||p!==tuTradeCoach(from)||!props.includes(p)||pl.np!==p||dist(p,pl)>=2.3||!tuMayorSight(p))return false;
+  if(!back&&!tuCnt()){u.st=0;save();tuTradeGuide();tuShow();return false}
+  AU.on=false;AU.d=null;AU.r=false;hold=false;LNA.nx=1;LNA.tg=null;tuHint();
+  const c=t3Who('co',from),dest=back?v:w;
+  luT(back?[['lun','밀이 없으니 별밭마을에 다시 가서 챙겨요!','joy']]:[['lun','옆 마을까지는 마차를 타요! 아저씨, 두 사람이요!','joy'],[c,`${dest.n}까지 두 분! 루나 아가씨는 언제나 공짜입니다.`,'joy'],['jg','버스네요. 이세계에도 버스가 있네.','joy'],['lun','버스가 뭐예요?','wow'],['sys','마을 어귀마다 마차 정류장이 있다. 삯을 내면 같은 대륙의 다른 마을까지 데려다준다. 말을 사면 내가 직접 달릴 수도 있다.']],()=>{
+-  const go=()=>{if(P.tu!==u)return;if(!back){if(!tuCnt()){LNA.nx=0;u.st=0;save();tuTradeGuide();tuShow();return}u.tradeCargo=tuCnt()}u.tradeRide=back?2:1;save();tuTradeResumeRide()};
++  const go=()=>{if(P.tu!==u)return;if(!back){if(!tuCnt()){LNA.nx=0;u.st=0;save();tuTradeGuide();tuShow();return}u.tradeCargo=tuCnt();u.tradeStashDebt=0}u.tradeRide=back?2:1;save();tuTradeResumeRide()};
+   if(back)go();else tuPlay('T',go)
+  });return true
+ }
+ function tuTradeMerchantStart(p){
+  const u=tuTradeStage(),w=tuTradeDest();if(!u||u.st!==1||!u.tradeArrived||u.tradeSold||LNA.nx||mode!=='play'||!w||!tradeActorReady(w,p))return false;
+- if(!tuCnt()){tuTradeGuide();tuShow();return false}
++ if(!tuCnt()&&!tuTradePendingCargo(u)){tuTradeGuide();tuShow();return false}
+  AU.on=false;AU.d=null;AU.r=false;hold=false;LNA.tg=null;tuHint();const open=()=>{if(P.tu===u)tradeUI(w)};
+  if(u.tradeSellTalk){open();return true}
+- LNA.nx=1;luT([['lun',`여기는 ${w.n}! 밀을 지금 한 개 팔면 ${trS(w,0)}골드예요. 가지고 온 밀을 하나 이상 팔아요!`,'joy'],['sys','밀을 고르고 [팔기]를 눌러 보자. 실제 판매 금액에는 세금과 흥정이 반영된다. 다른 물건 판매만으로는 장사 수업이 끝나지 않는다.']],()=>{if(P.tu!==u)return;u.tradeSellTalk=1;LNA.nx=0;save();open()});return true
++ LNA.nx=1;luT([['lun',`여기는 ${w.n}! 밀을 지금 한 개 팔면 ${trS(w,0)}골드예요. 가지고 온 밀을 하나 이상 팔아요!`,'joy'],['sys',!tuTradeCargo(u)&&tuTradePendingCargo(u)?'가방이 가득 차 보관한 밀부터 찾자. 가방의 장비를 맡겨 빈 칸을 만들 수도 있다. 실제로 가방에 넣은 밀을 팔아야 수업이 끝난다.':'밀을 고르고 [팔기]를 눌러 보자. 실제 판매 금액에는 세금과 흥정이 반영된다. 다른 물건 판매만으로는 장사 수업이 끝나지 않는다.']],()=>{if(P.tu!==u)return;u.tradeSellTalk=1;LNA.nx=0;save();open()});return true
++}
++// Full-bag recovery offers reversible storage of one explicitly selected
++// unequipped item at this same merchant. No money, sale, reward or progress.
++const tuTradeStoreItems=()=>P.bag.filter(it=>!cargoIs(it)&&SL[it.s]&&P.gear[it.s]!==it);
++function tuTradeCanStore(v){
++ const u=tuTradeStage();return !!(u&&!u.tradeSold&&tuTradeMode(v)==='sell'&&tradeActorReady(v)&&!tuTradeCargo(u)&&tuTradePendingCargo(u)>0&&!cargoFree()&&tuTradeStoreItems().length)
++}
++function tuTradeSpace(v){
++ if(!tuTradeCanStore(v))return;
++ const u=P.tu,room=EW;
++ wl('가방 공간 만들기',['장비 한 개를 상인에게 맡기면 빈 칸이 생깁니다. 보관한 장비는 나중에 가게나 여관의 맡긴 짐 찾기에서 무료로 되찾을 수 있습니다.',
++ ...tuTradeStoreItems().map(it=>[it.n,`장비 보관 · ${szOf(it)[0]*szOf(it)[1]}칸 확보`,()=>{
++  if(P.tu!==u||EW!==room||!tuTradeCanStore(v)||!tuTradeStoreItems().includes(it))return;
++  P.bag.splice(P.bag.indexOf(it),1);stPut(it);save();sfx('item');tradeUI(v)
++ }]),['교역소로 돌아가기','보관하지 않는다',()=>{if(P.tu===u&&EW===room)tradeUI(v)}]])
+ }
+ function tuTradeFinish(){
+  const u=tuTradeStage();if(!u||!u.tradeSold||u.tradeFinished||LNA.nx||mode!=='play')return;
+@@ -6527,7 +6550,7 @@
+  if(u.tradeFinished||u.tradeSkip){tuNext();return}
+  const w=tuTradeDest();
+  if(u.st===1&&!u.tradeArrived){if(tuTradeNear(w)||tuTradeRoom(w)){u.tradeArrived=1;const h=cargoSummary(0);if(u.tradeCargo==null)u.tradeCargo=h[0]>0&&h[1]<=11.01?h[0]:0}else u.st=.5;save()}
+- if(u.st===.5&&!u.tradeRide&&!tuCnt()){u.st=0;save()}
++ if(tuTradeDebtInit(u))save();if(u.st===.5&&!u.tradeRide&&!tuCnt()){u.st=0;save()}
+  if(u.tradeRide)return;if(u.tradeSold){tuTradeFinish();return}
+  tuTradeGuide();tuShow()
+ }
+@@ -6682,7 +6705,7 @@
+  }}return a0(byA)}}
+ // Day five: the coach and the home/neighbor shopkeepers are real actors.
+ {const a0=act;act=function(byA){const u=tuTradeStage(),p=pl&&pl.np;if(u&&p){
+- const w=tuTradeDest(),coach=(u.st===.5&&p.t3==='co'&&p.xid==='co'+LV().i)||(u.st===1&&u.tradeArrived&&!tuTradeCargo(u)&&!u.tradeSold&&p.t3==='co'&&p.xid==='co'+w?.i),home=!u.st&&p===tuTradeMerchant(LV()),merchant=u.st===1&&u.tradeArrived&&w&&p===tuTradeMerchant(w);
++ const w=tuTradeDest(),coach=(u.st===.5&&p.t3==='co'&&p.xid==='co'+LV().i)||(u.st===1&&u.tradeArrived&&!tuTradeHasCargo(u)&&!u.tradeSold&&p.t3==='co'&&p.xid==='co'+w?.i),home=!u.st&&p===tuTradeMerchant(LV()),merchant=u.st===1&&u.tradeArrived&&w&&p===tuTradeMerchant(w);
+  if(coach||home||merchant){if(byA===1){AU.on=false;AU.d=null;AU.r=false;pads();return}if(coach?tuTradeCoachStart(p):home?tuTradeHomeOpen(p):tuTradeMerchantStart(p))return;return}
+  }return a0(byA)}}
+ // 말 걸기, 선물, 구르기, 물약을 지켜본다
+@@ -7298,16 +7321,16 @@
+  // Preserve exact weighted acquisition basis across the remaining physical units.
+  for(const it of cargoItems(i))it.cost=h[1];return {qty:n,cost:h[1]*n,unit:h[1]}
+ }
+-function cargoRestore(){
+- const L=(P.stash||[]).slice();let n=0;
+- P.stash=L.filter(it=>{if(cargoIs(it)&&bagAdd(it)){n++;return false}return true});
++function cargoRestore(i=null,limit=Infinity){
++ const L=(P.stash||[]).slice(),u=tuTradeStage();let n=0,wheat=0;tuTradeDebtInit(u);
++ P.stash=L.filter(it=>{if(cargoIs(it)&&(i==null||it.g===i)&&n<limit&&bagAdd(it)){n++;if(it.g===0)wheat++;return false}return true});tuTradeRestoredWheat(u,wheat);
+  for(let i=0;i<GOODS.length;i++)cargoNormalize(i);
+  if(n){save();sfx('item');toast('보관 교역품 '+n+'개를 가방에 넣었어요.')}
+  return n
+ }
+ function cargoInit(){
+  if(!P||!Array.isArray(P.bag))return false;
+- if(P.cargoBagV===1){if(P.gd&&Object.keys(P.gd).length)P.gd={};return false}
++ if(P.cargoBagV===1){if(P.gd&&Object.keys(P.gd).length)P.gd={};return tuTradeDebtInit(tuTradeStage())}
+  const old=P.gd||{};let moved=0,stored=0;
+  // Migration runs once after the existing bagFix repairs old invalid equipment layouts.
+  // Any already physical units (including existing stash) count toward legacy quantity.
+@@ -7317,7 +7340,7 @@
+   if(missing){const r=cargoPlace(i,missing,Math.max(0,Number(h[1])||0),true);if(r){moved+=r.placed;stored+=r.stored}}
+   cargoNormalize(i)
+  }
+- P.cargoBagV=1;P.gd={};
++ P.cargoBagV=1;P.gd={};tuTradeDebtInit(tuTradeStage());
+  if(moved||stored)setTimeout(()=>{if(P&&P.cargoBagV===1)toast('교역품을 실제 가방으로 옮겼어요: '+moved+'개'+(stored?' · 가방이 부족한 '+stored+'개는 가게·여관 보관함에 보관했습니다. 교역소에서 찾을 수 있어요.':''),'#ffe3a0')},800);
+  return true
+ }
+@@ -7369,7 +7392,7 @@
+  win(`${X}<h2>${nm}</h2><div class="ivl"><div class="slm"><canvas width="400" height="480"></canvas><p>${line}</p></div>${it?`<div class="slv">${det(it,0)}</div>`:''}<div class="row">${it?`<button class="bt p" id="u1">판다<small>${price(it).toLocaleString()}골드</small></button><button class="bt" id="u2">안 판다</button>`:`<button class="bt" id="u3" ${J.length?'':'disabled'}>안 쓰는 장비 ${J.length}개 팔기<small>일반·마법 등급만. ${sum.toLocaleString()}골드</small></button>`}</div></div><div class="ivr">${ivGrid(it,1)}<div class="ivb"><span>가진 골드 <b>${P.gold.toLocaleString()}</b></span><button class="bt" id="u9">그만둔다</button></div></div>`);
+  const w=$('ov').firstChild;w.classList.add('invw','slw');if(it||said)w.style.pointerEvents='';try{bust(w.querySelector('.slm canvas'),id,said?'joy':'')}catch(e){}cargoIconRefresh(w);w.querySelectorAll('.ivi').forEach(b=>b.onclick=()=>{sfx('ui');const q=P.bag[+b.dataset.i];sellUI(id,q===it?null:q)});
+  const sell=L=>{if(L.some(i=>cargoIs(i)||!P.bag.includes(i)))return;let g=0;for(const i of L){g+=price(i);P.bag.splice(P.bag.indexOf(i),1)}P.gold+=g;sfx('gold');save();sellUI(id,null,V[2])};on('u1',()=>sell([it]));on('u2',()=>{sfx('ui');sellUI(id)});on('u9',()=>{closeUI();if(NPC[id])npcUI(id)});on('u3',()=>{const b=$('ov').querySelector('#u3');if(!b.dataset.y){b.dataset.y=1;b.classList.add('wr');b.firstChild.textContent=`정말 ${J.length}개를 팔까`;sfx('ui');return}sell(J)})}
+-function stUI(id){const L=(P.stash||[]).slice();let n=0;P.stash=L.filter(it=>{if(bagAdd(it)){n++;return false}return true});for(let i=0;i<GOODS.length;i++)cargoNormalize(i);save();sfx(n?'item':'no');const r=P.stash.length;closeUI();toast(n?`맡긴 물건 ${n}개를 찾았다${r?`. 자리가 없어 ${r}개는 남겼다`:''}`:BFM,'#ffe3a0');hud(1)}
++function stUI(id){const L=(P.stash||[]).slice(),u=tuTradeStage();let n=0,wheat=0;tuTradeDebtInit(u);P.stash=L.filter(it=>{if(bagAdd(it)){n++;if(cargoIs(it)&&it.g===0)wheat++;return false}return true});tuTradeRestoredWheat(u,wheat);for(let i=0;i<GOODS.length;i++)cargoNormalize(i);save();sfx(n?'item':'no');const r=P.stash.length;closeUI();toast(n?`맡긴 물건 ${n}개를 찾았다${r?`. 자리가 없어 ${r}개는 남겼다`:''}`:BFM,'#ffe3a0');hud(1)}
+ {const s=document.createElement('style');s.textContent=`.invw{max-width:440px;background:linear-gradient(160deg,#2b2a2c,#161517 70%);border-color:#6b5c48;box-shadow:inset 0 0 0 2px #0b0a0b,inset 0 0 0 3px #463c30}.invw h2{margin-bottom:6px}
+ .dol{position:relative;aspect-ratio:300/216;margin-bottom:8px}.ivs,.ivf{position:absolute;border:2px solid #5e5140;border-radius:4px;background:radial-gradient(#26221f,#0c0b0c);box-shadow:inset 0 0 12px #000,0 1px 0 #ffffff14;padding:0;display:grid;place-items:center;touch-action:none}.ivs svg{width:44%;height:44%;max-width:44px;fill:none;stroke-width:1.6;opacity:.7}.ivs img,.ivi img,.ivh img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}.ivs img,.ivi img{position:absolute;inset:0;padding:3px;box-sizing:border-box}
+ .s_w{left:0;top:0;width:30%;height:58%}.s_g{left:0;top:61%;width:30%;height:39%}.s_h{left:35%;top:0;width:30%;height:32%}.s_a{left:35%;top:35%;width:30%;height:45%}.s_r{left:43.5%;top:82.5%;width:13%;height:17.5%}.s_b{left:70%;top:61%;width:30%;height:39%}.ivf{left:70%;top:0;width:30%;height:58%;object-fit:contain;background:radial-gradient(#4a3c34,#17100e)}
+@@ -8608,7 +8631,7 @@
+ {const s0=sxOf;sxOf=function(id){return /^(re|co)\d+$/.test(id)&&XT[id]?XT[id].sx:s0(id)}}
+ const t3Vi=id=>+String(id).slice(2);
+ function t3Prop(k,v){const K=k+v.i,id=t3Who(k,v);if(T3P[K])return T3P[K];let x,y;if(k==='re'){const b=v.bl.find(b=>b.tp==='sale')||v.bl[0];[x,y]=luAt(b.dr[0]+2.1,b.dr[1]+2.1)}else{const g=v.gates[0],[a,b]=g?[(g.a[0]+g.b[0])/2-g.o[0]*4+g.o[1]*2.4,(g.a[1]+g.b[1])/2-g.o[1]*4+g.o[0]*2.4]:[v.x-4,v.y+6];[x,y]=luAt(a,b)}
+- return T3P[K]={k:'jp',a:'st',t3:k,x,y,n:NM[id],xid:id,F:figOf(XT[id]),f:()=>k==='re'?(tuEstateStage(v)?tuEstateWait():estUI(v)):(tuTradeStage()&&(P.tu.st===.5&&v===LV()||P.tu.st===1&&!tuTradeCargo(P.tu)&&!P.tu.tradeSold&&v===tuTradeDest())?(AU.on=false,AU.d=null,tuTradeGuide(),tuShow()):stopUI(v))}}
++ return T3P[K]={k:'jp',a:'st',t3:k,x,y,n:NM[id],xid:id,F:figOf(XT[id]),f:()=>k==='re'?(tuEstateStage(v)?tuEstateWait():estUI(v)):(tuTradeStage()&&(P.tu.st===.5&&v===LV()||P.tu.st===1&&!tuTradeHasCargo(P.tu)&&!P.tu.tradeSold&&v===tuTradeDest())?(AU.on=false,AU.d=null,tuTradeGuide(),tuShow()):stopUI(v))}}
+ let t3T=0,t3D=-1;function t3Tick(dt){t3T-=dt;if(t3T>0||EW||!P||!pl)return;t3T=.6;if(t3D!==Math.floor(day())){t3D=Math.floor(day());for(const w of VIL)if(hsB(w)&&(P.vis[w.i]||P.hs.includes(w.i)))hsLog(w)}const v=D.town;if(!v||v.hos)return;const p=t3Prop('co',v),old=dyn.length;dyn=dyn.filter(q=>!q.t3||q===p);if(!dyn.includes(p))dyn.push(p);if(dyn.length!==old||!props.includes(p))popl()}
+ // 앞에 세워 둔 것: 시세판, 정류장 팻말
+ // Real estate and carriage service props: genuine textured art, original SPX dimensions/anchors.

@@ -1,0 +1,149 @@
+--- a/play.html
++++ b/play.html
+@@ -7139,19 +7139,60 @@
+ const trB=(v,i)=>Math.max(1,Math.round(gp(v,i)*(1-hgl(v).d))),trS=(v,i)=>{const p=Math.round(gp(v,i)*(.95+lr('merc')*.02)*(1+hgl(v).d));return P.king===own(v)?p:Math.round(p*(1-TAX(own(v))/100))};
+ let TRD=null;
+ {const W=[1,2,3,4,9,12,13,17],s0=sxOf,o0=openLn;sxOf=function(id){return isMc(id)?W.includes(mcRg(id))?'w':'m':s0(id)};openLn=function(id,...a){const o=o0(id,...a);return isMc(id)&&!P.dk&&!(P.fb&&P.fb[0])&&rpV(id)>-2?MCL[mcRg(id)][0]:o}}
+-tradeUI=function(v){if(!window.WKD||!tradeActorReady(v)){return}cargoInit();const lesson=tuTradeMode(v);if(lesson==='home')LNA.tradeHomeOpen=1;const n=v.rg%18,L=MCL[n];let sel=TRD&&TRD.v===v.i?TRD.sel:0,q=1,mood=0,say=L[0],mt=0;mode='ui';hold=false;jend();const ov=$('ov'),mid='m'+v.i,nm=isMc(mid)?NPC[mid].n:`${NAT[v.rg].n} 상인`;TRD={v:v.i,sel};
+- ov.innerHTML=`<div class="trd"><canvas id="trm" width="400" height="430"></canvas><div class="trs"><b>${nm}</b><p id="trq"></p></div><div class="trp"><div class="trh"><b>${NAT[v.rg].n.split(' ')[0]} 교역소</b><span id="trg"></span></div><div class="trc"><i><u id="tru"></u></i><em id="trn"></em></div><div class="trl" id="trl"></div><div class="trd2" id="trd2"></div></div><button id="trk">흥정하기</button><button id="trbg"></button>${X}</div>`;ov.className='on trd_';ov.style.visibility='';ov.querySelector('.x').onclick=lesson?()=>tuTradeClose(v,lesson):closeUI;
++tradeUI=function(v){
++ if(!window.WKD||!tradeActorReady(v)){return}
++ cargoInit();const lesson=tuTradeMode(v);if(lesson==='home')LNA.tradeHomeOpen=1;
++ const n=v.rg%18,L=MCL[n],old=TRD&&TRD.v===v.i?TRD:null,valid=i=>Number.isInteger(i)&&i>=0&&i<GOODS.length;
++ let buySel=valid(old?.buySel)?old.buySel:valid(old?.sel)?old.sel:0,sellSel=valid(old?.sellSel)?old.sellSel:null,dir=old?.dir==='sell'?'sell':'buy',q=1,mood=0,say=L[0];
++ mode='ui';hold=false;jend();const ov=$('ov'),mid='m'+v.i,nm=isMc(mid)?NPC[mid].n:`${NAT[v.rg].n} 상인`;
++ const market=TRD={v:v.i,buySel,sellSel,dir,sel:dir==='buy'?buySel:sellSel};
++ const active=()=>dir==='buy'?buySel:sellSel;
++ const maxBuy=i=>valid(i)?Math.max(0,Math.min(cargoFree(),Math.floor(P.gold/Math.max(1,trB(v,i))))):0;
++ const maxSell=i=>{if(!valid(i))return 0;for(let q=cargoCount(i);q>0;q--)if(tuTradeSellable(v,i,q))return q;return 0};
++ const owned=()=>GOODS.map((g,i)=>i).filter(i=>maxSell(i)>0);
++ const select=(kind,i)=>{dir=kind;if(kind==='buy')buySel=i;else sellSel=i;q=1;TRD.buySel=buySel;TRD.sellSel=sellSel;TRD.dir=dir;TRD.sel=active()};
++ ov.innerHTML=`<div class="trd"><canvas id="trm" width="400" height="430"></canvas><div class="trs"><b>${nm}</b><p id="trq"></p></div><div class="trp tr-split"><div class="trh"><b>${NAT[v.rg].n.split(' ')[0]} 교역소</b><span id="trg"></span></div><div class="trc"><i><u id="tru"></u></i><em id="trn"></em></div><div class="trsections"><section class="trsec trbuy" aria-label="상인 구매 상품"><div class="trsecTitle"><b>상인 상품 · 구매</b><span id="trbuyN"></span></div><div class="trl" id="trl"></div></section><section class="trsec trsell" aria-label="내 가방 판매 교역품"><div class="trsecTitle"><b>내 가방 · 판매</b><span id="trsellN"></span></div><div class="trl trl-owned" id="trls"></div></section></div><div class="trd2" id="trd2"></div></div><button id="trk">흥정하기</button><button id="trbg"></button>${X}</div>`;
++ ov.className='on trd_';ov.style.visibility='';ov.querySelector('.x').onclick=lesson?()=>tuTradeClose(v,lesson):closeUI;
+  const cnt=()=>cargoCount(),face=(k,s)=>{mood=k;say=s;$('trq').textContent=s;const c=$('trm');mcDraw(c,n,k,()=>$('trm')===c&&mood===k);c.classList.remove('hop','shk');void c.offsetWidth;c.classList.add(k===1?'shk':'hop')};
+  const best=i=>{let b=0,t=null;for(const o of VIL)if(P.vis[o.i]&&o.i!==v.i&&NPC['m'+o.i]){const p=Math.round(gp(o,i)*(.95+lr('merc')*.02)*(P.king===own(o)?1:1-TAX(own(o))/100));if(p>b){b=p;t=o}}return[t,b]};
+- const list=()=>{$('trg').textContent=`${P.gold.toLocaleString()}골드`;const c=cnt(),free=cargoFree(),m=BGW*BGH;$('tru').style.width=Math.min(100,(m-free)/m*100)+'%';const wt=Math.round((1-wtMul())*100);$('trn').textContent=`교역품 ${c}개 · 빈 칸 ${free}/${m}${wt?` · 걸음 -${wt}%`:''}`;$('trn').style.color=wt?'#ff9a7a':'';{const k=(P.pk||0)+1,b=$('trbg'),z=PKS[k],rest=cargoStashCount();if(b){b.style.display=z&&!P.tu?'':'none';if(rest&&(!lesson||lesson==='home'&&!cargoCount(0))){b.style.display='';b.disabled=!cargoFree();b.innerHTML=`보관 교역품 ${rest}개<small>실제 빈 칸만큼 찾기</small>`;b.onclick=()=>{if(cargoFree()){cargoRestore();list();det()}}}else if(lesson==='home'){b.style.display='';b.disabled=!tuCnt();b.innerHTML='밀 준비 완료<small>최소 1개 보유</small>';b.onclick=()=>{if(tuCnt())tuTradeClose(v,'home')}}else if(lesson==='sell'&&tuTradeStage()?.tradeSold){b.style.display='';b.disabled=false;b.innerHTML='거래 완료<small>실제 판매 확인</small>';b.onclick=()=>tuTradeClose(v,'sell')}else if(z){b.innerHTML=`${z[0]}<small>${z[2].toLocaleString()}골드 · 운반 부담 완화</small>`;b.disabled=P.gold<z[2];b.onclick=()=>{P.gold-=z[2];P.pk=k;sfx('leg');lg(`${js(z[0],'을','를')} 샀다. 이제 짐이 무거울 때 덜 느려진다.`);save();list();det()}}}}$('trl').innerHTML=GOODS.map((g,i)=>{const p=trB(v,i),h=cargoSummary(i),r=gp(v,i)/g[1];return`<button data-i="${i}" class="${i===sel?'on':''}"><img src="${wkURL(32+i)}" alt=""><b>${g[0]}</b><span class="${r<.85?'lo':r>1.2?'hi':''}">${p}${r<.85?' ▼':r>1.2?' ▲':''}</span>${h[0]?`<em>${h[0]}</em>`:''}</button>`}).join('');$('trl').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=TRD.sel=+b.dataset.i;q=1;sfx('ui');list();det()})};
+- const det=()=>{const g=GOODS[sel],b=trB(v,sel),s=trS(v,sel),h=cargoSummary(sel),mb=Math.max(0,Math.min(cargoFree(),Math.floor(P.gold/b))),mx=Math.max(1,mb,h[0]);q=Math.max(1,Math.min(q,mx));const[t,bp]=best(sel),ref=h[0]?h[1]:b,tip=h[0]?`산 값 ${Math.round(h[1])} · 지금 팔면 ${s>=h[1]?'+':''}${Math.round(s-h[1])}`:`보통 ${g[1]}골드`,tp=t?`${t.n}에서 ${bp}골드 (${bp>=ref?'+':''}${Math.round(bp-ref)})`:'다른 마을에 가 보면 값을 비교해 준다';
+-  $('trd2').innerHTML=`<div class="tri"><b>${g[0]}</b> <span>${tip}</span><small>${tp}</small></div><div class="trn2"><button data-q="-1">−</button><b>${q}</b><button data-q="1">+</button><button data-q="99">최대</button></div><button id="trb" ${mb>=q?'':'disabled'}>사기<small>${(b*q).toLocaleString()}골드</small></button><button id="trv" ${h[0]>=q&&tuTradeSellable(v,sel,q)?'':'disabled'}>팔기<small>${(s*q).toLocaleString()}골드</small></button>`;
+-  $('trd2').querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{const k=+e.dataset.q;q=k===99?Math.max(1,mb||h[0]):Math.max(1,Math.min(mx,q+k));sfx('ui');det()});
+-  $('trb').onclick=()=>{const p=trB(v,sel),cost=p*q;if(!Number.isSafeInteger(q)||q<1||P.gold<cost||q>cargoFree()||!cargoPlace(sel,q,p)){det();return}P.gold-=cost;save();sfx('gold');face(0,L[3]);q=1;list();det()};
+-  $('trv').onclick=()=>{const price=trS(v,sel);if(!Number.isSafeInteger(q)||q<1||!tuTradeSellable(v,sel,q)){det();return}const sold=cargoSale(sel,q);if(!sold){det();return}const c=price*q,w=price>sold.unit*1.15;P.gold+=c;if(w)P.jb.merc=(P.jb.merc||0)+.12*Math.min(5,q);tuTradeRecord(v,sel,q,c,sold.cost);save();sfx('gold');face(2,w?`${L[4]} (${Math.round(c-sold.cost)}골드 남겼다!)`:L[4]);q=1;list();det()}};
++ const card=(i,kind)=>{const g=GOODS[i],h=cargoSummary(i),p=kind==='buy'?trB(v,i):trS(v,i),r=gp(v,i)/g[1],sel=dir===kind&&active()===i? 'on':'',count=kind==='sell'?'<em>'+h[0]+'</em>':'',elig=kind==='sell'?maxSell(i):maxBuy(i);
++  return `<button data-i="${i}" class="${sel}" aria-label="${kind==='buy'?'구매':'판매'} ${g[0]}, ${p}골드${kind==='sell'?', 보유 '+h[0]+'개':''}" aria-pressed="${!!sel}"><img src="${wkURL(32+i)}" alt=""><b>${g[0]}</b><span class="${kind==='buy'?(r<.85?'lo':r>1.2?'hi':''):''}">${p}${kind==='buy'?(r<.85?' ▼':r>1.2?' ▲':''):''}</span>${count}</button>`;
++ };
++ const list=()=>{
++  $('trg').textContent=`${P.gold.toLocaleString()}골드`;const c=cnt(),free=cargoFree(),m=BGW*BGH;$('tru').style.width=Math.min(100,(m-free)/m*100)+'%';const wt=Math.round((1-wtMul())*100);$('trn').textContent=`교역품 ${c}개 · 빈 칸 ${free}/${m}${wt?` · 걸음 -${wt}%`:''}`;$('trn').style.color=wt?'#ff9a7a':'';
++  {const k=(P.pk||0)+1,b=$('trbg'),z=PKS[k],rest=cargoStashCount(),u=tuTradeStage(),pending=lesson==='sell'&&typeof tuTradePendingCargo==='function'?tuTradePendingCargo(u):0;
++   if(b){b.style.display=z&&!P.tu?'':'none';
++    if(lesson==='sell'&&u?.tradeSold){b.style.display='';b.disabled=false;b.innerHTML='거래 완료<small>실제 판매 확인</small>';b.onclick=()=>{if(tuTradeStage()?.tradeSold)tuTradeClose(v,'sell')}}
++    else if(pending>0&&!tuTradeCargo(u)){const free=cargoFree(),canStore=!free&&typeof tuTradeCanStore==='function'&&tuTradeCanStore(v);b.style.display='';b.disabled=!free&&!canStore;b.innerHTML=`보관 밀 ${pending}개<small>${free?'실제 빈 칸만큼 찾기':canStore?'가방 공간 만들기':'가방 빈 칸을 만든 뒤 찾기'}</small>`;b.onclick=()=>{const n=tuTradePendingCargo(u);if(!n)return;if(cargoFree()){cargoRestore(0,n);list();det()}else if(typeof tuTradeCanStore==='function'&&tuTradeCanStore(v))tuTradeSpace(v)}}
++    else if(rest&&(!lesson||lesson==='home'&&!cargoCount(0))){b.style.display='';b.disabled=!cargoFree();b.innerHTML=`보관 교역품 ${rest}개<small>실제 빈 칸만큼 찾기</small>`;b.onclick=()=>{if(cargoFree()){cargoRestore();list();det()}}}
++    else if(lesson==='home'){b.style.display='';b.disabled=!tuCnt();b.innerHTML='밀 준비 완료<small>최소 1개 보유</small>';b.onclick=()=>{if(tuCnt())tuTradeClose(v,'home')}}
++    else if(z){b.innerHTML=`${z[0]}<small>${z[2].toLocaleString()}골드 · 운반 부담 완화</small>`;b.disabled=P.gold<z[2];b.onclick=()=>{P.gold-=z[2];P.pk=k;sfx('leg');lg(`${js(z[0],'을','를')} 샀다. 이제 짐이 무거울 때 덜 느려진다.`);save();list();det()}}
++   }}
++  const Ls=owned(),needRecovery=lesson==='sell'&&typeof tuTradePendingCargo==='function'&&tuTradePendingCargo(tuTradeStage())>0&&!tuTradeCargo(tuTradeStage());if(!Ls.includes(sellSel)){sellSel=Ls[0]??null;if(dir==='sell')q=1;TRD.sellSel=sellSel;TRD.sel=active()}
++  const buy=$('trl'),sell=$('trls'),by=buy.scrollTop||0,sy=sell.scrollTop||0;
++  $('trbuyN').innerHTML=`${GOODS.length}종<span class="tr-scroll-cue"> · 스크롤</span>`;$('trsellN').innerHTML=`${Ls.length}종 · ${Ls.reduce((n,i)=>n+maxSell(i),0)}개 판매 가능${Ls.length>4?'<span class="tr-scroll-cue"> · 스크롤</span>':''}`;
++  buy.innerHTML=GOODS.map((g,i)=>card(i,'buy')).join('');
++  sell.innerHTML=Ls.length?Ls.map(i=>card(i,'sell')).join(''):`<div class="tr-empty">${cargoCount()?'지금 판매할 수 있는 교역품이 없어요.':'가방에 판매할 교역품이 없어요.'}<small>${needRecovery?'별밭에서 가져온 보관 밀을 먼저 찾아요.':cargoCount()?'수업에 필요한 밀은 남겨 두세요.':'구매하거나 거둔 교역품만 여기에 표시돼요.'}</small></div>`;
++  buy.scrollTop=by;sell.scrollTop=sy;
++  const choose=(el,kind)=>el.querySelectorAll('button').forEach(b=>b.onclick=()=>{select(kind,+b.dataset.i);sfx('ui');list();det()});
++  choose(buy,'buy');choose(sell,'sell');
++ };
++ const det=()=>{
++  const sel=active(),buy=dir==='buy',ok=valid(sel),g=ok?GOODS[sel]:null,h=ok?cargoSummary(sel):[0,0],p=ok?(buy?trB(v,sel):trS(v,sel)):0,mx=ok?(buy?maxBuy(sel):maxSell(sel)):0;
++  q=mx?Math.max(1,Math.min(mx,q||1)):0;
++  const ref=h[0]?h[1]:p,[t,bp]=ok?best(sel):[null,0],tip=t?`${t.n}에서 ${bp}골드 (${bp>=ref?'+':''}${Math.round(bp-ref)})`:'다른 마을에 가 보면 값을 비교해 준다';
++  const recoveryNote=!buy&&sel===0&&lesson==='sell'&&typeof tuTradePendingCargo==='function'&&tuTradePendingCargo(tuTradeStage())>0&&!tuTradeCargo(tuTradeStage())?' · 보관 밀을 찾은 뒤 수업을 완료해요':'';
++  const detail=ok?(buy?`<b>구매 · ${g[0]}</b> <span>개당 ${p}골드 · 가방 1칸</span><small>보유 ${h[0]}개 · 최대 구매 ${mx}개 · ${tip}</small>`:`<b>판매 · ${g[0]}</b> <span>개당 ${p}골드 · 보유 ${h[0]}개</span><small>판매 가능 ${mx}개 · 평균 매입 ${Math.round(h[1])}골드 · 예상 손익 ${p*q-h[1]*q>=0?'+':''}${Math.round((p-h[1])*q)}골드${recoveryNote}</small>`):'<b>판매 · 교역품 없음</b><small>실제 가방에 교역품을 넣으면 판매할 수 있어요.</small>';
++  $('trd2').innerHTML=`<div class="tri">${detail}</div><div class="trn2"><button data-q="-1" aria-label="수량 줄이기" ${q<=1?'disabled':''}>−</button><b aria-label="선택 수량">${q}</b><button data-q="1" aria-label="수량 늘리기" ${q>=mx?'disabled':''}>+</button><button data-q="99" aria-label="${buy?'최대 구매':'최대 판매'}" ${mx<1?'disabled':''}>최대</button></div><button id="${buy?'trb':'trv'}" ${!q?'disabled':''}>${buy?'사기':'팔기'}<small>${(p*q).toLocaleString()}골드</small></button>`;
++  $('trd2').querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{const k=+e.dataset.q;q=mx?(k===99?mx:Math.max(1,Math.min(mx,q+k))):0;sfx('ui');det()});
++  if(buy)$('trb').onclick=()=>{if(dir!=='buy'||!valid(buySel)||!tradeActorReady(v)){det();return}const sel=buySel,p=trB(v,sel),cost=p*q;if(!Number.isSafeInteger(q)||q<1||P.gold<cost||q>cargoFree()||!cargoPlace(sel,q,p)){det();return}P.gold-=cost;save();sfx('gold');face(0,L[3]);q=1;list();det()};
++  else $('trv').onclick=()=>{if(dir!=='sell'||!valid(sellSel)||!tradeActorReady(v)){det();return}const sel=sellSel,price=trS(v,sel);if(!Number.isSafeInteger(q)||q<1||!tuTradeSellable(v,sel,q)){det();return}const sold=cargoSale(sel,q);if(!sold){det();return}const c=price*q,w=price>sold.unit*1.15;P.gold+=c;if(w)P.jb.merc=(P.jb.merc||0)+.12*Math.min(5,q);tuTradeRecord(v,sel,q,c,sold.cost);save();sfx('gold');face(2,w?`${L[4]} (${Math.round(c-sold.cost)}골드 남겼다!)`:L[4]);q=1;list();det()};
++ };
+  const hb=$('trk'),hu=()=>{const h=hgl(v);hb.disabled=!!h.end;hb.innerHTML=h.end?`오늘 흥정 끝${h.d?`<small>${Math.round(h.d*100)}% 이득</small>`:''}`:`흥정하기<small>${h.d?`지금 ${Math.round(h.d*100)}% 이득`:`성공하면 값이 좋아진다`}</small>`};
+- hb.onclick=()=>{const h=hgl(v);if(h.end)return;h.n++;if(R()<xOdd({k:'말',p:.62-h.n*.12})){h.d+=.04;if(h.n>=3)h.end=1;P.sc=(P.sc||0)+.2;sfx('item');face(2,L[1])}else{h.end=1;sfx('no');face(1,L[2])}hu();list();det()};
+- const go=()=>{if(!$('trl'))return;face(0,say);list();det();hu()};if(wkI())go();else{hIm('wkk',WKD.k);HWT.push(function w(){if(!$('trl'))return;if(!wkI()){HWT.push(w);return}go()});face(0,say)}};
++ hb.onclick=()=>{if(!tradeActorReady(v))return;const h=hgl(v);if(h.end)return;h.n++;if(R()<xOdd({k:'말',p:.62-h.n*.12})){h.d+=.04;if(h.n>=3)h.end=1;P.sc=(P.sc||0)+.2;sfx('item');face(2,L[1])}else{h.end=1;sfx('no');face(1,L[2])}hu();list();det()};
++ const go=()=>{if(TRD!==market||!$('trl')||!$('trls'))return;face(0,say);list();det();hu()};if(wkI())go();else{hIm('wkk',WKD.k);HWT.push(function w(){if(TRD!==market||!$('trl')||!$('trls'))return;if(!wkI()){HWT.push(w);return}go()});face(0,say)}
++};
++
+ // ===== 종족 표시 =====
+ const RCC={human:'#e8d3b0',elf:'#a6e08a',dwarf:'#f0a868',orc:'#9cc25a',troll:'#7cc4d8',half:'#f5cf6a',dark:'#c09cf0',beast:'#f2b45c',gob:'#b4d65a',demon:'#ff8f8a',dragon:'#ff9f70',angel:'#fff0a8',undead:'#b8c8b0'},RCX={jg:'human',eli:'human',lun:'human',syn:'human'};
+ function rcOf(id){if(typeof id!=='string')return'';if(RCX[id])return RCX[id];if(id.startsWith('c_'))return(CM[id.slice(2)]||{}).race||'';if(typeof isMc==='function'&&isMc(id))return NAT[VIL[+id.slice(1)].rg].race;const o=NPC[id]||XT[id];return o&&o.race||''}
+@@ -9607,7 +9648,7 @@
+ const d0=qdFin;qdFin=function(q,fin,i){const ok=d0(q,fin,i);if(ok){const id=q.t||q.g,c=NPC[id],v=c&&VIL[c.v];if(lnbReady()&&c&&c.sv==='elder'&&v&&!v.cap)lnbAdd('work1',id)}return ok}}
+ // 일어난 일을 지켜본다 (0.25초마다): 싸움, 선물, 교역, 낚시, 새 마을
+ const lnbSum=()=>cargoCount();
+-function lnbTick(){if(!lnbReady()||!pl||!D){lnbB=null;return}lnbInit();const n={p:P,k:P.kills,s:lnbSum(),f:(P.fb||[0,0])[0],fv:(P.fb||[0,0])[1],tr:!!$('trv')},b=lnbB;lnbB=n;if(!b||b.p!==P){lnbL=null;return}
++function lnbTick(){if(!lnbReady()||!pl||!D){lnbB=null;return}lnbInit();const n={p:P,k:P.kills,s:lnbSum(),f:(P.fb||[0,0])[0],fv:(P.fb||[0,0])[1],tr:!!$('trl')},b=lnbB;lnbB=n;if(!b||b.p!==P){lnbL=null;return}
+  if(!pl.dead){if(pl.cbt>0&&!EV){lnbL=lnbL||{k:b.k};if(pl.hp<S.HP*.35)lnbL.h=1}else if(lnbL){if(!ens.some(e=>!e.dead&&dist(e,pl)<9)){const w=P.kills>lnbL.k;if(w&&lnbL.h)lnbAdd('hurt1');else if(w&&!P.pt.length&&!EW)lnbAdd('win1');lnbL=null}}}else lnbL=null;
+ if(b.tr&&n.tr&&n.s<b.s)lnbAdd('sell1',D.town?'m'+D.town.i:0);
+  if(n.f===b.f+1&&n.fv>b.fv)lnbAdd('fish1',n.fv-b.fv)
+@@ -10149,5 +10190,66 @@
+ @media(min-width:760px){#g #ov.cv .win>.bt{min-height:44px!important}}
+ #g #ov:not(.cv):not(.trd_):not(.rel_) .win:has(>.x):is(:has(>h2),.nlw){scroll-padding-top:54px}
+ 
++</style><style id="trade-split-v98">
++/* Two physical marketplace sections, reuse existing genuine item/card art.
++   Actual directional selection, scroll and native transaction callbacks preserved. */
++#g #ov.trd_ .trp.tr-split{gap:4px!important}
++#g #ov.trd_ .tr-split .trsections{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
++#g #ov.trd_ .tr-split .trsec{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px}
++#g #ov.trd_ .tr-split .trsecTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;font:700 12.5px/1.2 "Gothic A1",sans-serif;min-height:17px;white-space:nowrap}
++#g #ov.trd_ .tr-split .trbuy .trsecTitle b{color:#ffe3ad}
++#g #ov.trd_ .tr-split .trsell .trsecTitle b{color:#bce6a8}
++#g #ov.trd_ .tr-split .trsecTitle span{color:#e3d2b0;font-size:11px;font-weight:700}
++#g #ov.trd_ .tr-split .trl{
++ flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;
++ grid-auto-rows:57px;align-content:start;gap:4px;padding:1px;overflow-x:hidden;overflow-y:auto;
++ overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin
++}
++#g #ov.trd_ .tr-split .trl button{
++ min-height:44px;min-width:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;
++ padding:2px 3px!important;gap:0;touch-action:pan-y;overflow:hidden;font:700 12px/1.08 "Gothic A1",sans-serif
++}
++#g #ov.trd_ .tr-split .trl button img{max-width:100%;width:auto;height:25px;max-height:25px;object-fit:contain;flex:none}
++#g #ov.trd_ .tr-split .trl button b{font-size:12px;line-height:1.12;white-space:nowrap}
++#g #ov.trd_ .tr-split .trl button span{font-size:11px;line-height:1.13;white-space:nowrap}
++#g #ov.trd_ .tr-split .trl button em{font-size:10px;line-height:16px;min-width:16px;height:16px}
++#g #ov.trd_ .tr-split .trl button:focus-visible{outline:2px solid #fff1a4;outline-offset:-2px}
++#g #ov.trd_ .tr-split .trl .tr-empty{grid-column:1/-1;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#e3d2b0;text-align:center;font-size:13px;padding:4px}
++#g #ov.trd_ .tr-split .trl .tr-empty small{font-size:11px;color:#bcae98}
++#g #ov.trd_ .tr-split .trd2{flex:none;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px!important}
++#g #ov.trd_ .tr-split .tri{font-size:12.5px;line-height:1.25;word-break:keep-all}
++#g #ov.trd_ .tr-split .tri b{font-size:15px}
++#g #ov.trd_ .tr-split .tri small{font-size:11.5px;line-height:1.25}
++#g #ov.trd_ .tr-split .trn2 button{min-width:44px!important;min-height:44px!important}
++#g #ov.trd_ .tr-split .trn2 b{min-width:20px}
++#g #ov.trd_ .tr-split #trb,#g #ov.trd_ .tr-split #trv{min-width:88px!important;min-height:44px!important}
++@media(min-width:790px) and (orientation:landscape){
++ #g.ls #ov.trd_ .tr-split .trl{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:70px}
++ #g.ls #ov.trd_ .tr-split .trl button img{height:32px;max-height:32px}
++}
++@media(min-width:1100px) and (orientation:landscape){
++ #g.ls #ov.trd_ .tr-split .trl{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(100px,16vh,142px)}
++ #g.ls #ov.trd_ .tr-split .trl button img{height:58px;max-height:58px}
++ #g.ls #ov.trd_ .tr-split .trl button b{font-size:16px}
++ #g.ls #ov.trd_ .tr-split .trl button span{font-size:14px}
++ #g.ls #ov.trd_ .tr-split .trsecTitle{font-size:15px}
++}
++@media(max-width:700px){
++ #g #ov.trd_ .tr-split .trsecTitle{font-size:11.5px;min-height:15px}
++ #g #ov.trd_ .tr-split .trsecTitle span{font-size:10px}
++ #g #ov.trd_ .tr-split .trl{grid-auto-rows:52px}
++ #g #ov.trd_ .tr-split .trl button img{height:21px;max-height:21px}
++ #g #ov.trd_ .tr-split .trd2{gap:3px 4px!important}
++ #g #ov.trd_ .tr-split .tri{font-size:11.5px;line-height:1.15}
++ #g #ov.trd_ .tr-split .tri b{font-size:13.5px}
++ #g #ov.trd_ .tr-split .tri small{font-size:10.5px}
++ #g #ov.trd_ .tr-split .trn2{gap:2px!important}
++ #g #ov.trd_ .tr-split .trn2 button{padding:0 4px!important}
++ #g #ov.trd_ .tr-split #trb,#g #ov.trd_ .tr-split #trv{min-width:74px!important;padding:2px 5px!important}
++}
++
++#g #ov.trd_ .tr-split .tr-scroll-cue{display:none}
++@media(max-width:700px){#g #ov.trd_ .tr-split .tr-scroll-cue{display:inline;color:#f5d89b}}
++
+ </style></body>
+ </html>

@@ -1,0 +1,33 @@
+{
+  "native": 35,
+  "nativePass": 35,
+  "sectionGeometry": [
+    {
+      "viewport": "split sections fit, independent scroll and 44 touch 844",
+      "upperHeight": 86.84375,
+      "upperScrollHeight": 87,
+      "lowerHeight": 86.84375,
+      "lowerScrollHeight": 87,
+      "minTarget": 44
+    },
+    {
+      "viewport": "split sections fit, independent scroll and 44 touch 568",
+      "upperHeight": 56.078125,
+      "upperScrollHeight": 110,
+      "lowerHeight": 56.09375,
+      "lowerScrollHeight": 110,
+      "minTarget": 44
+    },
+    {
+      "viewport": "split sections fit, independent scroll and 44 touch 1536",
+      "upperHeight": 243.84375,
+      "upperScrollHeight": 244,
+      "lowerHeight": 243.84375,
+      "lowerScrollHeight": 244,
+      "minTarget": 44
+    }
+  ],
+  "engine": 20,
+  "debtRecovery": 32,
+  "oldMigration": 78
+}
