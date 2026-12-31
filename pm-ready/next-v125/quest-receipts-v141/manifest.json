@@ -1,0 +1,27 @@
+{
+  "kind": "QA candidate, not deployed",
+  "base_commit": "a48d58013d0ea99becb2abe593e6256e129989ea",
+  "base_play_sha256": "c21409d7c9c237902e15129a59008aa6fdb141913b7cde7f1c02a6710738da43",
+  "core_play_sha256": "e50e1fe98bbb3ee49d88350e233b2f1e0121f6f913a888e81a86f14723ca3015",
+  "visual_v142_local_base_play_sha256": "ad1600f0d65c06982b53101adbb33aa2bb889cf26c8174fca858a667d91780ba",
+  "visual_v142_local_coapply_sha256": "e0e56e3027fd3e412a46bebb5fb94b3e63d625a02755b72e7da5ac8fd24ba9a1",
+  "visual_v142_local_reverse_exact": true,
+  "inline_script_syntax_pass": 5,
+  "production_affected_files": [
+    "play.html"
+  ],
+  "files": {
+    "quest-receipts-core.diff": {
+      "bytes": 21923,
+      "sha256": "82757099c2fc184b0fee94fc13d536ea8c01efe8234ba6f9f61e6aae633e056c"
+    },
+    "README.md": {
+      "bytes": 2243,
+      "sha256": "25bcd9d3840cad2c69131aab0cce0defbdee63661c9fed66d9af943eac646069"
+    },
+    "qa-summary.json": {
+      "bytes": 22427,
+      "sha256": "b992af234c1103ed60c1b5c288a9cccb9199d7651d08895f45f20dbd88925818"
+    }
+  }
+}

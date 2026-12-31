@@ -1,0 +1,11 @@
+# Quest reward and Luna ending save receipts — v141 candidate
+Status: QA-ready candidate only. This directory is not a release and does not modify main, official version, art, or audio. Only the confirmed reward/ending defects are included.
+- Pinned public main base: a48d58013d0ea99becb2abe593e6256e129989ea. Exact raw play.html SHA-256: c21409d7c9c237902e15129a59008aa6fdb141913b7cde7f1c02a6710738da43.
+- Apply quest-receipts-core.diff at repository root, retaining current official version stamp. The candidate modifies only play.html. Recheck current main and apply/rebase against it; do not overwrite with a stale complete HTML.
+- Exact v141 candidate SHA-256: e50e1fe98bbb3ee49d88350e233b2f1e0121f6f913a888e81a86f14723ca3015.
+- Coapply against verified local v142 visual candidate ad1600f0d65c06982b53101adbb33aa2bb889cf26c8174fca858a667d91780ba succeeded; result e0e56e3027fd3e412a46bebb5fb94b3e63d625a02755b72e7da5ac8fd24ba9a1. Exact reverse returned original; all 5 inline scripts syntax validated. This is a local coapply proof, not an official release claim.
+Changes:
+1. SG choice effects and exact raw result become one synchronous save transaction before result dialogue. Resume preserves the original chosen branch and does not reroll or reapply effects. Reject stale completion callbacks. Receipt keyed to exact chapter survives existing failQ/reaccept; clear it only after chapter advance. Existing rank gates, dialogue sequence and ordinary quest behavior preserved.
+2. Luna seventh-floor reward and exact ending/diary count committed together. Continue replays the exact pending ending without granting rewards again. For old earned outcomes with unknown historical count, unlock the already-earned ending without guessing the count or paying again.
+QA: full game source initialized in isolated Chromium mobile profile, real game state/save/load plus synthetic visibilitychange, dialogue callback capture. No real player saves accessed. No physical iPhone QA claimed. See qa-summary.json and manifest.json for exact evidence.
+Do not copy or alter user save records manually. No additional NPC lookup migration or speculative v106 orphan cleanup is part of this candidate. No assets or executable test harness are included.

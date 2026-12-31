@@ -1,0 +1,1096 @@
+{
+  "scope": "actual isolated Chromium mobile-profile source, real save/load and simulated visibilitychange; dialogue callback capture; no physical iPhone",
+  "base": {
+    "hr": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 11910,
+        "items": 0,
+        "fame": 26.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 17940,
+        "items": 0,
+        "fame": 41.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 20485,
+        "items": 1,
+        "fame": 53.9,
+        "mor": 6,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 23125,
+        "items": 2,
+        "fame": 65.9,
+        "mor": 6,
+        "xp": 4338.240000000002,
+        "lv": 20
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": null
+    },
+    "hammer": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 4,
+        "fame": 53.49999999999999,
+        "mor": 30,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 5,
+        "fame": 65.5,
+        "mor": 30,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 15085,
+        "items": 6,
+        "fame": 77.5,
+        "mor": 30,
+        "xp": 4338.240000000002,
+        "lv": 20
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": null
+    },
+    "v106": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 24.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 30.549999999999997,
+        "mor": 17,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 9945,
+        "items": 0,
+        "fame": 30.549999999999997,
+        "mor": 17,
+        "xp": 4018.84,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 9990,
+        "items": 0,
+        "fame": 30.549999999999997,
+        "mor": 17,
+        "xp": 1555.6800000000003,
+        "lv": 19
+      },
+      "result_lines_match": false,
+      "saved_result": false,
+      "guild": null
+    },
+    "guild": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 10390,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 2852.08,
+        "lv": 18
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": {
+        "locked": true,
+        "questAccepted": false,
+        "notice": [
+          [
+            "sys",
+            "「부러지는 칼」의 다음 장은 장인 조합 F급이 되면 이어진다. 의뢰를 더 해 보자."
+          ]
+        ],
+        "before": false,
+        "after": true
+      }
+    },
+    "guildOpen": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 10390,
+        "items": 0,
+        "fame": 23.699999999999996,
+        "mor": 18,
+        "xp": 2852.08,
+        "lv": 18
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": {
+        "locked": false,
+        "questAccepted": true,
+        "notice": [
+          [
+            "sys",
+            "한참 뒤 주머니에서 코 고는 소리가 났다."
+          ]
+        ]
+      }
+    },
+    "oneShot": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 15085,
+        "items": 3,
+        "fame": 53.8,
+        "mor": 12,
+        "xp": 4338.240000000002,
+        "lv": 20
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": null
+    },
+    "failPaid": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "first": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "second": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 37.699999999999996,
+        "mor": 18,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 3,
+        "fame": 49.699999999999996,
+        "mor": 18,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "removed": true,
+      "resumed": false,
+      "same": true,
+      "cleared": true
+    },
+    "failUnpaid": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "first": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "second": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "removed": true,
+      "resumed": false,
+      "same": false,
+      "cleared": true
+    },
+    "star": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "saved": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "afterResume": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "final": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "repeated": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "ending": [],
+      "recovered": false,
+      "dialogue_line_count": 0
+    },
+    "fare": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "saved": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "afterResume": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "final": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "repeated": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "ending": [],
+      "recovered": false,
+      "dialogue_line_count": 0
+    },
+    "oldStar": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "ending": [],
+      "recovered": false
+    },
+    "oldFare": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "ending": [],
+      "recovered": false
+    },
+    "ordinary": {
+      "q": "v_1_0",
+      "active": true,
+      "track": "v_1_0",
+      "known": true
+    },
+    "story_actor_coverage": {
+      "count": 186,
+      "bad": []
+    },
+    "uncaught_page_errors": 0
+  },
+  "core": {
+    "hr": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 11910,
+        "items": 0,
+        "fame": 26.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 11910,
+        "items": 0,
+        "fame": 26.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 14455,
+        "items": 1,
+        "fame": 38.9,
+        "mor": 6,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 14455,
+        "items": 1,
+        "fame": 38.9,
+        "mor": 6,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "result_lines_match": true,
+      "saved_result": true,
+      "guild": null
+    },
+    "hammer": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "result_lines_match": true,
+      "saved_result": true,
+      "guild": null
+    },
+    "v106": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 24.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 24.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 9945,
+        "items": 0,
+        "fame": 24.349999999999998,
+        "mor": 9,
+        "xp": 4018.84,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 9945,
+        "items": 0,
+        "fame": 24.349999999999998,
+        "mor": 9,
+        "xp": 4018.84,
+        "lv": 18
+      },
+      "result_lines_match": true,
+      "saved_result": true,
+      "guild": null
+    },
+    "guild": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "result_lines_match": true,
+      "saved_result": true,
+      "guild": {
+        "locked": true,
+        "questAccepted": false,
+        "notice": [
+          [
+            "sys",
+            "「부러지는 칼」의 다음 장은 장인 조합 F급이 되면 이어진다. 의뢰를 더 해 보자."
+          ]
+        ],
+        "before": false,
+        "after": true
+      }
+    },
+    "guildOpen": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "stale": {
+        "gold": 10145,
+        "items": 0,
+        "fame": 22.349999999999998,
+        "mor": 9,
+        "xp": 1426.04,
+        "lv": 18
+      },
+      "result_lines_match": true,
+      "saved_result": true,
+      "guild": {
+        "locked": false,
+        "questAccepted": true,
+        "notice": [
+          [
+            "sys",
+            "한참 뒤 주머니에서 코 고는 소리가 났다."
+          ]
+        ]
+      }
+    },
+    "oneShot": {
+      "start": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "afterReplay": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "stale": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "result_lines_match": true,
+      "saved_result": false,
+      "guild": null
+    },
+    "failPaid": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "first": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "second": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "removed": true,
+      "resumed": true,
+      "same": true,
+      "cleared": true
+    },
+    "failUnpaid": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "first": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "second": {
+        "gold": 9900,
+        "items": 1,
+        "fame": 29.799999999999997,
+        "mor": 12,
+        "xp": 0,
+        "lv": 18
+      },
+      "final": {
+        "gold": 12445,
+        "items": 2,
+        "fame": 41.8,
+        "mor": 12,
+        "xp": 2074.2400000000016,
+        "lv": 19
+      },
+      "removed": true,
+      "resumed": false,
+      "same": false,
+      "cleared": true
+    },
+    "star": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "saved": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "afterResume": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "final": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "repeated": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 53.4,
+        "mor": 16,
+        "xp": 0,
+        "lv": 19
+      },
+      "ending": [
+        "star"
+      ],
+      "recovered": true,
+      "dialogue_line_count": 20
+    },
+    "fare": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "saved": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "afterResume": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "final": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "repeated": {
+        "gold": 9900,
+        "items": 2,
+        "fame": 51.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 19
+      },
+      "ending": [
+        "fare"
+      ],
+      "recovered": true,
+      "dialogue_line_count": 16
+    },
+    "oldStar": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "ending": [
+        "star"
+      ],
+      "recovered": true
+    },
+    "oldFare": {
+      "before": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "after": {
+        "gold": 9900,
+        "items": 0,
+        "fame": 21.9,
+        "mor": 6,
+        "xp": 0,
+        "lv": 18
+      },
+      "ending": [
+        "fare"
+      ],
+      "recovered": true
+    },
+    "ordinary": {
+      "q": "v_1_0",
+      "active": true,
+      "track": "v_1_0",
+      "known": true
+    },
+    "story_actor_coverage": {
+      "count": 186,
+      "bad": []
+    },
+    "uncaught_page_errors": 0
+  },
+  "assertions": [
+    "base exact 186 story actors",
+    "base no uncaught browser errors",
+    "base ordinary dynamic acceptance and actual save/load",
+    "core exact 186 story actors",
+    "core no uncaught browser errors",
+    "core ordinary dynamic acceptance and actual save/load",
+    "core v106 3 actual visibility/reload result receipt",
+    "core v106 stale completion does not change rewards",
+    "core v106 chapter receipt cleared after progression",
+    "core guild 3 actual visibility/reload result receipt",
+    "core guild stale completion does not change rewards",
+    "core guild chapter receipt cleared after progression",
+    "core hr 3 actual visibility/reload result receipt",
+    "core hr stale completion does not change rewards",
+    "core hr chapter receipt cleared after progression",
+    "core hammer 3 actual visibility/reload result receipt",
+    "core hammer stale completion does not change rewards",
+    "core hammer chapter receipt cleared after progression",
+    "core guildOpen 3 actual visibility/reload result receipt",
+    "core guildOpen stale completion does not change rewards",
+    "core guildOpen chapter receipt cleared after progression",
+    "core guild locked, same rank notice and upgrade unlock",
+    "core guild unlocked creates original next quest",
+    "core uninterrupted hammer original payout",
+    "core star exact pending dialogue after reload",
+    "core star no reward duplication",
+    "core fare exact pending dialogue after reload",
+    "core fare no reward duplication",
+    "core oldStar existing earned outcome recovered no historical count guess or reward",
+    "core oldFare existing earned outcome recovered no historical count guess or reward",
+    "core paid result survives real failQ and same chapter reaccept",
+    "core previously unpaid failed quest can be started normally"
+  ],
+  "assertion_count": 32
+}
