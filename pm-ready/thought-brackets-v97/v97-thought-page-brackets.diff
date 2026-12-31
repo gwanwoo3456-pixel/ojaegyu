@@ -1,0 +1,19 @@
+--- a/play.html
++++ b/play.html
+@@ -6036,6 +6036,7 @@
+ const owRdy=c=>{const a=owImg(OWI(c));let ok=a.ok;if(c===4)ok=ok&&owImg(5).ok;return ok};
+ // Opening speech: show one compact sentence or clause at a time, without duplicating OWS/audio rows.
+ function owSpeechPages(S){const raw=S[2];if(!['s','t','h'].includes(S[1]))return[raw];const result=[];const units=raw.match(/[^.!?]+(?:[.!?]+[”’」』)]*)?|[.!?]+[”’」』)]*/g)||[raw];const weight=x=>Array.from(x).reduce((v,c)=>v+(/\s/.test(c)?.35:/[\x00-\x7F]/.test(c)?.6:1),0);for(let part of units){part=part.trim();if(!part)continue;let line='';for(const word of part.split(/\s+/)){if(line&&weight(line+' '+word)>19){result.push(line);line=''}if(weight(word)>19){if(line){result.push(line);line=''}let w='';for(const c of Array.from(word)){if(w&&weight(w+c)>19){result.push(w);w=''}w+=c}line=w}else line+=(line?' ':'')+word}if(line)result.push(line)}return result.length?result:[raw]}
++function owSpeechLabel(k,s){return k==='t'?'('+s.replace(/^\(/,'').replace(/\)$/,'')+')':s}
+ function owPageDuration(b,D){const p=b.pages,weights=p.map(x=>Math.max(7,x.length+4)),sum=weights.reduce((a,c)=>a+c,0);return D*weights[b.page]/sum}
+ function owPageAdvance(o,manual,D){const b=o.bb;if(!b||!b.pages||b.pages.length<2){owNext();return}if(b.page+1<b.pages.length){b.page++;b.pageAt=o.st;b.a=0;b.sd=null;b.R=null;o.ol=null;return}owNext()}
+ function owNext(){const o=OW;if(!o||o.wp||o.end)return;const S=OWS[o.i+1];if(!S){o.end=1;o.wp=.0001;return}if(S[0]!==o.cut){o.wp=.0001;return}o.i++;owStep()}
+@@ -6139,7 +6140,7 @@
+  for(const tx of xs)for(const ty of ys){const x=cl(tx,lo,hi),y=cl(ty,top,bot),over=cost(x,y),d=(x-cx)**2+(y-cy)**2+(speaker?.[0]!=null?Math.abs(x-speaker[0])*12:0),v=over*10000+d+(x>W*.7&&y-hh-tag<52?1000000:0);if(v<score){score=v;best=[x,y]}}
+  return best;
+ }
+-function owBub(g,b,toS,al){const[,k,raw,T,f,,e0]=b.S,s=b.pages?.[b.page]??raw,e=e0||{},a=b.a,pt=W<H,o=OW,pop=x=>x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2;g.save();g.globalAlpha=al;g.textAlign='center';g.lineJoin='round';
++function owBub(g,b,toS,al){const[,k,raw,T,f,,e0]=b.S,s=owSpeechLabel(k,b.pages?.[b.page]??raw),e=e0||{},a=b.a,pt=W<H,o=OW,pop=x=>x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2;g.save();g.globalAlpha=al;g.textAlign='center';g.lineJoin='round';
+  if(k==='f'){const z=(e.z||48)*Math.min(W/760,1.15)*(pt?1.5:1),q=e.go?1+a*.28:pop(Math.min(1,a/.2));g.translate(W*f[0]+rr(-1,1)*(e.go?5:1.4),H*f[1]+rr(-1,1)*(e.go?5:1.4));g.rotate(e.r||0);g.scale(q,q);g.font=`900 ${z}px "Gothic A1",sans-serif`;g.lineWidth=z*.3;g.strokeStyle='#1a0c0c';g.strokeText(s,0,0);g.lineWidth=z*.14;g.strokeStyle='#fff';g.strokeText(s,0,0);g.fillStyle=e.c||'#ffd98a';g.fillText(s,0,0);g.restore();return}
+  const sh=k==='h',nr=k==='n',tb=k==='t',z0=(sh?21:nr?17:16.5)*Math.max(1,Math.min(1.2,W/760))*(W<=640&&(o.cut===45||o.cut===65)?(sh?.70:tb?.78:.90):1);
+  g.font=`${sh?900:700} ${z0}px "Gothic A1",sans-serif`;let z=z0,lh=z*1.42,L,w,h;
