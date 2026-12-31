@@ -1,0 +1,40 @@
+{
+  "officialVersion": 101,
+  "playSHA256": "58c1baaea5687d8455c3d912aaf003825daacb3eca570cf82bb68dfbd9d9f198",
+  "files": {
+    "rowboat/rare_mon.webp": {
+      "old": null,
+      "new": [
+        "f3b45cf1d3",
+        1698014
+      ],
+      "sha256": "17865694751b8030ea794dcbb4ebbfd204f3c45ae7a97a7b93173f62e1bb5e1e"
+    },
+    "rowboat/manifest.json": {
+      "old": [
+        "a1880cc341",
+        229227
+      ],
+      "new": [
+        "735c322aa6",
+        241142
+      ],
+      "sha256": "7b12cdab55e9df5ca87637fcab1484dab9e3fd2ac228784dfb00ade7dc0babd8"
+    },
+    "rowboat/loader.js": {
+      "old": [
+        "d13c968205",
+        21563
+      ],
+      "new": [
+        "168984e92a",
+        22467
+      ],
+      "sha256": "50bc6bab6e2b626595ac398a9b8efc0546ea3291b9829623f6a012baaa088f69"
+    }
+  },
+  "coreAppend": [
+    "rowboat/rare_mon.webp"
+  ],
+  "note": "Preserves official removal of eager preload(); lazy loader unchanged. No play.html change."
+}
