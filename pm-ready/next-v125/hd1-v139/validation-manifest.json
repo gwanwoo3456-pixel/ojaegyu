@@ -1,0 +1,40 @@
+{
+  "scope": "HD1 staging only",
+  "files": {
+    "hd1-v139.diff": {
+      "bytes": 16770,
+      "sha256": "cbd1b78f4c003dd815afd10e0778efa231d97cdb5ab58932f77b20d7d5b8b007",
+      "git_blob_sha": "a3dfc8877d14e4045f0ae7d278741babfff0c086"
+    },
+    "manifest.json": {
+      "bytes": 8522,
+      "sha256": "a04b701366c0d90f00a1bc6759a3bef403dfff06545d2d6cb97ac87de4f9f136",
+      "git_blob_sha": "8bad2c3da69f872b3d69720376f952748e82c2ec"
+    },
+    "README.md": {
+      "bytes": 1956,
+      "sha256": "4e95f98db0f8a1c4f5dd02a0660c3d6ef3a7a438ff2eb35fcf9069d3c9048062",
+      "git_blob_sha": "bf4072d10544e13625e4654035feaa01918203d0"
+    }
+  },
+  "native": {
+    "walk_exact": "384/384",
+    "life_action_exact": "168/168",
+    "fall_down_or_legacy": "12/12",
+    "unrelated_pixels": "213/213",
+    "missing_HD_body_pixels": "639/639",
+    "missing_HD_face_pixels": "54/54",
+    "HD_faces": "36/36",
+    "portrait_bounds": "18/18",
+    "P_json_unchanged": true,
+    "syntax": "5/5",
+    "exact_reverse": true,
+    "physical_iphone": false
+  },
+  "local_coapply": {
+    "v139_HD_save_combat49": "d78bae1f9b11557bdf31a321b1bb9e471536e8cf399739bf1839fd8e40161175",
+    "v139_HD_save_combat49_class": "e56a92caab0e2f738956a8db061b6411dcac9986b3ccd3b30ad436b288c1068b",
+    "v140_HD_class": "66220d39f9cf78ee094a64ec38b9cd95acb7c69edabbf45c34923bfd93fec002"
+  },
+  "note": "official HD2 gate unchanged; raw chunk readback and branch head verification follows staging"
+}
