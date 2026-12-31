@@ -1,0 +1,16 @@
+{
+  "scope": "approved save-title guard and verification only; no main change",
+  "base_main_commit": "7950375ed489f7d3fad4d1edc97583f1f434fdf9",
+  "base_main_sha256": "05a020b7282f31917af383fe21b74f8b25f1bc02f7af80e975d49495c7c18190",
+  "title_candidate_sha256": "5b8703bca885da7c3e2f3f510ab55edb58a57232f1296dcc715a05afb05ab625",
+  "combined_candidate_sha256": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd",
+  "files": {
+    "title-save-guard-v139.diff": "e7bb3d5f5f9ebe239a89cf7e08d0875727e7ce5e55318598a720eb61e17ec9d9",
+    "README-KO.md": "b64a40a56789ded35ae6137cbb7fa13befa86516099055f94018756d68c3cdb6",
+    "test-save-vm.cjs": "7b28da639a49ca0ea2afa120b8a2a3cc67600f4542be28001ab1cc735ddaf149",
+    "vm-results.json": "541a75971340e7b6ae68886c8d5f026dbde5f8fb71a03ae4b740c78a65aaa42d",
+    "coapply-results.json": "94e8d3943fa0b7be9f42e54acae621aedecb66fc6b386dfee39d4990421ee019",
+    "combined-vm-results.json": "541a75971340e7b6ae68886c8d5f026dbde5f8fb71a03ae4b740c78a65aaa42d"
+  },
+  "native": "not verified here; deterministic VM 18/18 and script syntax5/5, exact apply/reverse both orders PASS"
+}

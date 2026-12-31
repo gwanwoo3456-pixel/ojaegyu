@@ -1,0 +1,51 @@
+{
+  "save-then-combat": {
+    "steps": [
+      {
+        "patch": "title-save-guard-v139.diff",
+        "check": 0,
+        "stderr": "",
+        "after_sha": "5b8703bca885da7c3e2f3f510ab55edb58a57232f1296dcc715a05afb05ab625"
+      },
+      {
+        "patch": "combat49-v139.diff",
+        "check": 0,
+        "stderr": "",
+        "after_sha": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd"
+      }
+    ],
+    "final_sha256": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd",
+    "title_guard_count": 1,
+    "title_reorder_count": 1,
+    "exact_reverse": true
+  },
+  "combat-then-save": {
+    "steps": [
+      {
+        "patch": "combat49-v139.diff",
+        "check": 0,
+        "stderr": "",
+        "after_sha": "afdb3656778a3dec8f228684a3aedc0bca78e1f46ed524cd44bde4488bed44e1"
+      },
+      {
+        "patch": "title-save-guard-v139.diff",
+        "check": 0,
+        "stderr": "",
+        "after_sha": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd"
+      }
+    ],
+    "final_sha256": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd",
+    "title_guard_count": 1,
+    "title_reorder_count": 1,
+    "exact_reverse": true
+  },
+  "base_sha256": "05a020b7282f31917af383fe21b74f8b25f1bc02f7af80e975d49495c7c18190",
+  "title_patch_sha256": "e7bb3d5f5f9ebe239a89cf7e08d0875727e7ce5e55318598a720eb61e17ec9d9",
+  "combat_patch_sha256": "b0ae7ae93f465413232627cf444beb69c119bbebf4dca4559ac3c3efad4b319f",
+  "both_orders_byte_equal": true,
+  "script_syntax": "5/5 PASS",
+  "badge_v139_count": 1,
+  "badge_preserved": true,
+  "combined_sha256": "47a1c5328af8fdc408b8bd09331e96ec7f2bbc0379db23d0baf9d21d3177b8cd",
+  "status": "PASS"
+}

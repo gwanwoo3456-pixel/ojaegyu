@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "native_browser": false,
+  "method": "Node vm exact source fresh/FRESH/save/load/title/visibility listener/closeUI/talk/test-mode title wrapper; mocked DOM and game-world start; no actual user data or production session",
+  "checks": [
+    {
+      "name": "VM baseline exact title reload then visibility writes fresh P and invalidates load",
+      "status": "PASS"
+    },
+    {
+      "name": "patched reload title visibility and second reload preserves exact saved bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "existing save Continue pending timeout no write; actual Continue restores progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active play background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active ui background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active talk background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active fade background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active work background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active run background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "active fish2 background persists progress",
+      "status": "PASS"
+    },
+    {
+      "name": "deliberate active title return saves current state before switch and later hidden stays byte-identical",
+      "status": "PASS"
+    },
+    {
+      "name": "pause-menu close UI normal save and title saves preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "title Cancel new-game confirmation leaves original bytes untouched",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed intentional reset only replaces when actual session starts",
+      "status": "PASS"
+    },
+    {
+      "name": "no existing save: title background creates no fake save",
+      "status": "PASS"
+    },
+    {
+      "name": "internal TEST flag still blocks writes even in active modes",
+      "status": "PASS"
+    },
+    {
+      "name": "separate interactive test-mode key saves active test state and returns title without overwriting campaign",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit rollback/import D=null title leaves freshly installed original save untouched",
+      "status": "PASS"
+    }
+  ],
+  "proof": {
+    "fixture_seed_sha": "b44eb36702d82bd8ed711f6b39339bc7dac93316904f9f090c3a43df34bc3615",
+    "fixture_fields": {
+      "lv": 17,
+      "gold": 123456,
+      "xp": 911,
+      "quest": {
+        "v": 2,
+        "k": 3
+      },
+      "position": [
+        12.5,
+        43.5
+      ]
+    },
+    "baseline_overwrite_sha": "b375269a96da8e7613c8f9459272c750797e39c87cc10fbe1db2c02181ddc29a",
+    "baseline_old_bytes": 894,
+    "baseline_new_bytes": 732,
+    "patched_title_sha": "b44eb36702d82bd8ed711f6b39339bc7dac93316904f9f090c3a43df34bc3615",
+    "patched_title_writes": 0
+  }
+}
