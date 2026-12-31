@@ -1,0 +1,9 @@
+hd1 OPEN 최우선. 시범 2명
+hd2 WAIT hd1 합격 뒤 시작
+lum1 HOLD 대표님 지시로 보류
+lum2 HOLD 대표님 지시로 보류
+lum3 HOLD 대표님 지시로 보류
+lum4 HOLD 대표님 지시로 보류
+lum5 HOLD 대표님 지시로 보류
+lum6 HOLD 대표님 지시로 보류
+lum7 HOLD 대표님 지시로 보류

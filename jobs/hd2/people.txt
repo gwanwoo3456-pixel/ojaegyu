@@ -1,0 +1,340 @@
+HD2 - 고화질: 별밭마을 26명 (HD Star Field Village) - 26 people, 130 images (5 for each person)
+Read jobs/HD.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom, one person after the other.
+
+=== c126_0 [상인 안드비오] reference: ref/c126_0.png
+LOOK: man, 50s, deep brown skin, walnut-like wide face with folds, thin nose pushed to the left, amber wide eyes with small pupils, brows hanging down at the outer ends, wide mouth with one tooth pointing out, one ear bent down, blue-black hair, receding hairline with a combed-over strand, clean shaven; mole beside the mouth; body muscular; wears slate gray long coat with brass buttons, money pouch. Character: hot tempered, jaw set.
+c126_0_face.png: the six faces of this person.
+c126_0_walk1.png, c126_0_walk2.png: walking. Hands empty.
+c126_0_life.png:
+  JOB, one smooth loop: 1 gets ready for this: unrolls a small carpet. 2 begins it. 3 MAIN POSE A: unrolls a small carpet. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds a vase up in both hands. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_0_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: rolled carpet held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: carpet roll swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_1 [농부 발렌안나] reference: ref/c126_1.png
+LOOK: orc woman, 50s, olive green skin, two lower tusks, brick shaped long face, thin nose with a round ball at the tip, brown long almond eyes with a dark lid line, zigzag brows, two big rabbit teeth showing, tiny ears set far back, brown hair, crown braid around the head; toothpick between the teeth; body big belly and thin legs; wears white with blue waves dress with white work apron and rolled sleeves, straw hat with a red band. Character: curious, leaning forward.
+c126_1_face.png: the six faces of this person.
+c126_1_walk1.png, c126_1_walk2.png: walking. Hands empty.
+c126_1_life.png:
+  JOB, one smooth loop: 1 gets ready for this: swings a small sickle back. 2 begins it. 3 MAIN POSE A: swings a small sickle back. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: the sickle swept forward, wheat bundle in the other arm. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_1_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: pitchfork pulled back. 4 starts forward, half way, front foot lifts. 5 HIT: pitchfork thrust forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_22 [경비병 테오델] reference: ref/c126_22.png
+LOOK: man, 50s, fair skin, shield shaped face, broad forehead and pointed chin, nose like a parrot beak, green bright eyes with crow feet, short round brows, mouth like a bow, thin and long, ears like small shells, dark blond hair, two small braids at the temples, clean shaven; burn mark on one cheek; body tall and thin as a pole; wears Bellona soldier: studded red-brown leather cap, polished silver breastplate, puffed sleeves and short skirt in navy and yellow stripes, navy blue trousers, leather belt, brown boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft, a small fish sticking out of the belt pouch. Character: picky, pursed lips.
+c126_22_face.png: the six faces of this person.
+c126_22_walk1.png, c126_22_walk2.png: walking. The spear stays in the closed fist in all 16 drawings of WALK 1 and WALK 2.
+c126_22_life.png:
+  JOB, one smooth loop: 1 gets ready for this: holds the upright spear, yawning. 2 begins it. 3 MAIN POSE A: holds the upright spear, yawning. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: scratches the head, spear in the other fist. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, spear upright in the fist: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, spear upright in the fist: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_22_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: spear raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: spear stabbed forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the stomach, bent forward. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_2 [주민 네베비나] reference: ref/c126_2.png
+LOOK: woman, early 20s, fair skin, cheese wedge shaped profile with no chin, long carrot nose, blue triangle shaped eyes, brows like seagull wings, lower lip covering the upper lip, one ear bent down, bright blond hair, shoulder length hair flipped out at the ends; red lipstick; body broad shoulders and barrel chest; wears red and white stripes blouse, long skirt, shawl. Character: talkative, mouth ready to speak.
+c126_2_face.png: the six faces of this person.
+c126_2_walk1.png, c126_2_walk2.png: walking. Hands empty.
+c126_2_life.png:
+  JOB, one smooth loop: 1 gets ready for this: carries a basket of bread on the arm. 2 begins it. 3 MAIN POSE A: carries a basket of bread on the arm. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: offers a loaf forward. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_2_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: rolling pin raised. 4 starts forward, half way, front foot lifts. 5 HIT: rolling pin swung down. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_3 [어르신 산드엘라] reference: ref/c126_3.png
+LOOK: dwarf woman, elderly, past 65, fair skin, stocky short body, lemon shaped face with a pointed top and chin, long nose hanging over the lip, green big round eyes with tiny lashes, one brow always raised, long smile on one side only, big sticking-out ears, silver white hair, asymmetric bob, one side longer; peeling sunburnt nose; body wide hips and strong arms; wears chocolate brown dress, crocheted shawl, soft slippers. Character: talkative, mouth ready to speak.
+c126_3_face.png: the six faces of this person.
+c126_3_walk1.png, c126_3_walk2.png: walking. Hands empty.
+c126_3_life.png:
+  JOB, one smooth loop: 1 gets ready for this: feeds crumbs from the palm. 2 begins it. 3 MAIN POSE A: feeds crumbs from the palm. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: cups a hand behind the ear to hear better. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_3_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: one slipper raised in the hand. 4 starts forward, half way, front foot lifts. 5 HIT: slipper thrown, arm forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the cheek, tears in the eyes. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_4 [농부 살바비노] reference: ref/c126_4.png
+LOOK: man, 50s, light peach skin, pear shaped face with big jowls, very wide short nose, hazel deep small eyes under a heavy brow, very thin round brows, high up, mouth like a small letter w, tiny ears set far back, light ash brown hair, shoulder length and wavy, clean shaven; ink stains on nose and fingers; body small and slight; wears deep teal tunic, leather apron, knee patches. Character: always sleepy.
+c126_4_face.png: the six faces of this person.
+c126_4_walk1.png, c126_4_walk2.png: walking. Hands empty.
+c126_4_life.png:
+  JOB, one smooth loop: 1 gets ready for this: tips a watering can forward. 2 begins it. 3 MAIN POSE A: tips a watering can forward. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: lifts the watering can back up and wipes the forehead. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_4_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_5 [농부 가스미로] reference: ref/c126_5.png
+LOOK: man, 30s, rosy light skin, shield shaped face, broad forehead and pointed chin, broad strong nose, light blue tiny smiling slit eyes, brows growing up into the forehead, wide mouth with one tooth pointing out, ears like small wings, dark blond hair, long straight center parting, clean shaven; crooked spectacles mended with string; body tall and thin as a pole; wears sunny orange tunic, leather apron, knee patches, wide straw hat. Character: gloomy, corners of the mouth down.
+c126_5_face.png: the six faces of this person.
+c126_5_walk1.png, c126_5_walk2.png: walking. Hands empty.
+c126_5_life.png:
+  JOB, one smooth loop: 1 gets ready for this: bends down and grips a cabbage. 2 begins it. 3 MAIN POSE A: bends down and grips a cabbage. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds the big cabbage up proudly. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_5_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: hoe raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: hoe swung down hard. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_6 [주민 벨린스타] reference: ref/c126_6.png
+LOOK: woman, late 20s, light warm skin, round face with two chubby chins, two-humped camel nose, gray deep set eyes with dark circles, brows growing up into the forehead, thin upper lip and round lower lip, large ears close to the head, blue-black hair, tall beehive bun; very long neck; body sturdy and compact; wears sea green dress with a clean white apron. Character: hot tempered, jaw set.
+c126_6_face.png: the six faces of this person.
+c126_6_walk1.png, c126_6_walk2.png: walking. Hands empty.
+c126_6_life.png:
+  JOB, one smooth loop: 1 gets ready for this: shakes out a white sheet. 2 begins it. 3 MAIN POSE A: shakes out a white sheet. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: folds the white sheet in the arms. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_6_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: broom held back. 4 starts forward, half way, front foot lifts. 5 HIT: broom swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_7 [농부 가스아노] reference: ref/c126_7.png
+LOOK: man, late 20s, light peach skin, thin bony face with hollow cheeks, flat duck-like nose, dark brown long almond eyes with a dark lid line, thin arched brows, lower lip covering the upper lip, ears with a pointed lobe, bright blond hair, big round curls, bright blond moustache with small chin tuft; peeling sunburnt nose; body tall and heavy; wears linen shirt, sky blue vest, patched trousers, muddy boots. Character: suspicious side glance.
+c126_7_face.png: the six faces of this person.
+c126_7_walk1.png, c126_7_walk2.png: walking. Hands empty.
+c126_7_life.png:
+  JOB, one smooth loop: 1 gets ready for this: raises a hoe above the shoulder. 2 begins it. 3 MAIN POSE A: raises a hoe above the shoulder. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: the hoe has hit the ground, body bent forward. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_7_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: hoe raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: hoe swung down hard. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_8 [주민 시모타] reference: ref/c126_8.png
+LOOK: woman, 50s, deep brown skin, wide face with a cleft chin like two balls, thin nose pushed to the left, blue long almond eyes with a dark lid line, brows like two short dashes, corners of the mouth always down, folded crumpled ears, blue-black hair, side braid over one shoulder; copper bracelet; body slightly stooped; wears plum dress with a clean white apron. Character: picky, pursed lips.
+c126_8_face.png: the six faces of this person.
+c126_8_walk1.png, c126_8_walk2.png: walking. Hands empty.
+c126_8_life.png:
+  JOB, one smooth loop: 1 gets ready for this: carries a bucket with both hands. 2 begins it. 3 MAIN POSE A: carries a bucket with both hands. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: wipes the forehead, bucket on the ground. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_8_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: frying pan raised. 4 starts forward, half way, front foot lifts. 5 HIT: frying pan swung down. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_9 [농부 로렌로] reference: ref/c126_9.png
+LOOK: man, 30s, medium brown skin, flat face with a wide forehead, big fig shaped nose, green eyes very far apart, brows like two short dashes, small smirk far to the left, ears like open doors, black hair, short dreadlocks, clean shaven; notch in one ear; body long arms and narrow shoulders; wears turquoise bib overalls over a white shirt. Character: sunny, easy smile.
+c126_9_face.png: the six faces of this person.
+c126_9_walk1.png, c126_9_walk2.png: walking. Hands empty.
+c126_9_life.png:
+  JOB, one smooth loop: 1 gets ready for this: holds a seed bag and reaches into it. 2 begins it. 3 MAIN POSE A: holds a seed bag and reaches into it. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: throws seeds forward with an open hand. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_9_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: pitchfork pulled back. 4 starts forward, half way, front foot lifts. 5 HIT: pitchfork thrust forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_10 [농부 지르렌초] reference: ref/c126_10.png
+LOOK: man, 30s, medium brown skin, lemon shaped face with a pointed top and chin, thick nose with a hump, light blue long almond eyes with a dark lid line, bushy wild brows, wide mouth with one tooth pointing out, ears like small wings, near black hair, neat side parting, near black long braided beard; very long neck; body average and tidy; wears coral red tunic, leather apron, knee patches. Character: suspicious side glance.
+c126_10_face.png: the six faces of this person.
+c126_10_walk1.png, c126_10_walk2.png: walking. Hands empty.
+c126_10_life.png:
+  JOB, one smooth loop: 1 gets ready for this: pushes a pitchfork low into a small hay bundle. 2 begins it. 3 MAIN POSE A: pushes a pitchfork low into a small hay bundle. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: lifts the pitchfork with hay up high. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_10_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the cheek, tears in the eyes. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_11 [농부 살바로소] reference: ref/c126_11.png
+LOOK: man, late 20s, deep brown skin, turnip shaped face, wide on top and tiny chin, nose like a small mushroom, amber cat-like eyes, brows growing up into the forehead, mouth like a bow, thin and long, ears with thick round rims, blue-black hair, thick mop falling over one eye, blue-black short boxed beard; one gold tooth; body short and very round; wears wine red bib overalls over a white shirt, straw hat with a red band. Character: timid, shoulders up.
+c126_11_face.png: the six faces of this person.
+c126_11_walk1.png, c126_11_walk2.png: walking. Hands empty.
+c126_11_life.png:
+  JOB, one smooth loop: 1 gets ready for this: raises a hoe above the shoulder. 2 begins it. 3 MAIN POSE A: raises a hoe above the shoulder. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: the hoe has hit the ground, body bent forward. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_11_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the cheek, tears in the eyes. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_12 [농부 카테스타] reference: ref/c126_12.png
+LOOK: woman, late 20s, light peach skin, hexagon shaped face with a strong jaw, hooked nose, hazel long almond eyes with a dark lid line, very short thick brows, chewing mouth, pushed to the side, round thick ears, bright blond hair, long fringe covering one eye; deep smile wrinkles; body sturdy and compact; wears navy blue skirt, white blouse, laced bodice, muddy boots. Character: polite, soft closed smile.
+c126_12_face.png: the six faces of this person.
+c126_12_walk1.png, c126_12_walk2.png: walking. Hands empty.
+c126_12_life.png:
+  JOB, one smooth loop: 1 gets ready for this: holds a seed bag and reaches into it. 2 begins it. 3 MAIN POSE A: holds a seed bag and reaches into it. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: throws seeds forward with an open hand. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_12_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: hoe raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: hoe swung down hard. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_13 [농부 지울시아] reference: ref/c126_13.png
+LOOK: woman, 40s, rosy light skin, angular face with high cheekbones, broad strong nose, brown long almond eyes with a dark lid line, brows hanging down at the outer ends, pouting round mouth, tiny ears set far back, chestnut brown hair, high ponytail; bead necklace; body small and slight; wears navy and white stripes bib overalls over a white blouse, cloth head wrap. Character: hot tempered, jaw set.
+c126_13_face.png: the six faces of this person.
+c126_13_walk1.png, c126_13_walk2.png: walking. Hands empty.
+c126_13_life.png:
+  JOB, one smooth loop: 1 gets ready for this: pushes a pitchfork low into a small hay bundle. 2 begins it. 3 MAIN POSE A: pushes a pitchfork low into a small hay bundle. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: lifts the pitchfork with hay up high. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_13_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: hoe raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: hoe swung down hard. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_14 [연금술사 몬데] reference: ref/c126_14.png
+LOOK: woman, early 20s, light peach skin, walnut-like wide face with folds, thin nose pushed to the left, gray eyes very far apart, brows like two short dashes, big gap between the front teeth, tiny round ears, bright ginger hair, frizzy cloud of hair; beauty mark under one eye; body slightly stooped; wears brick red stained lab coat, goggles, vials on the belt. Character: curious, leaning forward.
+c126_14_face.png: the six faces of this person.
+c126_14_walk1.png, c126_14_walk2.png: walking. Hands empty.
+c126_14_life.png:
+  JOB, one smooth loop: 1 gets ready for this: pours a blue vial into a flask. 2 begins it. 3 MAIN POSE A: pours a blue vial into a flask. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds the flask at arm length, frightened. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_14_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: blue flask raised in the hand. 4 starts forward, half way, front foot lifts. 5 HIT: flask thrown, arm forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the stomach, bent forward. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_15 [점쟁이 마르비노] reference: ref/c126_15.png
+LOOK: man, 40s, light peach skin, lemon shaped face with a pointed top and chin, nose with a deep notch at the top, dark brown sunburnt squinting eyes with white wrinkles, one long brow over both eyes, corners of the mouth always down, long flat ears, light ash brown hair, messy short tufts, clean shaven; smudge of soot on the cheek; body long arms and narrow shoulders; wears white with red trim star-pattern robe, many rings. Character: dreamy, looking into the distance.
+c126_15_face.png: the six faces of this person.
+c126_15_walk1.png, c126_15_walk2.png: walking. Hands empty.
+c126_15_life.png:
+  JOB, one smooth loop: 1 gets ready for this: waves the hands over a crystal ball. 2 begins it. 3 MAIN POSE A: waves the hands over a crystal ball. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds one card forward with a mysterious look. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_15_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: crystal ball raised over the head. 4 starts forward, half way, front foot lifts. 5 HIT: both palms pushed forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_16 [농부 네로렌초] reference: ref/c126_16.png
+LOOK: man, early 20s, light brown skin, short face with a very high forehead, nose like a shark fin, amber large eyes looking slightly crossed, brows like seagull wings, big square front teeth, ears like small wings, dark brown hair, half up knot, dark brown full bushy beard; very short neck, head sunk into shoulders; body big belly and thin legs; wears emerald green bib overalls over a white shirt. Character: suspicious side glance.
+c126_16_face.png: the six faces of this person.
+c126_16_walk1.png, c126_16_walk2.png: walking. Hands empty.
+c126_16_life.png:
+  JOB, one smooth loop: 1 gets ready for this: tips a watering can forward. 2 begins it. 3 MAIN POSE A: tips a watering can forward. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: lifts the watering can back up and wipes the forehead. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_16_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: hoe raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: hoe swung down hard. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_17 [어부 안젤사] reference: ref/c126_17.png
+LOOK: woman, late 20s, rosy light skin, wide face with a cleft chin like two balls, tiny dot nose, gray hooded serious eyes, brows bleached by the sun, very bushy, small smirk far to the left, large ears close to the head, chestnut brown hair, two thick braids over the shoulders; wart on the nose; body short and very round; wears sea blue striped shirt, oilskin apron, high boots. Character: polite, soft closed smile.
+c126_17_face.png: the six faces of this person.
+c126_17_walk1.png, c126_17_walk2.png: walking. Hands empty.
+c126_17_life.png:
+  JOB, one smooth loop: 1 gets ready for this: carries a net over the shoulder. 2 begins it. 3 MAIN POSE A: carries a net over the shoulder. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds up a big fish. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_17_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: fishing harpoon pulled back. 4 starts forward, half way, front foot lifts. 5 HIT: harpoon thrust forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_18 [농부 도메렌초] reference: ref/c126_18.png
+LOOK: man, late 20s, fair skin, teardrop shaped face, nose curved up like a shoe tip, hazel eyes shaped like half moons lying down, brows growing up into the forehead, thin upper lip and round lower lip, folded crumpled ears, dark blond hair, long hair tied in a low ponytail, clean shaven; bead braided into one strand of hair; body broad shoulders and barrel chest; wears light blue and white checks tunic, leather apron, knee patches, wide straw hat. Character: sly smirk.
+c126_18_face.png: the six faces of this person.
+c126_18_walk1.png, c126_18_walk2.png: walking. Hands empty.
+c126_18_life.png:
+  JOB, one smooth loop: 1 gets ready for this: swings a small sickle back. 2 begins it. 3 MAIN POSE A: swings a small sickle back. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: the sickle swept forward, wheat bundle in the other arm. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_18_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: pitchfork pulled back. 4 starts forward, half way, front foot lifts. 5 HIT: pitchfork thrust forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_19 [농부 파비나토] reference: ref/c126_19.png
+LOOK: man, 40s, rosy light skin, shield shaped face, broad forehead and pointed chin, crooked once-broken nose, blue eyes tilted down at the outer corners, brows growing up into the forehead, pouting round mouth, tiny ears set far back, dark blond hair, bowl cut, dark blond big round beard without moustache; wart on the nose; body average and tidy; wears cool gray bib overalls over a white shirt, straw hat with a red band. Character: suspicious side glance.
+c126_19_face.png: the six faces of this person.
+c126_19_walk1.png, c126_19_walk2.png: walking. Hands empty.
+c126_19_life.png:
+  JOB, one smooth loop: 1 gets ready for this: bends down and grips a cabbage. 2 begins it. 3 MAIN POSE A: bends down and grips a cabbage. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds the big cabbage up proudly. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_19_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_20 [농부 몬라] reference: ref/c126_20.png
+LOOK: woman, 40s, light peach skin, bean shaped face with the chin pushed forward, thin nose with a round ball at the tip, light blue tall oval eyes, brows growing up into the forehead, wide mouth with one tooth pointing out, long ear lobes, chestnut brown hair, very short pixie cut; very short neck, head sunk into shoulders; body tall and heavy; wears slate gray skirt, white blouse, laced bodice, muddy boots, straw hat with a red band. Character: warm and gentle.
+c126_20_face.png: the six faces of this person.
+c126_20_walk1.png, c126_20_walk2.png: walking. Hands empty.
+c126_20_life.png:
+  JOB, one smooth loop: 1 gets ready for this: swings a small sickle back. 2 begins it. 3 MAIN POSE A: swings a small sickle back. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: the sickle swept forward, wheat bundle in the other arm. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_20_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c126_21 [농부 지울리타] reference: ref/c126_21.png
+LOOK: orc woman, early 20s, olive green skin, two lower tusks, shield shaped face, broad forehead and pointed chin, thin nose with a round ball at the tip, dark brown bulging eyes, brows growing up into the forehead, lower lip covering the upper lip, tiny round ears, chestnut brown hair, tight cornrow braids; bandage strip on the nose; body wide hips and strong arms; wears navy blue bib overalls over a white blouse, cloth head wrap. Character: hot tempered, jaw set.
+c126_21_face.png: the six faces of this person.
+c126_21_walk1.png, c126_21_walk2.png: walking. Hands empty.
+c126_21_life.png:
+  JOB, one smooth loop: 1 gets ready for this: bends down and grips a cabbage. 2 begins it. 3 MAIN POSE A: bends down and grips a cabbage. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: holds the big cabbage up proudly. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c126_21_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: shovel held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: shovel swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding one shoulder, one eye shut. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== e126 [촌장 다리체] reference: ref/e126.png
+LOOK: man, 60s, warm tan skin, long face, very long pointed drooping nose, sleepy dark brown eyes, short thick gray brows, big ears, sunburnt red cheeks, long wavy gray hair to the shoulders, short gray beard; body tall and slim; wears navy blue long coat with white wave embroidery on the hem and cuffs, heavy silver mayor chain, white collar, dark trousers, brown shoes. Character: friendly, half sleepy smile.
+e126_face.png: the six faces of this person.
+e126_walk1.png, e126_walk2.png: walking. Hands empty.
+e126_life.png:
+  JOB, one smooth loop: 1 gets ready for this: reads a long scroll. 2 begins it. 3 MAIN POSE A: reads a long scroll. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: raises one finger, the scroll lowered in the other hand. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+e126_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: mayor staff with a silver knob raised over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: mayor staff swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== i126 [여관 주인 리비디아] reference: ref/i126.png
+LOOK: woman, 40s, light warm skin, angular face, very long hooked nose, green eyes with long lashes, thin arched brows, red lips, very long ear lobes, red spots on the cheeks, short curly black hair; body wide hips and strong arms; wears sky blue and white checked dress, white apron tied with a big bow at the back, blue and white towel over one shoulder, blue bead necklace, brown shoes. Character: warm, a little proud.
+i126_face.png: the six faces of this person.
+i126_walk1.png, i126_walk2.png: walking. Hands empty.
+i126_life.png:
+  JOB, one smooth loop: 1 gets ready for this: carries a wooden tray with a bowl of soup. 2 begins it. 3 MAIN POSE A: carries a wooden tray with a bowl of soup. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: serves the tray forward with a bow, eyes closed, laughing. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+i126_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: round wooden tray held back over the shoulder. 4 starts forward, half way, front foot lifts. 5 HIT: wooden tray swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the head with both hands, tears in the eyes. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== g126 [길드 접수원 안드칸] reference: ref/g126.png
+LOOK: man, elderly, fair skin, long narrow face, pointed nose with a red spot, hooded tired blue eyes with dark circles, huge bushy white brows, lower teeth showing, long ears, white dreadlocks tied with red beads, long curled white moustache, white beard in one braid with a red band; body tall and thin; wears dark red guild vest with gold buttons over a white shirt, gold sleeve garters, round gold badge with an anchor, brown trousers, brown shoes with buckles. Character: tired, unimpressed.
+g126_face.png: the six faces of this person.
+g126_walk1.png, g126_walk2.png: walking. Hands empty.
+g126_life.png:
+  JOB, one smooth loop: 1 gets ready for this: writes in a ledger with a white quill. 2 begins it. 3 MAIN POSE A: writes in a ledger with a white quill. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: stamps a paper on the ledger. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+g126_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: thick ledger raised over the head. 4 starts forward, half way, front foot lifts. 5 HIT: ledger slammed down. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding one shoulder, one eye shut. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.

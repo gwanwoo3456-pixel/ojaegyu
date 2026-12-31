@@ -1,0 +1,50 @@
+{
+ "name": "고화질 시범: 은엽성 상인 2명 (HD pilot)",
+ "kind": "hd",
+ "ids": [
+  "c28_0",
+  "c28_1"
+ ],
+ "guards": [],
+ "kids": [],
+ "frames": {
+  "face": "512x512, 3x2: calm joy sad wow angry unimpressed",
+  "walk1": "384x256, 4x4: fr0-fr7 (front right), br0-br7 (back right)",
+  "walk2": "384x256, 4x4: fl0-fl7 (front left), bl0-bl7 (back left)",
+  "life": "384x256, 4x4: job0-job7 talk0-talk3 idle0-idle3",
+  "act": "384x256, 4x4: adult atk0-atk7 hurt0-hurt3 fall0-fall1 down0 up0 / child play0-play15",
+  "old": "the 14 old frames (0 stand, 1-2 walk front, 3-4 walk back, 5-6 job, 7 talk, 8-9 attack, 10-11 hurt, 12 fall, 13 down), their numbers and the old picture packs stay unchanged. The new frames have their own names and never replace a number."
+ },
+ "map": {
+  "c28_0_face.png": [
+   "c28_0"
+  ],
+  "c28_0_walk1.png": [
+   "c28_0"
+  ],
+  "c28_0_walk2.png": [
+   "c28_0"
+  ],
+  "c28_0_life.png": [
+   "c28_0"
+  ],
+  "c28_0_act.png": [
+   "c28_0"
+  ],
+  "c28_1_face.png": [
+   "c28_1"
+  ],
+  "c28_1_walk1.png": [
+   "c28_1"
+  ],
+  "c28_1_walk2.png": [
+   "c28_1"
+  ],
+  "c28_1_life.png": [
+   "c28_1"
+  ],
+  "c28_1_act.png": [
+   "c28_1"
+  ]
+ }
+}

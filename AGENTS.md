@@ -6,16 +6,18 @@ You are **쥐과장** (the drawing worker). Who does what, when a picture counts
 You may only add files in `jobs/<job>/out/` and `preview.png`.
 
 ## Which job?
-The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
-1. **`jobs/lum1` to `jobs/lum7`: the current jobs.** The people of the holy land Luminar (루미나르 성국), one job per village. Start with `lum1` and go on with the next number without asking. See "Jobs lum1 to lum7" below.
-2. FINISHED, never draw or change anything there: `jobs/elf1` to `jobs/elf7`, `jobs/film`, `jobs/opening`, `jobs/star`.
+Look into `jobs/status.txt`. Only a job with `OPEN` may be drawn. `WAIT` and `HOLD` mean: do not start.
+1. **`jobs/hd1`: the CURRENT job.** HD faces and smooth movement for people who already exist, 10 pilot images. **Read `jobs/HD.md` and follow it.** For hd jobs the rules of `jobs/HD.md` count, not the sections about LOOK and ACTION images below.
+2. `jobs/hd2` (별밭마을, 26 people, 130 images): waits for the approval of hd1.
+3. **ON HOLD, do not draw:** `jobs/lum1` to `jobs/lum7`. Everything below from "Jobs lum1 to lum7" on belongs to them and is kept for later.
+4. FINISHED, never draw or change anything there: `jobs/elf1` to `jobs/elf7`, `jobs/film`, `jobs/opening`, `jobs/star`.
 
-**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `lum:` is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
+**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `hd:` (or `lum:` for the lum jobs) is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
 If no job is open, change nothing and stop.
 
-Work without stopping and without asking. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.
+Work without stopping and without asking until the open job is complete. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.
 
-## Jobs lum1 to lum7
+## Jobs lum1 to lum7 (ON HOLD, do not start)
 The holy land Luminar (루미나르 성국) still shows old drawings for all its people. You draw them all new with your own image generation tool. 303 people, 232 images.
 
 | job | village | people | LOOK images | ACTION images | together |

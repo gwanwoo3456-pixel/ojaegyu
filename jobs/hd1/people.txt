@@ -1,0 +1,28 @@
+HD1 - 고화질 시범: 은엽성 상인 2명 (HD pilot) - 2 people, 10 images (5 for each person)
+Read jobs/HD.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom, one person after the other.
+
+=== c28_0 [상인 셀레라에] reference: ref/c28_0.png
+LOOK: elf woman, 30s, light peach skin, very long pointed ears, pear shaped face with big jowls, thin nose pushed to the left, light blue sleepy half closed eyes, brows like seagull wings, buck tooth on one side, ears spread wide like wings, bright ginger hair, short curly hair with a hair band; flower behind the ear; body big belly and thin legs; wears silver gray jacket and long skirt, shoulder bag, feathered hat. Character: dreamy, looking into the distance.
+c28_0_face.png: the six faces of this person.
+c28_0_walk1.png, c28_0_walk2.png: walking. Hands empty.
+c28_0_life.png:
+  JOB, one smooth loop: 1 gets ready for this: holds up a cloth roll to show it. 2 begins it. 3 MAIN POSE A: holds up a cloth roll to show it. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: rubs the hands together with a sales smile. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c28_0_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: rolled carpet held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: carpet roll swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: holding the back, teeth clenched. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.
+
+=== c28_1 [상인 리네윈] reference: ref/c28_1.png
+LOOK: elf woman, 50s, lightly tanned skin, very long pointed ears, potato shaped lumpy face, wide nose with a round tip and tiny nostrils, blue sharp upturned eyes, one long brow over both eyes, chewing mouth, pushed to the side, thick soft ears, auburn hair, tight cornrow braids; notch in one ear; body sturdy and compact; wears white with green leaf embroidery jacket and long skirt, shoulder bag, feathered hat. Character: suspicious side glance.
+c28_1_face.png: the six faces of this person.
+c28_1_walk1.png, c28_1_walk2.png: walking. Hands empty.
+c28_1_life.png:
+  JOB, one smooth loop: 1 gets ready for this: counts coins in the palm. 2 begins it. 3 MAIN POSE A: counts coins in the palm. 4 the same work, the arms a little further. 5 halfway from pose A to pose B. 6 MAIN POSE B: bites a coin to test it. 7 the same, a little further. 8 finishes and goes back to drawing 1.
+  TALK, hands empty: 9 mouth open, one open palm raised, 10 mouth half closed, the hand lower, 11 mouth open wide, the hand at the chest, 12 listening, mouth closed, head tilted.
+  IDLE, hands empty: 13 stands calm, breathing in, 14 breathing out, shoulders lower, 15 looks to the side, 16 blinks, eyes closed.
+c28_1_act.png:
+  ATTACK: 1 fighting stance, holds the thing used in drawing 3. 2 pulls it back, half way. 3 WIND UP: rolled carpet held back like a bat. 4 starts forward, half way, front foot lifts. 5 HIT: carpet roll swung forward. 6 furthest point forward, front foot down. 7 pulls back. 8 back in the stance of drawing 1.
+  HURT, hands empty: 9 just got hit from the right, upper body thrown back to the left, eyes squeezed shut. 10 PAIN: hopping on one leg, holding the shin. 11 the same pain, head shaking, one foot stamping. 12 straightens up again, teeth clenched.
+  FALL, hands empty: 13 loses balance, leans back to the left, arms up. 14 falling backwards, about 45 degrees, both feet off the ground. 15 DOWN: flat on the back, head LEFT, feet RIGHT, dizzy eyes. 16 sits up, one hand on the ground, dizzy.

@@ -13,7 +13,7 @@ def last(ref,rx):
         t,s=l.split('\t',1)
         if re.match(rx,s):return datetime.fromtimestamp(int(t),KST).isoformat(timespec='minutes'),s
     return None,None
-END=b'IEND\xaeB`\x82';IDX=git('show',A+':jobs/index.txt').split();jobs=[]
+END=b'IEND\xaeB`\x82';IDX=git('show',A+':jobs/index.txt').split();jobs=[];ST={l.split()[0]:(l.split()[1],' '.join(l.split()[2:])) for l in git('show',A+':jobs/status.txt').splitlines() if l.strip()}
 for j in IDX:
     m=json.loads(git('show',f'{A}:jobs/{j}/job.json'));T=tree(A,f'jobs/{j}/out');P=f'jobs/{j}/out/';done=[];bad=[];todo=[]
     for f in m['map']:
@@ -23,7 +23,7 @@ for j in IDX:
         if not L:todo.append(f);continue
         h=git('cat-file','blob',L[0],b=True);e=git('cat-file','blob',L[-1],b=True)
         ok=h[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',h[16:24])==(1536,1024) and e.endswith(END);(done if ok else bad).append(f)
-    jobs.append(dict(job=j,name=m['name'],total=len(m['map']),done=len(done),broken=bad,open=todo))
+    jobs.append(dict(job=j,name=m['name'],kind=m.get('kind','people'),state=ST.get(j,('',''))[0] or ('DONE' if not todo and not bad else 'OPEN'),note=ST.get(j,('',''))[1],total=len(m['map']),done=len(done),broken=bad,open=todo))
 V=tree(G,'out');S=sorted(os.path.basename(f)[:2] for f in tree(G,'scenes') if f.endswith('.jpg'));vd=[n for n in S if n in('01','02','03') or f'out/{n}.mp4' in V];vo=[n for n in S if n not in vd]
 sk=git('show',G+':skip.txt').split() if tree(G,'skip.txt') else []
 import tempfile
@@ -38,10 +38,10 @@ if os.path.exists(td+'/first/check.py'):
     fr=json.loads(subprocess.run([sys.executable,'-c','import sys,json;sys.path.insert(0,sys.argv[1]);import check;print(json.dumps(check.check()))',td+'/first'],capture_output=True,text=True,check=True).stdout)
 tf=last(K,r'first:')[0];fb=[[a,b] for a,b in fr if b]
 EN=[f'{a}_{b}' for a in('n04','n07','n10','n15') for b in('home2','home3')];ET=tree(G,'env2/out');eo=[n for n in EN if f'env2/out/{n}.png' not in ET];te,se=last(G,r'env:');el=git('show',G+':env2/out/log.txt') if 'env2/out/log.txt' in ET else '';ef=[l for l in el.splitlines() if ' 실패 ' in l]
-now=datetime.now(KST);ta,sa=last(A,r'(lum|elf|film|art):');tv,sv=last(G,r'link:|b64|claim:')
-st=dict(updated=now.isoformat(timespec='minutes'),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in jobs),done=sum(j['done'] for j in jobs),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그대리 (그록)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv),talk=dict(worker='몽사원',branch='talk',guide='README.md',total=sum(r['n'] for r in TK),done=sum(r['done'] for r in TK),next=kn and kn['f'],problems=kb,last_work=tk,last_commit=sk2),first=dict(worker='몽사원',branch='talk',guide='first/README.md',total=10,done=len(fr)-len(fb),written=len(fr),problems=fb,last_work=tf),houses=dict(worker='그대리 (그록)',branch='grok',guide='env2/README.md',total=len(EN),done=len(EN)-len(eo),open=eo,problems=ef,last_work=te,last_commit=se),events=dict(worker='몽사원',branch='talk',guide='events/README.md',total=10,done=len(ev),problems=[[a,b] for a,b in ev if b],last_work=last(K,r'event:')[0]))
-I,W=st['images'],st['videos'];nx=next((x for j in jobs for x in j['broken']+j['open']),None);hm=lambda t:datetime.fromisoformat(t).strftime('%m월 %d일 %H:%M') if t else '없음'
-rows='\n'.join(f"| {j['job']} | {j['name']} | {j['done']} / {j['total']} | {j['total']-j['done']} | {', '.join(j['broken']) or '없음'} |" for j in jobs)
+HD=[j for j in jobs if j['kind']=='hd'];PE=[j for j in jobs if j['kind']!='hd'];now=datetime.now(KST);ta,sa=last(A,r'(hd|lum|elf|film|art):');tv,sv=last(G,r'link:|b64|claim:')
+st=dict(updated=now.isoformat(timespec='minutes'),hd=dict(worker='쥐과장',branch='art',guide='jobs/HD.md',priority=1,total=sum(j['total'] for j in HD),done=sum(j['done'] for j in HD),last_work=last(A,r'hd:')[0],plan=dict(people=1467,images=7335)),images=dict(worker='쥐과장',branch='art',guide='AGENTS.md',total=sum(j['total'] for j in PE),done=sum(j['done'] for j in PE),last_work=ta,last_commit=sa,jobs=jobs),videos=dict(worker='그대리 (그록)',branch='grok',guide='README.md',total=len(S),done=len(vd),open=vo,skipped=sk,last_work=tv,last_commit=sv),talk=dict(worker='몽사원',branch='talk',guide='README.md',total=sum(r['n'] for r in TK),done=sum(r['done'] for r in TK),next=kn and kn['f'],problems=kb,last_work=tk,last_commit=sk2),first=dict(worker='몽사원',branch='talk',guide='first/README.md',total=10,done=len(fr)-len(fb),written=len(fr),problems=fb,last_work=tf),houses=dict(worker='그대리 (그록)',branch='grok',guide='env2/README.md',total=len(EN),done=len(EN)-len(eo),open=eo,problems=ef,last_work=te,last_commit=se),events=dict(worker='몽사원',branch='talk',guide='events/README.md',total=10,done=len(ev),problems=[[a,b] for a,b in ev if b],last_work=last(K,r'event:')[0]))
+I,W=st['images'],st['videos'];nx=next((x for j in jobs if j['state']=='OPEN' for x in j['broken']+j['open']),None);hw=next((j for j in HD if j['state']!='OPEN' and j['done']<j['total']),None);nh=nx or (hw and f"{hw['job']} 대기: {hw['note']}") or '없음 (전부 완료)';SN=dict(OPEN='**지금 그린다**',WAIT='대기',HOLD='보류',DONE='완료');H=st['hd'];hm=lambda t:datetime.fromisoformat(t).strftime('%m월 %d일 %H:%M') if t else '없음'
+rows='\n'.join(f"| {j['job']} | {j['name']} | {SN[j['state']]}{' ('+j['note']+')' if j['note'] else ''} | {j['done']} / {j['total']} | {j['total']-j['done']} | {', '.join(j['broken']) or '없음'} |" for j in jobs)
 t=f"""# 모쏠 용사 오재규 현황판
 
 로봇이 `art`, `grok`, `talk` 가지에 새 결과가 올라올 때마다 새로 씁니다. **손으로 고치지 마세요.**
@@ -49,7 +49,8 @@ t=f"""# 모쏠 용사 오재규 현황판
 
 | 작업 | 담당 | 완료 | 남음 | 마지막으로 올린 때 | 다음 할 일 |
 |---|---|---|---|---|---|
-| 주민 그림 | 쥐과장 | {I['done']} / {I['total']} | {I['total']-I['done']} | {hm(ta)} | {nx or '없음 (전부 완료)'} |
+| **[최우선] 주민 고화질 얼굴과 부드러운 동작** | 쥐과장 | {H['done']} / {H['total']} | {H['total']-H['done']} | {hm(H['last_work'])} | {nh} |
+| 새 주민 그림 (루미나르는 보류) | 쥐과장 | {I['done']} / {I['total']} | {I['total']-I['done']} | {hm(last(A,r'(lum|elf|film|art):')[0])} | 보류. 시키지 않는다 |
 | 장면 영상 | {W['worker']} | {W['done']} / {W['total']} | {len(vo)} | {hm(tv)} | {vo[0]+'번' if vo else '없음 (전부 완료)'} |
 | 새 민가 그림 (둘째 묶음) | 그대리 (그록) | {len(EN)-len(eo)} / {len(EN)} | {len(eo)} | {hm(te)} | {eo[0] if eo else '없음 (클부장 검수)'} |
 | 마을 사람 대사 | 몽사원 | {st['talk']['done']} / {st['talk']['total']}명 | {st['talk']['total']-st['talk']['done']}명 | {hm(tk)} | {kn['f']+' '+kn['v'] if kn else '없음 (전부 완료)'} |
@@ -57,10 +58,11 @@ t=f"""# 모쏠 용사 오재규 현황판
 | 마을 사건 시범작 | 몽사원 | {len(ev)} / 10편 | {max(0,10-len(ev))}편 | {hm(st['events']['last_work'])} | {'10편 모두 게임에 넣음' if len(ev)>=10 else '초안 쓰기'} |
 
 ## 주민 그림 (쥐과장)
+고화질 지시서: `art` 가지의 [jobs/HD.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/jobs/HD.md) · 시범 검수표: [jobs/hd1/review.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/jobs/hd1/review.md)
 지시서: `art` 가지의 [AGENTS.md](https://github.com/gwanwoo3456-pixel/ojaegyu/blob/art/AGENTS.md)
 
-| 일감 | 마을 | 완료 | 남음 | 깨진 파일 (다시 올릴 것) |
-|---|---|---|---|---|
+| 일감 | 마을 | 상태 | 완료 | 남음 | 깨진 파일 (다시 올릴 것) |
+|---|---|---|---|---|---|
 {rows}
 
 ## 새 민가 그림 (그대리)

@@ -1,0 +1,436 @@
+{
+ "name": "고화질: 별밭마을 26명 (HD Star Field Village)",
+ "kind": "hd",
+ "ids": [
+  "c126_0",
+  "c126_1",
+  "c126_22",
+  "c126_2",
+  "c126_3",
+  "c126_4",
+  "c126_5",
+  "c126_6",
+  "c126_7",
+  "c126_8",
+  "c126_9",
+  "c126_10",
+  "c126_11",
+  "c126_12",
+  "c126_13",
+  "c126_14",
+  "c126_15",
+  "c126_16",
+  "c126_17",
+  "c126_18",
+  "c126_19",
+  "c126_20",
+  "c126_21",
+  "e126",
+  "i126",
+  "g126"
+ ],
+ "guards": [
+  "c126_22"
+ ],
+ "kids": [],
+ "frames": {
+  "face": "512x512, 3x2: calm joy sad wow angry unimpressed",
+  "walk1": "384x256, 4x4: fr0-fr7 (front right), br0-br7 (back right)",
+  "walk2": "384x256, 4x4: fl0-fl7 (front left), bl0-bl7 (back left)",
+  "life": "384x256, 4x4: job0-job7 talk0-talk3 idle0-idle3",
+  "act": "384x256, 4x4: adult atk0-atk7 hurt0-hurt3 fall0-fall1 down0 up0 / child play0-play15",
+  "old": "the 14 old frames (0 stand, 1-2 walk front, 3-4 walk back, 5-6 job, 7 talk, 8-9 attack, 10-11 hurt, 12 fall, 13 down), their numbers and the old picture packs stay unchanged. The new frames have their own names and never replace a number."
+ },
+ "map": {
+  "c126_0_face.png": [
+   "c126_0"
+  ],
+  "c126_0_walk1.png": [
+   "c126_0"
+  ],
+  "c126_0_walk2.png": [
+   "c126_0"
+  ],
+  "c126_0_life.png": [
+   "c126_0"
+  ],
+  "c126_0_act.png": [
+   "c126_0"
+  ],
+  "c126_1_face.png": [
+   "c126_1"
+  ],
+  "c126_1_walk1.png": [
+   "c126_1"
+  ],
+  "c126_1_walk2.png": [
+   "c126_1"
+  ],
+  "c126_1_life.png": [
+   "c126_1"
+  ],
+  "c126_1_act.png": [
+   "c126_1"
+  ],
+  "c126_22_face.png": [
+   "c126_22"
+  ],
+  "c126_22_walk1.png": [
+   "c126_22"
+  ],
+  "c126_22_walk2.png": [
+   "c126_22"
+  ],
+  "c126_22_life.png": [
+   "c126_22"
+  ],
+  "c126_22_act.png": [
+   "c126_22"
+  ],
+  "c126_2_face.png": [
+   "c126_2"
+  ],
+  "c126_2_walk1.png": [
+   "c126_2"
+  ],
+  "c126_2_walk2.png": [
+   "c126_2"
+  ],
+  "c126_2_life.png": [
+   "c126_2"
+  ],
+  "c126_2_act.png": [
+   "c126_2"
+  ],
+  "c126_3_face.png": [
+   "c126_3"
+  ],
+  "c126_3_walk1.png": [
+   "c126_3"
+  ],
+  "c126_3_walk2.png": [
+   "c126_3"
+  ],
+  "c126_3_life.png": [
+   "c126_3"
+  ],
+  "c126_3_act.png": [
+   "c126_3"
+  ],
+  "c126_4_face.png": [
+   "c126_4"
+  ],
+  "c126_4_walk1.png": [
+   "c126_4"
+  ],
+  "c126_4_walk2.png": [
+   "c126_4"
+  ],
+  "c126_4_life.png": [
+   "c126_4"
+  ],
+  "c126_4_act.png": [
+   "c126_4"
+  ],
+  "c126_5_face.png": [
+   "c126_5"
+  ],
+  "c126_5_walk1.png": [
+   "c126_5"
+  ],
+  "c126_5_walk2.png": [
+   "c126_5"
+  ],
+  "c126_5_life.png": [
+   "c126_5"
+  ],
+  "c126_5_act.png": [
+   "c126_5"
+  ],
+  "c126_6_face.png": [
+   "c126_6"
+  ],
+  "c126_6_walk1.png": [
+   "c126_6"
+  ],
+  "c126_6_walk2.png": [
+   "c126_6"
+  ],
+  "c126_6_life.png": [
+   "c126_6"
+  ],
+  "c126_6_act.png": [
+   "c126_6"
+  ],
+  "c126_7_face.png": [
+   "c126_7"
+  ],
+  "c126_7_walk1.png": [
+   "c126_7"
+  ],
+  "c126_7_walk2.png": [
+   "c126_7"
+  ],
+  "c126_7_life.png": [
+   "c126_7"
+  ],
+  "c126_7_act.png": [
+   "c126_7"
+  ],
+  "c126_8_face.png": [
+   "c126_8"
+  ],
+  "c126_8_walk1.png": [
+   "c126_8"
+  ],
+  "c126_8_walk2.png": [
+   "c126_8"
+  ],
+  "c126_8_life.png": [
+   "c126_8"
+  ],
+  "c126_8_act.png": [
+   "c126_8"
+  ],
+  "c126_9_face.png": [
+   "c126_9"
+  ],
+  "c126_9_walk1.png": [
+   "c126_9"
+  ],
+  "c126_9_walk2.png": [
+   "c126_9"
+  ],
+  "c126_9_life.png": [
+   "c126_9"
+  ],
+  "c126_9_act.png": [
+   "c126_9"
+  ],
+  "c126_10_face.png": [
+   "c126_10"
+  ],
+  "c126_10_walk1.png": [
+   "c126_10"
+  ],
+  "c126_10_walk2.png": [
+   "c126_10"
+  ],
+  "c126_10_life.png": [
+   "c126_10"
+  ],
+  "c126_10_act.png": [
+   "c126_10"
+  ],
+  "c126_11_face.png": [
+   "c126_11"
+  ],
+  "c126_11_walk1.png": [
+   "c126_11"
+  ],
+  "c126_11_walk2.png": [
+   "c126_11"
+  ],
+  "c126_11_life.png": [
+   "c126_11"
+  ],
+  "c126_11_act.png": [
+   "c126_11"
+  ],
+  "c126_12_face.png": [
+   "c126_12"
+  ],
+  "c126_12_walk1.png": [
+   "c126_12"
+  ],
+  "c126_12_walk2.png": [
+   "c126_12"
+  ],
+  "c126_12_life.png": [
+   "c126_12"
+  ],
+  "c126_12_act.png": [
+   "c126_12"
+  ],
+  "c126_13_face.png": [
+   "c126_13"
+  ],
+  "c126_13_walk1.png": [
+   "c126_13"
+  ],
+  "c126_13_walk2.png": [
+   "c126_13"
+  ],
+  "c126_13_life.png": [
+   "c126_13"
+  ],
+  "c126_13_act.png": [
+   "c126_13"
+  ],
+  "c126_14_face.png": [
+   "c126_14"
+  ],
+  "c126_14_walk1.png": [
+   "c126_14"
+  ],
+  "c126_14_walk2.png": [
+   "c126_14"
+  ],
+  "c126_14_life.png": [
+   "c126_14"
+  ],
+  "c126_14_act.png": [
+   "c126_14"
+  ],
+  "c126_15_face.png": [
+   "c126_15"
+  ],
+  "c126_15_walk1.png": [
+   "c126_15"
+  ],
+  "c126_15_walk2.png": [
+   "c126_15"
+  ],
+  "c126_15_life.png": [
+   "c126_15"
+  ],
+  "c126_15_act.png": [
+   "c126_15"
+  ],
+  "c126_16_face.png": [
+   "c126_16"
+  ],
+  "c126_16_walk1.png": [
+   "c126_16"
+  ],
+  "c126_16_walk2.png": [
+   "c126_16"
+  ],
+  "c126_16_life.png": [
+   "c126_16"
+  ],
+  "c126_16_act.png": [
+   "c126_16"
+  ],
+  "c126_17_face.png": [
+   "c126_17"
+  ],
+  "c126_17_walk1.png": [
+   "c126_17"
+  ],
+  "c126_17_walk2.png": [
+   "c126_17"
+  ],
+  "c126_17_life.png": [
+   "c126_17"
+  ],
+  "c126_17_act.png": [
+   "c126_17"
+  ],
+  "c126_18_face.png": [
+   "c126_18"
+  ],
+  "c126_18_walk1.png": [
+   "c126_18"
+  ],
+  "c126_18_walk2.png": [
+   "c126_18"
+  ],
+  "c126_18_life.png": [
+   "c126_18"
+  ],
+  "c126_18_act.png": [
+   "c126_18"
+  ],
+  "c126_19_face.png": [
+   "c126_19"
+  ],
+  "c126_19_walk1.png": [
+   "c126_19"
+  ],
+  "c126_19_walk2.png": [
+   "c126_19"
+  ],
+  "c126_19_life.png": [
+   "c126_19"
+  ],
+  "c126_19_act.png": [
+   "c126_19"
+  ],
+  "c126_20_face.png": [
+   "c126_20"
+  ],
+  "c126_20_walk1.png": [
+   "c126_20"
+  ],
+  "c126_20_walk2.png": [
+   "c126_20"
+  ],
+  "c126_20_life.png": [
+   "c126_20"
+  ],
+  "c126_20_act.png": [
+   "c126_20"
+  ],
+  "c126_21_face.png": [
+   "c126_21"
+  ],
+  "c126_21_walk1.png": [
+   "c126_21"
+  ],
+  "c126_21_walk2.png": [
+   "c126_21"
+  ],
+  "c126_21_life.png": [
+   "c126_21"
+  ],
+  "c126_21_act.png": [
+   "c126_21"
+  ],
+  "e126_face.png": [
+   "e126"
+  ],
+  "e126_walk1.png": [
+   "e126"
+  ],
+  "e126_walk2.png": [
+   "e126"
+  ],
+  "e126_life.png": [
+   "e126"
+  ],
+  "e126_act.png": [
+   "e126"
+  ],
+  "i126_face.png": [
+   "i126"
+  ],
+  "i126_walk1.png": [
+   "i126"
+  ],
+  "i126_walk2.png": [
+   "i126"
+  ],
+  "i126_life.png": [
+   "i126"
+  ],
+  "i126_act.png": [
+   "i126"
+  ],
+  "g126_face.png": [
+   "g126"
+  ],
+  "g126_walk1.png": [
+   "g126"
+  ],
+  "g126_walk2.png": [
+   "g126"
+  ],
+  "g126_life.png": [
+   "g126"
+  ],
+  "g126_act.png": [
+   "g126"
+  ]
+ }
+}
