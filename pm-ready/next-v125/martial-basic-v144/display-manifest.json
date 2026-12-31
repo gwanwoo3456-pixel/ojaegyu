@@ -1,0 +1,43 @@
+{
+  "base_official": "032dfd7fdcc7343d51e35907a05d4d191defd577",
+  "build": 145,
+  "display": "1.001",
+  "files": {
+    "play.html": {
+      "sha256": "f1d4f42dd69a023536847f421c967203160c7e97677f1d4fda26c05dd1e2afb5",
+      "bytes": 4418822
+    },
+    "index.html": {
+      "sha256": "2efcf2ba357e2529b7515787893e77308db29ff6fdc07d74bbd7dfbb8c900b04",
+      "bytes": 10043
+    },
+    "ver.json": {
+      "sha256": "8372ae2a8dd9baca319ef9a4663aa8a838da4ac7f272b4665b6644d0ece8e67c",
+      "bytes": 73841
+    },
+    "bgm.js": {
+      "sha256": "34a9ecc27e337be89f676f0f155e43a419adb046a8af900841c193f3329ced89",
+      "bytes": 31315315
+    },
+    "README.md": {
+      "sha256": "eb121bbda839285d50c441a5a3e0ba2186707f8a736c4099e73703988c534788",
+      "bytes": 96
+    }
+  },
+  "base_prior_martial_play_sha256": "d13f83ba24ca21a5be71801eb8913a5856ed36f58040934cac8c85c0a3b78439",
+  "native_audio_parity": [
+    23,
+    23
+  ],
+  "native_cache_cases": [
+    3,
+    3
+  ],
+  "native_title_badge": "1.001",
+  "physical_iphone_tested": false,
+  "next_display": {
+    "146": "1.002",
+    "147": "1.003"
+  },
+  "publish": "not published; delegated"
+}
