@@ -1,0 +1,1183 @@
+{
+  "target_main_commit": "7950375ed489f7d3fad4d1edc97583f1f434fdf9",
+  "target_version": 139,
+  "base_play_sha256": "05a020b7282f31917af383fe21b74f8b25f1bc02f7af80e975d49495c7c18190",
+  "base_bgm_sha256": "0b25e7ce793188e50f30332b4531e52d8c26b8145609624f2608da41a92a4a21",
+  "candidate_play_sha256": "afdb3656778a3dec8f228684a3aedc0bca78e1f46ed524cd44bde4488bed44e1",
+  "candidate_bgm_sha256": "9ea3554017fa06f9d343f056397def69ff9283e45e8f982f919d2d684b370851",
+  "diff": {
+    "file": "combat49-v139.diff",
+    "bytes": 36261,
+    "sha256": "b0ae7ae93f465413232627cf444beb69c119bbebf4dca4559ac3c3efad4b319f"
+  },
+  "append": {
+    "bytes": 3368946,
+    "sha256": "6600495643950b163ac004cb81c69b262f1710de2cccf7ba6fb27c7959d1e893",
+    "parts": [
+      {
+        "file": "bgm-append.js.part00",
+        "bytes": 240000,
+        "sha256": "35dfd7877f913867dcf65ebb45e1c051f3c73b828eec86a4283f8c7b4ccfb5f9"
+      },
+      {
+        "file": "bgm-append.js.part01",
+        "bytes": 240000,
+        "sha256": "da018a0170f320c9c5392d472bf944a8daf025dc18cc7334ca244d12056d363c"
+      },
+      {
+        "file": "bgm-append.js.part02",
+        "bytes": 240000,
+        "sha256": "5660beb89530ecab66ca7fca0338764f2f33f51d15aa9735295b52c52f195e97"
+      },
+      {
+        "file": "bgm-append.js.part03",
+        "bytes": 240000,
+        "sha256": "ddadafbcc95c8bead525fb3815f44e971a275b24fbb5a6e7cbcf8bb400b59ae4"
+      },
+      {
+        "file": "bgm-append.js.part04",
+        "bytes": 240000,
+        "sha256": "b97a8de1c8d1ad1e07397aa5963ee4f14f3bcb20c5cef6783648bae27632aae9"
+      },
+      {
+        "file": "bgm-append.js.part05",
+        "bytes": 240000,
+        "sha256": "8478fa96a1a88e258f3511fedb4f39508c6d3a5a5dd13e89a6a0a2bc50fc99de"
+      },
+      {
+        "file": "bgm-append.js.part06",
+        "bytes": 240000,
+        "sha256": "91519c06026ac286802d06724e5a69c81ad739902eadf1aa8b37978415e7f859"
+      },
+      {
+        "file": "bgm-append.js.part07",
+        "bytes": 240000,
+        "sha256": "01336d7682aad2bf92810d5437f439ccbd0d1765dc0d19deb695a094431adf0d"
+      },
+      {
+        "file": "bgm-append.js.part08",
+        "bytes": 240000,
+        "sha256": "4ac97863aa25ca07aadb7ac60d09463db14e093eeadc0c19529cf25a383f804c"
+      },
+      {
+        "file": "bgm-append.js.part09",
+        "bytes": 240000,
+        "sha256": "39151be5530ffc975ab3ab2545cd3540ea98147e6b6777ad863c892f4444b2fe"
+      },
+      {
+        "file": "bgm-append.js.part10",
+        "bytes": 240000,
+        "sha256": "76634588678ff56562ce660d3acd35bfc1ae8f9b2e8664420e45f1d033fac5ee"
+      },
+      {
+        "file": "bgm-append.js.part11",
+        "bytes": 240000,
+        "sha256": "0697eb0b12e96486bbc2d087f80c85ba8d625f7c14150019b57bd38928d64046"
+      },
+      {
+        "file": "bgm-append.js.part12",
+        "bytes": 240000,
+        "sha256": "d7b3c5203a1a998c3f089115390b585b31d2cb24a6f83d9aa7d62e9d19be45b7"
+      },
+      {
+        "file": "bgm-append.js.part13",
+        "bytes": 240000,
+        "sha256": "919c7d328a8fe07cd04baa654849887cad650564f4cbbffb5dd6ee7897adefc6"
+      },
+      {
+        "file": "bgm-append.js.part14",
+        "bytes": 8946,
+        "sha256": "b1dc51b7a73ee41fae54934ea9b9044fafdd7b28c78424e6fd72a1371c315fbb"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "0u_war",
+      "class": "war",
+      "skill": "전투 함성",
+      "skill_index": 3,
+      "spoken": "가즈아!!",
+      "master_sha256": "66bfee55dc681e6689ca2388e578c96d34c0682a4127200a2529855fbe7260c0",
+      "runtime_sha256": "9bc2fa54efaee8d3858e32efd9729585fcbe432ae993be570729522fde4d90d5",
+      "bytes": 79664,
+      "seconds": 3.240249433106576,
+      "source_ids": [
+        "621372"
+      ]
+    },
+    {
+      "id": "0u_mag",
+      "class": "mag",
+      "skill": "운석우",
+      "skill_index": 3,
+      "spoken": "하늘의 심판이다!!",
+      "master_sha256": "428937e9d75d0a687b4146b6cd670c38c1114e6ff4af0573b2d7608c0fbaf582",
+      "runtime_sha256": "b37e5aa361934932e810f1d0ba3143dcd53bf87cba75722212357a211f082028",
+      "bytes": 250818,
+      "seconds": 10.390113378684807,
+      "source_ids": [
+        "220062",
+        "222521",
+        "329029",
+        "33940",
+        "475094",
+        "785925"
+      ]
+    },
+    {
+      "id": "0u_arc",
+      "class": "arc",
+      "skill": "화살비",
+      "skill_index": 3,
+      "spoken": "피할 곳은 없다!!",
+      "master_sha256": "677ab045c18b8dc92b824b265794cc917a4b61182bd9ce1ca83dcf8f825912bf",
+      "runtime_sha256": "8fc9ffff686445a06a843a82812d17d4de43c35507207fe7fefeb6f65f953a32",
+      "bytes": 239533,
+      "seconds": 9.91814058956916,
+      "source_ids": [
+        "178872",
+        "179996",
+        "205938",
+        "394180",
+        "410751",
+        "443819",
+        "511489",
+        "511490",
+        "521242",
+        "534941"
+      ]
+    },
+    {
+      "id": "0u_sum",
+      "class": "sum",
+      "skill": "망자의 군세",
+      "skill_index": 3,
+      "spoken": "죽은 자들이여! 일어나라!!",
+      "master_sha256": "fbf03fdb19c871c6223d1ff7cfeac0ce51747877e15038b246f6767cc43078d0",
+      "runtime_sha256": "1a251bee9d14325192e429f65d17fd72e137c8018df8d015cf5c17d9e0628531",
+      "bytes": 263357,
+      "seconds": 10.896031746031746,
+      "source_ids": [
+        "189231",
+        "202102",
+        "210826",
+        "367073",
+        "443746",
+        "82722"
+      ]
+    },
+    {
+      "id": "0u_pal",
+      "class": "pal",
+      "skill": "심판의 빛",
+      "skill_index": 3,
+      "spoken": "빛이여! 어둠을 몰아내라!!",
+      "master_sha256": "6bd4a92c89e86345f5d30db8344bbf4a04a79e1e205090afbb86097147c34259",
+      "runtime_sha256": "a753ed877abc88cb391ff53aa07234b9a15bee243b6585fbc3482bba873d2b9e",
+      "bytes": 252699,
+      "seconds": 10.456077097505668,
+      "source_ids": [
+        "112507",
+        "351959",
+        "430769",
+        "523760",
+        "720110",
+        "735062"
+      ]
+    },
+    {
+      "id": "0u_thf",
+      "class": "thf",
+      "skill": "죽음의 난무",
+      "skill_index": 3,
+      "spoken": "순식간에 끝내주지!!",
+      "master_sha256": "38836640a2babc364671db5f400d7ea9e7b0fdd38cbbcc2005a8944793dc6804",
+      "runtime_sha256": "2a6fef08f5fee21d02eb88a5f294002b5f48cca627a40b83d7d8792c9b7f032b",
+      "bytes": 227621,
+      "seconds": 9.41172335600907,
+      "source_ids": [
+        "276874",
+        "323526",
+        "442769",
+        "535359",
+        "549930",
+        "568790",
+        "574821",
+        "59992"
+      ]
+    },
+    {
+      "id": "0u_mon",
+      "class": "mon",
+      "skill": "용권 장풍",
+      "skill_index": 3,
+      "spoken": "받아라! 혼신의 일격!!",
+      "master_sha256": "dd2c460f4331118b4a8f4d63ed1bc1a2fb1b19a8744f9a480f998f4ac788975a",
+      "runtime_sha256": "0d804c9f3e1c3daecb63a32d8db6995acf862d625628d9bbfd66394ffe711985",
+      "bytes": 249564,
+      "seconds": 10.323696145124716,
+      "source_ids": [
+        "162369",
+        "33943",
+        "431174",
+        "507466",
+        "51816",
+        "521506",
+        "570427",
+        "586841",
+        "683096"
+      ]
+    },
+    {
+      "id": "0s_war_1",
+      "class": "war",
+      "kind": "mixed_skill",
+      "master_sha256": "53844d24b365e5454bfd5444cbb9998c270548976965832a21a1b87f0184b4bb",
+      "runtime_sha256": "7d1e910f2abea41d585f2932f154445bd38c7b41d599b27b9b011f5479bce061",
+      "bytes": 37659,
+      "seconds": 1.5,
+      "source_ids": [
+        "323526",
+        "442769",
+        "535359",
+        "568790",
+        "574821",
+        "59992"
+      ],
+      "skill": "회전 베기",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_war_2",
+      "class": "war",
+      "kind": "mixed_skill",
+      "master_sha256": "4cc5b64625e83b0bd71649bcca6e5bf4b6ccb5f67974a9f773a43a67e958c844",
+      "runtime_sha256": "e6b4d1c17fb9fb912d890a38f40f20481934b658219ec522d38fd7a99e278ee9",
+      "bytes": 38913,
+      "seconds": 1.55,
+      "source_ids": [
+        "162369",
+        "507466",
+        "570427",
+        "636102",
+        "683096"
+      ],
+      "skill": "돌진 강타",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_war_3",
+      "class": "war",
+      "kind": "mixed_skill",
+      "master_sha256": "13c07ef47d282c8a6669811e9fe58fa0beb7141d1b9d28dbde129c89f71ede74",
+      "runtime_sha256": "da2a09b1e929eb7fa770bd9a4cd484e0b676b5584ccc8c7e82fb9bc82d7b5c74",
+      "bytes": 37659,
+      "seconds": 1.5,
+      "source_ids": [
+        "222521",
+        "33940",
+        "570427",
+        "59992",
+        "636102"
+      ],
+      "skill": "대지 강타",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_mag_1",
+      "class": "mag",
+      "kind": "mixed_skill",
+      "master_sha256": "989c73d8a10edfe03ec5a3615a66385b303fd34839770e1365cddf41f85a5758",
+      "runtime_sha256": "f12cee1751ab22dd393bf51b32f7798749fc088ffbdd09769d602449e47324e6",
+      "bytes": 37032,
+      "seconds": 1.48,
+      "source_ids": [
+        "181577",
+        "33943",
+        "507466"
+      ],
+      "skill": "화염구",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_mag_2",
+      "class": "mag",
+      "kind": "mixed_skill",
+      "master_sha256": "d47e7c4c671cbef592d80947d418a633952f82834462ef47333092096557479c",
+      "runtime_sha256": "160f147568ea3adc5f436dbaeec23ca526cc5a7d6840b618c9438d764f350f4c",
+      "bytes": 36405,
+      "seconds": 1.45,
+      "source_ids": [
+        "396470",
+        "475094"
+      ],
+      "skill": "연쇄 번개",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_mag_3",
+      "class": "mag",
+      "kind": "mixed_skill",
+      "master_sha256": "abc35a23ec8eb92c941bc32f628ba4bd1721e6822122e6ce96942c8a54f8501b",
+      "runtime_sha256": "0b8e92435edf7200c2b6d76efc760410b248f0722a4d072197d9b9e97eb850b6",
+      "bytes": 38286,
+      "seconds": 1.53,
+      "source_ids": [
+        "351959",
+        "396470",
+        "442769"
+      ],
+      "skill": "얼음 폭발",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_arc_1",
+      "class": "arc",
+      "kind": "mixed_skill",
+      "master_sha256": "81bff2b244241e1eea8d399186445ba3a12f10a94242edaa5dc4c35a1a35215a",
+      "runtime_sha256": "42c49fb0e2ab7593cd019e38fe7c2ab3bed37d916a7c08d5170fdab014cb30ae",
+      "bytes": 29509,
+      "seconds": 1.150453514739229,
+      "source_ids": [
+        "178872",
+        "394180",
+        "443819",
+        "511490"
+      ],
+      "skill": "다발 사격",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_arc_2",
+      "class": "arc",
+      "kind": "mixed_skill",
+      "master_sha256": "434b4b71fea83c2bfea762b39cb279f4a6107d4c2df2b4d9fe752fe935996f57",
+      "runtime_sha256": "c442f1733711d2b66f4d52a7d7233d213087025e3496df279709da81809f5a02",
+      "bytes": 39540,
+      "seconds": 1.57,
+      "source_ids": [
+        "179996",
+        "181577",
+        "33943",
+        "394180",
+        "507466"
+      ],
+      "skill": "폭발 화살",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_arc_3",
+      "class": "arc",
+      "kind": "mixed_skill",
+      "master_sha256": "6d289357df8c3ffd944fd5f2bc7602e94b6bd32a7bd23a1438ac7463c647ca9d",
+      "runtime_sha256": "21f27fc1b729dbd08d01449a0198df7269423374411682b080dd40287651df7a",
+      "bytes": 30136,
+      "seconds": 1.18,
+      "source_ids": [
+        "178872",
+        "394180",
+        "443819",
+        "511490",
+        "683096"
+      ],
+      "skill": "후퇴 사격",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_sum_1",
+      "class": "sum",
+      "kind": "mixed_skill",
+      "master_sha256": "2e8c127484ff47d57917b9ee78653c78d1e9e8fd5a6a41ec36da0a039427369e",
+      "runtime_sha256": "efb3bbc1a3effb2fa82fc7b029a9cfe697bf1478fa774d91ddd937d7947e5a01",
+      "bytes": 41421,
+      "seconds": 1.65,
+      "source_ids": [
+        "202102",
+        "367073",
+        "443746",
+        "82722"
+      ],
+      "skill": "해골 소환",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_sum_2",
+      "class": "sum",
+      "kind": "mixed_skill",
+      "master_sha256": "787af78a3566eb3df65fd500cbafb7954e21f6bf5b091a69ac422085d1675587",
+      "runtime_sha256": "c0d380eb225f9c8be78b399ecca85d73577955537fb55034885ba276a3a40c7f",
+      "bytes": 38286,
+      "seconds": 1.52,
+      "source_ids": [
+        "181577",
+        "33943",
+        "367073",
+        "396470"
+      ],
+      "skill": "저주의 불꽃",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_sum_3",
+      "class": "sum",
+      "kind": "mixed_skill",
+      "master_sha256": "daf9b52d15396e195f02e0f81964edcaa930dc68b59bb555095741cce507e524",
+      "runtime_sha256": "d9f712fb8c75add8733ef971e220a2262360725a995caa8d44525e654ee67d2e",
+      "bytes": 44555,
+      "seconds": 1.8,
+      "source_ids": [
+        "222521",
+        "33940",
+        "443746",
+        "82722"
+      ],
+      "skill": "골렘 소환",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_pal_1",
+      "class": "pal",
+      "kind": "mixed_skill",
+      "master_sha256": "8b84b6a1a876412f152a7995339b2e6ce74e1aa76d7342f4d89e48fb769a8812",
+      "runtime_sha256": "5aadd6d023e9ead1672182e063690b282ed2d52287a6396090d1eb9344180862",
+      "bytes": 36405,
+      "seconds": 1.46,
+      "source_ids": [
+        "351959",
+        "353708",
+        "442769",
+        "574821"
+      ],
+      "skill": "신성 강타",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_pal_2",
+      "class": "pal",
+      "kind": "mixed_skill",
+      "master_sha256": "5483cd11065a340a28b3d4e518464e9f22de2e86add9ad74d20140354be973fc",
+      "runtime_sha256": "6d07723f79826c170aaa8bf59f22293706f4ab356aa83e73a281fb4aed56a23d",
+      "bytes": 40794,
+      "seconds": 1.63,
+      "source_ids": [
+        "351959"
+      ],
+      "skill": "축복",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_pal_3",
+      "class": "pal",
+      "kind": "mixed_skill",
+      "master_sha256": "ea798780d0a607557cdb005ae29b009a6940b53a85d5eae44dd436da36b336f3",
+      "runtime_sha256": "7d272ff8ac7388418034728e2cc1fc1dfd96634e63e8209a71c88403784666eb",
+      "bytes": 38913,
+      "seconds": 1.55,
+      "source_ids": [
+        "351959",
+        "636102"
+      ],
+      "skill": "신성 방패",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_thf_1",
+      "class": "thf",
+      "kind": "mixed_skill",
+      "master_sha256": "6e045613eaa2e4db6f5960e599c3c2ff363aac4650dcc5b8cb2d08345baaa7b0",
+      "runtime_sha256": "2b8abfbde6eabaa04d2320a9c4e4f675d373451f08b93bbd9057876126ede507",
+      "bytes": 29509,
+      "seconds": 1.150453514739229,
+      "source_ids": [
+        "276874",
+        "323526",
+        "507466"
+      ],
+      "skill": "그림자 일격",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_thf_2",
+      "class": "thf",
+      "kind": "mixed_skill",
+      "master_sha256": "4ddcc791d5ab3403533007bac2355529917ce3e1bed784f3e258be5fdf2b9713",
+      "runtime_sha256": "034050ecda9ec3a0bcc3e86ee5db9891ebb9e7fc8e522f40dc3ec4e684a9a86b",
+      "bytes": 32643,
+      "seconds": 1.3,
+      "source_ids": [
+        "276874",
+        "535359"
+      ],
+      "skill": "칼날 부채",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_thf_3",
+      "class": "thf",
+      "kind": "mixed_skill",
+      "master_sha256": "60661d7ea4fef6f868a8b40d9bb78d0fbab1a50505f222ea41a5cdc0a9aa0f3f",
+      "runtime_sha256": "0f94194f3a397e6220abca53c4bf3bc32865ff404dc4186f070ed1ff0eaf721b",
+      "bytes": 38286,
+      "seconds": 1.53,
+      "source_ids": [
+        "367073",
+        "521506",
+        "683096"
+      ],
+      "skill": "연막",
+      "skill_index": 2
+    },
+    {
+      "id": "0s_mon_1",
+      "class": "mon",
+      "kind": "mixed_skill",
+      "master_sha256": "40feb4623de7785e0343a0e5788046cf8740a8a599fa188c69f5db6b2552e5b6",
+      "runtime_sha256": "ac5ed21125ff39c915daa656015551a9436fe6ac5c87df5902404c7a58a24ead",
+      "bytes": 34524,
+      "seconds": 1.38,
+      "source_ids": [
+        "549930",
+        "586841"
+      ],
+      "skill": "백열각",
+      "skill_index": 0
+    },
+    {
+      "id": "0s_mon_2",
+      "class": "mon",
+      "kind": "mixed_skill",
+      "master_sha256": "f67cc8fddb6437e215c31ffa82e0663e3fcc212a5770ac549b38f5697b80225c",
+      "runtime_sha256": "890effb476224bcf021258c71e2a330b889fd33f16fee2002ff39f295926914b",
+      "bytes": 36405,
+      "seconds": 1.45,
+      "source_ids": [
+        "507466",
+        "570427",
+        "586841",
+        "683096"
+      ],
+      "skill": "비룡각",
+      "skill_index": 1
+    },
+    {
+      "id": "0s_mon_3",
+      "class": "mon",
+      "kind": "mixed_skill",
+      "master_sha256": "910d692c61f54bfd16d5861ba3cae2a69d368b4c52d94aa7afd7c63b651f34af",
+      "runtime_sha256": "acfc50eecd6713d97d80f7ad1af7223e2fb5211d00b192194f5d136d2cf0a7d6",
+      "bytes": 40794,
+      "seconds": 1.6206575963718821,
+      "source_ids": [
+        "351959",
+        "683096"
+      ],
+      "skill": "운기조식",
+      "skill_index": 2
+    },
+    {
+      "id": "0b_war_1",
+      "class": "war",
+      "kind": "basic_effort",
+      "master_sha256": "5452f0b93c454f2e36add5276e4de8f694504b124ada4aa71d6835948a012127",
+      "runtime_sha256": "999a6be373ddfacddcb3c2834e1e3483135b9a017533dfa9f331d5f90ff61e16",
+      "bytes": 9238,
+      "seconds": 0.5050566893424037,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_war_2",
+      "class": "war",
+      "kind": "basic_effort",
+      "master_sha256": "79e813351e350c20708b75fb4bf55dd8d2642d6d3daf13d21551fec84077ef20",
+      "runtime_sha256": "9407426ae17d9fbe659a67b4c6b6dc7fd34146516a99f3fe743a9e8005d1b4aa",
+      "bytes": 8820,
+      "seconds": 0.4782312925170068,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_war_3",
+      "class": "war",
+      "kind": "basic_effort",
+      "master_sha256": "46ffbbc62e65666ad136a14e6844088e72a98d65e45aa5973025e0a2337a7158",
+      "runtime_sha256": "1deb7129ac069ab5057815e3bc434af28b61ed2412e76c535d6f12af9a6147a9",
+      "bytes": 9238,
+      "seconds": 0.501859410430839,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_mag_1",
+      "class": "mag",
+      "kind": "basic_effort",
+      "master_sha256": "d97091b12f418fd7bd6a030f360efe0f2030462ad59263adcfc849906465d3a3",
+      "runtime_sha256": "34321bacb4df82cf5fae799821f044f19935bd12e4511a9fd9e3c726dbdba814",
+      "bytes": 6312,
+      "seconds": 0.3359637188208617,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_mag_2",
+      "class": "mag",
+      "kind": "basic_effort",
+      "master_sha256": "c7bb257482aaf6ce8b09615ed05bd57c7172c396829ad46f11dbe0d808147fa5",
+      "runtime_sha256": "d15e5a0db57e35aec7ec73e8d5d519895e9a2b4a65e4b124c7348e12064ad57d",
+      "bytes": 10492,
+      "seconds": 0.5802267573696145,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_mag_3",
+      "class": "mag",
+      "kind": "basic_effort",
+      "master_sha256": "9184de4d71b09b123db4f88b0d128821b57bf707bcb9d8146176aaa214211e02",
+      "runtime_sha256": "923c2697ba93c911ae74ce6865dd02a7e77685288e6077adc1775f8efbbe0006",
+      "bytes": 10074,
+      "seconds": 0.5732879818594104,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_arc_1",
+      "class": "arc",
+      "kind": "basic_effort",
+      "master_sha256": "7bf71c8dfdc017adaef7a557ef3df8a25bb52604bf0701bc5ceefde314141b50",
+      "runtime_sha256": "5c7ae5dab240ea6778081a1150d6d39bdfe8f94aacc79e91c9216bf51abadf27",
+      "bytes": 7566,
+      "seconds": 0.4131065759637188,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_arc_2",
+      "class": "arc",
+      "kind": "basic_effort",
+      "master_sha256": "b34af4fe923d5f211aff528cf2dd8f68ce3f0ba01c1bfd95a26afa41ee08f9f3",
+      "runtime_sha256": "f321c78e0dcd0c6c6d0fe187fb66e013c51c6b660bace7ecb98a9e218d2534c3",
+      "bytes": 6730,
+      "seconds": 0.3418140589569161,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_arc_3",
+      "class": "arc",
+      "kind": "basic_effort",
+      "master_sha256": "4b88b3a40f07fc847c5a0794f312e7a3a2a8bb7cb03b182cd1db0a66e65815ab",
+      "runtime_sha256": "82ae4ff96403a6c76a97f19510bc30fdbc1428ee55708328a307990535f36227",
+      "bytes": 6312,
+      "seconds": 0.3177324263038549,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_sum_1",
+      "class": "sum",
+      "kind": "basic_effort",
+      "master_sha256": "5b73257f9a07d23247b47eb9aa2fe36fb21ce740aeefc08e2beca9d6fcafae41",
+      "runtime_sha256": "84d505a8b6deedb5401f0e328d22e4127706f42af08c548438fd8d03f131c3b7",
+      "bytes": 7984,
+      "seconds": 0.4397732426303855,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_sum_2",
+      "class": "sum",
+      "kind": "basic_effort",
+      "master_sha256": "6730062d98022879e1ba68446606378ac5591a3cd9643c7c903ba5548973c26e",
+      "runtime_sha256": "b70e2855b6751c8159efe5622a6de96e2b9253274bc837ef49f8f8fb1aa0be30",
+      "bytes": 7148,
+      "seconds": 0.3819954648526077,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_sum_3",
+      "class": "sum",
+      "kind": "basic_effort",
+      "master_sha256": "4961d983a2ff8d99ddb744930cf60ca2a385f36e14e0b5d029ce3b700b8ba8a8",
+      "runtime_sha256": "c4bf9513252806ae1863e23f0197219637ff34ec6efb523dc34a52abc0a3e90e",
+      "bytes": 10492,
+      "seconds": 0.5802267573696145,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_pal_1",
+      "class": "pal",
+      "kind": "basic_effort",
+      "master_sha256": "4eba490fea465b10bfd287e0fe9c1c68b02c7deddcf74f53fb1011812dfa2368",
+      "runtime_sha256": "d370f2bc8865c868d6cb0c4ee4af8fbf713c556cf5342a4a2857030b3f647c1f",
+      "bytes": 10074,
+      "seconds": 0.5698412698412698,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_pal_2",
+      "class": "pal",
+      "kind": "basic_effort",
+      "master_sha256": "bb63c2423cbcc3983ef0f4e68c84e3280f53b43608b4dc7d0013346bf629ee09",
+      "runtime_sha256": "6f442640758cbce248ee764bcffc93a260de21e6a9627e5cefe0a22983926917",
+      "bytes": 10492,
+      "seconds": 0.5829024943310658,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_pal_3",
+      "class": "pal",
+      "kind": "basic_effort",
+      "master_sha256": "ba79093fe9043b8bca9ba5e4263c7004ef60f74c311b912dab142b6fae4d626d",
+      "runtime_sha256": "271de2635624dafaa285dbbe5282d5177616240e08ea65d00644d12062ad4893",
+      "bytes": 9238,
+      "seconds": 0.5007256235827664,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_thf_1",
+      "class": "thf",
+      "kind": "basic_effort",
+      "master_sha256": "41f84f27e48f36922268a06eae40b1fb60398ecc542a563a6a925d919dc4b5a5",
+      "runtime_sha256": "312fb7c6db4b50b6192c0a40fb4ea164caf66607121cb6380fc9ebe4bed36961",
+      "bytes": 9238,
+      "seconds": 0.5213151927437641,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_thf_2",
+      "class": "thf",
+      "kind": "basic_effort",
+      "master_sha256": "6062f4f84aa12eec09df55611478d16f449b3f6b5d77d6fbca268a6bc95a4112",
+      "runtime_sha256": "59741679f5104f7fcbec1068af5e6bf3e336bd4dcd2580e3ad653dd298fcff18",
+      "bytes": 6312,
+      "seconds": 0.3164399092970522,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_thf_3",
+      "class": "thf",
+      "kind": "basic_effort",
+      "master_sha256": "651ac2b66cc84970f3f9ea87fbbfaad37c9d09988b22e4c5c086953d962e5512",
+      "runtime_sha256": "d889b44d9b68d3314e237310cb57cbbecc5e9025505a18485fcc623e542ea790",
+      "bytes": 9656,
+      "seconds": 0.5480725623582766,
+      "source_ids": [],
+      "variant": 3
+    },
+    {
+      "id": "0b_mon_1",
+      "class": "mon",
+      "kind": "basic_effort",
+      "master_sha256": "f9dcb2931201675e2fad1856f71c0e2017f746b45d09628d1065c931fad7b8d3",
+      "runtime_sha256": "84c7cf26cde9f966f7423fdb8b04430b4d1c334995854bc5fff6f0268c5ff4e7",
+      "bytes": 10074,
+      "seconds": 0.564625850340136,
+      "source_ids": [],
+      "variant": 1
+    },
+    {
+      "id": "0b_mon_2",
+      "class": "mon",
+      "kind": "basic_effort",
+      "master_sha256": "ae2efbfed94a10eb06dd593089b395e17e3ad329ffac68b123ce596c16ec4202",
+      "runtime_sha256": "a818db34534fe66dd84840aa90c603665dabdf701555000c856c7fb17da24432",
+      "bytes": 8402,
+      "seconds": 0.47015873015873016,
+      "source_ids": [],
+      "variant": 2
+    },
+    {
+      "id": "0b_mon_3",
+      "class": "mon",
+      "kind": "basic_effort",
+      "master_sha256": "33540aacd3593c5ce4292266ae991dedeebe9fa1920e8e7222eecb4a28d8027a",
+      "runtime_sha256": "16e2eb547e84c8b4f89599db23c9c866f354cdb976891816c0858ee13f77565a",
+      "bytes": 10492,
+      "seconds": 0.5778684807256236,
+      "source_ids": [],
+      "variant": 3
+    }
+  ],
+  "source_provenance": {
+    "621372": {
+      "creator": "WelvynZPorterSamples",
+      "title": "Rowdy Group Hype Yell 2 - WITH reverb / Viking War Cry Group",
+      "primary": "https://freesound.org/people/WelvynZPorterSamples/sounds/621372/",
+      "license": "CC0 1.0 Universal (Public Domain Dedication), author primary + public mirror license note verified",
+      "original_file_sha256": "6c88b3e300febce600d8b54ad8db3806566cb4a953f7dfee418f7e07f1c90a52"
+    },
+    "329029": {
+      "creator": "humanoide9000",
+      "title": "Heavy Meteor Flyby",
+      "primary": "https://freesound.org/people/humanoide9000/sounds/329029/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "181b3a1a5221e849efed89088ab4b2bdea96c89dead44b4ad7c206a9002eb942"
+    },
+    "220062": {
+      "creator": "klangfabrik",
+      "title": "Synthetic Explosion With Debris",
+      "primary": "https://freesound.org/people/klangfabrik/sounds/220062/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "23571a7b549af46e48bdf70fd0f72d93a4a45afaaafb2603fb3b0d61a896e088"
+    },
+    "475094": {
+      "creator": "Josh74000MC",
+      "title": "Close Lightning Strike Thunder",
+      "primary": "https://freesound.org/people/Josh74000MC/sounds/475094/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "12ce262a4c1f23f33d14dd847262d6782915233edfa9d392c82f55c6aa07139f"
+    },
+    "785925": {
+      "creator": "modusmogulus",
+      "title": "Metallic Drama Boom",
+      "primary": "https://freesound.org/people/modusmogulus/sounds/785925/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "a1b97cfa27ed09f6aa1be2c476ee2741564bd9c8ab29e8bfd4710206864e4eaa"
+    },
+    "33940": {
+      "creator": "scarbelly25",
+      "title": "Heavy Stone Boulder Smash",
+      "primary": "https://freesound.org/people/scarbelly25/sounds/33940/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "4f2b9d1b12576a4aafb5fdeb416c904d9a78e53d2a099757ecb79393544fed81"
+    },
+    "222521": {
+      "creator": "uagadugu",
+      "title": "Subterranean Soil Earthquake Fracture",
+      "primary": "https://freesound.org/people/uagadugu/sounds/222521/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "c0711d04a2c000e0dfbbd9284210056051920b1768b26403182f22d12703a0b8"
+    },
+    "205938": {
+      "creator": "Twisted_Euphoria",
+      "title": "Wooden Arrow Target Impact",
+      "primary": "https://freesound.org/people/Twisted_Euphoria/sounds/205938/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "06461ca4d33d78c9651a5c4e13dbc2b6f2cba4c543f0d6cefdabf6f2546a60e9"
+    },
+    "394180": {
+      "creator": "saturdaysoundguy",
+      "title": "Arrow Release Flyby",
+      "primary": "https://freesound.org/people/saturdaysoundguy/sounds/394180/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "0ff3ad91f9a6b3018dc0260ffeeff5b29a99d03ab893ac7c4b3e5f72de484e56"
+    },
+    "410751": {
+      "creator": "plantmonkey",
+      "title": "Arrow Whistle and Target Thump",
+      "primary": "https://freesound.org/people/plantmonkey/sounds/410751/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "6922764348fbf8b4ac775f1bb25c5ce1bc195de3a1ef6b71421f04cdf8f4e186"
+    },
+    "179996": {
+      "creator": "calvarychurchatlanta",
+      "title": "Bow Release And Hit",
+      "primary": "https://freesound.org/people/calvarychurchatlanta/sounds/179996/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "10ac392d1a8bf743c13970b7688a13f3a81530ac9e54aeeded62bda95bf10e6f"
+    },
+    "511490": {
+      "creator": "Lydmakeren",
+      "title": "Bow String Arrow Release",
+      "primary": "https://freesound.org/people/Lydmakeren/sounds/511490/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "da458f792e8fea0da5f4e259fe93ec26d03461374de5e85dfe6d3778dfd0d2ca"
+    },
+    "521242": {
+      "creator": "cyoung510",
+      "title": "Arrow Thudding Into Target",
+      "primary": "https://freesound.org/people/cyoung510/sounds/521242/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "c25e935e5b4325c1cd9a2208c0aa0a4aff4971ee529e87090d0d3d0cdca28c40"
+    },
+    "511489": {
+      "creator": "Lydmakeren",
+      "title": "Bow String Arrow Release",
+      "primary": "https://freesound.org/people/Lydmakeren/sounds/511489/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "23c4ff800579323bcbfd4ec546dd4ab14e0d0f91fd95af9f4dad1580a46b6af4"
+    },
+    "443819": {
+      "creator": "checholio",
+      "title": "Wooden Bowstring Arrow Release",
+      "primary": "https://freesound.org/people/checholio/sounds/443819/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "94f323f5fa091fb4112d8b97be569cccdcf16e66561594f7cb4e7e2d9c6c01b9"
+    },
+    "178872": {
+      "creator": "Hanbaal",
+      "title": "Archery Bow Twang Release",
+      "primary": "https://freesound.org/people/Hanbaal/sounds/178872/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "d700e8758ae9e30747c7a18fec8e6813a11d25fce609f254bf7a1a8e3a159bfd"
+    },
+    "534941": {
+      "creator": "JoeDinesSound",
+      "title": "bow_release",
+      "primary": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb"
+    },
+    "82722": {
+      "creator": "prozaciswack",
+      "title": "Digging Earth and Roots",
+      "primary": "https://freesound.org/people/prozaciswack/sounds/82722/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "e42c5ab59e501bc82fe9818e2f004498107ff94a31666e7dbbe88e51d083ecca"
+    },
+    "367073": {
+      "creator": "edzie777",
+      "title": "Scratching Coarse Dry Dirt",
+      "primary": "https://freesound.org/people/edzie777/sounds/367073/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "e75510cdcc34b1121d94a437ae80d778132c55e2b5134538a800aee34f6ce6b6"
+    },
+    "202102": {
+      "creator": "spookymodem",
+      "title": "Rattling Skeleton Dry Bones",
+      "primary": "https://freesound.org/people/spookymodem/sounds/202102/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "69e66e88db8f4c8a2209b63d7a5183fe0a215ab84ce99205cd29e706ad9accb3"
+    },
+    "443746": {
+      "creator": "ScarHand4200",
+      "title": "Plate Armor Movement Clatter",
+      "primary": "https://freesound.org/people/ScarHand4200/sounds/443746/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "2e93f57a28f353ee52074dcf523628db44ce151cc800eb5198f3292502b5faeb"
+    },
+    "210826": {
+      "creator": "thegreatperson",
+      "title": "Guttural Zombie Horde Groans",
+      "primary": "https://freesound.org/people/thegreatperson/sounds/210826/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "71d193cffdf0c8fb3e3abeb14203c87a5105a003af776929dc80163a54c6dac3"
+    },
+    "189231": {
+      "creator": "Starvolt",
+      "title": "Group Footsteps Shuffling Outdoors",
+      "primary": "https://freesound.org/people/Starvolt/sounds/189231/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "800bb17d4c8d59c08daa2a5fc6311242122fd75b32e64031a1aa8dafad898e47"
+    },
+    "735062": {
+      "creator": "GammaGool",
+      "title": "Fast Warp In",
+      "primary": "https://freesound.org/people/GammaGool/sounds/735062/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "ad3c0e53c6d96924736ac4a7f7b32a519a15b7ee38a27d5efc5d13347caaad10"
+    },
+    "351959": {
+      "creator": "Nicistarful",
+      "title": "Stretched Glass Shimmer",
+      "primary": "https://freesound.org/people/Nicistarful/sounds/351959/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "7b42459dc248a76761e519fe7ae1609b23859526ec001ebaf7c08b1e31816324"
+    },
+    "720110": {
+      "creator": "BaggoNotes",
+      "title": "Sci-Fi Portal Spawn Whoosh",
+      "primary": "https://freesound.org/people/BaggoNotes/sounds/720110/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "7546519968252ff734e76485dfe2bdec0f38ae2f91ae32515f564eb38cb3dd6c"
+    },
+    "112507": {
+      "creator": "cdiupe",
+      "title": "Heavy Orchestral Gong Crash",
+      "primary": "https://freesound.org/people/cdiupe/sounds/112507/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "e6591503d2d07046f9e13cf0e66b4737dec637bc18882df0383b923a0c59e834"
+    },
+    "523760": {
+      "creator": "LilMati",
+      "title": "Magic Shield Attack Deflection",
+      "primary": "https://freesound.org/people/LilMati/sounds/523760/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "e95cf4b08e060cc35b2fc6d7b6c2b1449a05d091d995d1523d78356721977901"
+    },
+    "430769": {
+      "creator": "SailorErick",
+      "title": "Sparkling Magic Hit Chime",
+      "primary": "https://freesound.org/people/SailorErick/sounds/430769/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "b2b2d188b223abc941a43bd55c0c29693c3405163b8e771f77876e1c32abc5f4"
+    },
+    "276874": {
+      "creator": "lucabia",
+      "title": "Dagger Slashes",
+      "primary": "https://freesound.org/people/lucabia/sounds/276874/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "3808794c8fcadb31b2ee092aa97d4e0b785ab7be696bf77fd939b0a2559912ef"
+    },
+    "535359": {
+      "creator": "EminYILDIRIM",
+      "title": "Martial Arts Blade Swishes",
+      "primary": "https://freesound.org/people/EminYILDIRIM/sounds/535359/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "1c6cd961af55cc44c1a4a5edd0b7bd47fca1034a63650406b1576f57591386c2"
+    },
+    "323526": {
+      "creator": "Kreastricon62",
+      "title": "Flesh Slash Blade Impact",
+      "primary": "https://freesound.org/people/Kreastricon62/sounds/323526/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "42f16fc3e230066399282c90187e83d20fecd851f32cdf1553b9a9e1225dcb98"
+    },
+    "574821": {
+      "creator": "Wenpire",
+      "title": "Sword Blade Wood Slash",
+      "primary": "https://freesound.org/people/Wenpire/sounds/574821/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "c36a180bcee1142274e4021d8756cb6211ffe026877c8dc58065994771d68c0f"
+    },
+    "442769": {
+      "creator": "qubodup",
+      "title": "Sharp Steel Sword Clash",
+      "primary": "https://freesound.org/people/qubodup/sounds/442769/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "93d72e63bb8d9b8a60d2c0ac665c153171515645fbb85f4ec028e4a253e7b167"
+    },
+    "59992": {
+      "creator": "qubodup",
+      "title": "Fast Sword Swing Pass",
+      "primary": "https://freesound.org/people/qubodup/sounds/59992/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "9503cb8193bcaa66f594a0f6c764359527cabbe4020f15b058ee98509e38cfb5"
+    },
+    "568790": {
+      "creator": "Fenodyrie",
+      "title": "sword_clash_01",
+      "primary": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29"
+    },
+    "549930": {
+      "creator": "Seansy220",
+      "title": "punch_03",
+      "primary": "https://freesound.org/people/Seansy220/sounds/549930/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613"
+    },
+    "33943": {
+      "creator": "scarbelly25",
+      "title": "Roaring Fire Wind Gust",
+      "primary": "https://freesound.org/people/scarbelly25/sounds/33943/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "f6590850cc303938161ecdf9566dc4611e42a6beabd1c8ffcd1024d113b0127b"
+    },
+    "683096": {
+      "creator": "florianreichelt",
+      "title": "Broad Air Gust Swell",
+      "primary": "https://freesound.org/people/florianreichelt/sounds/683096/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "3c641d4d6ea0c6b65423d8fe1a7d72bf7bfb08a91c1640f9e9a0ab9d5d23b265"
+    },
+    "521506": {
+      "creator": "typeoo",
+      "title": "Air Blast Hiss",
+      "primary": "https://freesound.org/people/typeoo/sounds/521506/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "263087cfee73db7eb1cf49761ff3468aa4518994d2736aeec2f02b986afc684f"
+    },
+    "162369": {
+      "creator": "lewisisminted",
+      "title": "Heavy Punch Impact",
+      "primary": "https://freesound.org/people/lewisisminted/sounds/162369/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "edb807f13f3c847d1bd739479962554eacf470124230a3c37345430d634b4600"
+    },
+    "51816": {
+      "creator": "kyles",
+      "title": "Muffled Bass Heavy Thud",
+      "primary": "https://freesound.org/people/kyles/sounds/51816/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "4e970e03b3f2c5a350141d8ab81dd8f2f4ca6ca17be8203c8a1d71a74c13e334"
+    },
+    "586841": {
+      "creator": "Kinoton",
+      "title": "Heavy Martial Arts Kicks",
+      "primary": "https://freesound.org/people/Kinoton/sounds/586841/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "1e219ae07eac02ec24de4f3297b2ecd2ad379a2ebdee3e2a637daa5d68b49f83"
+    },
+    "507466": {
+      "creator": "Danjocross",
+      "title": "Fast Cable Air Swoosh",
+      "primary": "https://freesound.org/people/Danjocross/sounds/507466/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "a9fd6b42e02cde8cbcb253632c45abf825fba4fa722420faaac5680d0e0a7e5e"
+    },
+    "431174": {
+      "creator": "Blankened",
+      "title": "Fiery Fireball Blast Impact",
+      "primary": "https://freesound.org/people/Blankened/sounds/431174/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "de9d01525e7b297b3c0188f21715e111cd67c52b3415a8e4722384bb22babe5e"
+    },
+    "570427": {
+      "creator": "CanimalsOzSeries",
+      "title": "Heavy Bass Floor Thunk",
+      "primary": "https://freesound.org/people/CanimalsOzSeries/sounds/570427/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "8b8475b882354255099f60489623b7dc0cdbae45aeabb745d668f210936e42c9"
+    },
+    "636102": {
+      "creator": "fonografico",
+      "title": "shield_block",
+      "primary": "https://freesound.org/people/fonografico/sounds/636102/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0"
+    },
+    "181577": {
+      "creator": "kingsrow",
+      "title": "fire_burst",
+      "primary": "https://freesound.org/people/kingsrow/sounds/181577/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b"
+    },
+    "396470": {
+      "creator": "kev_durr",
+      "title": "electric_crackle",
+      "primary": "https://freesound.org/people/kev_durr/sounds/396470/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c"
+    },
+    "353708": {
+      "creator": "SamsterBirdies",
+      "title": "sword_swing",
+      "primary": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+      "license": "CC0 1.0",
+      "original_file_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2"
+    }
+  },
+  "voice": "Original fictional same character Korean Jaegyu synthetic Qwen3-TTS 1.7B Base Apache-2.0 model, MIT qwentts.cpp runtime. No user voice/reference embedded. 7 ultimate direct individual approvals, 21 ordinary skills and 21 basic effort variants, exact public standalone CC0 effect sources. No new music.",
+  "QA": {
+    "pcm_and_source_checks": "201/201",
+    "engine_fixture_checks": "322/322",
+    "actual_fullgame_checks": "82/82",
+    "global_js_errors": 0,
+    "syntax_scripts": "5/5",
+    "physical_iPhone_test": false,
+    "old_bgm_and_effect_prefix_unchanged": true,
+    "notes": "Actual Chromium full engine + AudioContext; separately deterministic sliced engine fixture. No claim physical device/subjective audio listening.",
+    "fullgame_priority_lane": "16/16, actual basic→spin→ultimate→basic tail; mute/resume/class switch, no errors",
+    "fullgame_priority_lane_result_sha256": "761d670e4f278f4f6fa4640fddf2e2d6e99a241df38810345d1d1ca0e0065a51"
+  },
+  "integration": "Apply only this combined diff on exact target, concatenate ordered append parts bytes exactly then append once to bgm.js. If prior seven-only candidate is already present, DO NOT use combined append; request ordinary-only followup. Do not update main version until official integrator review.",
+  "remote_reassembly": {
+    "verified_commit": "67358957b723af9554d72d3c147179edb49d6c19",
+    "append_bytes": 3368946,
+    "append_sha256": "6600495643950b163ac004cb81c69b262f1710de2cccf7ba6fb27c7959d1e893",
+    "diff_sha256": "b0ae7ae93f465413232627cf444beb69c119bbebf4dca4559ac3c3efad4b319f",
+    "all_15_chunks_exact": true
+  }
+}
