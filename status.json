@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T09:40+09:00",
+ "updated": "2026-12-31T09:47+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 160,
-  "last_work": "2026-12-31T09:38+09:00",
-  "last_commit": "elf: elf5_07, elf5_08",
+  "done": 162,
+  "last_work": "2026-12-31T09:45+09:00",
+  "last_commit": "elf: elf5_act04, elf5_09",
   "jobs": [
    {
     "job": "elf1",
@@ -45,17 +45,15 @@
     "job": "elf5",
     "name": "아라 샘 (Ara Spring)",
     "total": 23,
-    "done": 11,
+    "done": 13,
     "broken": [],
     "open": [
-     "elf5_09.png",
      "elf5_10.png",
      "elf5_11.png",
      "elf5_12.png",
      "elf5_13.png",
      "elf5_14.png",
      "elf5_15.png",
-     "elf5_act04.png",
      "elf5_act05.png",
      "elf5_act06.png",
      "elf5_act07.png",
