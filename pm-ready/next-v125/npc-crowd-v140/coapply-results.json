@@ -1,0 +1,91 @@
+{
+  "crowd-capacity": {
+    "steps": [
+      {
+        "patch": "npc-crowd-only-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "tpath-capacity-v140.diff",
+        "check": 0
+      }
+    ],
+    "applied": 2,
+    "sha256": "cfe0064784ab620d80bb3979e0105f04a1132a607cca2ed44e59b0f70662d986",
+    "syntax": "5/5 PASS",
+    "exact_reverse": true
+  },
+  "capacity-crowd": {
+    "steps": [
+      {
+        "patch": "tpath-capacity-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "npc-crowd-only-v140.diff",
+        "check": 0
+      }
+    ],
+    "applied": 2,
+    "sha256": "cfe0064784ab620d80bb3979e0105f04a1132a607cca2ed44e59b0f70662d986",
+    "syntax": "5/5 PASS",
+    "exact_reverse": true
+  },
+  "other-first": {
+    "steps": [
+      {
+        "patch": "combat49-v139.diff",
+        "check": 0
+      },
+      {
+        "patch": "class-select-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "hd1-v139.diff",
+        "check": 0
+      },
+      {
+        "patch": "npc-crowd-only-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "tpath-capacity-v140.diff",
+        "check": 0
+      }
+    ],
+    "applied": 5,
+    "sha256": "b95511c3e5fd0c3b4b3ee38e718bfab72444163253f5dda6be2ed5c464b2a143",
+    "syntax": "5/5 PASS",
+    "exact_reverse": true
+  },
+  "crowd-first": {
+    "steps": [
+      {
+        "patch": "npc-crowd-only-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "tpath-capacity-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "combat49-v139.diff",
+        "check": 0
+      },
+      {
+        "patch": "class-select-v140.diff",
+        "check": 0
+      },
+      {
+        "patch": "hd1-v139.diff",
+        "check": 0
+      }
+    ],
+    "applied": 5,
+    "sha256": "b95511c3e5fd0c3b4b3ee38e718bfab72444163253f5dda6be2ed5c464b2a143",
+    "syntax": "5/5 PASS",
+    "exact_reverse": true
+  },
+  "both_orders_byte_equal": true
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "user-approved crowd and related capacity only; choose combined patch OR both independent patches, never duplicate; no main edits",
+  "base_main_commit": "6ad29b223f37bba678627147ee0cbbb801233058",
+  "base_sha256": "da644611c3b0e6f129812b76d56b0b7684685cce2b5f5ef98df590c9b3ecfc59",
+  "candidate_sha256": "cfe0064784ab620d80bb3979e0105f04a1132a607cca2ed44e59b0f70662d986",
+  "coapply_other_sha256": "b95511c3e5fd0c3b4b3ee38e718bfab72444163253f5dda6be2ed5c464b2a143",
+  "files": {
+    "npc-crowd-only-v140.diff": "712dc9365704bc951873d80b394b4881df1f58e08e3a48b9359612f4fee04bfd",
+    "tpath-capacity-v140.diff": "8e6561242efc52e3c2bbd58488f9a4daf9a17c5a995fb2568cfcf6d2eb435c4c",
+    "npc-crowd-v140.diff": "5367a2be022bd92f4b815e5952ad0dad455eb6ebf1adce354870bfed107d8179",
+    "README-KO.md": "94552f2ada89b8b76d473f3bd67b1272c8ff87c531aeb17e34f3d9fb0a6a9e86",
+    "validation-final.json": "19ae5fe06c07e4dac7288ae5ca91356ed018cb316526aace58369e332ea94b2c",
+    "coapply-results.json": "0a62b7173f1eeb19f7e87349cd500c4186488c29c879ec931ae81fe86d47d439"
+  },
+  "native": "127 villages, all 4075 citizen count preserved; ordinary overlap877 to0, invalid ground18 to0, civilian guard0 to0, guard pairs51 exact same; 4 villages repeated phase routes; 9 bubble fixture; five script syntax, exact reverse"
+}

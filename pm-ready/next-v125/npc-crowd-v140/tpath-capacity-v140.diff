@@ -1,0 +1,13 @@
+--- a/play.html
++++ b/play.html
+@@ -1378,8 +1378,8 @@
+ const headGd=(c,k)=>g=>{el(g,0,0,9.2,9.6,k||SKN,OL,1.6);Pa(g,'M-10.5 2Q-11 -13 0 -13.5Q11 -13 10.5 -1L7 -3L-6 -3L-7 4Z','#9aa3ab',OL,1.5);Pa(g,'M-2 -13Q-12 -22 -15 -10Q-8 -14 0 -11Z',c,OL,1.2);el(g,3,-.3,1,1.4,OL);el(g,7.4,-.3,.9,1.4,OL);ln(g,[3,5,7,5],OL,1.1)};
+ Object.assign(WP,{spear:g=>{ln(g,[-22,0,30,0],OL,4.6);ln(g,[-22,0,30,0],'#7a5230',2.8);Pa(g,'M28 -4L43 0L28 4Z','#c6cdd4',OL,1.2)},hoe:g=>{ln(g,[-10,0,24,0],OL,4.4);ln(g,[-10,0,24,0],'#8a6238',2.6);Pa(g,'M21 -2h5v12h-5z','#8d949b',OL,1.1)},broom:g=>{ln(g,[-12,0,20,0],OL,4.2);ln(g,[-12,0,20,0],'#9a7040',2.4);Pa(g,'M19 -3L32 -7L32 7L19 3Z','#d8b55a',OL,1.1)},lute:g=>{ln(g,[2,0,22,0],OL,5);ln(g,[2,0,22,0],'#6a4424',3);el(g,0,0,9,7,'#c08040',OL,1.4);el(g,0,0,2.4,2.4,OL)},cane:g=>{ln(g,[-4,0,18,0],OL,4.4);ln(g,[-4,0,18,0],'#7a5230',2.6)}});
+ // 마을 안 길찾기
+-const tq=new Int32Array(4096),tp=new Int32Array(4096);
+-function tpath(v,x0,y0,x1,y1){const V=VIL[v],r=V.R+4,w=r*2+1,ox=V.x-r,oy=V.y-r,I=(x,y)=>((y|0)-oy)*w+((x|0)-ox),ok=(x,y)=>x>=0&&y>=0&&x<w&&y<w;const s=I(x0,y0),e=I(x1,y1);if((x0|0)<ox||(y0|0)<oy||(x0|0)>=ox+w||(y0|0)>=oy+w)return null;tp.fill(-2,0,w*w);let h=0,t=0;tq[t++]=s;tp[s]=-1;while(h<t){const c=tq[h++];if(c===e)break;const cx0=c%w,cy0=c/w|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=cx0+a,y=cy0+b;if(!ok(x,y))continue;const n=y*w+x;if(tp[n]===-2&&M[(y+oy)*N+x+ox]===1){tp[n]=c;tq[t++]=n}}}if(tp[e]===-2)return null;const p=[];let c=e;while(c!==s&&c>=0){p.push([c%w+ox+.5,(c/w|0)+oy+.5]);c=tp[c]}return p.reverse()}
++let tq=new Int32Array(4096),tp=new Int32Array(4096);
++function tpath(v,x0,y0,x1,y1){const V=VIL[v],r=V.R+4,w=r*2+1,ox=V.x-r,oy=V.y-r,I=(x,y)=>((y|0)-oy)*w+((x|0)-ox),ok=(x,y)=>x>=0&&y>=0&&x<w&&y<w;const s=I(x0,y0),e=I(x1,y1);if(tq.length<w*w){tq=new Int32Array(w*w);tp=new Int32Array(w*w)}if((x0|0)<ox||(y0|0)<oy||(x0|0)>=ox+w||(y0|0)>=oy+w)return null;tp.fill(-2,0,w*w);let h=0,t=0;tq[t++]=s;tp[s]=-1;while(h<t){const c=tq[h++];if(c===e)break;const cx0=c%w,cy0=c/w|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=cx0+a,y=cy0+b;if(!ok(x,y))continue;const n=y*w+x;if(tp[n]===-2&&M[(y+oy)*N+x+ox]===1){tp[n]=c;tq[t++]=n}}}if(tp[e]===-2)return null;const p=[];let c=e;while(c!==s&&c>=0){p.push([c%w+ox+.5,(c/w|0)+oy+.5]);c=tp[c]}return p.reverse()}
+ function walk(c,sp,dt){const n=c.path&&c.path[0];if(!n){c.mv=0;return false}const dx=n[0]-c.x,dy=n[1]-c.y,d=Math.hypot(dx,dy),s=sp*dt;if(d<=s){c.x=n[0];c.y=n[1];c.path.shift()}else{c.x+=dx/d*s;c.y+=dy/d*s;if(Math.abs(dx-dy)>.05)c.dir=dx-dy>0?1:-1;c.back=dx+dy<-.3}c.mv=1;c.ph+=dt*sp*5.4;return true}
+ const goTo=(c,x,y)=>{c.path=tpath(c.v,c.x,c.y,x,y)};
+ // Optional follow-up. Ordinary outdoor civilian/animal route only; guards, scripts,

@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "world_count": 127,
+  "whole_world": {
+    "total": [
+      4075,
+      4075
+    ],
+    "ordinary": [
+      3490,
+      3490
+    ],
+    "overlaps": [
+      877,
+      0
+    ],
+    "duplicates": [
+      688,
+      0
+    ],
+    "blocked": [
+      18,
+      0
+    ],
+    "guardCivilian": [
+      0,
+      0
+    ],
+    "guardGuard": [
+      51,
+      51
+    ]
+  },
+  "guard_pair_ID_coordinates_identical": true,
+  "spawn_ms": {
+    "before_median": 3.099999999627471,
+    "after_median": 8.800000000279397,
+    "before_max": 13.5,
+    "after_max": 50.700000000186265
+  },
+  "paths": [
+    {
+      "name": "하튼 촌",
+      "total": 1560,
+      "before": 1560,
+      "after": 1560,
+      "guard_before": 300,
+      "guard_after": 300,
+      "lost": 0,
+      "changed_existing_valid": 0
+    },
+    {
+      "name": "카센 촌",
+      "total": 2756,
+      "before": 2756,
+      "after": 2756,
+      "guard_before": 404,
+      "guard_after": 404,
+      "lost": 0,
+      "changed_existing_valid": 0
+    },
+    {
+      "name": "로엔하임",
+      "total": 4830,
+      "before": 2500,
+      "after": 4830,
+      "guard_before": 196,
+      "guard_after": 540,
+      "lost": 0,
+      "changed_existing_valid": 50
+    },
+    {
+      "name": "솥뚜껑",
+      "total": 8010,
+      "before": 902,
+      "after": 8010,
+      "guard_before": 224,
+      "guard_after": 1368,
+      "lost": 0,
+      "changed_existing_valid": 18
+    }
+  ],
+  "bubble_overlapping_pairs_before": 20,
+  "bubble_overlapping_pairs_after": 0,
+  "all_9_speech_state_preserved": true,
+  "protected": {
+    "ordinary": true,
+    "checks": [
+      [
+        "mus",
+        true
+      ],
+      [
+        "xv",
+        true
+      ],
+      [
+        "scripted",
+        true
+      ],
+      [
+        "gq",
+        true
+      ],
+      [
+        "cv",
+        true
+      ],
+      [
+        "fl",
+        true
+      ],
+      [
+        "tutorial-festival",
+        true
+      ],
+      [
+        "guard",
+        true
+      ]
+    ]
+  },
+  "original_RNG_calls_in_goalOf_preserved": true,
+  "coapply": {
+    "crowd-capacity": {
+      "steps": [
+        {
+          "patch": "npc-crowd-only-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "tpath-capacity-v140.diff",
+          "check": 0
+        }
+      ],
+      "applied": 2,
+      "sha256": "cfe0064784ab620d80bb3979e0105f04a1132a607cca2ed44e59b0f70662d986",
+      "syntax": "5/5 PASS",
+      "exact_reverse": true
+    },
+    "capacity-crowd": {
+      "steps": [
+        {
+          "patch": "tpath-capacity-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "npc-crowd-only-v140.diff",
+          "check": 0
+        }
+      ],
+      "applied": 2,
+      "sha256": "cfe0064784ab620d80bb3979e0105f04a1132a607cca2ed44e59b0f70662d986",
+      "syntax": "5/5 PASS",
+      "exact_reverse": true
+    },
+    "other-first": {
+      "steps": [
+        {
+          "patch": "combat49-v139.diff",
+          "check": 0
+        },
+        {
+          "patch": "class-select-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "hd1-v139.diff",
+          "check": 0
+        },
+        {
+          "patch": "npc-crowd-only-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "tpath-capacity-v140.diff",
+          "check": 0
+        }
+      ],
+      "applied": 5,
+      "sha256": "b95511c3e5fd0c3b4b3ee38e718bfab72444163253f5dda6be2ed5c464b2a143",
+      "syntax": "5/5 PASS",
+      "exact_reverse": true
+    },
+    "crowd-first": {
+      "steps": [
+        {
+          "patch": "npc-crowd-only-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "tpath-capacity-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "combat49-v139.diff",
+          "check": 0
+        },
+        {
+          "patch": "class-select-v140.diff",
+          "check": 0
+        },
+        {
+          "patch": "hd1-v139.diff",
+          "check": 0
+        }
+      ],
+      "applied": 5,
+      "sha256": "b95511c3e5fd0c3b4b3ee38e718bfab72444163253f5dda6be2ed5c464b2a143",
+      "syntax": "5/5 PASS",
+      "exact_reverse": true
+    },
+    "both_orders_byte_equal": true
+  },
+  "native_page_errors": 0,
+  "scope": "isolated native test, not physical phone"
+}
