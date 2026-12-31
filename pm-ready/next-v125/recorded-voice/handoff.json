@@ -1,0 +1,15 @@
+{
+  "base_play_sha256": "3c7be516e8b49d74ba8814fc1b67608bd6209f260e043d39e2217c9d3512e1c9",
+  "base_bgm_sha256": "df9a11460390ebe85f4c478587dd39ed1bd4cf8fc41fcaf06bb74a767c474ad1",
+  "patch_sha256": "9ab4bb703461d05a23b62902143e36c0e1e900d07823976011df4be364ee887a",
+  "bgm_append_sha256": "44e7b2dc0f33cf80839c39cb6b8d2cf38a1f6dfa03ed410f3a19de1e4d1df6ea",
+  "target_play_sha256": "88e21ee3d53cf82308a0c3385ec1ae6760221ac37e2980241b8e512d26c2d74e",
+  "target_bgm_sha256": "ea8eb4fe369b46151c28d8ecd5d89bb33ff6e96bca5a53b09d3c25b3823d7ffc",
+  "existing_sfd_count": 106,
+  "new_sfd_count": 9,
+  "target_sfd_count": 115,
+  "native_check_count": 57,
+  "all_inline_parse": 5,
+  "source_patch_apply_reverse_clean": true,
+  "old_bgm_and_106_sfd_unchanged": true
+}

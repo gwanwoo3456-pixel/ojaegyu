@@ -1,0 +1,230 @@
+{
+  "0v_hero_1": {
+    "duration": 0.55,
+    "sha256": "1e5ada149b390a0e7ccb4bf6d860cf67243e3bd12fc1f4d30b3094f136f5dbb5",
+    "bytes": 48554,
+    "sources": [
+      {
+        "name": "hero_effort_01",
+        "source_id": 474651,
+        "author": "Nox_Sound",
+        "page": "https://freesound.org/people/Nox_Sound/sounds/474651/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/474/474651_9250976-hq.mp3",
+        "source_sha256": "3dc0970325d080c356aca704a5e743face610d3475a385484bfc6298804202ba",
+        "start": 0.09,
+        "end": 0.64,
+        "seconds": 0.55,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -18.43000030517578,
+        "sha256": "1e5ada149b390a0e7ccb4bf6d860cf67243e3bd12fc1f4d30b3094f136f5dbb5",
+        "note": "male recorded attack effort, same performer"
+      }
+    ]
+  },
+  "0v_hero_2": {
+    "duration": 0.48,
+    "sha256": "643a4294be895e9fd24733d520b8f78edcaada0de4215bd7dd95d0b372b0124a",
+    "bytes": 42380,
+    "sources": [
+      {
+        "name": "hero_effort_02",
+        "source_id": 474651,
+        "author": "Nox_Sound",
+        "page": "https://freesound.org/people/Nox_Sound/sounds/474651/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/474/474651_9250976-hq.mp3",
+        "source_sha256": "3dc0970325d080c356aca704a5e743face610d3475a385484bfc6298804202ba",
+        "start": 1.28,
+        "end": 1.76,
+        "seconds": 0.48,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -19.889999389648438,
+        "sha256": "643a4294be895e9fd24733d520b8f78edcaada0de4215bd7dd95d0b372b0124a",
+        "note": "male recorded attack effort, same performer"
+      }
+    ]
+  },
+  "0v_hero_3": {
+    "duration": 0.42,
+    "sha256": "140ae1ab7fb196d78863b3f28fe59290d744c4a4420449cdd450638af6a28af4",
+    "bytes": 37088,
+    "sources": [
+      {
+        "name": "hero_effort_03",
+        "source_id": 474651,
+        "author": "Nox_Sound",
+        "page": "https://freesound.org/people/Nox_Sound/sounds/474651/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/474/474651_9250976-hq.mp3",
+        "source_sha256": "3dc0970325d080c356aca704a5e743face610d3475a385484bfc6298804202ba",
+        "start": 2.37,
+        "end": 2.79,
+        "seconds": 0.42,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -21.049999237060547,
+        "sha256": "140ae1ab7fb196d78863b3f28fe59290d744c4a4420449cdd450638af6a28af4",
+        "note": "male recorded attack effort, same performer"
+      }
+    ]
+  },
+  "0v_hero_4": {
+    "duration": 0.77,
+    "sha256": "0487a3c544dd40dfb69da93ff42cfe08de381887a765a3e7bc8e979d5f990f4a",
+    "bytes": 67958,
+    "sources": [
+      {
+        "name": "hero_effort_04",
+        "source_id": 474651,
+        "author": "Nox_Sound",
+        "page": "https://freesound.org/people/Nox_Sound/sounds/474651/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/474/474651_9250976-hq.mp3",
+        "source_sha256": "3dc0970325d080c356aca704a5e743face610d3475a385484bfc6298804202ba",
+        "start": 3.45,
+        "end": 4.22,
+        "seconds": 0.77,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -20.420000076293945,
+        "sha256": "0487a3c544dd40dfb69da93ff42cfe08de381887a765a3e7bc8e979d5f990f4a",
+        "note": "male recorded stronger attack effort, same performer"
+      }
+    ]
+  },
+  "0v_canine_death": {
+    "duration": 1.45,
+    "sha256": "e2503cb75282ff63d8cf7e419852d0e4652f325a88534098b48bf34e9964179d",
+    "bytes": 127934,
+    "sources": [
+      {
+        "name": "canine_groan",
+        "source_id": 683970,
+        "author": "eZZin",
+        "page": "https://freesound.org/people/eZZin/sounds/683970/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/683/683970_2175308-hq.mp3",
+        "source_sha256": "252b312b8766442faff750cdf58f52428015a245f534f2f188cac17d322a6b39",
+        "start": 0.04,
+        "end": 1.49,
+        "seconds": 1.45,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -15.279999732971191,
+        "sha256": "e2503cb75282ff63d8cf7e419852d0e4652f325a88534098b48bf34e9964179d",
+        "note": "actual pitbull groan, potential wolf defeat (not actual distressed animal)"
+      }
+    ]
+  },
+  "0v_small_death": {
+    "duration": 0.56499,
+    "sha256": "c597507780088c6c1d65792e6ed3caa68e8a79d412a866fb8120b24979ef8f85",
+    "bytes": 49876,
+    "sources": [
+      {
+        "name": "small_monster_vocal",
+        "source_id": 262430,
+        "author": "jackieAZ",
+        "page": "https://freesound.org/people/jackieAZ/sounds/262430/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/262/262430_4385633-hq.mp3",
+        "source_sha256": "bba799d48c8bd7cbc737f42b2c8c5b2411aa2876415003676818e26ba1c12612",
+        "start": 0.035,
+        "end": 0.6,
+        "seconds": 0.565,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -25.040000915527344,
+        "sha256": "c597507780088c6c1d65792e6ed3caa68e8a79d412a866fb8120b24979ef8f85",
+        "note": "recorded own human voice, small monster grunt"
+      }
+    ]
+  },
+  "0v_monster_death": {
+    "duration": 1.55,
+    "sha256": "5d4c33397195f087e7d172b72247d21da9f1706dcc3c215bfb9dd4a01fe37dd2",
+    "bytes": 136754,
+    "sources": [
+      {
+        "name": "monster_death_medium",
+        "source_id": 513621,
+        "author": "vox_artist",
+        "page": "https://freesound.org/people/vox_artist/sounds/513621/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/513/513621_6304966-hq.mp3",
+        "source_sha256": "5ba1d592698462f73a9dc2ebcf3b4dcbec5d32e16b63c8c57b9620408cb18ea6",
+        "start": 0,
+        "end": 1.55,
+        "seconds": 1.55,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -20.139999389648438,
+        "sha256": "5d4c33397195f087e7d172b72247d21da9f1706dcc3c215bfb9dd4a01fe37dd2",
+        "note": "creator self-performance of monster dying"
+      }
+    ]
+  },
+  "0v_demon_death": {
+    "duration": 1.76,
+    "sha256": "37fc08641940539732eacaef613878e8ebac47d7d2921b7442ea1e066a4b2d7e",
+    "bytes": 155276,
+    "sources": [
+      {
+        "name": "demon_roar",
+        "source_id": 537883,
+        "author": "colorsCrimsonTears",
+        "page": "https://freesound.org/people/colorsCrimsonTears/sounds/537883/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/537/537883_11785387-hq.mp3",
+        "source_sha256": "bb4810d212e4d76238169a99074f77502d00654fc6cf8facb95685b212a45edd",
+        "start": 0.02,
+        "end": 1.78,
+        "seconds": 1.76,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -17.850000381469727,
+        "sha256": "37fc08641940539732eacaef613878e8ebac47d7d2921b7442ea1e066a4b2d7e",
+        "note": "own inhaling voice, processed roar"
+      }
+    ]
+  },
+  "0v_slime_death": {
+    "duration": 0.5,
+    "sha256": "ad05324be971470a928f60fb8023911bfb1217321399594e65b47b6e31e4cd42",
+    "bytes": 44144,
+    "sources": [
+      {
+        "name": "slime_vocal",
+        "source_id": 200279,
+        "author": "qubodup",
+        "page": "https://freesound.org/people/qubodup/sounds/200279/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/200/200279_71257-hq.mp3",
+        "source_sha256": "e312acc8ec0176fede3a443743e335146763846203d42ba12b33976cb489ba99",
+        "start": 2.82,
+        "end": 3.32,
+        "seconds": 0.5,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -21.290000915527344,
+        "sha256": "de12597ee1c68b7329999a6a820f530813e1f9b6550dfbf0728ce3138d5b6cce",
+        "note": "own mouth slime monster, potential impact or vocal death"
+      },
+      {
+        "name": "slime_death_foley",
+        "source_id": 751340,
+        "author": "qubodup",
+        "page": "https://freesound.org/people/qubodup/sounds/751340/",
+        "license": "CC0 1.0",
+        "preview": "https://cdn.freesound.org/previews/751/751340_71257-hq.mp3",
+        "source_sha256": "2af9a5bc1c3dbb858e274742103abca14d0d17638c0fb1d8fecd78f3c802d182",
+        "start": 0,
+        "end": 0.289,
+        "seconds": 0.289,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -23.059999465942383,
+        "sha256": "37362e770a6ab34fbf2ba187cca7951b4fa033fcaafc747120ae0275d68fb741",
+        "note": "authored slime death, two CC0 source recordings, not voice"
+      }
+    ],
+    "edit": "mixed recorded mouth with recorded authored death Foley +190ms at small gain, single cue",
+    "underlying_cc0_sources": [
+      "https://freesound.org/people/qubodup/sounds/127449/",
+      "https://freesound.org/people/qubodup/sounds/211605/"
+    ]
+  }
+}
