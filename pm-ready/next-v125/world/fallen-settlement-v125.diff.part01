@@ -1,0 +1,36 @@
+|shut(a,b)))continue;
++  if(props.some(p=>p&&Math.abs(p.x-x)<2&&Math.abs(p.y-y)<2&&gc_actorCollider(p,.3,gcVisibleVariant)))continue;const type=pool[(v.i+j)%pool.length];mon(type,x,y,{rg:v.rg,ml,st:'go',fr:ally?1:0,ruinV:v.i});spots.push({x,y});n++;break}
++ v.ruinLive=n>0;v.ruinNext=T1+(n?0:8)}
++function ruinSync(){if(!P||EW)return;for(const v of VIL){const f=fallenV(v),native=nativeHostileV(v),blocked=f||native;if(v.ruinBlocked!==blocked){if(v.ruinBlocked!==undefined&&v.hos){v.hos=0;v.siege=0;v.wv=0;ens=ens.filter(e=>e.vg!==v.i)}v.ct=null;v.dmo=0}v.ruinBlocked=blocked;if(!f){v.ruinLive=false;v.ruinNext=0}else if(pl&&dist(v,pl)>v.R+25&&v.ruinLive){v.ruinLive=false;v.ruinNext=T1+8}}
++ ens=ens.filter(e=>e.ruinV==null||fallenV(VIL[e.ruinV])&&dist(VIL[e.ruinV],pl)<=VIL[e.ruinV].R+25)}
++{const s0=spawnV;spawnV=function(v){v.ruinBlocked=monsterTownV(v);if(v.ruinBlocked){v.ct=[];v.dmo=0;v.nk=nativeHostileV(v)?1:0;return}s0(v)};
++ const p0=popl;popl=function(){if(!EW)ruinSync();p0();if(EW){if((EW.in||EW.hall)&&!EW.dg&&monsterTownV(EW.v)){props=props.filter(p=>p.a==='exit'||p.deco&&!p.F);if(pl.np&&!props.includes(pl.np)){pl.np=null;pads()}if(mode==='ui')closeUI()}return}
++  props=props.filter(p=>!ruinPropBlocked(p));for(const me of PORT){if(!monsterTownV(VIL[me.v]))continue;const p=ruinDock(me);if(p&&dist(p,pl)<30)props.push(p)}if(pl.np&&ruinPropBlocked(pl.np)){pl.np=null;pads();if(mode==='ui')closeUI()}};
++ const po0=pop;pop=function(){po0();if(!EW&&D&&fallenV(D.town))ruinPatrol(D.town)};
++ const s1=start;start=function(...a){for(const v of VIL){v.ruinLive=false;v.ruinNext=0;v.ruinBlocked=undefined}return s1(...a)};
++ const b0=bIn;bIn=function(v,b){if(monsterTownV(v)){deadTownNotice(v);return}return b0(v,b)};
++ const r0=room;room=function(v,b){if(monsterTownV(v)){deadTownNotice(v);return}return r0(v,b)};
++ const d0=palDoor;palDoor=function(id){const v=VIL[NPC[id]?.v];if(nativeHostileV(v)&&id==='e'+VIL[NAT[14].v0].i){AU.on=false;twUI();return}if(monsterTownV(v)){deadTownNotice(v);return}return d0(id)};
++ const n0=npcUI;npcUI=function(id){const v=VIL[NPC[id]?.v];if(monsterTownV(v)||!EW&&hostileSettlementAt(pl.x,pl.y)){if(NPC[id]?.sv==='cap'&&monsterTownV(v)){ruinDockUI(PORT[NPC[id].port]);return}deadTownNotice(v);return}return n0(id)};
++ const ca0=capUI;capUI=function(id){const me=PORT[NPC[id]?.port];if(me&&monsterTownV(VIL[me.v])){ruinDockUI(me);return}return ca0(id)};
++ const ci0=citTalk;citTalk=function(c){if(monsterTownV(VIL[c?.v])||!EW&&hostileSettlementAt(c?.x,c?.y)){deadTownNotice(VIL[c?.v]);return}return ci0(c)};
++ const ac0=act;act=function(...a){const p=pl?.np;if(p&&(!EW&&ruinPropBlocked(p)||EW&&(EW.in||EW.hall)&&!EW.dg&&monsterTownV(EW.v)&&p.a!=='exit')){pl.np=null;AU.on=false;hold=false;pads();deadTownNotice(EW?.v||D?.town);return}return ac0(...a)};
++ const t0=t3Tick;t3Tick=function(dt){if(!EW&&D&&monsterTownV(D.town)){dyn=dyn.filter(p=>p.t3!=='co');return}return t0(dt)};
++ const c0=coGo;coGo=function(v,w,o){if(monsterTownV(v)||fallenV(w)){deadTownNotice(monsterTownV(v)?v:w);return false}return c0(v,w,o)};
++ const e0=estateRoom;estateRoom=function(v){return !monsterTownV(v)&&e0(v)};
++ const tr0=tradeActorReady;tradeActorReady=function(v,p=pl&&pl.np){return !monsterTownV(v)&&tr0(v,p)};
++ const h0=homeUI;homeUI=function(v){if(monsterTownV(v)){deadTownNotice(v);return}return h0(v)};
++ const hb0=homeBed;homeBed=function(v){if(monsterTownV(v)){deadTownNotice(v);return}return hb0(v)};
++ const x0=xSpawn;xSpawn=function(e,site,...a){if(!EW&&(hostileSettlementAt(pl.x,pl.y)||site&&hostileSettlementAt(site.x,site.y)))return 0;return x0(e,site,...a)};
++ const ev0=evSiteSafe;evSiteSafe=function(site,...a){if(site&&hostileSettlementAt(site.x,site.y))return false;return ev0(site,...a)};
++ const tg0=target0;target0=function(){const t=tg0();if(t?.npc&&monsterTownV(VIL[NPC[t.npc]?.v]))return null;return t};
++ // Actual native burnt Starfield sprite is retained; other national original
++ // building artwork receives a canvas tint and genuine existing flame raster.
++ const dr0=drawProp;drawProp=function(g,p){const v=VIL[p?.v],isBuilding=p&&(p.k==='house'||p.k==='pal'||p.k==='bld');if(!isBuilding||!fallenV(v))return dr0(g,p);
++  g.save();try{if(!v.far)g.filter='saturate(.48) brightness(.68) sepia(.17)';dr0(g,p)}finally{g.restore()}
++  g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));const phase=(p.x*3+p.y*5)%7,sg=(hs(p.x|0,p.y|0,v.i+991)>.5?1:-1);if(p.k==='pal'){flameArt(g,-58,-41,45,84,1,phase);flameArt(g,58,-49,50,92,1,phase+2);flameArt(g,0,-94,42,75,1,phase+4)}else{flameArt(g,-sg*24,-27,37,68,1,phase);if(!v.far)flameArt(g,sg*34,-67,25,48,1,phase+2)}g.restore()};
++ const ss0=salS;salS=function(g,p){if(monsterTownV(VIL[p.v]))return 1;return ss0(g,p)}}
++
+ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(mode==='title')drawTitle()});requestAnimationFrame(frame);
+ /*TEST*/
+ }
