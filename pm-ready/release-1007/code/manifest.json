@@ -1,0 +1,44 @@
+{
+  "base_commit": "d84291e8bee0d065d335f060b73cdcd146369e56",
+  "base": {
+    "play.html": "20ccf01607620b09746b6fa95742c0c3caa4482abbf01b9f01792a4c4863c650",
+    "ver.json": "f1263c808344fd16fb3e0e665eb57d68b5a1491cd5789d796d4a5eadbb665500",
+    "README.md": "46c88939ceec85a6ac163a2ff42afbbebf6fab3aa6e17e54a444a5aa81f7dd9b"
+  },
+  "versionless": "3d3aa1c45ba4dba54278840c30c3614fd89ae0eba3f72e324a2925f67c9544d7",
+  "version": "1.007",
+  "internal": 151,
+  "play_diff": "3525401b01a99513067df2d2183a37e6ad57489a9bdb445c475a7b397cc08898",
+  "files": {
+    "play.html": {
+      "sha256": "3b70d82d3efb70d5378a9e8e0e178bf9f63144d325c148ef1d69cff85c1a512c",
+      "sha1prefix": "5b088827f3",
+      "bytes": 4695535
+    },
+    "ver.json": {
+      "sha256": "bfdd8f555136777cead1b621c38bb0afffd0ac8f9b8e760a6a8196d91e763b2a",
+      "sha1prefix": "def5ea4dae",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "6ed9a5beab1f8910c3c3766ec8ecb939794872fcf02eff1a3eb310e534eba9ec",
+      "sha1prefix": "1b9390cc9c",
+      "bytes": 96
+    }
+  },
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html"
+  ],
+  "bgm_unchanged": true,
+  "syntax_inline": 6,
+  "forward_reverse_exact": true,
+  "scope": [
+    "n14 island NPC/quest migration",
+    "test mode revive/noble/3 minigames + stale speech guard",
+    "test-only old attack audio cue cancellation",
+    "ordinary tutorial a/f civilian spacing/bubble limits"
+  ],
+  "status": "Local exact verified 4-group standalone QA; version badge only stamped, official deployment pending"
+}
