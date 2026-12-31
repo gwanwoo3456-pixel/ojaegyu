@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T17:37+09:00",
+ "updated": "2026-12-31T18:01+09:00",
  "hd": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "jobs/HD.md",
   "priority": 1,
   "total": 140,
-  "done": 0,
-  "last_work": null,
+  "done": 2,
+  "last_work": "2026-12-31T18:00+09:00",
   "plan": {
    "people": 1467,
    "images": 7335
@@ -44,8 +44,8 @@
   "guide": "AGENTS.md",
   "total": 450,
   "done": 218,
-  "last_work": "2026-12-31T14:10+09:00",
-  "last_commit": "elf: elf7_15, elf7_act08",
+  "last_work": "2026-12-31T18:00+09:00",
+  "last_commit": "hd: c28_1_face, c28_1_walk1",
   "jobs": [
    {
     "job": "hd1",
@@ -54,7 +54,7 @@
     "state": "OPEN",
     "note": "최우선. 시범 2명",
     "total": 10,
-    "done": 0,
+    "done": 2,
     "broken": [],
     "open": [
      "c28_0_face.png",
@@ -62,8 +62,6 @@
      "c28_0_walk2.png",
      "c28_0_life.png",
      "c28_0_act.png",
-     "c28_1_face.png",
-     "c28_1_walk1.png",
      "c28_1_walk2.png",
      "c28_1_life.png",
      "c28_1_act.png"
