@@ -1,0 +1,9 @@
+--- a/play.html
++++ b/play.html
+@@ -9469,5 +9469,5 @@
+ const b0=blHouse;blHouse=function(g,p){const r=b0(g,p);if(r&&p.tp==='smith'&&BLP.smith){const[ax,by,z]=BLK.smith,[,,w,h]=BLP.smith;g.save();g.translate(0,13);g.scale(1.45,1.45);lfAt(g,'0smith',z,u=>u*z-w*z*ax,by*z-h*z,1);g.restore()}return r}}
+ // Dedicated estate art, exactly aligned to the original shop's physical pivot.
+-const EST_ART={0:['estate_n00_v1',335,281,0,0,0],1:['estate_n01_v1',389,292,0,388,0],2:['estate_n02_v1',314,311,0,312,0],3:['estate_n03_v1',336,314,1,335,0],8:['estate_n08_v1',386,363,1,384,1]};
++const EST_ART={0:['estate_n00_v1',335,281,0,0,0],1:['estate_n01_v1',389,292,0,388,0],2:['estate_n02_v1',314,311,0,312,0],3:['estate_n03_v1',336,314,1,335,0],4:['estate_n04_v1',303,307,0,302,0],5:['estate_n05_v1',285,283,1,284,0],6:['estate_n06_v1',307,300,0,305,0],7:['estate_n07_v1',346,343,0,344,0],8:['estate_n08_v1',386,363,1,384,1],9:['estate_n09_v1',316,300,1,314,0],10:['estate_n10_v1',325,311,0,324,0],11:['estate_n11_v1',361,310,0,360,0],12:['estate_n12_v1',323,338,1,321,1],13:['estate_n13_v1',314,356,0,313,0],14:['estate_n14_v1',373,370,0,372,1],15:['estate_n15_v1',374,302,6,362,1],16:['estate_n16_v1',327,319,4,316,1],17:['estate_n17_v1',379,337,14,376,1]};
+ function estateExterior(g,p){const v=VIL[p.v],q=v&&!v.far&&EST_ART[v.rg];if(!q)return false;const[name,w,h,a,b,fl]=q,m=vnIm(name);if(!m||m.naturalWidth!==w||m.naturalHeight!==h)return false;const z=v.rg===0?.725:232/(b-a),left=v.rg===0?-117.794375:-(a+b)/2*z,by=v.rg===0?16.625:22;nbS(g,226);g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(m,left,by-h*z,w*z,h*z);g.restore();dStep(g,p);return true}
+ {const b0=bldA;bldA=function(g,p){if(p.tp==='estate'&&estateExterior(g,p))return;b0(g,p)}}

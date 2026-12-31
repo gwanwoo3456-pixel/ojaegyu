@@ -1,0 +1,55 @@
+--- a/play.html
++++ b/play.html
+@@ -4333,6 +4333,43 @@
+  if(!(B.h>=32&&B.h<=56&&B.w>0&&Math.abs(y+B.h)<=9&&w/B.w>=.55&&w/B.w<=1.55&&Math.abs(x+w/2-(B.x+B.w/2))<=10&&headOverlap>=3&&headOverlap<=18))return null;
+  const im=landIdle74Image(k);if(!im)return null;return{im,sx:q[0],sy:q[1],sw:q[2],sh:q[3],x,y,w,h:B.h};
+ }
++// Genuine neutral base-warrior walking raster only. Existing two head views and mirrored orientation remain authoritative.
++const LWALK103_META={"size":[656,384],"frames":{"SE":[[2,2,157,188,82.903],[2,194,136,188,67.537]],"SW":[[166,2,157,188,73.793],[166,194,136,188,68.154]],"NE":[[330,2,151,188,75.5],[330,194,142,188,72.961]],"NW":[[494,2,151,188,75.208],[494,194,142,188,68.777]]}};let LWALK103_IM=null;
++function landWalk103Image(){if(!LWALK103_IM){try{const im=new Image(),e=LWALK103_IM={im,ok:false};im.onload=()=>{e.ok=im.naturalWidth===LWALK103_META.size[0]&&im.naturalHeight===LWALK103_META.size[1]};im.onerror=()=>{e.ok=false};im.src='art/land_walk/base_war.webp'}catch(_){return null}}return LWALK103_IM.ok?LWALK103_IM.im:null}
++function landWalk103Frame(o,s,G,cls,bc,act,lf,bk,B,f,shel){
++ if(o!==PO||!s.lv||!shel||!s.mv||s.ride||s.hurt||s.atk!=null||act||!pl||pl.hurt>0||pl.dash>0||pl.dsh>0||pl.dead||pl.sail||WKN||JG()||P.dk||P.king>=0||cls!=='war'||bc!=='mo_war'||!G||G.a||G.b||G.g||G.h||!B||!f||!Number.isFinite(s.ph))return null;
++ const d=bk?(lf?'NW':'NE'):(lf?'SW':'SE'),p=((s.ph%TAU)+TAU)%TAU, q=LWALK103_META.frames[d][p<Math.PI?0:1];
++ if(!q||!Number.isFinite(B.y)||!Number.isFinite(B.h)||!Number.isFinite(B.x)||!Number.isFinite(B.w)||!Number.isFinite(f[1])||!Number.isFinite(f[2]))return null;
++ const scale=B.h/q[3],w=q[2]*scale,x=f[1]-q[4]*scale,y=B.y,over=f[2]+19.5-y;
++ if(!(B.h>=32&&B.h<=56&&B.w>0&&Math.abs(y+B.h)<=9&&w/B.w>=.55&&w/B.w<=1.55&&Math.abs(x+w/2-(B.x+B.w/2))<=10&&over>=3&&over<=18))return null;
++ const im=landWalk103Image();if(!im)return null;return{im,sx:q[0],sy:q[1],sw:q[2],sh:q[3],x,y,w,h:B.h};
++}
++
++// Genuine neutral full low-tier leather warrior outfit. Boots/gloves must be actually equipped.
++const LWALK103_LEATHER_META={"size":[720,384],"frames":{"SE":[[2,2,164,188,84.53],[2,194,140,188,70.448]],"SW":[[182,2,164,188,79.172],[182,194,140,188,69.254]],"NE":[[362,2,151,188,73.829],[362,194,146,188,74.217]],"NW":[[542,2,151,188,76.867],[542,194,146,188,71.479]]}};let LWALK103_LEATHER_IM=null;
++function landWalk103LeatherImage(){if(!LWALK103_LEATHER_IM){try{const im=new Image(),e=LWALK103_LEATHER_IM={im,ok:false};im.onload=()=>{e.ok=im.naturalWidth===LWALK103_LEATHER_META.size[0]&&im.naturalHeight===LWALK103_LEATHER_META.size[1]};im.onerror=()=>{e.ok=false};im.src='art/land_walk/leather_war.webp'}catch(_){return null}}return LWALK103_LEATHER_IM.ok?LWALK103_LEATHER_IM.im:null}
++function landWalk103LeatherFrame(o,s,G,cls,bc,act,lf,bk,B,f,shel){
++ if(o!==PO||!s.lv||!shel||!s.mv||s.ride||s.hurt||s.atk!=null||act||!pl||pl.hurt>0||pl.dash>0||pl.dsh>0||pl.dead||pl.sail||WKN||JG()||P.dk||P.king>=0||cls!=='war'||bc!=='ot_leather_war'||!G||!loI(G.a)||!loI(G.b)||!loI(G.g)||G.h||!B||!f||!Number.isFinite(s.ph))return null;
++ const d=bk?(lf?'NW':'NE'):(lf?'SW':'SE'),p=((s.ph%TAU)+TAU)%TAU, q=LWALK103_LEATHER_META.frames[d][p<Math.PI?0:1];
++ if(!q||!Number.isFinite(B.y)||!Number.isFinite(B.h)||!Number.isFinite(B.x)||!Number.isFinite(B.w)||!Number.isFinite(f[1])||!Number.isFinite(f[2]))return null;
++ const scale=B.h/q[3],w=q[2]*scale,x=f[1]-q[4]*scale,y=B.y,over=f[2]+19.5-y;
++ if(!(B.h>=32&&B.h<=56&&B.w>0&&Math.abs(y+B.h)<=9&&w/B.w>=.55&&w/B.w<=1.55&&Math.abs(x+w/2-(B.x+B.w/2))<=10&&over>=3&&over<=18))return null;
++ const im=landWalk103LeatherImage();if(!im)return null;return{im,sx:q[0],sy:q[1],sw:q[2],sh:q[3],x,y,w,h:B.h};
++}
++
++// Genuine neutral full common warrior set, four independently drawn asymmetric directions.
++const LWALK103_COMMON_META={"size":[720,384],"frames":{"SE":[[2,2,161,188,88.203],[2,194,142,188,76.509]],"SW":[[182,2,158,188,68.186],[182,194,169,188,73.073]],"NE":[[362,2,150,188,79.858],[362,194,147,188,78.075]],"NW":[[542,2,157,188,76.955],[542,194,166,188,76.472]]}};let LWALK103_COMMON_IM=null;
++function landWalk103CommonImage(){if(!LWALK103_COMMON_IM){try{const im=new Image(),e=LWALK103_COMMON_IM={im,ok:false};im.onload=()=>{e.ok=im.naturalWidth===LWALK103_COMMON_META.size[0]&&im.naturalHeight===LWALK103_COMMON_META.size[1]};im.onerror=()=>{e.ok=false};im.src='art/land_walk/common_war.webp'}catch(_){return null}}return LWALK103_COMMON_IM.ok?LWALK103_COMMON_IM.im:null}
++const landWalk103CommonItem=it=>!!it&&it.r===0&&Number.isFinite(it.lv)&&it.lv>=6;
++function landWalk103CommonFrame(o,s,G,cls,bc,act,lf,bk,B,f,shel){
++ if(o!==PO||!s.lv||!shel||!s.mv||s.ride||s.hurt||s.atk!=null||act||!pl||pl.hurt>0||pl.dash>0||pl.dsh>0||pl.dead||pl.sail||WKN||JG()||P.dk||P.king>=0||cls!=='war'||bc!=='ot_common_war'||!G||!landWalk103CommonItem(G.a)||!landWalk103CommonItem(G.b)||!landWalk103CommonItem(G.g)||G.h||!B||!f||!Number.isFinite(s.ph))return null;
++ const d=bk?(lf?'NW':'NE'):(lf?'SW':'SE'),p=((s.ph%TAU)+TAU)%TAU, q=LWALK103_COMMON_META.frames[d][p<Math.PI?0:1];
++ if(!q||!Number.isFinite(B.y)||!Number.isFinite(B.h)||!Number.isFinite(B.x)||!Number.isFinite(B.w)||!Number.isFinite(f[1])||!Number.isFinite(f[2]))return null;
++ const scale=B.h/q[3],w=q[2]*scale,x=f[1]-q[4]*scale,y=B.y,over=f[2]+19.5-y;
++ if(!(B.h>=32&&B.h<=56&&B.w>0&&Math.abs(y+B.h)<=9&&w/B.w>=.55&&w/B.w<=1.55&&Math.abs(x+w/2-(B.x+B.w/2))<=10&&over>=3&&over<=18))return null;
++ const im=landWalk103CommonImage();if(!im)return null;return{im,sx:q[0],sy:q[1],sw:q[2],sh:q[3],x,y,w,h:B.h};
++}
++
+ function landIdle74Draw(g,f){if(!f)return false;try{g.drawImage(f.im,f.sx,f.sy,f.sw,f.sh,f.x,f.y,f.w,f.h);return true}catch(_){return false}}
+ 
+ // Exact original common thief twin-knife walking repair. The exposed far fist is real; draw its blade BEHIND the original body to preserve occlusion.
+@@ -4417,7 +4454,7 @@
+  const B=hPc(cls,n,0,G);if(!B){g.restore();return}const A=hPc(cls,n,1,G),F=hPc(cls,n,2,G),a=skn?(cls==='arc'?.3:null):s.atk!=null&&s.atk<=1?s.atk:null,mv=skn?0:s.mv,hop=mv&&!nw?Math.abs(Math.sin(s.ph||0))*1.3:0,br=mv||a!=null?0:Math.sin((s.t||0)*2.4)*.35;
+  if(s.ride){g.beginPath();g.rect(-60,-90,120,81);g.clip();g.translate(0,7)}let dx=0;if(!nw&&a!=null&&pc!=='arc'&&pc!=='mag'&&pc!=='sum')dx=(lf?-1:1)*(a<.15?-2*a/.15:Math.sin(Math.min(1,(a-.15)/.7)*Math.PI)*6);g.translate(dx,-hop);g.lineCap=g.lineJoin='round';g.imageSmoothingQuality='high';
+  const dr=p=>{if(p)g.drawImage(p.c,p.x,p.y,p.w,p.h)},q=!shel&&f[3]&&!jl&&!(WKN&&!(act&&act[0]==='t'&&WK&&WK.tool))?[...f[3],0,0]:0;if(q&&WKN)o=Object.assign({},o,{wp:WK.tool});if(q&&skn)skQ(q,cls,n,lf);else if(q&&nw){const wr=n<4?n:n<36?(n-4)>>3:9,k=n<4?0:(n-4)&7;if(!wr){if(cls==='mag'||cls==='sum')q[2]=-1.5;else if(cls!=='arc'){if(k<2||k===7)q[2]=-.42;else if(k===4||k===5)q[2]=-.72}}if(wr===1&&(k===2||k===3))q[3]=1;if((pc==='war'||pc==='pal')&&n===77)q[3]=1;if(cls==='arc'){q[4]=lf?-1:1;const ah=ARH[n];if(ah){const u=!n&&ARU[bc]||ah;q[0]=u[0];q[1]=u[1]+(n===6||n===7||n===10?3.5:.5);q[3]=ah[2];q[6]=[u[0],u[1],/^mo/.test(bc)?4.9:6]}else if(wr<2)q[1]+=6;q[5]=n>67&&!bRlsd?[0,4,9,13,13,0,0,0][(n-68)&7]:0}}else if(q){if(bc!==cls&&(cls==='mag'||cls==='sum')&&n<4)q[2]=-1.5;else if(bc!==cls&&(cls==='mag'||cls==='sum')&&n>11&&n<15)q[2]=-1.12;else if(pc==='war'||pc==='pal'||pc==='thf'){if(n===0||n===2)q[2]=-.42;else if(n===1)q[2]=-.72;else if(n>11&&n<15)q[2]=-1.12}else if(bc===cls&&(pc==='mag'||pc==='sum')&&n<8)q[2]-=n>3?.26:.14;if(cls==='arc'){q[4]=lf?-1:1;if(a==null&&!bk)q[1]+=6;const t=a==null?0:a<.08?0:a<.2?(a-.08)/.12*13:a<.36?13:0;q[5]=t}}
+- const idle74=landIdle74Frame(o,s,G,cls,bc,act,lf,bk,B,f,shel);const lo=o===PO&&pl&&S&&(pl.hp<S.HP*.3||pl.dead),x=skn?(SKMV[cls][pl.skm.i].x!=null?SKMV[cls][pl.skm.i].x:4):a!=null?4:s.hurt?3:lo?2:s.x!=null?s.x:0,st=o.fs!=null?o.fs:fcS();
++ const idle74=landWalk103Frame(o,s,G,cls,bc,act,lf,bk,B,f,shel)||landWalk103LeatherFrame(o,s,G,cls,bc,act,lf,bk,B,f,shel)||landWalk103CommonFrame(o,s,G,cls,bc,act,lf,bk,B,f,shel)||landIdle74Frame(o,s,G,cls,bc,act,lf,bk,B,f,shel);const lo=o===PO&&pl&&S&&(pl.hp<S.HP*.3||pl.dead),x=skn?(SKMV[cls][pl.skm.i].x!=null?SKMV[cls][pl.skm.i].x:4):a!=null?4:s.hurt?3:lo?2:s.x!=null?s.x:0,st=o.fs!=null?o.fs:fcS();
+  if(skn)s=Object.assign({},s,{lv:0,mv:0,atk:a,back:bk});HLF=lf;if(nw&&!skn){if(q)rhQ(q,n,pc);if(rhK>=0&&RHR[rhK]){g.translate(0,-6);g.rotate(RHR[rhK]);g.translate(-7,6)}}if(!shel)gwCommonThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwMagicThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwRareThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwLegendThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwLeatherThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwBaseThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(q&&q[3])hWp(g,o,s,q,a,cls);const idle74Drawn=landIdle74Draw(g,idle74);if(!idle74Drawn)dr(B);g.save();g.translate(f[1],f[2]+br);if(nw&&!skn&&act&&HTL[act[0]])g.rotate(HTL[act[0]][act[1]]*(lf?-1:1));hHead(g,cls,st,x,bk,lf,G,jl);g.restore();if(!idle74Drawn)dr(A);if(q&&!q[3])hWp(g,o,s,q,a,cls);if(q&&q[6]&&!q[3]){g.save();g.beginPath();g.arc(q[6][0],q[6][1],q[6][2],0,TAU);g.clip();dr(B);g.restore()}if(!idle74Drawn)dr(F);if(!shel)gwHd(g,o,s,q,n,bc,cls,a,bk,jl);g.restore()}
+ {const s0=sprD;sprD=function(g,k,o,s){if(k[2]==='_'&&k[0]==='j'&&k[1]==='g'&&hOn()&&HRF[o.hc||P.cls]){heroD(g,o,s);return}s0(g,k,heroLandSheathed(o,s)?Object.assign({},o,{wp:0}):o,s)};
+ const p0=plOut;plOut=function(){const F=p0();if(JG()&&P.cls||F.sp&&F.sp.startsWith('jg_')){F.sp='jg_war';F.we=0;F.pz=0}return F}}

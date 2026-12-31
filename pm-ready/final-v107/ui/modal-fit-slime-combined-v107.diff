@@ -1,0 +1,34 @@
+--- a/play.html
++++ b/play.html
+@@ -10096,6 +10096,31 @@
+ #g #coU button:active,#g #fs2 button:active{border-image-source:var(--ui-selected)!important}
+ @media(max-width:700px){#g #ov:not(.cv) .win,#g #ov.trd_ .trp,#g #ov.rel_ .rp{border-image-width:9px!important}#g #ov .win .bt{border-image-width:6px!important}}
+ 
++/* QA v101: casino canvas shrinks instead of pushing controls off-screen; HUD bar text stays under
++   modals; world map starts below its sticky title. CSS only. */
++#g #vg .bx:has(#czm)>div>canvas{flex:0 1 auto!important;min-width:0;height:auto!important;max-height:max(120px,calc(var(--h) - 84px - var(--sat,0px) - var(--sab,0px)));object-fit:contain}
++#g #vg .bx:has(#czm) .b{min-height:44px}
++#g #vg .bx:has(#czm) #czm{min-height:0!important;line-height:1.25;margin:0 0 4px}
++#g #vg .bx:has(#czm) .rw{margin-top:4px;gap:4px}
++/* Race card/podium panels: keep the existing cancel/return/support controls in the visible footer. */
++#g #vg .bx:has(.gr>[data-r]),#g #vg .bx:has(#vgp){display:flex;flex-direction:column}
++#g #vg .bx:has(.gr>[data-r])>h3,#g #vg .bx:has(.gr>[data-r])>#vgt,#g #vg .bx:has(.gr>[data-r])>.rw,#g #vg .bx:has(#vgp)>h3,#g #vg .bx:has(#vgp)>p,#g #vg .bx:has(#vgp)>.rw{flex:none}
++#g #vg .bx:has(.gr>[data-r])>.gr{flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-y}
++#g #vg .bx:has(.gr>[data-r])>.rw,#g #vg .bx:has(#vgp)>.rw{margin-top:4px;gap:4px}
++#g #vg .bx:has(.gr>[data-r]) .b,#g #vg .bx:has(#vgp) .b{min-height:44px}
++#g #vg #vgp{max-width:100%;height:auto!important;max-height:max(80px,calc(var(--h) - 174px - var(--sat,0px) - var(--sab,0px)));flex:1 1 auto;min-height:0;object-fit:contain}
++@media(max-height:350px),(max-width:350px){
++ #g #vg .bx:has(.gr>[data-r]) .cd{padding:2px 6px 3px}
++ #g #vg .bx:has(.gr>[data-r]) .cd canvas{width:72px;height:41px}
++ #g #vg .bx:has(.gr>[data-r]) .cd b{font-size:13px}
++ #g #vg .bx:has(.gr>[data-r]) .cd span{font-size:11.5px}
++}
++
++#g #hud .orb{isolation:isolate}
++#g.ls #ov .mapw{grid-template-columns:min(calc(var(--h)*.76),calc(var(--h) - 92px)) 1fr}
++#g.ls #ov .mapw>#wm{grid-row:2/span 60;top:50px}
++#g #ov .mapw .gzb .bt{min-height:44px!important}
++
+ /* Phase 2: authentic small HUD/slot atlas. Do not alter health percentages, moral meter, map
+    canvas pixels, joystick, illustrated action icons or pointer/drag geometry. */
+ :root{
