@@ -1,0 +1,142 @@
+LIST 5 - Elin Bridge - 30 people, 15 LOOK images, 8 ACTION images
+Names in brackets are only for the owner. Never draw them.
+
+=== lum5_01.png
+TOP [청소부 레미엘로] man, 50s, light tan skin, triangular face with wide jaw, nose with a square tip, blue long thin eyes, brows like two short dashes, mouth like a flat line, ears like small shells, bright ginger hair, flat greasy fringe, clean shaven; scar across one brow; body average and tidy; wears pure white work coat, white gloves, kerchief and a coral red sash. Character: suspicious side glance.
+  body 6: sweeps with a broom, broom to the left. body 7: sweeps with the broom to the right.
+BOTTOM [상인 알베스탱] man, 50s, cool pale skin, hexagon shaped face with a strong jaw, flat duck-like nose, gray big calm eyes, zigzag brows, two big rabbit teeth showing, tiny round ears, chestnut brown hair, spiky and uncombed, chestnut brown thick walrus moustache; lace collar standing up high; body tall and heavy; wears pure white short cape over a fine shirt, feathered hat and thin gold trim. Character: polite, soft closed smile.
+  body 6: holds up a cloth roll to show it. body 7: rubs the hands together with a sales smile.
+
+=== lum5_02.png
+TOP [농부 가브제르] man, early 20s, fair skin, lemon shaped face with a pointed top and chin, wide nose with big nostrils, green eyes tilted down at the outer corners, brows hanging down at the outer ends, tiny heart shaped mouth, ears folded over at the top, sandy blond hair, bald with one single long hair, clean shaven; copper bracelet; body slightly stooped; wears silver gray bib overalls over a white shirt. Character: polite, soft closed smile.
+  body 6: bends down and grips a cabbage. body 7: holds the big cabbage up proudly.
+BOTTOM [농부 마르로르] woman, 30s, freckled light skin, teardrop shaped face, two-humped camel nose, hazel sharp upturned eyes, brows bleached by the sun, small smirk far to the left, ears with long thin lobes, platinum blond hair, side braid over one shoulder; notch in one ear; body broad shoulders and barrel chest; wears cool gray dress with white work apron and rolled sleeves, wide straw hat, white cuffs with a gold line. Character: curious, leaning forward.
+  body 6: scares birds, arms flapping. body 7: leans on a rake, chin on the hands.
+
+=== lum5_03.png
+TOP [농부 테오뱅] man, late 20s, very pale skin, wide face with a cleft chin like two balls, long carrot nose, light blue round owl eyes, one brow always raised, pouting round mouth, ears low on the head, honey blond hair, tight curls close to the head, clean shaven; paint spots on the fingers; body muscular; wears pure white tunic, leather apron, knee patches and a turquoise stole, rope belt with a tassel. Character: greedy grin.
+  body 6: scares birds, arms flapping. body 7: leans on a rake, chin on the hands.
+BOTTOM [농부 알베에르] man, 40s, fair skin, apple round face with high red cheeks, round little nose, amber bright eyes with crow feet, brows hanging down at the outer ends, lower lip covering the upper lip, thin blade-like ears, platinum blond hair, thick mop falling over one eye, clean shaven; very long neck; body big and soft; wears pure white tunic, leather apron, knee patches and a turquoise stole, wide straw hat, rope belt with a tassel. Character: polite, soft closed smile.
+  body 6: swings a small sickle back. body 7: the sickle swept forward, wheat bundle in the other arm.
+
+=== lum5_04.png
+TOP [짐꾼 에메뒤스] woman, early 20s, light peach skin, turnip shaped face, nose bent to one side, gray cat-like eyes, worried slanted brows, crooked mouth higher on one side, very big round ears, bright blond hair, fishtail braid with tiny flowers; round spectacles, blue ribbon tied around the neck; body sturdy and compact; wears pure white work tunic, wide leather belt, shoulder pad and a plum sash, short white shoulder capelet with one gold line. Character: gloomy, corners of the mouth down.
+  body 6: carries a big sack on the back. body 7: drops the sack and stretches the back.
+BOTTOM [농부 뤼시디안] woman, late 20s, very pale skin, broad face with a chin like a shovel, nose like a shark fin, hazel hooded serious eyes, zigzag brows, big square front teeth, one ear higher than the other, honey blond hair, two thick braids over the shoulders; big dimple in the chin; body small and slight; wears moss green dress with white work apron and rolled sleeves, cloth head wrap, thin gold cord around the waist. Character: warm and gentle.
+  body 6: scares birds, arms flapping. body 7: leans on a rake, chin on the hands.
+
+=== lum5_05.png
+TOP [농부 주느뒤스] woman, 40s, light peach skin, long horse-like face, thick nose with a hump, amber sleepy half closed eyes, brows with a gap in the middle, big gap between the front teeth, thick soft ears, black hair, frizzy cloud of hair; three tiny warts on the forehead; body broad shoulders and barrel chest; wears pure white skirt, white blouse, laced bodice, muddy boots, cloth head wrap and thin gold trim. Character: always sleepy.
+  body 6: swings a small sickle back. body 7: the sickle swept forward, wheat bundle in the other arm.
+BOTTOM [농부 라파몽] man, 30s, dark brown skin, angular face with high cheekbones, upturned nose, dark brown big calm eyes, feather soft wide brows, long nose hanging over the lip, ears spread wide like wings, deep red brown hair, bald on top with a ring of hair, clean shaven; bell on a cord around the neck; body short and very round; wears pure white work smock with rolled sleeves, rope belt, straw hat with a red band and a coral red sash, gold line on the hem. Character: dreamy, looking into the distance.
+  body 6: scares birds, arms flapping. body 7: leans on a rake, chin on the hands.
+
+=== lum5_06.png
+TOP [청소부 자크브르] man, 30s, rosy light skin, big face with double chin, tiny flat nose, green big round shiny eyes, brows high up on the forehead, wide mouth with one tooth pointing out, ears standing straight out like handles, honey blond hair, short dreadlocks, honey blond pencil moustache; dimples in both cheeks; body sturdy and compact; wears cherry red work coat, white gloves, kerchief. Character: sunny, easy smile.
+  body 6: wrings a wet cloth over a bucket. body 7: scrubs forward with the cloth, bent down.
+BOTTOM [순례자 세라레나] woman, early 20s, light golden skin, short face with a very high forehead, thin nose pushed to the left, brown triangle shaped eyes, brows hanging down at the outer ends, puffy cheeks and small smile, tiny ears set far back, dark brown hair, low twin tails; swollen cheek as if chewing a candy; body small and slight; wears chestnut brown hooded travel robe, rope belt, prayer beads, hood down on the back, short white shoulder capelet with one gold line. Character: dreamy, looking into the distance.
+  body 6: rings a small hand bell. body 7: holds the bell still and listens, eyes closed.
+
+=== lum5_07.png
+TOP [농부 마르디트] woman, 30s, warm brown skin, brick shaped long face, small button nose, amber sunburnt squinting eyes with white wrinkles, brows thick inside and thin outside, strong underbite with lower teeth showing, thin blade-like ears, black hair, long straight hair to the waist; heavy eye bags; body long arms and narrow shoulders; wears steel blue bib overalls over a white blouse, wide straw hat. Character: picky, pursed lips.
+  body 6: tips a watering can forward. body 7: lifts the watering can back up and wipes the forehead.
+BOTTOM [아이 미셸누스] dwarf boy, child, 7 to 10 years old, fair skin, stocky short body, round chubby face, round cherry nose, green tall oval eyes, brows that almost meet, corners of the mouth always up, ears bent backwards, bright blond hair, hair standing up at the back; tiny half moon spectacles, wooden pendant on a string; wears pure white shirt too big for the child, short trousers and a leaf green stole. Character: serious like an old man.
+  body 6: runs with a kite held up. body 7: jumps with both arms up.
+
+=== lum5_08.png
+TOP [아이 모리에르] boy, child, 7 to 10 years old, fair skin, long narrow face, wide nose with a round tip and tiny nostrils, brown huge eyes behind heavy lashes, bushy wild brows, pouting round mouth, ears with long thin lobes, copper red hair, crooked self-cut hair; neck kerchief with dots; wears pure white hooded top, wooden sword in the belt and a sky blue stole. Character: mischievous grin.
+  body 6: runs with a kite held up. body 7: jumps with both arms up.
+BOTTOM [거지 라파제르] man, 40s, light warm skin, long narrow face with a chin pointing up, long drooping nose, dark brown wide eyes with small pupils, brows high up on the forehead, thick lower lip pushed out, long flat ears, near black hair, half up knot, clean shaven; smudge of soot on the cheek; body narrow shoulders and round hips; wears torn olive green coat with many patches. Character: picky, pursed lips.
+  body 6: holds out a wooden bowl. body 7: bows with the bowl over the head.
+
+=== lum5_09.png
+TOP [사냥꾼 장셀] man, 50s, rosy light skin, small round face on a thick neck, thin nose with a round ball at the tip, green large eyes looking slightly crossed, one brow always raised, tiny pursed mouth, big sticking-out ears, sandy blond hair, single thick braid down the back, clean shaven; white dove feather behind the ear; body muscular; wears pure white leather-trimmed tunic, fur shoulder, quiver, hunting cap with a feather and a plum sash, rope belt with a tassel. Character: polite, soft closed smile.
+  body 6: kneels and touches the ground looking for tracks. body 7: points forward, finger on the lips.
+BOTTOM [노름꾼 나탈리에] woman, elderly, past 65, light peach skin, flat face with a wide forehead, nose like a small ski jump, gray squinting smile eyes, feather soft wide brows, smile showing only the lower teeth, ears with a big round lobe, iron gray hair, long braid wrapped around the neck; thick round glasses, birthmark shaped like a small sun on the cheek; body big and soft; wears coral red shabby fancy dress, one card in the hair band, white cuffs with a gold line. Character: dreamy, looking into the distance.
+  body 6: fans a hand of cards. body 7: hides a card behind the back with a grin.
+
+=== lum5_10.png
+TOP [글방 선생 뤽뱅] man, late 20s, freckled light skin, small face with tiny chin, nose like a parrot beak, amber deep small eyes under a heavy brow, very thin round brows, mouth pulled far to one cheek, thin blade-like ears, bright ginger hair, bald with one single long hair, bright ginger full bushy beard; pearl earrings; body tall and heavy; wears ice blue scholar coat, ink pot on the belt, short white shoulder capelet with one gold line. Character: timid, shoulders up.
+  body 6: points with a wooden pointer. body 7: holds an open book and lectures with a raised finger.
+BOTTOM [우편배달부 나자스트] elf man, 30s, cool pale skin, very long pointed ears, egg shaped face, very wide short nose, light blue bright happy eyes, brows with a gap in the middle, small smirk far to the left, ears hanging down at the sides, platinum blond hair, receding hairline with a combed-over strand, clean shaven; very short neck, head sunk into shoulders; body wide hips and strong arms; wears pure white postman jacket and cap, big letter bag, blue postman cap and a sky blue stole, rope belt with a tassel. Character: picky, pursed lips.
+  body 6: searches in the letter bag. body 7: holds out a letter.
+
+=== lum5_11.png
+TOP [산파 테레네트] woman, late 20s, light tan skin, wide flat face with full cheeks, hooked nose, brown uneven eyes with one a bit larger, zigzag brows, big full lips, ears spread wide like wings, honey blond hair, wavy hair under a tied kerchief; beauty mark under one eye; body tall and thin as a pole; wears cornflower blue dress, white apron, white head cloth, herb bag, small gold sun buttons. Character: gloomy, corners of the mouth down.
+  body 6: cradles a baby in a white blanket. body 7: rocks the baby to the other side.
+BOTTOM [아이 오귀빌] boy, child, 7 to 10 years old, freckled light skin, square heavy jaw, nose bent like a hook at the tip only, brown big round eyes with tiny lashes, brows that almost meet, mouth with a dimple on each side, thin blade-like ears, dark brown hair, fringe over the eyes; deep smile wrinkles; wears pure white vest over a white shirt, patched knees and a leaf green stole. Character: serious like an old man.
+  body 6: crouches looking at a beetle on the ground. body 7: holds the beetle up proudly.
+
+=== lum5_12.png
+TOP [경비병 바실앵] man, 50s, fair skin, wide frog-like face, drop shaped nose, light blue sparkling eyes under heavy lids, brows with a gap in the middle, wide thin mouth, ears with a big round lobe, light ash brown hair, messy short tufts, clean shaven; three moles in a line on the cheek; body short legs and long back; wears Luminar soldier: round plain steel helmet with a wide gold band, white plate armor with gold edges, a big gold sun on the chest plate, brown belt with a gold buckle, white tabard flaps with gold trim, white boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft, a red feather stuck in the helmet band. Character: polite, soft closed smile.
+  body 6: holds the upright spear, yawning. body 7: scratches the head, spear in the other fist.
+BOTTOM [경비병 테오솔] man, early 20s, freckled light skin, oval face with a strong round chin, ball nose with a dimple, green round owl eyes, very short thick brows, big gap between the front teeth, very big round ears, bright blond hair, combed forward like a wave, clean shaven; round spectacles, two scratches on the cheek; body average and tidy; wears Luminar soldier: round plain steel helmet with a wide gold band, white plate armor with gold edges, a big gold sun on the chest plate, brown belt with a gold buckle, white tabard flaps with gold trim, white boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft. Character: gruff, no smile.
+  body 6: holds the upright spear, yawning. body 7: scratches the head, spear in the other fist.
+
+=== lum5_13.png
+TOP [경비병 세라뒤느] woman, 50s, light tan skin, big face with double chin, two-humped camel nose, amber sad puppy eyes, brows like two caterpillars, two big rabbit teeth showing, thick soft ears, dark brown hair, crown braid around the head; very long eyelashes; body big belly and thin legs; wears Luminar soldier: round plain steel helmet with a wide gold band, white plate armor with gold edges, a big gold sun on the chest plate, brown belt with a gold buckle, white tabard flaps with gold trim, white boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft, one boot unlaced. Character: always sleepy.
+  body 6: holds the upright spear, yawning. body 7: scratches the head, spear in the other fist.
+BOTTOM [경비병 오귀스트] man, 50s, very pale skin, narrow face with a big jaw, short nose with very round nostrils, light blue merry eyes with laugh lines, short round brows, mouth like a bow, ears with many small rings, auburn hair, neat side parting, clean shaven; wooden pendant on a string; body slightly stooped; wears Luminar soldier: round plain steel helmet with a wide gold band, white plate armor with gold edges, a big gold sun on the chest plate, brown belt with a gold buckle, white tabard flaps with gold trim, white boots (exactly the uniform in guards.png), a long spear held upright, the fist closed around the shaft. Character: timid, shoulders up.
+  body 6: holds the upright spear, yawning. body 7: scratches the head, spear in the other fist.
+
+=== lum5_14.png
+TOP [촌장 필리탕] man, 40s, dark brown skin, flat face with a wide forehead, eagle beak nose, dark brown tiny round eyes with big lids below, brows that almost meet, chewing mouth, ears bent backwards, deep red brown hair, patchy thin hair with one cowlick, deep red brown stubble; smudge of flour on the face; body broad shoulders and barrel chest; wears rose pink long coat with a gold mayor chain, white collar. Character: greedy grin.
+  body 6: leans on a carved cane. body 7: points the cane forward.
+BOTTOM [여관 주인 비앙뒤느] woman, 30s, warm brown skin, thin bony face with hollow cheeks, long pointed nose, dark brown eyes shaped like half moons lying down, brows like seagull wings, tiny heart shaped mouth, ears standing straight out like handles, deep red brown hair, spiky hair with a cowlick; peeling sunburnt nose; body big belly and thin legs; wears wine red dress, white apron, towel over the shoulder, short white shoulder capelet with one gold line. Character: sunny, easy smile.
+  body 6: carries a tray with a steaming bowl. body 7: serves the tray forward with a bow.
+
+=== lum5_15.png
+TOP [길드 접수원 도미빌] man, early 20s, medium brown skin, potato shaped lumpy face, nose with a deep notch at the top, hazel droopy kind eyes, brows like two caterpillars, big full lips, ears bent backwards, completely bald and shiny, clean shaven; square spectacles low on the nose, missing front tooth; body tall and thin as a pole; wears plum guild vest with a white shirt and sleeve garters, badge, small gold sun buttons. Character: hot tempered, jaw set.
+  body 6: writes in a ledger with a quill. body 7: stamps a paper held on the ledger.
+BOTTOM [루미나르 상인 오귀브르] man, late 20s, warm brown skin, hexagon shaped face with a strong jaw, tiny dot nose, dark brown sunburnt squinting eyes with white wrinkles, thin straight brows, very wide mouth from cheek to cheek, very big round ears, deep red brown hair, shaved sides with a topknot, clean shaven; small stub of chalk behind the ear; body wide hips and strong arms; wears fine pure white dress coat with gold trim, travel cape and a turquoise stole. Character: gloomy, corners of the mouth down.
+  body 6: opens the coat to show rows of small goods inside. body 7: weighs a pouch of coins in the hand.
+
+
+ACTION IMAGES of list 5. Four people per image, one row each. Take each person exactly from the images named here.
+
+=== lum5_act01.png
+ROW 1: man, bright ginger hair, flat greasy fringe, clean shaven, pure white work coat, white gloves, kerchief and a coral red sash = the TOP person of lum5_01.png. 1: broom held back. 2: broom swung forward. 4: holding the head with both hands.
+ROW 2: man, chestnut brown hair, spiky and uncombed, chestnut brown thick walrus moustache, pure white short cape over a fine shirt, feathered hat and thin gold trim = the BOTTOM person of lum5_01.png. 1: rolled carpet held back like a bat. 2: carpet roll swung forward. 4: holding one shoulder, one eye shut.
+ROW 3: man, sandy blond hair, bald with one single long hair, clean shaven, silver gray bib overalls over a white shirt = the TOP person of lum5_02.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the cheek, tears in the eyes.
+ROW 4: woman, platinum blond hair, side braid over one shoulder, cool gray dress with white work apron and rolled sleeves, wide straw hat, white cuffs with a gold line = the BOTTOM person of lum5_02.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: rubbing the bottom, tears in the eyes.
+
+=== lum5_act02.png
+ROW 1: man, honey blond hair, tight curls close to the head, clean shaven, pure white tunic, leather apron, knee patches and a turquoise stole, rope belt with a tassel = the TOP person of lum5_03.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the head with both hands.
+ROW 2: man, platinum blond hair, thick mop falling over one eye, clean shaven, pure white tunic, leather apron, knee patches and a turquoise stole, wide straw hat, rope belt with a tassel = the BOTTOM person of lum5_03.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: hopping on one leg, holding the shin.
+ROW 3: woman, bright blond hair, fishtail braid with tiny flowers, round spectacles, pure white work tunic, wide leather belt, shoulder pad and a plum sash, short white shoulder capelet with one gold line = the TOP person of lum5_04.png. 1: fist pulled far back. 2: big punch forward. 4: holding the own foot with both hands, wobbling.
+ROW 4: woman, honey blond hair, two thick braids over the shoulders, moss green dress with white work apron and rolled sleeves, cloth head wrap, thin gold cord around the waist = the BOTTOM person of lum5_04.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding the back, teeth clenched.
+
+=== lum5_act03.png
+ROW 1: woman, black hair, frizzy cloud of hair, pure white skirt, white blouse, laced bodice, muddy boots, cloth head wrap and thin gold trim = the TOP person of lum5_05.png. 1: hoe raised over the shoulder. 2: hoe swung down hard. 4: holding one shoulder, one eye shut.
+ROW 2: man, deep red brown hair, bald on top with a ring of hair, clean shaven, dark brown skin, pure white work smock with rolled sleeves, rope belt, straw hat with a red band and a coral red sash, gold line on the hem = the BOTTOM person of lum5_05.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: rubbing the bottom, tears in the eyes.
+ROW 3: man, honey blond hair, short dreadlocks, honey blond pencil moustache, cherry red work coat, white gloves, kerchief = the TOP person of lum5_06.png. 1: broom held back. 2: broom swung forward. 4: holding one shoulder, one eye shut.
+ROW 4: woman, dark brown hair, low twin tails, chestnut brown hooded travel robe, rope belt, prayer beads, hood down on the back, short white shoulder capelet with one gold line = the BOTTOM person of lum5_06.png. 1: staff held back low. 2: staff thrust forward. 4: holding the cheek, tears in the eyes.
+
+=== lum5_act04.png
+ROW 1: woman, black hair, long straight hair to the waist, warm brown skin, steel blue bib overalls over a white blouse, wide straw hat = the TOP person of lum5_07.png. 1: pitchfork pulled back. 2: pitchfork thrust forward. 4: holding one shoulder, one eye shut.
+ROW 2: dwarf boy, bright blond hair, hair standing up at the back, tiny half moon spectacles, pure white shirt too big for the child, short trousers and a leaf green stole = the BOTTOM person of lum5_07.png. 1: fists on the hips, cheeks puffed. 2: stamping one foot and shouting. CHILD: 3: has tripped, arms waving, surprised. 4: rubs a bumped knee, tears in the eyes. 5: plops down onto the bottom. 6: sits on the ground crying loudly.
+ROW 3: boy, copper red hair, crooked self-cut hair, pure white hooded top, wooden sword in the belt and a sky blue stole = the TOP person of lum5_08.png. 1: toy wooden sword raised, playing hero. 2: toy wooden sword swung in the air. CHILD: 3: has tripped, arms waving, surprised. 4: rubs a bumped knee, tears in the eyes. 5: plops down onto the bottom. 6: sits on the ground crying loudly.
+ROW 4: man, near black hair, half up knot, clean shaven, torn olive green coat with many patches = the BOTTOM person of lum5_08.png. 1: crooked stick raised. 2: stick struck down. 4: holding one shoulder, one eye shut.
+
+=== lum5_act05.png
+ROW 1: man, sandy blond hair, single thick braid down the back, clean shaven, pure white leather-trimmed tunic, fur shoulder, quiver, hunting cap with a feather and a plum sash, rope belt with a tassel = the TOP person of lum5_09.png. 1: bow fully drawn, aiming right. 2: arrow just released, hand back. 4: holding one shoulder, one eye shut.
+ROW 2: woman, iron gray hair, long braid wrapped around the neck, thick round glasses, coral red shabby fancy dress, one card in the hair band, white cuffs with a gold line = the BOTTOM person of lum5_09.png. 1: playing cards held back in the fingers. 2: cards thrown, arm forward. 4: holding the stomach, bent forward.
+ROW 3: man, bright ginger hair, bald with one single long hair, bright ginger full bushy beard, ice blue scholar coat, ink pot on the belt, short white shoulder capelet with one gold line = the TOP person of lum5_10.png. 1: wooden pointer raised. 2: pointer struck down. 4: rubbing the bottom, tears in the eyes.
+ROW 4: elf man, platinum blond hair, receding hairline with a combed-over strand, clean shaven, pure white postman jacket and cap, big letter bag, blue postman cap and a sky blue stole, rope belt with a tassel = the BOTTOM person of lum5_10.png. 1: letter bag swung back. 2: letter bag swung forward. 4: holding the own foot with both hands, wobbling.
+
+=== lum5_act06.png
+ROW 1: woman, honey blond hair, wavy hair under a tied kerchief, cornflower blue dress, white apron, white head cloth, herb bag, small gold sun buttons = the TOP person of lum5_11.png. 1: herb bag swung back. 2: herb bag swung forward. 4: holding the own foot with both hands, wobbling.
+ROW 2: boy, dark brown hair, fringe over the eyes, pure white vest over a white shirt, patched knees and a leaf green stole = the BOTTOM person of lum5_11.png. 1: winding up to throw a soft ball. 2: soft ball thrown, arm forward. CHILD: 3: has tripped, arms waving, surprised. 4: rubs a bumped knee, tears in the eyes. 5: plops down onto the bottom. 6: sits on the ground crying loudly.
+ROW 3: man, light ash brown hair, messy short tufts, clean shaven, Luminar soldier: white and gold sun armor, steel helmet with a gold band, a red feather stuck in the helmet band = the TOP person of lum5_12.png. 1: spear raised over the shoulder. 2: spear stabbed forward. 4: holding the stomach, bent forward.
+ROW 4: man, bright blond hair, combed forward like a wave, clean shaven, round spectacles, Luminar soldier: white and gold sun armor, steel helmet with a gold band = the BOTTOM person of lum5_12.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: holding the back, teeth clenched.
+
+=== lum5_act07.png
+ROW 1: woman, dark brown hair, crown braid around the head, Luminar soldier: white and gold sun armor, steel helmet with a gold band, one boot unlaced = the TOP person of lum5_13.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: holding the back, teeth clenched.
+ROW 2: man, auburn hair, neat side parting, clean shaven, Luminar soldier: white and gold sun armor, steel helmet with a gold band = the BOTTOM person of lum5_13.png. 1: spear pulled back with both hands. 2: long spear thrust forward with both hands. 4: rubbing the bottom, tears in the eyes.
+ROW 3: man, deep red brown hair, patchy thin hair with one cowlick, deep red brown stubble, dark brown skin, rose pink long coat with a gold mayor chain, white collar = the TOP person of lum5_14.png. 1: cane raised. 2: cane struck forward. 4: holding one shoulder, one eye shut.
+ROW 4: woman, deep red brown hair, spiky hair with a cowlick, warm brown skin, wine red dress, white apron, towel over the shoulder, short white shoulder capelet with one gold line = the BOTTOM person of lum5_14.png. 1: wooden ladle raised. 2: ladle struck down. 4: holding the own foot with both hands, wobbling.
+
+=== lum5_act08.png
+ROW 1: man, completely bald and shiny, clean shaven, medium brown skin, square spectacles low on the nose, plum guild vest with a white shirt and sleeve garters, badge, small gold sun buttons = the TOP person of lum5_15.png. 1: thick ledger raised over the head. 2: ledger slammed down. 4: holding the own foot with both hands, wobbling.
+ROW 2: man, deep red brown hair, shaved sides with a topknot, clean shaven, warm brown skin, fine pure white dress coat with gold trim, travel cape and a turquoise stole = the BOTTOM person of lum5_15.png. 1: short sword drawn back. 2: short sword thrust forward. 4: holding the cheek, tears in the eyes.
+Other rows: leave empty, only magenta.

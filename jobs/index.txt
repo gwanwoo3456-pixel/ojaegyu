@@ -5,3 +5,10 @@ elf4
 elf5
 elf6
 elf7
+lum1
+lum2
+lum3
+lum4
+lum5
+lum6
+lum7

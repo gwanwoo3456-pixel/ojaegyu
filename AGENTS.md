@@ -7,53 +7,54 @@ You may only add files in `jobs/<job>/out/` and `preview.png`.
 
 ## Which job?
 The owner tells you which job to do. If he only says "next job", do the first unfinished one, checking which files already exist:
-1. **`jobs/elf1` to `jobs/elf7`: the current jobs.** The people of the elf land Sylvanes, one job per village. Start with `elf1` and go on with the next number without asking. See "Jobs elf1 to elf7" below.
-2. FINISHED: `jobs/film`, `jobs/opening`, `jobs/star`.
+1. **`jobs/lum1` to `jobs/lum7`: the current jobs.** The people of the holy land Luminar (루미나르 성국), one job per village. Start with `lum1` and go on with the next number without asking. See "Jobs lum1 to lum7" below.
+2. FINISHED, never draw or change anything there: `jobs/elf1` to `jobs/elf7`, `jobs/film`, `jobs/opening`, `jobs/star`.
 
-**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `elf:` is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
+**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `lum:` is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
 If no job is open, change nothing and stop.
 
 Work without stopping and without asking. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.
 
-## Jobs elf1 to elf7
-The elf land Sylvanes (실바네스) still shows old drawings for all its people. You draw them all new with your own image generation tool.
+## Jobs lum1 to lum7
+The holy land Luminar (루미나르 성국) still shows old drawings for all its people. You draw them all new with your own image generation tool. 303 people, 232 images.
 
-| job | village | people | LOOK images | ACTION images |
-|---|---|---|---|---|
-| elf1 | 은엽성, the capital with the royal family | 79 | 40 | 20 |
-| elf2 | 아브 샘 | 44 | 22 | 11 |
-| elf3 | 아네 숲 | 42 | 21 | 11 |
-| elf4 | 나리 빛골 | 31 | 16 | 8 |
-| elf5 | 아라 샘 | 29 | 15 | 8 |
-| elf6 | 아브 빛골 | 29 | 15 | 8 |
-| elf7 | 엘라 숲 | 29 | 15 | 8 |
+| job | village | people | LOOK images | ACTION images | together |
+|---|---|---|---|---|---|
+| lum1 | 성도 루미나, the capital with the pope and the royal family | 83 | 42 | 21 | 63 |
+| lum2 | 에튼 마을 | 49 | 25 | 13 | 38 |
+| lum3 | 마센 다리 | 50 | 25 | 13 | 38 |
+| lum4 | 아튼 성채 | 32 | 16 | 8 | 24 |
+| lum5 | 엘린 다리 | 30 | 15 | 8 | 23 |
+| lum6 | 발델 언덕 | 30 | 15 | 8 | 23 |
+| lum7 | 에벨 다리 | 29 | 15 | 8 | 23 |
 
-- `jobs/elfN/people.txt`: every person with file name, look, clothes and job actions, then the ACTION images. Names in brackets are only for the owner.
-- `jobs/elf_ref/`: reference images for all seven jobs, see below.
-- `jobs/elfN/out/`: save your finished images here, with exactly the file names of the list.
-- `jobs/elfN/job.json` and `tools/apply.py`: do not change them.
+- `jobs/lumN/people.txt`: every person with file name, look, clothes and job actions, then the ACTION images. Names in brackets are only for the owner.
+- `jobs/lum_ref/`: reference images for all seven jobs, see below.
+- `jobs/lumN/out/`: save your finished images here, with exactly the file names of the list.
+- `jobs/lumN/job.json` and `tools/apply.py`: do not change them.
 
 ## Steps
-1. Read `people.txt` of the job and look at every picture in `jobs/elf_ref/`.
+1. Read `people.txt` of the job and look at every picture in `jobs/lum_ref/`.
 2. Check which images already exist in `out/` (also as pieces) and go on with the first missing one. Draw two LOOK images, then the ACTION image with the same four people, then the next two LOOK images. So finished people can go into the game early. Every image is a real drawing made with your image generation tool. Do NOT paint, recolor, copy, warp or assemble images with code.
-3. After every few images run the check and look at `jobs/elfN/preview.png`:
+3. After every few images run the check and look at `jobs/lumN/preview.png`:
    `pip install numpy pillow opencv-python-headless`
-   `python tools/apply.py elf1 --check`
+   `python tools/apply.py lum1 --check`
    It names missing drawings, wrong sizes, cut off files and yellowish whites. Draw those images again.
-4. Commit and push on this branch `art` after every 2 images. The commit message begins with `elf:`, for example `elf: elf1_01, elf1_02`.
+4. Commit and push on this branch `art` after every 2 images. The commit message begins with `lum:`, for example `lum: lum1_01, lum1_02`.
 5. Do NOT touch the branch `main`. The programmer puts the people into the game.
 
 ## Upload: big files get cut off
-Your upload tool cuts files at 786 KB. So upload every PNG in pieces of at most 600000 bytes: `out/elf1_01.png.0`, `out/elf1_01.png.1` and so on. The check tool joins them. Never upload the whole PNG next to the pieces, never make the picture smaller, never JPG. After each push run the check once.
+Your upload tool cuts files at 786 KB. So upload every PNG in pieces of at most 600000 bytes: `out/lum1_01.png.0`, `out/lum1_01.png.1` and so on. The check tool joins them. Never upload the whole PNG next to the pieces, never make the picture smaller, never JPG. After each push run the check once.
 
 If you cannot generate images, or cannot push to GitHub, say so at once. Never pretend.
 
 ## Never touch
 The whole branch `main`. It is built by a machine and your change would be lost or break the game.
 
-## People of Sylvanes
-- Mostly ELVES: very long pointed ears, longer than the ears in the old pictures. The ears are free, never hidden under hair or hats. Ears point the way the list says. Elves here are NOT all young, slim and pretty: there are fat, old, crooked and funny elves, exactly as in the list. Half-elves have short pointed ears. Orcs, dwarfs, halflings and beastfolk also live here and are easy to recognize.
-- A silver green forest: leaf embroidery, capes, sashes, robes. See `clothes.png` for the cut and the embroidery only. The COLOR of the clothes is in the list. Do not make everybody green.
+## People of Luminar
+- Mostly HUMANS with normal round ears. No pointed ears on humans. A few elves (very long pointed ears), halflings, dwarfs, orcs and beastfolk (wolf, cat, bear, rabbit) also live here and are easy to recognize. They are NOT all young, slim and pretty: there are fat, old, crooked and funny people, exactly as in the list.
+- A bright holy land of the sun: clean white cloth, thin gold trim, stoles, capelets, rope belts with a tassel, small gold suns. See `clothes.png` for the cut only: the first two are plain people, the last two are for priests and the court. The COLOR and the job clothes are in the list and come first. Not everybody wears white.
+- White cloth is PURE WHITE with cool light gray shadows, never cream or beige. Gold is only the thin trim, the suns and the buttons.
 
 ## Nobody looks like anybody else
 The goal is a world where no two people have the same face. Every person has an own combination of face shape, nose, eyes, eyebrows, mouth and ears in the list. Draw these six things clearly and exaggerated, like a caricature. Never fall back to one standard face, never reuse a face. Use the skin color of the list in every drawing: "deep brown" is really deep brown. Only people with sleepy or hooded eyes in the list get half closed eyes in the CALM face.
@@ -62,18 +63,18 @@ The goal is a world where no two people have the same face. Every person has an 
 The game must look fresh and clean: no beige, sepia, cream or mustard tint. White is pure white with cool light gray shadows, gray and steel are neutral, light is neutral noon daylight. Yellow only on things that are really yellow. Compare with `color_target.png`.
 Put this sentence at the end of EVERY call of the image tool: "Neutral daylight white balance, pure white highlights, cool neutral grays, vivid clean colors, absolutely no yellow, beige, cream or sepia tint, no warm filter."
 
-## Reference images (in `jobs/elf_ref/`)
+## Reference images (in `jobs/lum_ref/`)
 - `finished_look.png`, `finished_action.png`: finished images from another nation. Exactly this style, size and layout. Do not draw these people again.
 - `layout_map.png`, `layout_action.png`: where each drawing goes. Maps only, never draw their boxes, lines or words.
 - `clothes.png`: the clothing style. `color_target.png`: the colors.
-- `done_faces_1.png` to `done_faces_4.png`: people who already exist. Nobody new may look like any of them.
-- `guards.png`: the soldier uniform. `spear_grip.png`: how a soldier holds the spear. Only for soldiers.
+- `done_faces_1.png` to `done_faces_7.png`: people who already exist. Nobody new may look like any of them.
+- `guards.png`: the soldier uniform: round steel helmet with a gold band, white and gold armor with a big gold sun on the chest. `spear_grip.png`: how a soldier holds the spear. Only for soldiers.
 For every LOOK image give `finished_look.png`, `clothes.png` and `layout_map.png` to the image tool. For ACTION images give `layout_action.png` and your two finished LOOK images with these people.
 
 ## Soldiers always hold a long spear
 In drawings 1, 2, 3, 4, 5 and 8 too. The spear stands upright, and the fingers are closed AROUND the shaft: the shaft goes through the fist, never only behind or beside the hand. Only a spear, no sword, no axe, no halberd. Only in the ACTION poses 3, 4, 5 and 6 the hands are empty.
 
-## LOOK IMAGES (elf1_01.png and so on): 1536x1024, landscape, two people
+## LOOK IMAGES (lum1_01.png and so on): 1536x1024, landscape, two people
 TOP person = upper half. BOTTOM person = lower half. Each person gets two rows, 14 drawings.
 
 Face row: 6 equal cells, 256x256. Head and shoulders, three-quarter view, looking to the viewer's RIGHT, about 236 px tall, same head size and same position in all six. The bottom of the shoulders ends in a clean curve like in the example.
@@ -95,7 +96,7 @@ Body row: 8 equal cells, 192x256. Full body, head big, about 2.5 heads tall, fee
 8 TALK: standing, one hand raised with an open palm, mouth open, talking
 In 1, 2, 3, 4, 5 and 8 the hands are empty, except soldiers, who hold their spear in the fist.
 
-## ACTION IMAGES (elf1_act01.png and so on): 1536x1024, landscape, four people
+## ACTION IMAGES (lum1_act01.png and so on): 1536x1024, landscape, four people
 One person per row, 4 rows. 6 equal cells per row, 256x256. Attach layout_action.png and the finished LOOK images that contain these people (two images). Same face, hair, clothes and colors as there. All face RIGHT, about 215 px tall when standing, feet on the same line near the bottom of the cell. No face row here.
 1 ATTACK WIND UP: "1" from the list. Weight on the back foot, angry face
 2 ATTACK HIT: "2" from the list. Body thrown forward, front foot down, mouth shouting. Same tool, same size as in 1
