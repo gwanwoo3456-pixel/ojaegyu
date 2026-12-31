@@ -1,0 +1,39 @@
+{
+  "expectedOfficialV95PlaySha256": "dd8c4bb8b45d13c0069a4ce5f4088c87d8d7931749257bdcbdb50bec15f8d5b2",
+  "files": {
+    "rowboat/loader.js": {
+      "old20": [
+        "b3feffbaf9",
+        19763
+      ],
+      "new": [
+        "dbed3491ad",
+        20670
+      ],
+      "sha256": "1b2be5d432e3ebcc39a44f1e058b35b9efe5d4b1ffc8982fcacb15c4180b8751"
+    },
+    "rowboat/manifest.json": {
+      "old20": [
+        "d7c74ced25",
+        205654
+      ],
+      "new": [
+        "8133950b38",
+        217429
+      ],
+      "sha256": "c43241c77cf860fea92fa8b9b77cbe7b252677c649b10b52577378a58fa8abf6"
+    },
+    "rowboat/rare_thf.webp": {
+      "old20": null,
+      "new": [
+        "0aeffb5c3a",
+        1650728
+      ],
+      "sha256": "ef18e6e2189ffcacb0c46df26ef1e8a89d14b9d0f9e369a917c0b7b93062d689"
+    }
+  },
+  "coreAppend": [
+    "rowboat/rare_thf.webp"
+  ],
+  "note": "Independent from 20-body base; official registration/version bump by Claude; no play change"
+}
