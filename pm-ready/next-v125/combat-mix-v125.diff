@@ -1,0 +1,48 @@
+--- a/play.html
++++ b/play.html
+@@ -7010,13 +7010,13 @@
+  const L=Object.keys(MUB).filter(i=>i!==k&&i!==MU.k&&MUB[i].b);if(L.length>1){const o=L.sort((a,b)=>MUB[a].t-MUB[b].t)[0];delete MUB[o]}return null}
+ const muPos={};let muSt=0,muOf=0,muPd=null,muPt=0;
+ function muStop(f){if(!muSrc)return;{const q=muLp(MU.k);if(q){const l=q[1]-q[0];muPos[MU.k]={o:q[0]+((muOf-q[0]+ac.currentTime-muSt)%l+l)%l,t:performance.now()}}}const s=muSrc,g=muG,n=ac.currentTime;muSrc=muG=null;try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+f);s.stop(n+f+.05)}catch(e){}}
+-function muTick(){if(!ac||!SND.on||TEST&&!window.__mu){if(muSrc){muStop(.2);MU.k=null}MU.on=0;return}if(!window.BGD)return;
++function muTick(){if(!combatMixActive())combatMixReset();if(!ac||!SND.on||TEST&&!window.__mu){if(muSrc){muStop(.2);MU.k=null}MU.on=0;return}if(!window.BGD)return;
+  if(muHold&&(P&&P.tu||P&&P.fl&&P.fl.luna))muHold=0;let w=null;try{w=muWant()}catch(e){}let k=w?muKey(w):null;
+  if(k&&MU.k&&k!==MU.k&&!OW&&!muFc&&mode!=='title'&&/^n\d|^(pl|fo|sn|de|mo|dm|ea|ni|sa|fe)$/.test(k)&&!/^(ed|go)$/.test(MU.k)){const n=performance.now();if(muPd!==k){muPd=k;muPt=n}if(n-muPt<1100)k=MU.k}else muPd=null;
+  if(OW&&OWT.S){for(let i=OW.i+1;i<OW.i+7;i++){const q=OWT.S[i],n=q&&MUC[q[0]],z=n&&muKey(n);if(z&&z!==k&&!MUB[z]&&(!k||MUB[k]&&MUB[k].b)){muLoad(z);break}}}
+  if(mode==='title'&&w===0&&BGD.bgm11&&!MUB.bgm11)muLoad('bgm11');if(w!==0&&!k){MU.on=0;if(MU.k){muStop(.8);MU.k=null}return}MU.on=1;if(MU.k===(k||0))return;
+  if(!k){muStop(OW?.5:1);MU.k=0;return}const b=muLoad(k);if(!b){if(MUB[k]&&MUB[k].x){if(MUL[k]){muBad[k]=performance.now()+6e5;delete MUB[k]}else MU.on=0}return}muStop(MU.k?1.4:.3);
+- const n=ac.currentTime,q=muLp(k),s=ac.createBufferSource(),g=ac.createGain(),z=muPos[k],EV_K=/^(ed|so|bo|dr|go|wr|fe|bgm.*)$/.test(k),of=!EV_K&&z&&performance.now()-z.t<6e5?z.o:q[0];s.buffer=b;s.loop=true;s.loopStart=q[0];s.loopEnd=q[1];muSt=n;muOf=of;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(/^(bgm08|ba|bo|dr|go|wr)$/.test(k)?.5:.46,n+(/^(bgm08|bgm03|ba|bo|dr|go|wr)$/.test(k)?.25:k==='bgm11'?.7:1.1));s.connect(g);g.connect(ac.destination);s.start(n,of);muSrc=s;muG=g;MU.k=k;
++ const n=ac.currentTime,q=muLp(k),s=ac.createBufferSource(),g=ac.createGain(),z=muPos[k],EV_K=/^(ed|so|bo|dr|go|wr|fe|bgm.*)$/.test(k),of=!EV_K&&z&&performance.now()-z.t<6e5?z.o:q[0];s.buffer=b;s.loop=true;s.loopStart=q[0];s.loopEnd=q[1];muSt=n;muOf=of;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(/^(bgm08|ba|bo|dr|go|wr)$/.test(k)?.5:.46,n+(/^(bgm08|bgm03|ba|bo|dr|go|wr)$/.test(k)?.25:k==='bgm11'?.7:1.1));s.connect(g);g.connect(combatMusicBus());s.start(n,of);muSrc=s;muG=g;MU.k=k;
+  // 지나간 곡은 바로 비운다. 곧 나올 곡만 남긴다
+  const nx={};if(OW&&OWT.S)for(let i=OW.i;i<OW.i+7;i++){const q=OWT.S[i],z=q&&MUC[q[0]]&&muKey(MUC[q[0]]);if(z)nx[z]=1}const pv=muLast;muLast=k;for(const i in MUB)if(i!==k&&!nx[i]&&MUB[i].b&&!(i===pv&&!OW&&i.slice(0,3)!=='bgm'))delete MUB[i]}
+ let muLast=null;
+@@ -10206,6 +10206,29 @@
+  const c0=clr;clr=function(){MFQ=[];MFH=new WeakMap();MFD=new WeakSet();MFLast=-Infinity;c0()};
+  const st0=start;start=function(...a){const r=st0(...a);if(FXO)for(const k of ['h2','h3','h5','h6','h7','k15'])gxI(k);return r}}
+ 
++// General combat audio contrast. Existing sample bytes, original cue cadence and RNG untouched.
++let combatMixG=null,combatMixOwner=null,combatMixPhase=null,combatMixDuckAt=-Infinity;
++function combatMixActive(){return !!(ac&&ac.state==='running'&&mode==='play'&&!OW&&!document.hidden&&P&&pl&&!pl.sail&&!sfMute())}
++function combatMusicBus(){if(!ac)return null;if(!combatMixG||combatMixOwner!==ac){combatMixG=ac.createGain();combatMixG.gain.value=1;combatMixG.connect(ac.destination);combatMixOwner=ac;combatMixDuckAt=-Infinity}return combatMixG}
++function combatMixReset(){if(!combatMixG||combatMixOwner!==ac||combatMixDuckAt===-Infinity)return;const p=combatMixG.gain,n=ac.currentTime;try{p.cancelScheduledValues(n);p.setValueAtTime(1,n)}catch(_){}combatMixDuckAt=-Infinity}
++function combatMixDuck(target){if(!combatMixActive())return;const g=combatMusicBus(),p=g.gain,n=ac.currentTime;try{let now=Math.max(.60,Math.min(1,p.value));if(n-combatMixDuckAt<.13)target=Math.min(target,now);p.cancelScheduledValues(n);p.setValueAtTime(now,n);p.linearRampToValueAtTime(target,n+.018);p.setValueAtTime(target,n+.095);p.linearRampToValueAtTime(1,n+.29);combatMixDuckAt=n}catch(_){}}
++function combatMixShape(q,role){if(!q)return q;const r=q.slice(),m=role==='skill'?1.8:2.05;r[1]=Math.min(.24,r[1]*m);r[6]=Math.min(.13,r[6]*m);return r}
++function combatMixWith(role,f){const old=combatMixPhase;combatMixPhase=role;try{return f()}finally{combatMixPhase=old}}
++{const basic=cs117BasicStart;cs117BasicStart=function(...a){if(!combatMixActive())return basic(...a);const r=combatMixWith('basic',()=>basic(...a));return typeof r==='function'?()=>{if(combatMixActive())combatMixDuck(.72);return r()}:r};
++ const skill=cs116SkillSound;cs116SkillSound=function(...a){return combatMixActive()?combatMixWith('skill',()=>skill(...a)):skill(...a)};
++ const tr=cs116Transient;cs116Transient=function(q,heavy){const role=combatMixPhase;if(!combatMixActive()||!['basic','skill'].includes(role))return tr(q,heavy);const ok=tr(combatMixShape(q,role),heavy);if(ok)combatMixDuck(role==='skill'?.64:.73);return ok};
++ const play=sfPlay;sfPlay=function(k,v=1,p=1,at=0){if(!combatMixActive())return play(k,v,p,at);const c=MFC,role=combatMixPhase,isNew=/^0[cm]_/.test(k);let gain=v,duck=null;
++  if(role==='basic'&&k==='21'){const id=cs117BasicContext?.id,ready=id&&SFB[id]?.b;gain=v*(ready?1.13:.58);duck=.73}
++  else if(k==='22'&&c?.event==='hurt'){gain=v*(c.swordStrike||c.martialImpact?1.12:1);duck=.63}
++  else if(role==='skill'){gain=v*(isNew?1.12:1);duck=.64}
++  else if(isNew){gain=v*(k==='0m_orc_wolf_attack'?1.35:1.08);duck=k==='0m_orc_wolf_attack'?.82:.65}
++  else if(role==='enemy'&&k==='21'){gain=v*1.12;duck=.84}
++  const ok=play(k,duck==null?v:Math.min(1.12,gain),p,at);if(ok&&duck!=null)combatMixDuck(duck);return ok};
++ const swing=mfSwing;mfSwing=function(...a){return combatMixActive()?combatMixWith('enemy',()=>swing(...a)):swing(...a)};
++ const hurt0=hurt;hurt=function(...a){const hp=pl?.hp,sh=pl?.sh,r=hurt0(...a);if(combatMixActive()&&(pl.hp<hp||pl.sh<sh))combatMixDuck(.65);return r};
++}
++document.addEventListener('visibilitychange',()=>{if(document.hidden)combatMixReset()});
++
+ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(mode==='title')drawTitle()});requestAnimationFrame(frame);
+ /*TEST*/
+ }
