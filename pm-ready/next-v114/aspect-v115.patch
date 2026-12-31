@@ -1,0 +1,56 @@
+--- a/play.html
++++ b/play.html
+@@ -5929,7 +5929,12 @@
+ {
+ const OWV='attribute vec2 a;varying vec2 s;void main(){s=a;gl_Position=vec4(a,0.,1.);}';
+-const OWF=`precision highp float;varying vec2 s;uniform sampler2D I,P,M;uniform vec4 V,T[2],K[2],C[16],D[16],E[4],G[3];uniform vec3 EC[4];uniform float t,nA,nB,roll,blink,F,R,tw;uniform vec2 bo;uniform vec4 sn;uniform vec3 sc;uniform vec4 fl;uniform float mx;
++const OWF=`precision highp float;varying vec2 s;uniform sampler2D I,P,M;uniform vec4 V,T[2],K[2],C[16],D[16],E[4],G[3];uniform vec3 EC[4];uniform float t,nA,nB,roll,blink,F,R,tw;uniform vec2 bo;uniform vec4 sn;uniform vec3 sc;uniform vec4 fl;uniform float mx;uniform vec2 wideV;
+ float h1(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+ vec2 uv(vec2 p){vec2 u=vec2(p.x,p.y*1.5);u=abs(u);return 1.-abs(1.-u);}
++// Only a selected native 16:9 video sets wideV. Poster and all 3:2 clips keep uv exactly.
++vec2 wideUV(vec2 p){return vec2(p.x,p.y*wideV.x+wideV.y);}
++bool wideOutside(vec2 u){return u.x<0.||u.x>1.||u.y<0.||u.y>1.;}
++vec3 videoSample(vec2 p){if(wideV.x<=0.)return texture2D(P,uv(p)).rgb;vec2 u=wideUV(p);if(wideOutside(u))return vec3(.043,.031,.063);return texture2D(P,u).rgb;}
++
+ mat2 rt(float a){float c=cos(a),d=sin(a);return mat2(c,d,-d,c);}
+ vec2 un(vec2 p,int l){vec4 X=l==0?T[0]:T[1],Y=l==0?K[0]:K[1];vec2 q=rt(-X.w)*(p-X.xy-Y.xy)/X.z;float h=max(0.,-q.y);q.x-=Y.w*h*h;if(q.y<0.)q.y/=1.+Y.z;q+=Y.xy;
+@@ -5937,15 +5942,15 @@
+ float snow(vec2 p,float z,float v){p*=z;p.y-=t*v;p.x+=sin(t*.5+p.y*.7)*.35;vec2 g=floor(p),f=fract(p)-.5;float a=h1(g),b=h1(g+7.);if(a>.62)return 0.;vec2 o=vec2(a*1.3-.4,b-.5)*.6;return smoothstep(.13,.02,length(f-o)-.05*b)*(.5+.5*b);}
+ vec3 bg(vec2 p){vec2 q=p+bo;if(R>0.&&q.y>R)q.x+=sin(q.y*230.+t*4.)*.0013*smoothstep(R,R+.08,q.y);
+- if(F<.5)return texture2D(P,uv(q)).rgb;float a=fract(t*sc.z*.5),b=fract(a+.5),w=abs(a*2.-1.);
+- if(F<1.5){float k=.1+.16*smoothstep(.4,.62,q.y);return mix(texture2D(P,uv(q+vec2((a-.5)*k,0.))).rgb,texture2D(P,uv(q+vec2((b-.5)*k,0.))).rgb,w);}
+- vec2 c=vec2(.602,.2214),e=q-c;return mix(texture2D(P,uv(c+rt((a-.5)*.55)*e/(.8+a*.45))).rgb,texture2D(P,uv(c+rt((b-.5)*.55)*e/(.8+b*.45))).rgb,w);}
++ if(F<.5)return videoSample(q);float a=fract(t*sc.z*.5),b=fract(a+.5),w=abs(a*2.-1.);
++ if(F<1.5){float k=.1+.16*smoothstep(.4,.62,q.y);return mix(videoSample(q+vec2((a-.5)*k,0.)),videoSample(q+vec2((b-.5)*k,0.)),w);}
++ vec2 c=vec2(.602,.2214),e=q-c;return mix(videoSample(c+rt((a-.5)*.55)*e/(.8+a*.45)),videoSample(c+rt((b-.5)*.55)*e/(.8+b*.45)),w);}
+ vec4 ch(vec2 p,int l){vec2 q=un(p,l);if(q.x<0.||q.x>1.||q.y>.6667)return vec4(0.);q.y=max(q.y,0.);vec2 u=vec2(q.x,q.y*1.5);vec4 m=texture2D(M,u);vec3 c=texture2D(I,u).rgb;
+  if(blink>0.)for(int i=0;i<4;i++){vec4 e=E[i];if(e.z==0.||(e.z<0.)!=(l==1))continue;vec2 d=(q-e.xy)/abs(e.zw);float r=dot(d,d);if(r<1.){float y=mix(-1.25,.42,blink)+.32*(1.-d.x*d.x)*blink;c=mix(c,EC[i],smoothstep(.1,-.02,d.y-y)*smoothstep(1.,.86,r));c=mix(c,vec3(.12,.04,.03),smoothstep(.24,.1,abs(d.y-y))*smoothstep(1.,.8,r)*step(.25,blink));}}
+  return vec4(c,smoothstep(.3,.72,l==0?m.r:m.g));}
+-void main(){vec2 p=V.xy+rt(roll)*(vec2(s.x*mx,-s.y)*V.zw);vec3 c=bg(p);
++void main(){vec2 p=V.xy+rt(roll)*(vec2(s.x*mx,-s.y)*V.zw);if(wideV.x>0.&&wideOutside(wideUV(p+bo))){gl_FragColor=vec4(.043,.031,.063,1.);return;}vec3 c=bg(p);
+  if(tw>0.){float l=min(c.r,c.g);c*=1.+tw*.7*smoothstep(.66,.95,l)*smoothstep(.3,.5,c.r-c.b)*sin(t*2.6+p.x*31.+sin(p.y*27.+p.x*9.)*2.6);}
+  if(sn.x>0.){vec2 q=p+bo;float m=texture2D(M,uv(q)).b,a=snow(q+vec2(t*sn.z,0.),34.,1.7)+snow(q+vec2(t*sn.z*1.3+.4,0.),23.,1.6)+snow(q+vec2(t*sn.z*1.7,0.),15.,1.4);c=mix(c,sn.w>.5?vec3(1.,.95,.7):vec3(1.),clamp(a,0.,1.)*m*sn.x);}
+- if(nB>-.5){vec4 b=ch(p,1);c=mix(c,b.rgb,b.a);}
+- vec4 a=ch(p,0);c=mix(c,a.rgb,a.a);
++ if(wideV.x<=0.){if(nB>-.5){vec4 b=ch(p,1);c=mix(c,b.rgb,b.a);}
++ vec4 a=ch(p,0);c=mix(c,a.rgb,a.a);}
+  if(sn.y>0.){float n=snow(p*.9+vec2(t*sn.z*2.2,0.),11.,1.5)+snow(p*.8+vec2(t*sn.z*2.8+.3,0.),7.,1.3);c=mix(c,sn.w>1.5?vec3(1.,.78,.86):sn.w>.5?vec3(1.,.95,.72):vec3(1.),clamp(n,0.,1.)*sn.y);}
+  for(int i=0;i<3;i++){vec4 g=G[i];if(g.z>0.){float k=g.w*exp(-dot(p-g.xy,p-g.xy)/(g.z*g.z));c+=vec3(1.,.8,.68)*k*(1.-.72*clamp(c,0.,1.));}}
+@@ -6395,5 +6400,16 @@
+  const fr=C.run&&!(window.OPV&&OPV[o.cut])?Math.floor(t*7.5)%2:0,ik=OWI(o.cut)+fr;if(o.cut===69)o.ow69Time=null;if(o.cut===45)o.ow45Time=null;if(o.cut===65)o.ow65Time=null;
+  if(o.g){const G=o.g,u=o.u,X=owTex(ik),X0=owTex(OWI(o.cut));G.viewport(0,0,gw,gh);const fj=X.f?owFr(o,X.f):0,vv_=owVid(o,ik,X),fx_=vv_||fj&&X.f[fj];if(o.cut===69&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow69Time=o.im[ik].vt;if(o.cut===45&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow45Time=o.im[ik].vt;if(o.cut===65&&vv_&&Number.isFinite(o.im[ik]?.vt))o.ow65Time=o.im[ik].vt;[fx_||X.i,fx_||X0.p,X.m].forEach((x,i)=>{G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,x)});
+-  const cxi=C.f?1-cx:cx;G.uniform1f(u('mx'),C.f?-1:1);G.uniform4f(u('V'),cxi,cy,hw,hh);G.uniform1f(u('roll'),roll);G.uniform1f(u('t'),t%600);G.uniform1f(u('F'),C.F||0);G.uniform1f(u('R'),0);G.uniform1f(u('tw'),C.tw);const px=(cxi-.5)*.05,py=(cy-.333)*.05;G.uniform2f(u('bo'),-px,-py);
++  const cxi=C.f?1-cx:cx;G.uniform1f(u('mx'),C.f?-1:1);G.uniform4f(u('V'),cxi,cy,hw,hh);G.uniform1f(u('roll'),roll);G.uniform1f(u('t'),t%600);G.uniform1f(u('F'),C.F||0);G.uniform1f(u('R'),0);G.uniform1f(u('tw'),C.tw);let px=(cxi-.5)*.05,py=(cy-.333)*.05,vA=0,vY=0;
++  // Preserve original horizontal crop and normalized camera center for the three approved full-HD films.
++  // A selected video's texture alone activates this; poster fallback and all old films get (0,0).
++  const vSrc=vv_&&(o.cut===31||o.cut===79||o.cut===84)?o.im[ik]?.v:null;
++  if(vSrc&&vSrc.videoWidth===1920&&vSrc.videoHeight===1080){
++   vA=vSrc.videoWidth/vSrc.videoHeight;
++   const cs=Math.abs(Math.cos(roll)),ss=Math.abs(Math.sin(roll)),ex=cs*hw+ss*hh,ey=(ss*hw+cs*hh)*vA;
++   const xHalf=Math.min(.5,ex),yHalf=Math.min(.5,ey);
++   const rawX=cl(cxi-px,xHalf,1-xHalf),rawY=cl((cy-py)*1.5,yHalf,1-yHalf);
++   px=cxi-rawX;vY=rawY-(cy-py)*vA;
++  }
++  G.uniform2f(u('wideV'),vA,vY);G.uniform2f(u('bo'),-px,-py);
+   const Tt=new Float32Array([0,0,1,0,0,0,1,0]),Kk=new Float32Array(8);C.p.forEach((p,i)=>{const s=Math.sin(t*(i?1.9:2.1)+i*2),y=C.run||C.dead?0:.007+.004*(ts===i?1:0);Kk.set([p[0]*OWQ,p[1]*OWQ,0,0],i*4)});
+   if(C.run){const b=Math.abs(Math.sin(t*7.5*Math.PI/1));Tt.set([Math.sin(t*1.3)*.012,-b*.013,1,Math.sin(t*7.5*Math.PI)*.018-.01])}if(C.fall)Tt.set([Math.sin(t*.9)*.014,Math.sin(t*1.3)*.018,1+Math.sin(t*.8)*.025,Math.sin(t*.7)*.05]);if(C.truck){const k=1+Math.min(.1,o.ct*.014)+(go?o.st*o.st*.75:0);Tt.set([rr(-1,1)*.0012,rr(-1,1)*.0012,k,rr(-1,1)*.002],4);Tt[0]=rr(-1,1)*.0012;if(go)Tt[1]=-.01}if(o.cut===5)Tt.set([Math.sin(t*3.1)*.012,-Math.abs(Math.sin(t*6))*.012,1,Math.sin(t*3.1)*.03]);if(o.cut===6)Tt[1]=-Math.abs(Math.sin(t*5))*.007;if(vv_)Tt.set([0,0,1,0,0,0,1,0]);
