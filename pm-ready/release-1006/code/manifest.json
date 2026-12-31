@@ -1,0 +1,96 @@
+{
+  "base": {
+    "play.html": "b9b7cb6203459332e958e3702a0bbd3c5d30153a95a4f254afc9b36f691e47b6",
+    "ver.json": "7332166a7842caeeaaad60096743e784fe3f8c518694e1f02f8a3f1ffc642897",
+    "README.md": "5c1c82994049fd57f569318ee6ce35acfe703938c491435b96d7363fb4a6a2ed"
+  },
+  "version": "1.006",
+  "internal": 150,
+  "play_diff": "854bd01de1d261943e15abb7fb7b881532c1779b7204ddac11b98b0e7277df41",
+  "files": {
+    "play.html": {
+      "sha256": "20ccf01607620b09746b6fa95742c0c3caa4482abbf01b9f01792a4c4863c650",
+      "sha1prefix": "9a33f38938",
+      "bytes": 4683171
+    },
+    "event-film/karzak.mp4": {
+      "sha256": "b6b136a25ef96b27dd82cd6e218c5f95d562520cb721f9602198f13f716b6e8b",
+      "sha1prefix": "575f5c4f04",
+      "bytes": 9761183
+    },
+    "event-film/grave.mp4": {
+      "sha256": "bf9875da07b400a1733f52e28b2bfe80b819f9dcfbcc92c39251c1d2d22ca134",
+      "sha1prefix": "9a6ba0eb0c",
+      "bytes": 17767349
+    },
+    "event-film/pact.mp4": {
+      "sha256": "824bf2690bfec5ea532428876069162d13c6dd9bb462ba3a85d895cb586e5f49",
+      "sha1prefix": "7218d54507",
+      "bytes": 9176166
+    },
+    "event-film/stair.mp4": {
+      "sha256": "347fff897ed06f030ad10629f3857b9075cd106e65df7c498e4e24bc7cce5a2d",
+      "sha1prefix": "76a77b4f05",
+      "bytes": 10724488
+    },
+    "event-film/lu2.mp4": {
+      "sha256": "a9108f13d707fdb5655f63c90f438a64a9e0ee32d4d72338b519da57b966fc46",
+      "sha1prefix": "6c545c71d7",
+      "bytes": 6508097
+    },
+    "event-film/mir.mp4": {
+      "sha256": "ed147bfca9411feff97fc28c9a40750d16d0f327ca99cc81c188eb8e4f307664",
+      "sha1prefix": "464380731d",
+      "bytes": 6875127
+    },
+    "event-film/k99.mp4": {
+      "sha256": "cb3d1bfe11c3b7038a00ade486ee78f144f3310996882bd4f2a54b844bab75ff",
+      "sha1prefix": "b8b159c427",
+      "bytes": 9534472
+    },
+    "event-film/fune.mp4": {
+      "sha256": "4468a298a01431a543006b6dc3cf649f516c806c3c43d3d7822c89936b76515b",
+      "sha1prefix": "b6691a67f1",
+      "bytes": 6642785
+    },
+    "ver.json": {
+      "sha256": "f1263c808344fd16fb3e0e665eb57d68b5a1491cd5789d796d4a5eadbb665500",
+      "sha1prefix": "b1d10cbc38",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "46c88939ceec85a6ac163a2ff42afbbebf6fab3aa6e17e54a444a5aa81f7dd9b",
+      "sha1prefix": "d529bf9afb",
+      "bytes": 96
+    }
+  },
+  "asset_bytes": 76989667,
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html"
+  ],
+  "bgm_unchanged": true,
+  "syntax_inline": 6,
+  "both_orders_exact": true,
+  "forward_reverse_exact": true,
+  "base_main": "d92954fbe0f4772fc571430b22d0ad9315a3f591",
+  "media_stage": "a8de8791fcca28ee44f28e81a03e907863198c15",
+  "native_qa": {
+    "actual_combined_evidence_pass": 18,
+    "page_errors": 0,
+    "event_films": 8,
+    "ordinary_fallen_cities_verified": 2,
+    "NPC_pagination_max": 2,
+    "title_start_original": true,
+    "save_export_import_cancel": true,
+    "physical_iPhone_tested": false
+  },
+  "release_notes": [
+    "NPC speaker colors",
+    "NPC choice paging 2 options and prev/next actual callbacks",
+    "title start restored",
+    "8 silent narrative films",
+    "ordinary occupied cities death state and restoration; n14 separate pending"
+  ]
+}
