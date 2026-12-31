@@ -10086,11 +10086,46 @@ function seaDeckPaint(g,front){
 {const m0=menuUI;menuUI=function(){m0();if(!seaBattle)return;const w=$('ov').querySelector('.win');if(w){w.insertAdjacentHTML('beforeend','<button class="bt" id="sea-retreat">바다 괴물에게서 도망치기</button>');on('sea-retreat',seaRetreat)}}};
 {const t0=title;title=function(){if(seaBattle){if(pl.dead||pl.hp<=0)seaMark('defeat');else seaMark('cancel');seaFinish()}return t0()}};
 
+
+// Opening-only: center the real portraits and dialogue together before Luna opens the globe.
+// Identify the two introductory rows structurally, so translated/revised text is irrelevant.
+{
+const isPre=()=>!!(!SCN&&mode==='talk'&&tl&&ti>0&&ti<=2&&tl[0]?.[0]==='jg'&&tl[1]?.[0]==='lun'&&tl[2]?.[0]==='bg'&&/^globe:/.test(tl[2][1]||''));
+let rq=0;
+const queue=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fitPre()})};
+function fitPre(){
+ const e=$('tk'),g=$('g');if(!LS||!isPre()||!e.classList.contains('preGlobe'))return;
+ const w=g.offsetWidth,h=g.offsetHeight,cs=getComputedStyle(g),px=k=>Math.max(0,parseFloat(cs.getPropertyValue(k))||0),stp=g.classList.contains('stp')?44:0;
+ const left=Math.max(stp,px('--sal'))+12,right=Math.max(stp,px('--sar'))+12,avail=w-left-right,gap=20;
+ const A=[];for(const id of ['tkl','tkr']){
+  const c=$(id);if(c.classList.contains('no'))continue;
+  let d;try{d=c.getContext('2d').getImageData(0,0,c.width,c.height).data}catch(_){continue}
+  let lo=c.width,hi=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]){if(x<lo)lo=x;if(x>hi)hi=x}
+  if(hi<lo)continue;const z=h*DUI.ph*(parseFloat(c.style.getPropertyValue('--k'))||1)/c.height;
+  A.push({c,lo,hi:hi+1,z,L:id==='tkl'});
+ }
+ if(!A.length||avail<160)return;
+ const boxW=Math.min(Math.max(244,h*.9),Math.max(180,avail*.57)),total=A.reduce((a,q)=>a+(q.hi-q.lo)*q.z,0),padL=A.some(q=>q.L)?0:9,padR=A.some(q=>!q.L)?0:9;
+ const factor=Math.min(1,Math.max(1,avail-boxW-A.length*gap-padL-padR)/Math.max(1,total));
+ const widths=A.map(q=>(q.hi-q.lo)*q.z*factor),group=boxW+widths.reduce((a,b)=>a+b,0)+A.length*gap+padL+padR;
+ let x=left+(avail-group)/2+padL;for(let i=0;i<A.length;i++)if(A[i].L){const q=A[i],z=q.z*factor;q.c.style.setProperty('--preX',(x-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i]+gap}
+ e.style.setProperty('--preBoxLeft',x+'px');e.style.setProperty('--preBoxW',boxW+'px');x+=boxW;
+ for(let i=0;i<A.length;i++)if(!A[i].L){const q=A[i],z=q.z*factor;x+=gap;q.c.style.setProperty('--preX',(x-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i]}
+}
+const b0=bust;bust=function(c,...a){const r=b0(c,...a);if((c.id==='tkl'||c.id==='tkr')&&isPre())queue();return r};
+const n0=nxt;nxt=function(...a){const r=n0(...a),e=$('tk'),on=isPre();e.classList.toggle('preGlobe',on);if(on){fitPre();queue()}else{e.style.removeProperty('--preBoxLeft');e.style.removeProperty('--preBoxW');for(const id of ['tkl','tkr']){const c=$(id);c.style.removeProperty('--preX');c.style.removeProperty('--preH')}}return r};
+addEventListener('resize',()=>{if(isPre())queue()});
+const st=document.createElement('style');st.textContent=`
+#g.ls #tk.preGlobe .tb{left:var(--preBoxLeft,calc((var(--w) - 256px)/2))!important;right:auto!important;width:var(--preBoxW,256px)!important;max-width:none!important;box-sizing:border-box;transform:none!important}
+#g.ls #tk.preGlobe :is(#tkl,#tkr){left:var(--preX,0px)!important;right:auto!important;height:var(--preH,calc(var(--ph)*var(--k,1)))!important;bottom:calc(12px + var(--sab))!important;transform-origin:50% 100%}
+`;document.head.appendChild(st)
+}
+
 P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(mode==='title')drawTitle()});requestAnimationFrame(frame);
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v117';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v118';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
 /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
 :root{
