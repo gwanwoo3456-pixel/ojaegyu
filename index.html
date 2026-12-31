@@ -29,6 +29,7 @@ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=navigator.standalone=
 const ask=h=>new Promise(r=>{S.innerHTML=h;S.querySelectorAll('button').forEach(b=>b.onclick=()=>r(b.dataset.k))});
 const lim=(p,ms)=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x(Error('늦음')),ms))]);
 const key=(p,f)=>B+'f/'+p+'?h='+f[0];
+const releaseLabel=m=>typeof m.display==='string'&&/^\d+\.\d{3}$/.test(m.display)?m.display:'v'+m.v;
 async function get(c,p,f,on){
   for(let t=0;;t++){let got=0,w;const ac=new AbortController(),beat=()=>{clearTimeout(w);w=setTimeout(()=>ac.abort(),t?25000:15000)};try{
     beat();const r=await fetch(B+p+'?h='+f[0]+(t?'&t='+t:''),{signal:ac.signal});if(!r.ok)throw Error('서버 '+r.status);
@@ -52,7 +53,7 @@ async function go(prefer){
   if(!old&&typeof prefer!=='boolean')full=await ask('<p>처음 한 번만 게임을 내려받아요. 와이파이를 추천해요.</p><button data-k="1">전부 받기<small>약 '+mb(sum(core)+sum(rest))+'MB · 인터넷 없이도 돼요</small></button><button class="b" data-k="">꼭 필요한 것만 받기<small>약 '+mb(sum(core))+'MB · 나머지는 하면서 받아요</small></button>')==='1';
   const todo=full?core.concat(rest):core;
   if(todo.length){const T=sum(todo);let n=0;
-    S.innerHTML='<p>'+(old?'새 판(v'+m.v+')을 받는 중…':'게임을 내려받는 중…')+'</p><div class="bar"><i></i></div><p id="n"></p><small>화면을 켜 둔 채로 기다려 주세요. 끊겨도 받은 데부터 이어져요.</small>';
+    S.innerHTML='<p>'+(old?'새 판('+releaseLabel(m)+')을 받는 중…':'게임을 내려받는 중…')+'</p><div class="bar"><i></i></div><p id="n"></p><small>화면을 켜 둔 채로 기다려 주세요. 끊겨도 받은 데부터 이어져요.</small>';
     const I=S.querySelector('i'),N=document.getElementById('n'),on=k=>{n+=k;I.style.width=Math.min(100,n/T*100)+'%';N.textContent=mb(n)+' / '+mb(T)+'MB'};on(0);
     let wl;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
     let q=todo.slice(),bad;await Promise.all([0,1,2].map(async()=>{while(q.length&&!bad){const p=q.shift();try{await get(c,p,m.files[p],on)}catch(e){bad=e}}}));
