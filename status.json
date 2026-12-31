@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T12:19+09:00",
+ "updated": "2026-12-31T12:29+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 194,
-  "last_work": "2026-12-31T12:17+09:00",
-  "last_commit": "elf: elf6_act07, elf6_15",
+  "done": 196,
+  "last_work": "2026-12-31T12:27+09:00",
+  "last_commit": "elf: elf6_act08, elf7_01",
   "jobs": [
    {
     "job": "elf1",
@@ -53,20 +53,17 @@
     "job": "elf6",
     "name": "아브 빛골 (Abh Light Valley)",
     "total": 23,
-    "done": 22,
+    "done": 23,
     "broken": [],
-    "open": [
-     "elf6_act08.png"
-    ]
+    "open": []
    },
    {
     "job": "elf7",
     "name": "엘라 숲 (Ella Forest)",
     "total": 23,
-    "done": 0,
+    "done": 1,
     "broken": [],
     "open": [
-     "elf7_01.png",
      "elf7_02.png",
      "elf7_03.png",
      "elf7_04.png",
