@@ -1,0 +1,33 @@
+--- a/play.html
++++ b/play.html
+@@ -369,3 +369,3 @@
+ CLS.war.sk=[sk_('회전 베기',1,18,5,'빙글빙글 돌며 주위의 적을 계속 벤다','wh',()=>{pl.wh=S.pw.dance?3.2:1.6;pl.wt=0}),sk_('돌진 강타',3,14,5,'앞으로 돌진하며 부딪친 적을 날려 버린다','rs',i=>{const t=near(8);if(t){const d=dist(t,pl)||1;pl.fx=(t.x-pl.x)/d;pl.fy=(t.y-pl.y)/d;face()}pl.dash=.34;pl.inv=.45;const h=new Set;for(let k=0;k<8;k++)after(k*.045,()=>ens.forEach(e=>{if(!e.dead&&!h.has(e)&&dist(e,pl)-e.r<1.3){h.add(e);hit(e,2.3*skm(i),{sk:1,kb:.8,stun:.8})}}));sfx('dash')}),sk_('대지 강타',5,22,9,'땅을 내려쳐 기절시키고 보호막을 두른다','sl',i=>{pl.an=0;pl.atk=pl.atkM=.5;pl.inv=Math.max(pl.inv,.35);after(.18,()=>{aoe(pl.x,pl.y,3.3,2.6*skm(i),{kb:.5,stun:1.6},'#ffd9a0');pl.sh=S.HP*(.22+P.sk[i]*.03);pl.shT=6})}),sk_('전투 함성',8,30,22,'12초 동안 피해가 크게 늘고 동료까지 체력을 회복한다','cr',i=>{pl.buf=12;heal(.2+P.sk[i]*.02);ring(pl.x,pl.y,5,'#ff8a5a',.6);sfx('lv');flo(pl.x,pl.y,'우오오오!','#ffd84a',20)})];
+-CLS.mag.sk=[sk_('화염구',1,14,2.2,'맞은 자리에서 크게 터지는 불덩이','fi',i=>mine('fball',9,2.4*skm(i),{ex:1.9})),sk_('연쇄 번개',3,18,3.5,'적에게서 적으로 튀는 번개','zp',i=>bolt(5+P.sk[i],2*skm(i))),sk_('얼음 폭발',5,24,9,'주위의 적을 한꺼번에 얼린다','ic',i=>aoe(pl.x,pl.y,4,2.2*skm(i),{kb:.2,stun:2.4},'#a8e4ff')),sk_('운석우',8,42,20,'하늘에서 불타는 바위가 쏟아진다','mt',i=>rain(S.pw.met?20:11,2.6*skm(i),'m'))];
++CLS.mag.sk=[sk_('화염구',1,14,2.2,'맞은 자리에서 크게 터지는 불덩이','fi',i=>mine('fball',9,2.4*skm(i),{ex:1.9})),sk_('연쇄 번개',3,18,3.5,'적에게서 적으로 튀는 번개','zp',i=>bolt(5+P.sk[i],2*skm(i),true)),sk_('얼음 폭발',5,24,9,'주위의 적을 한꺼번에 얼린다','ic',i=>aoe(pl.x,pl.y,4,2.2*skm(i),{kb:.2,stun:2.4},'#a8e4ff')),sk_('운석우',8,42,20,'하늘에서 불타는 바위가 쏟아진다','mt',i=>rain(S.pw.met?20:11,2.6*skm(i),'m'))];
+ CLS.arc.sk=[sk_('다발 사격',1,12,2.4,'화살 일곱 발을 부채꼴로 쏜다','fa',i=>fan(7,.16,1.15*skm(i),'marrow')),sk_('폭발 화살',3,16,4,'박히면 터지는 화살','fi',i=>mine('fball',11,2.6*skm(i),{ex:2.1})),sk_('후퇴 사격',5,14,6,'뒤로 뛰며 화살을 퍼붓는다','rs',i=>{aim();fan(5,.13,1.3*skm(i),'marrow');pl.fx*=-1;pl.fy*=-1;pl.dash=.26;pl.inv=.4;sfx('dash')}),sk_('화살비',8,36,16,'넓은 자리에 화살이 비처럼 내린다','ra',i=>rain(16,1.7*skm(i),'ar'))];
+@@ -584,3 +584,3 @@
+ const skm=i=>1+(P.sk[i]-1)*.18;
+-function bolt(n,m){let x=pl.x,y=pl.y;const ex=new Set;let i=0;const go=()=>{const e=near(i?4.5:7.5,x,y,ex);if(!e||i>=n)return;ex.add(e);fx.push({k:'z',x,y,a:e.x,b:e.y,t:.22,m:.22,s:R()*99});x=e.x;y=e.y;hit(e,m,{sk:1,kb:.1,stun:.3});sfx('zap');i++;after(.05,go)};go()}
++function bolt(n,m,skillLightning=false){if(skillLightning)cs116LightningPlayed=false;let played=false;let x=pl.x,y=pl.y;const ex=new Set;let i=0;const go=()=>{const e=near(i?4.5:7.5,x,y,ex);if(!e||i>=n)return;ex.add(e);fx.push({k:'z',x,y,a:e.x,b:e.y,t:.22,m:.22,s:R()*99});x=e.x;y=e.y;hit(e,m,{sk:1,kb:.1,stun:.3});if(skillLightning&&i===0){played=cs116Sample('0c_mag_skill2',.50);cs116LightningPlayed=played}if(!played)sfx('zap');i++;after(.05,go)};go()}
+ // 스킬 재료
+@@ -7054,3 +7054,3 @@
+ };
+-let cs116LastBasic=-1e9,cs116LastSkill=-1e9,cs116LabelTimer=0;
++let cs116LastBasic=-1e9,cs116LastSkill=-1e9,cs116LabelTimer=0,cs116LightningPlayed=false;
+ function cs116Transient(q,heavy){
+@@ -7063,3 +7063,3 @@
+ function cs116Basic(cls,heavy){if(sfMute()||!CS116_BASIC[cls])return;const n=ac.currentTime;if(n-cs116LastBasic<.07)return;cs116LastBasic=n;if(cs116Sample('0c_'+cls+'_basic',.48))return;cs116Transient(CS116_BASIC[cls],!!heavy)}
+-function cs116SkillSound(cls,i){if(sfMute()||!CS116_SKILL[cls]||!CS116_SKILL[cls][i])return;const n=ac.currentTime;if(n-cs116LastSkill<.06)return;cs116LastSkill=n;if(cs116Sample('0c_'+cls+'_skill'+(i+1),.50))return;
++function cs116SkillSound(cls,i){const lightningPlayed=cls==='mag'&&i===1&&cs116LightningPlayed;if(cls==='mag'&&i===1)cs116LightningPlayed=false;if(sfMute()||!CS116_SKILL[cls]||!CS116_SKILL[cls][i])return;const n=ac.currentTime;if(n-cs116LastSkill<.06)return;cs116LastSkill=n;if(lightningPlayed)return;if(cs116Sample('0c_'+cls+'_skill'+(i+1),.50))return;
+  // Original story sword/shield foley only for corresponding infrequent skill use; no ambient/long cues in auto attack.
+@@ -10189,7 +10189,7 @@
+ function mfDeath(e,kind){if(MFD.has(e)||!e.dead||!kind||tuRaidProtected(e))return;MFD.add(e);MFH.delete(e);mfPut(e,'death',kind)}
+-function mfSwing(e,type,m){if(!mfActive(e)||m?.shot||m?.boom||!type||type==='slime'||sfMute()||T0-MFLast<.075)return;MFLast=T0;sfPlay('21',e.boss?.25:.19,MFStyle[type].pitch)}
++function mfSwing(e,type,m){if(!mfActive(e)||m?.shot||m?.boom||!type||type==='slime'||sfMute()||T0-MFLast<.075)return;MFLast=T0;const n=(e.k||'')+' '+(e.nm||'')+' '+(MON[e.k]?.n||'');if(!e.boss&&(e.k==='brute'||e.k==='wolf'||/(?:오크|늑대|\borc\b|\bwolf\b)/i.test(n))&&sfPlay('0m_orc_wolf_attack',.19,1))return;sfPlay('21',e.boss?.25:.19,MFStyle[type].pitch)}
+ // Keep original sound selection and RNG consumption; only change pitch/gain of
+ // the already selected genuine hit clip in the scoped monster event.
+-{const r0=sfReal;sfReal=function(k){const q=MFC?.event==='death'&&MFStyle[MFC.type]?.deathCue;if(k==='die'&&q&&window.SFD?.[q])return sfPlay(q,.55,1)||r0(k);return r0(k)};const s0=sfPlay;sfPlay=function(k,v=1,p=1,at=0){const c=MFC,style=c&&MFStyle[c.type];if(style&&((k==='22'&&c.event==='hurt')||(k==='21'&&c.event==='attack')))p*=style.pitch;return s0(k,v,p,at)}}
+-{const h0=hit;hit=function(e,m,o={}){const type=mfType(e),ok=type&&!e.dead&&!e.hid&&!e.fr&&!tuRaidProtected(e),hp=e.hp,old=MFC;if(ok)MFC={type,event:'hurt'};let ret;try{ret=h0(e,m,o)}finally{MFC=old}if(ok&&e.hp<hp&&!e.dead)MFH.set(e,{type,until:T0+.22});return ret};
++{const r0=sfReal;let mfSwordStrike=false;sfReal=function(k){const prev=mfSwordStrike;mfSwordStrike=k==='hit'&&MFC?.event==='hurt'&&MFC.swordStrike;try{const q=MFC?.event==='death'&&MFStyle[MFC.type]?.deathCue;if(k==='die'&&q&&window.SFD?.[q])return sfPlay(q,.55,1)||r0(k);return r0(k)}finally{mfSwordStrike=prev}};const s0=sfPlay;sfPlay=function(k,v=1,p=1,at=0){const c=MFC,style=c&&MFStyle[c.type];if(k==='22'&&mfSwordStrike&&window.SFD?.['0m_sword_strike']&&s0('0m_sword_strike',v*.75,p,at))return true;if(style&&((k==='22'&&c.event==='hurt')||(k==='21'&&c.event==='attack')))p*=style.pitch;return s0(k,v,p,at)}}
++{const h0=hit;hit=function(e,m,o={}){const type=mfType(e),ok=type&&!e.dead&&!e.hid&&!e.fr&&!tuRaidProtected(e),hp=e.hp,old=MFC;if(ok)MFC={type,event:'hurt',swordStrike:!o.ally&&!o.sk&&o.x==null&&o.y==null&&P.cls==='war'&&/(?:검|칼)/.test(P.gear?.w?.n||'')&&(['metal','stone','bossStone'].includes(type)||e.k==='guard')};let ret;try{ret=h0(e,m,o)}finally{MFC=old}if(ok&&e.hp<hp&&!e.dead)MFH.set(e,{type,until:T0+.22});return ret};
+  const d0=die;die=function(e){const type=mfType(e),was=e.dead,protected_=tuRaidProtected(e),old=MFC;MFC=type&&!was&&!protected_?{type,event:'death'}:null;let ret;try{ret=d0(e)}finally{MFC=old}if(!was&&!protected_&&e.dead)mfDeath(e,type);return ret};
