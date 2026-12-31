@@ -1765,40 +1765,29 @@ function legacySpot(){
  return null;
 }
 function legacyOpen(v){
- if(!v||XV!==v||v.started||T0-v.t<.4||!legacySafe()||!legacyEligible(v.e)||!v.p||dist(v.p,pl)>=2.3||!los(pl.x,pl.y,v.p.x,v.p.y))return false;
+ if(!v||XV!==v||v.started||T0-v.t<.4||!legacySafe()||!legacyEligible(v.e)||!v.p||dist(v.p,pl)>=2.3||!(v.existing?tuMayorSight(v.p):los(pl.x,pl.y,v.p.x,v.p.y))||v.fixed&&!evSiteContext(v.fixed,v.e,true))return false;
  if(v.party&&(!legacyPartyActors(v.e).length||!PT.includes(v.p)))return false;
  if(!v.party&&!props.includes(v.p))return false;
  v.started=true;runEv(v.e,v);return true;
 }
-function legacyOffer(e){
+function legacyOffer(e,site=null){
  if(!legacySafe()||!legacyEligible(e)||XV)return false;
  const id=LEGACY_PERSON[e.id]||(Array.isArray(e.w)&&e.w.find(q=>q&&q[0]!=='jg'&&q[0]!=='sys'&&q[0]!=='bg'&&(XT[q[0]]||NPC[q[0]]))?.[0]);
- if(!id){
-  if(e.id==='camp'||e.id==='fight'){
-   const a=legacyPartyActors(e);if(!a.length)return false;
-   XV={p:a[0],e,t:T0,legacy:true,party:true};toast('동료에게 할 이야기가 있다','#ffd8f0');return true;
-  }
-  if(e.id==='doubt')return false; // only a real audience with the king, never a roadside cutscene
-  if(!LEGACY_ENV.has(e.id))return false; // future unknown stories never pop invisibly
-  runEv(e);return true;
+ if(!id&&(e.id==='camp'||e.id==='fight')){const a=legacyPartyActors(e);if(!a.length)return false;XV={p:a[0],e,t:T0,legacy:true,party:true};toast('동료에게 할 이야기가 있다','#ffd8f0');return true}
+ if(e.id==='doubt')return false;
+ const spot=site||evFixedSite(e,true,true);if(!spot||!evSiteContext(spot,e,true)||dist(spot,pl)>11)return false;
+ if(spot.existing){
+  const actual=props.find(p=>!p.hid&&!p.dead&&!p.gone&&!p.door&&!p.hd&&(p.xid===id||p.id===id||p.nid===id)&&dist(p,spot)<.2);
+  if(!actual||gone(id))return false;XV={p:actual,e,t:T0,legacy:true,existing:true,fixed:spot};return true
  }
- const o=XT[id]||NPC[id];if(!o)return false;
- // Reuse the actual actor if nearby; never duplicate Elina beside her own world prop.
- const actual=props.find(p=>!p.hid&&!p.dead&&!p.gone&&!p.door&&!p.hd&&(p.xid===id||p.id===id||p.nid===id)&&dist(p,pl)<14);
- if(actual){
-  if(!los(pl.x,pl.y,actual.x,actual.y)||gone(id))return false;
-  XV={p:actual,e,t:T0,legacy:true,existing:true};toast(NM[id]+'에게 할 이야기가 있다','#ffd8f0');return true;
- }
- const spot=legacySpot();if(!spot)return false;
- const f=id==='eli'?nfig(id):figOf(o);
- // Same established art identity/atlas as the dialogue portrait, no replacement drawing.
- if(!f||!f.sp&&!f.rid)return false;
- if(RSI[id])f.rid=id;
- const p={k:'jp',a:'st',xv:1,legacyActor:1,ph:0,dir:pl.x-pl.y>spot.x-spot.y?1:-1,...spot,F:f,n:NM[id],xid:id,f:()=>legacyOpen(XV)};
- XV={p,e,t:T0,legacy:true};p.f=()=>{const v=XV;return !!(!AU.on&&v&&v.p===p&&legacyOpen(v))};
- dyn.push(p);popl();toast('저쪽에 이야기를 나눌 사람이 있다','#ffd8f0');sfx('item');return true;
+ if(!evSiteSafe(spot))return false;
+ let p;
+ if(!id){if(!LEGACY_ENV.has(e.id))return false;p={k:'jp',a:'evo',xv:1,x:spot.x,y:spot.y,art:e.id==='sol2'||e.id==='inv2'||e.id==='env3'?'sign':'sign',aw:44,n:e.t}}
+ else{const o=XT[id]||NPC[id];if(!o)return false;const f=id==='eli'?nfig(id):figOf(o);if(!f||!f.sp&&!f.rid)return false;if(RSI[id])f.rid=id;p={k:'jp',a:'st',xv:1,legacyActor:1,ph:0,dir:1,x:spot.x,y:spot.y,F:f,n:NM[id],xid:id}}
+ XV={p,e,t:T0,legacy:true,fixed:spot};const v=XV;p.f=()=>!AU.on&&XV===v&&legacyOpen(v);dyn.push(p);popl();return true
 }
-let etk=0;function evTick(){if(!EW)polDay();if(!legacySafe()||TEST&&!window.__ev||XV)return;if(!P.et)P.et=T1+75;if(T1<P.et)return;P.et=T1+rr(85,140);const l=EVS.filter(e=>e.id!=='doubt'&&legacyEligible(e));if(!l.length)return;if(!legacyOffer(R()<.6?l[0]:pick(l)))P.et=T1+8}
+let etk=0;function evTick(){if(!EW)polDay();if(!legacySafe()||TEST&&!window.__ev||XV)return;if(!P.et)P.et=T1+75;if(T1<P.et)return;P.et=T1+rr(85,140);const l=EVS.filter(e=>(e.id==='camp'||e.id==='fight')&&legacyEligible(e));if(l.length&&!legacyOffer(pick(l)))P.et=T1+8}
+
 function legacyAudience(id){const e=EVS.find(q=>q.id==='doubt');if(!EW||!EW.hall||!EW.v||P.tu||mode!=='play'||pl.dead||D.fight||EV||EW.n!==P.nat||id!=='e'+EW.v.i||!legacyEligible(e)||gone(id))return false;const p=EW.pr.find(p=>p.king&&p.qid===id&&!p.hid);if(!p||dist(p,pl)>=2.3||!los(pl.x,pl.y,p.x,p.y))return false;runEv(e,{audience:true});return true}
 function runEv(e,pending=null){
  if(P.se[e.id])return;
@@ -2040,8 +2029,8 @@ function sailMv(dx,dy){
  if(!(pl.bmp>T0)){pl.bmp=T0+3;toast(pl.y+dy<11||pl.y+dy>N-11?'더 가면 얼어붙은 바다다. 배가 나아가지 못한다':'나룻배는 얕은 연안에서만 갈 수 있어요. 먼 바다는 항구의 큰 배를 타세요.','#bfe4ff')}
  return false
 }
-let seT=0;function seaTick(){if(!pl.sail)return;if(!rowShallow(pl.x,pl.y)){rowRepair();return}P.sx=pl.x;P.sy=pl.y;const l=!!landAt();if(l!==pl.ln){pl.ln=l;pads()}if(!seT)seT=T1+28;if(T1<seT||TEST&&!window.__ev)return;seT=T1+rr(38,75);const E=[
- {t:'해적선',w:[['sys','검은 돛을 단 배가 옆구리를 들이민다.'],['x_spy','가진 거 다 내놔. 안경도!']],o:[['대포를 쏜다','타이밍 맞추기',()=>mini0(0,'대포 조준',['발사!','한 발 더','마지막!'],3,s=>{if(s>.55){const g=Math.round(120+P.lv*40);P.gold+=g;P.fame+=3;mor(2);lg(`바다에서 해적선을 가라앉히고 ${g}골드를 건졌다.`)}else{const g=Math.round(P.gold*.25);P.gold-=g;pl.hp=Math.max(1,pl.hp*.4);lg(`해적에게 져서 ${g}골드를 빼앗겼다.`)}save()})],['통행료를 낸다',`${60+P.lv*12}골드`,()=>{P.gold=Math.max(0,P.gold-60-P.lv*12);return'해적에게 통행료를 냈다.'}],['해적이 된다','악명이 오른다',()=>{mor(-9);const g=Math.round(200+P.lv*50);P.gold+=g;return`해적들과 손잡고 상선을 털었다. 내 몫은 ${g}골드였다.`}]]},
+const seaLegacyPirate=()=>({t:'해적선',w:[['sys','검은 돛을 단 배가 옆구리를 들이민다.'],['x_spy','가진 거 다 내놔. 안경도!']],o:[['대포를 쏜다','타이밍 맞추기',()=>mini0(0,'대포 조준',['발사!','한 발 더','마지막!'],3,s=>{if(s>.55){const g=Math.round(120+P.lv*40);P.gold+=g;P.fame+=3;mor(2);lg(`바다에서 해적선을 가라앉히고 ${g}골드를 건졌다.`)}else{const g=Math.round(P.gold*.25);P.gold-=g;pl.hp=Math.max(1,pl.hp*.4);lg(`해적에게 져서 ${g}골드를 빼앗겼다.`)}save()})],['통행료를 낸다',`${60+P.lv*12}골드`,()=>{P.gold=Math.max(0,P.gold-60-P.lv*12);return'해적에게 통행료를 냈다.'}],['해적이 된다','악명이 오른다',()=>{mor(-9);const g=Math.round(200+P.lv*50);P.gold+=g;return`해적들과 손잡고 상선을 털었다. 내 몫은 ${g}골드였다.`}]]});
+let seT=0;function seaTick(){if(!pl.sail)return;if(!rowShallow(pl.x,pl.y)){rowRepair();return}P.sx=pl.x;P.sy=pl.y;const l=!!landAt();if(l!==pl.ln){pl.ln=l;pads()}if(!seT)seT=T1+28;if(T1<seT||TEST&&!window.__ev||XV?.sea)return;seT=T1+rr(38,75);const E=[
  {t:'폭풍',w:[['sys','수평선이 검게 일어선다. 돛이 찢어질 듯 운다.']],o:[['키를 꽉 잡는다','타이밍 맞추기',()=>mini0(0,'폭풍 속의 키',['버틴다','돌린다','버틴다','돌린다'],4,s=>{if(s>.5){gainX(need(P.lv)*.25);lg('폭풍을 뚫고 나왔다. 온몸이 젖었지만 웃음이 났다.')}else{pl.hp=Math.max(1,pl.hp*.35);lg('폭풍에 배가 반쯤 부서졌다.')}save()})],['돛을 내리고 기다린다','반나절이 지난다',()=>{T1+=DAYL/2;return'돛을 내리고 폭풍이 지나가기를 기다렸다. 속도 같이 뒤집혔다.'}]]},
  {t:'유리병 편지',w:[['sys','파도에 유리병 하나가 떠밀려 온다. 안에 접힌 종이가 있다.']],o:[['읽는다','',()=>{const o=ISL.slice().sort((a,b)=>dist(a,pl)-dist(b,pl))[0];P.isg=[o.x,o.y];return`유리병 속에는 ${o.n}의 지도가 있었다. 지구본에 표시해 두었다.`}],['내 편지를 써서 띄운다','',()=>{mor(2);return'"저는 오재규라고 합니다. 혼자 있지만 잘 지냅니다." 편지를 써서 바다에 띄웠다.'}]]},
  {t:'돌고래',w:[['sys','돌고래 떼가 뱃머리를 따라 뛰어오른다.'],['jg','…다들 짝지어 다니네.','flat']],o:[['같이 노래를 부른다','',()=>{pl.hp=S.HP;return'돌고래 떼와 노래를 불렀다. 관객이 있는 건 처음이었다.'}],['생선을 던져 준다','',()=>{mor(2);P.buf=1;pl.buf=60;return'돌고래에게 생선을 나눠 주었다. 한참을 따라왔다.'}]]},
@@ -3675,17 +3664,91 @@ const xG=n=>Math.max(1,Math.round(n*(1+(P.lv-1)*.11)/5)*5);
 function xEff(s){let nx=0,fg=0;for(const t of(s||'').split(' ').filter(Boolean)){const k=t[0],v=t.slice(1),n=+v;if(k==='c')P.gold=Math.max(0,P.gold-xG(n));else if(k==='g'){P.gold+=xG(n);toast(`+${xG(n)}골드`,'#ffe3a0');sfx('gold')}else if(k==='f'){P.fame+=n;toast(`명성 +${n}`,'#ffe27a')}else if(k==='b'){P.inf=infN()+n;toast(`악명 +${n}`,'#ff8a7a')}else if(k==='m')mor(n);else if(k==='x')gainX(need(P.lv)*n);else if(k==='i')take(mkItem(Math.round(2+P.lv*.72),n));else if(k==='q'){P.pot=Math.min(P.pm,P.pot+n);toast(`물약 +${n}`,'#8fe08a')}else if(k==='h')pl.hp=Math.max(1,pl.hp*n);else if(k==='H'){pl.hp=S.HP;pl.mp=S.MP}else if(k==='X'){P.hx+=n;recalc();pl.hp=Math.min(S.HP,pl.hp+n);toast(`최대 체력 +${n}`,'#8fe08a')}else if(k==='T')T1+=DAYL/24*n;else if(k==='L'){P.ltr=(P.ltr||0)+n;toast(`추천장 +${n} (문지기에게 보여 주면 통과)`,'#d8c8ff')}else if(k==='S'){const w=D.town||VIL.slice().sort((a,b)=>dist(a,pl)-dist(b,pl))[0];if(w)addS(w,n)}else if(k==='A')PT.forEach(c=>af(c.id,n));else if(k==='F')fg=v.split(':');else if(k==='=')P.fl[v]=day();else if(k==='>')nx=v}return{nx,fg}}
 // 말풍선 글을 대사로
 const xLn=(l,A)=>l.split('|').map(t=>{const m=/^([vujs])(?:\.(\w+))?:([\s\S]*)$/.exec(t);if(!m)return['sys',t];const w=m[1]==='j'?'jg':m[1]==='s'?'sys':m[1]==='u'?A.u:A.v;return m[2]?[w,m[3],m[2]]:[w,m[3]]});
+// Story actors belong to a specific existing village/site. Numbers are stable VIL IDs.
+// Cross-stage group names keep the same physical site unless the story explicitly moves from field to town.
+const EV_FIXED={
+ bard:[2,'bard'],bard2:[2,'bard'],gobm:[58,'gob'],gobm2:[58,'gob'],gobm3:[58,'gob'],trl:64,donk:12,mimi:5,ogre:[60,'ogre'],ogre2:[60,'ogre'],bride:[15,'bride'],bride2:[15,'bride'],k99:[39,'k99'],k992:[39,'k99'],wolf:[85,'wolf'],wolf2:[85,'wolf'],fort:49,star:30,sword:73,slim:[2,'slim'],slim2:[2,'slim'],chik:126,poll:[3,'poll'],poll2:[3,'poll'],boxs:8,fune:36,kidn:4,rain:[15,'rain'],rain2:[15,'rain'],msgr:43,map:[51,'mapSeller'],map2:[51,'mapTreasure'],scar:126,vamp:[92,'vamp'],vamp2:[92,'vamp'],head:103,camp1:86,cont:[101,'cont'],cont2:[101,'cont'],dese:106,hunt:60,race:123,
+ botl:['port3','botl'],botl2:['port3','botl'],fish:'port3',mari:'port0',krak:['port3','krak'],merm2:['port3','merm'],well:2,prin:[0,'prin'],prin2:[0,'prin'],cat:[15,'cat'],cat2:[15,'cat'],dice:42,pie:7,drug:5,doom:91,pick:[0,'pick'],pick2:[0,'pick'],medl:50,stat:0,fan:0,arm:56,wed:7,barb:21,roof:35,debt:70,baby:42,dwf:76,elfb:28,quak:12,song:56,halff:7,mir2:49,ice:84,mask:91,indu:35,cens:42,lott:[21,'lott'],lott2:[21,'lott'],tea:14,soup:63,feast:77,haun:97,mage2:14,thf1:[92,'rosa'],thf2:[92,'rosa'],song2:15,wntd:2,chal:123,king1:0,
+ k_dok:[106,'dok'],k_dok2:[106,'dok'],k_gumi:[109,'gumi'],k_gumi2:[109,'gumi'],k_gwa:105,k_jang:108,k_king:105,k_moon:110,k_tig:[106,'tig'],k_tig2:[106,'tig'],k_shal:107,c_mandu:112,c_emp:112,c_kang:[114,'kang'],c_kang2:[114,'kang'],c_muhy:[115,'muhy'],c_muhy2:[115,'muhy'],c_silk:113,c_lion:117,c_dosa:118,c_wall:116,j_nin:[119,'nin'],j_nin2:[119,'nin'],j_onsen:120,j_kappa:['port17','kap'],j_kappa2:['port17','kap'],j_ron:[123,'ron'],j_ron2:[123,'ron'],j_shog:119,j_umb:124,j_fish:125,e_tea:108,e_env:109,e_kite:[109,'kite'],e_kite2:[109,'kite']
+};
+const EV_LEGACY_FIXED={
+ umb:[21,'mer','t'],inv:[21,'mer','t'],inv2:[21,'mer','t'],want:['wanted','wanted','f'],eli1:['eli','eli','t'],lu1:['eli','eli','t'],lu2:['eli','eli','t'],vow:['eli','eli','t'],
+ spy:[95,'spy','f'],rat:[95,'spy','f'],kid:['victim','kid','f'],kid2:['victim','kid','f'],pact:[104,'env','f'],knight:[35,'kn','f'],thx:[12,'wom','t'],fam:[12,'wom','t'],fake:[0,'fake','t'],fake2:[0,'fake','t'],saint:[35,'saint','t'],sol1:['army','army','f'],sol2:['army','army','f'],pow:['armyPow','armyPow','f'],job1:[2,'old','t'],job2:[0,'contest','t'],job3:[2,'apprentice','t'],riv:[35,'kn','f'],ref:['home','ref','f'],env3:[0,'royalLetters','t'],mir:[2,'old','t'],idle:[2,'old','t'],lu3:[2,'old','t']
+};
+const EV_LOCATION_CACHE=new Map,EV_LOCATION_RESERVED=new Map,EV_POOL_CACHE=new Map;
+const EV_LOC_BUILT=new Set;
+const evMode=e=>e.at==='s'?'s':e.at.includes('w')?'w':e.at==='f'||e.at==='n'?'f':'t';
+function evRecord(e,L){if(e.vg){const q=e.vg,id=Number.isInteger(q.vi)&&VIL[q.vi]?q.vi:vlOf(q.id);return {v:Number.isInteger(id)&&VIL[id]?id:VST,g:'vg_'+q.id,m:'f',e,L:false}}const a=(L?EV_LEGACY_FIXED:EV_FIXED)[e.id];if(a==null)return null;const q=Array.isArray(a)?a:[a,e.id];return {v:q[0],g:q[1]||e.id,m:L?q[2]:evMode(e),e,L}}
+function evVillage(rec,resolve=false){
+ const v=rec.v;if(Number.isInteger(v))return VIL[v];
+ if(typeof v!=='string')return null;
+ if(v.startsWith('port')){const p=PORT.find(p=>p.rg===+v.slice(4));return p?VIL[p.v]:null}
+ if(v==='eli')return NPC.eli&&VIL[NPC.eli.v];
+ if(!resolve)return null;
+ const H=P.evSites=P.evSites||{},old=H[rec.g];if(Number.isInteger(old)&&VIL[old])return VIL[old];
+ let id=null;
+ if(v==='army'||v==='armyPow')id=NAT[P.nat]?.v0??(Number.isInteger(P.home)&&VIL[P.home]?P.home:VST);
+ else if(v==='wanted'){const ns=Object.keys(P.bty||{}).filter(n=>+n<NC&&P.bty[n]>0).sort((a,b)=>P.bty[b]-P.bty[a]||a-b);id=NAT[+ns[0]]?.v0??VST}
+ else if(v==='victim'){const k=Object.keys(P.kl||{}).find(k=>/^c\d+_/.test(k));id=k?+k.match(/^c(\d+)_/)[1]:VST}
+ else if(v==='home')id=P.hs.find(i=>VIL[i]&&own(VIL[i])!==VIL[i].rg&&own(VIL[i])!==myN());
+ if(!Number.isInteger(id)||!VIL[id])return null;H[rec.g]=id;return VIL[id]
+}
+function evStaticNear(x,y,r){const out=[];for(let j=Math.max(0,Math.floor((y-r)/32));j<=Math.min(BW-1,Math.floor((y+r)/32));j++)for(let i=Math.max(0,Math.floor((x-r)/32));i<=Math.min(BW-1,Math.floor((x+r)/32));i++)for(const p of BKT[j*BW+i]||[])if(Math.abs(p.x-x)<=r+3&&Math.abs(p.y-y)<=r+3)out.push(p);return out}
+function evPool(v,m){
+ const key=v.i+':'+m;if(EV_POOL_CACHE.has(key))return EV_POOL_CACHE.get(key);
+ const port=m==='w'||m==='s'?PORT.find(p=>p.v===v.i):null;
+ const X=port?Math.floor(port.x):v.x,Y=port?Math.floor(port.y):v.y,r=port?18:v.R+15,near=evStaticNear(X,Y,r+3),shapes=[];
+ for(const p of near){const b=gc_actorCollider(p,.31,()=>true);if(b)shapes.push(b);}
+ // 칸마다 가까운 것만 미리 담아 둔다. 결과는 전부 훑을 때와 같다
+ const W=r*2+1,L=X-r,U=Y-r,NB=[],SB=[],put=(G,o,e)=>{for(let j=Math.max(0,Math.floor(o.y-e)-U);j<=Math.min(W-1,Math.floor(o.y+e)-U);j++)for(let i=Math.max(0,Math.floor(o.x-e)-L);i<=Math.min(W-1,Math.floor(o.x+e)-L);i++)(G[j*W+i]=G[j*W+i]||[]).push(o)};for(const p of near)put(NB,p,1.3);for(const q of shapes)put(SB,q,(q.r||0)+(q.half||0)+(q.hx||0)+(q.hy||0)+.5);
+ const nr=(x,y)=>NB[((y|0)-U)*W+(x|0)-L]||[],sr=(x,y)=>SB[((y|0)-U)*W+(x|0)-L]||[],qid=(x,y)=>(y-U)*W+x-L,land=(x,y)=>x>=L&&x<=X+r&&y>=U&&y<=Y+r&&at(x,y)===1;
+ const good=(x,y)=>land(x|0,y|0)&&!gc_footprintMask(x,y,.31,(a,b)=>at(a,b)!==1);
+ const seen=new Uint8Array(W*W),Q=[];
+ function push(x,y){if(!land(x,y))return;const k=qid(x,y);if(seen[k]||!good(x+.5,y+.5))return;seen[k]=1;Q.push([x,y])}
+ if(port){push(port.x|0,port.y|0);for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)push((port.x|0)+a,(port.y|0)+b)}
+ else{for(const g of v.gates||[]){push(g.a[0]|0,g.a[1]|0);push(g.b[0]|0,g.b[1]|0)}for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)push(v.x+2+a,v.y+5+b)}
+ for(let i=0;i<Q.length;i++){const[x,y]=Q[i];push(x+1,y);push(x-1,y);push(x,y+1);push(x,y-1)}
+ const inner=(x,y)=>Math.abs(v.x+.5-x)<v.R+2.4&&Math.abs(v.y+.5-y)<v.R+2.4;
+ const A=[];
+ if(m==='s'&&port){for(let y=Y-13;y<=Y+13;y++)for(let x=X-13;x<=X+13;x++)if(rowShallow(x+.5,y+.5)&&rowLandingReach(x+.5,y+.5)&&Math.hypot(x+.5-port.x,y+.5-port.y)>2)A.push({x:x+.5,y:y+.5,z:Math.hypot(x+.5-port.x,y+.5-port.y)});}
+ else for(const [a,b]of Q){const x=a+.5,y=b+.5,q=b*N+a,ins=inner(x,y);
+  if(RG[q]!==v.rg||m==='t'&&!ins||m==='f'&&ins||m==='w'&&(!port||!wetAt(x,y,1.3)&&!wetAt(x,y,2.6)))continue;
+  if(m==='w'&&v.rg===17&&ins)continue;
+  if(nr(x,y).some(p=>!p.hid&&dist(p,{x,y})<1.25)||sr(x,y).some(s=>gc_signedDistance(s,x,y,.31)<.13))continue;
+  const adj=[];for(const[d,e]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const i=a+d,j=b+e;if(i<L||i>X+r||j<U||j>Y+r||!seen[qid(i,j)]||!good(i+.5,j+.5)||!los(i+.5,j+.5,x,y))continue;if(nr(i+.5,j+.5).some(p=>!p.hid&&dist(p,{x:i+.5,y:j+.5})<.65)||sr(i+.5,j+.5).some(s=>gc_signedDistance(s,i+.5,j+.5,.28)<0))continue;adj.push([i+.5,j+.5])}if(!adj.length)continue;
+  const rd=RO[q],z=port?Math.hypot(x-port.x,y-port.y):Math.hypot(x-v.x,y-v.y)+(m==='t'&&rd!==2&&rd!==6?8:m==='f'&&rd!==1?6:0);A.push({x,y,adj,z})
+ }
+ EV_POOL_CACHE.set(key,A);return A
+}
+function evAlloc(v,rec,second=false){
+ const key=v.i+':'+rec.m+':'+rec.g;if(EV_LOCATION_CACHE.has(key))return EV_LOCATION_CACHE.get(key);
+ const all=evPool(v,rec.m),rv=EV_LOCATION_RESERVED.get(v.i)||[],seed=[...rec.g].reduce((a,ch)=>(a*31+ch.charCodeAt(0))|0,0),score=p=>{let z=p.z+hs(p.x|0,p.y|0,seed)*22;if(rec.g==='dese'){let tr=0;for(let y=(p.y|0)-4;y<=(p.y|0)+4;y++)for(let x=(p.x|0)-4;x<=(p.x|0)+4;x++)if(TD[y*N+x]&&TRB.test(TK[TD[y*N+x]]))tr++;z-=Math.min(6,tr)*4;if(RO[(p.y|0)*N+(p.x|0)]===1)z+=8}return z},a=all.map(p=>({p,z:score(p)})).sort((p,q)=>p.z-q.z).map(q=>q.p);let site=null;
+ for(const p of a){if(rv.some(q=>dist(q,p)<3.4))continue;let s=null;
+  if(second){s=all.find(q=>q.x-p.x<3&&p.x-q.x<3&&q.y-p.y<3&&p.y-q.y<3&&dist(p,q)>1.4&&dist(p,q)<2.8&&los(p.x,p.y,q.x,q.y)&&!rv.some(r=>dist(r,q)<3.4)&&p.adj.some(([x,y])=>Math.hypot(x-q.x,y-q.y)<4&&los(x,y,q.x,q.y)));if(!s)continue}
+  site={x:p.x,y:p.y,q:s?{x:s.x,y:s.y}:null,v:v.i,m:rec.m,key,approach:p.adj&&p.adj[0]};rv.push({x:p.x,y:p.y});if(s)rv.push({x:s.x,y:s.y});break
+ }
+ EV_LOCATION_RESERVED.set(v.i,rv);EV_LOCATION_CACHE.set(key,site);return site
+}
+function evFixedBuild(v0=null){if(!WR||EW)return;if(!v0){for(const v of VIL)evFixedBuild(v);return}if(EV_LOC_BUILT.has(v0.i))return;EV_LOC_BUILT.add(v0.i);const G=new Map;
+ for(const [E,L]of[[EVS,true],[EVX,false]])for(const e of E){const rec=evRecord(e,L);if(!rec||rec.v==='eli')continue;const v=evVillage(rec);if(!v||v!==v0)continue;const k=v.i+':'+rec.m+':'+rec.g,old=G.get(k);G.set(k,{rec,v,second:!!e.u||!!old?.second})}
+ for(const [k,q]of [...G].sort((a,b)=>a[0].localeCompare(b[0])))evAlloc(q.v,q.rec,q.second);for(const m of ['t','f','w','s'])EV_POOL_CACHE.delete(v0.i+':'+m)
+}
+function evFixedSite(e,L,resolve=false){const rec=evRecord(e,L);if(!rec)return null;const v=evVillage(rec,resolve);if(!v)return null;evFixedBuild(v);if(e.vg&&e.vg.loc){const p=e.vg.loc;if(p.v===v.i&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&at(p.x,p.y)===1&&RG[(p.y|0)*N+(p.x|0)]===v.rg)return p}if(rec.v==='eli'){const p=NPC.eli?.p;return p?{x:p.x,y:p.y,v:v.i,m:'t',key:'eli',existing:true}:null}const z=evAlloc(v,rec,!!e.u);if(z&&e.vg)e.vg.loc=z;EV_POOL_CACHE.delete(v.i+':'+rec.m);return z}
+function evSiteContext(s,e,L){if(!s||!pl)return false;if(s.m==='s')return !!pl.sail;if(pl.sail||EW)return false;if(s.m!=='t'&&s.m!=='f'&&s.m!=='w')return false; /* actor geography is fixed; player may approach across its boundary */ if(!L&&(e.at==='n'||e.at==='k')&&night()<=.6)return false;return true}
+function evSiteSafe(s){if(!s)return false;const ob=gcCollect({x:s.x,y:s.y},0,0,.31);return !gc_footprintMask(s.x,s.y,.31,(a,b)=>at(a,b)!==1||shut(a,b))&&!ob.some(o=>gc_signedDistance(o,s.x,s.y,.31)<.08)&&!props.some(p=>!p.hid&&!p.dead&&dist(p,s)<.8)&&[...PT,...ens].every(p=>p.dead||dist(p,s)>=1.0)}
+function evFixedCandidates(L,sea=false){const E=L?EVS:EVX,arr=[];for(const e of E){if(L?!legacyEligible(e):(!sea&&P.dk)||!xOk(e,e.at))continue;const rec=evRecord(e,L);if(!rec||sea!==(rec.m==='s'))continue;const v=evVillage(rec,true);if(!v)continue;const anchor=(rec.m==='w'||rec.m==='s')?PORT.find(p=>p.v===v.i):v;if(!anchor||dist(pl,anchor)>(anchor===v?v.R+30:32))continue;const s=evFixedSite(e,L,true);if(!s||!evSiteContext(s,e,L))continue;const d=dist(pl,s);if(d<=11)arr.push({e,s,L,d})}return arr.sort((a,b)=>a.d-b.d||a.e.id.localeCompare(b.e.id))}
+
 let XV=null,xvN=0;const xSp=(id,a)=>{const sp=a[1],kd=/^kid/.test(sp);XT[id]={sp,race:ARTR(sp)||'human',s:/^vw|w\d?$/.test(sp)?'long':'short',h:'#5a3a24',b:'#6f7d4f',kid:kd?1:0};NM[id]=a[0];return id};
 function xIds(e){const A={v:'sys',u:'sys'};if(e.p){const c=PT.find(c=>!c.ko)||PT[0];A.u=A.v='c_'+(c?c.id:'')}if(Array.isArray(e.v))A.v=xSp('xv_'+e.id,e.v);if(e.u)A.u=xSp('xu_'+e.id,e.u);return A}
 function runX(e){AU.on=false;J.x=J.y=0;pads();P.se['x_'+e.id]=day();P.xn=(P.xn||0)+1;const A=xIds(e),L=e.w.flatMap(l=>xLn(l,A));banner(e.t,'');talk(L,()=>xAsk(e,A))}
 function xAsk(e,A){const last=e.w[e.w.length-1].replace(/^[vujs](\.\w+)?:/,''),ls=e.o.map((o,oi)=>{const s=o[2],k=typeof s==='object'?s:0,cst=k?k.c||0:+((/(?:^| )c(\d+)/.exec(s)||[])[1]||0),no=cst&&P.gold<xG(cst),sub=[o[1],k?`${k.k} 판정 · 성공 ${Math.round(xOdd(k)*100)}%`:'',cst?`${xG(cst)}골드`:''].filter(Boolean).join(' · ');return[o[0],sub,()=>{closeUI();const bt=bnT(e,oi);bt?talk(xLn(bt,A),()=>xDo(e,A,o,k)):xDo(e,A,o,k)},'',!!no]});const who=A.v!=='sys'?A.v:A.u!=='sys'?A.u:0;if(who)cvw(who,NM[who]||e.t,['"'+(e.w.filter(l=>l[0]===(A.v!=='sys'?'v':'u')).pop()||last).replace(/^[vu](\.\w+)?:/,'').replace(/"/g,"'")+'"',...ls],0);else wl(e.t,[last,...ls],0)}
 function xDo(e,A,o,k){let ef,tx,ok=null;if(k){if(k.c)P.gold-=xG(k.c);ok=R()<xOdd(k);[ef,tx]=ok?o[3]:o[4];sfx(ok?'leg':'no');toast(ok?`${k.k} 성공!`:`${k.k} 실패…`,ok?'#8fe08a':'#ff9a8a')}else[ef,tx]=[o[2],o[3]];const r=xEff(ef),end=()=>{if(r.fg)amb(r.fg[0],+r.fg[1],+r.fg[2]);if(r.nx){const n=EVX.find(x=>x.id===r.nx);if(n)runX(n)}hud(1);save()};if(!tx&&(e.v||e.p))xGone();if(tx){const f=tx.split('|').find(t=>t[0]==='s');if(!e.rp)lg(`「${e.t}」 ${(f||tx.split('|')[0]).replace(/^[vujs](\.\w+)?:/,'')}`);talk(xLn(tx,A),()=>{if(e.v||e.p)xGone();end()})}else end()}
-function xGone(){if(XV){const p=XV.p,q=XV.q;dyn=dyn.filter(a=>a!==p&&a!==q);XV=null;popl();if(pl.np&&(pl.np===p||pl.np===q||pl.np.xv)){pl.np=null;pads()}}}
+function xGone(){if(XV){const p=XV.p,q=XV.q;dyn=dyn.filter(a=>a!==p&&a!==q);XV=null;popl();if(pl.np&&(pl.np===p||pl.np===q||pl.np.xv)){pl.np=null;pads()}}const b=$('evSeaTalk');if(b)b.remove()}
 const xOk=(e,at)=>{const l=P.se['x_'+e.id];if(l&&(!e.rp||day()<l+e.rp))return false;if(!at.includes(e.at))return false;try{return!e.c||!!e.c()}catch(x){return false}};
 function xPick(at){let l=EVX.filter(e=>xOk(e,at));if(!l.length)return null;const f=l.filter(e=>e.c&&!e.p);return f.length&&R()<.6?pick(f):pick(l)}
 // The newer roadside events also require the actual speakers to be present before interaction.
 function modernOpen(v,p){
- if(!v||XV!==v||!v.modernVisible||v.started||T0-v.t<.4||!legacySafe()||p!==v.p&&p!==v.q||dist(p,pl)>=2.3||!los(pl.x,pl.y,p.x,p.y))return false;
+ if(!v||XV!==v||!v.modernVisible||v.started||T0-v.t<.4||!evModernEligible(v)||p!==v.p&&p!==v.q||dist(p,pl)>=2.3||v.fixed&&!evSiteContext(v.fixed,v.e,false))return false;if(v.sea){if(!evSeaSafe()||!props.includes(p))return false;v.started=true;evSeaButton();if(v.pirate){P.prs={[v.fixed.key]:day()};save();if(v.e.id==='piratLegacy')runSeaLegacyPirate(v);else runX(v.e)}else runX(v.e);return true}if(!legacySafe()||!los(pl.x,pl.y,p.x,p.y))return false;
  if(v.modernParty){if(!PT.includes(p)||p.ko||p.dead||p.hid||xIds(v.e).u!=='c_'+p.id)return false}
  else if(!props.includes(v.p)||v.q&&(!props.includes(v.q)||dist(v.q,pl)>5||!los(pl.x,pl.y,v.q.x,v.q.y))||dist(v.p,pl)>5||!los(pl.x,pl.y,v.p.x,v.p.y))return false;
  v.started=true;runX(v.e);return true;
@@ -3704,26 +3767,50 @@ function modernSecondSpot(first){
   return {x,y};
  }return null;
 }
-function xSpawn(e){
- if(XV)return 0;const spot=legacySpot();if(!spot)return 0;
- const sd=e.u?modernSecondSpot(spot):null;if(e.u&&!sd)return 0;
- const A=xIds(e),p={k:'jp',a:'st',xv:1,...spot,ph:0,dir:pl.x-pl.y>spot.x-spot.y?1:-1};
+function xSpawn(e,site=null){
+ if(XV)return 0;const spot=site||evFixedSite(e,false,true);if(!spot||!evSiteContext(spot,e,false)||dist(pl,spot)>11)return 0;
+ const sea=spot.m==='s';if(sea?!evSeaSafe():!evSiteSafe(spot))return 0;
+ const sd=e.u?spot.q:null;if(e.u&&(!sd||!evSiteSafe(sd)))return 0;
+ const A=xIds(e),p={k:'jp',a:'st',xv:1,x:spot.x,y:spot.y,ph:0,dir:1};
  if(Array.isArray(e.v)){p.F=figOf(XT[A.v]);p.F.sp=e.v[1];p.n=e.v[0];p.legacyActor=1}
  else if(e.v&&e.v.F){p.F={sp:e.v.F,wp:0};p.n=e.v.n}
  else if(e.v){p.a='evo';p.art=e.v.art;p.aw=e.v.w;p.n=e.v.n}else return 0;
- p.xid=A.v;const v={p,e,t:T0,modernVisible:true};p.f=()=>!AU.on&&modernOpen(v,p);
- if(e.u&&A.u!=='sys'){const p2={k:'jp',a:'st',xv:1,legacyActor:1,...sd,ph:0,n:e.u[0],xid:A.u,F:figOf(XT[A.u]),dir:spot.x-spot.y>sd.x-sd.y?1:-1};p2.F.sp=e.u[1];p.dir=-p2.dir;p2.f=()=>!AU.on&&modernOpen(v,p2);v.q=p2}
- XV=v;dyn.push(p);if(v.q)dyn.push(v.q);popl();if(e.hl){p.say=e.hl;p.st=T0+7}toast(e.hl?`"${e.hl}"`:'저쪽에 뭔가 있다','#ffd8f0');sfx('item');return 1
+ p.xid=A.v;const pirate=!!spot.pirate;if(pirate){p.fixedPirate=1;if(e.id==='piratLegacy'){p.F=figOf(XT.x_spy);p.xid='x_spy';p.n=NM.x_spy}}const v={p,e,t:T0,modernVisible:true,fixed:spot,sea,pirate};p.f=()=>!AU.on&&modernOpen(v,p);
+ if(e.u&&A.u!=='sys'){const p2={k:'jp',a:'st',xv:1,legacyActor:1,x:sd.x,y:sd.y,ph:0,n:e.u[0],xid:A.u,F:figOf(XT[A.u]),dir:1};p2.F.sp=e.u[1];p.dir=-p2.dir;p2.f=()=>!AU.on&&modernOpen(v,p2);v.q=p2}
+ XV=v;dyn.push(p);if(v.q)dyn.push(v.q);popl();if(e.hl){p.say=e.hl;p.st=T0+7}evSeaButton();return 1
+}
+function evXEligible(e){return e.vg?!!((P.vd||[]).includes(e.vg)&&!e.vg.done&&day()>=e.vg.d):xOk(e,e.at)}
+function evModernEligible(v){return v.pirate?(P.prs||{})[v.fixed.key]!==day():evXEligible(v.e)}
+function evSeaSafe(){return !!(P&&pl&&pl.sail&&!EW&&!P.tu&&mode==='play'&&!pl.dead&&!D.fight&&!EV&&!(pl.cbt>0))}
+function evSeaButton(){let b=$('evSeaTalk');const on=!!(XV?.sea&&!XV.started&&evSeaSafe()&&dist(XV.p,pl)<2.3);
+ if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('button');b.id='evSeaTalk';b.className='sk au';b.style.cssText='right:176px;bottom:128px;z-index:6;background:#29394f;pointer-events:auto';b.textContent='이야기';b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const v=XV;if(v?.sea)modernOpen(v,v.p)});$('g').appendChild(b)
+}
+function evNearFixed(sea){const a=sea?evFixedCandidates(false,true):[...evFixedCandidates(false),...evFixedCandidates(true)];a.sort((x,y)=>x.d-y.d||x.e.id.localeCompare(y.e.id));return a}
+function evTryFixed(sea){for(const q of evNearFixed(sea)){if(q.L?legacyOffer(q.e,q.s):xSpawn(q.e,q.s))return true}return false}
+
+let xtk=0;function xTick(dt){xtk-=dt;if(xtk>0)return;xtk=.5;
+ if(XV){const v=XV,d=dist(v.p,pl);
+  if(v.fixed){if(v.started&&mode!=='play')return;if(pl.dead||P.tu||EW||D.fight||EV||D.town&&D.town.hos||!!pl.sail!==!!v.sea||d>15||!evSiteContext(v.fixed,v.e,!!v.legacy)||(!v.started&&(v.legacy?!legacyEligible(v.e):!evModernEligible(v)))||!props.includes(v.p)){xGone();return}
+   if(v.started){if(v.modernVisible){xGone();return}v.started=false}
+   if(d>7){const q=evNearFixed(!!v.sea).find(q=>q.e!==v.e&&q.d+2<d);if(q){xGone();evTryFixed(!!v.sea);return}}
+   if(v.e.hl&&v.p.F&&!(v.p.st>T0)&&d<9&&R()<.12){v.p.say=v.e.hl;v.p.st=T0+3.5}evSeaButton();return
+  }
+  if(v.modernVisible){if(v.started&&mode!=='play')return;if(EW||pl.sail||pl.dead||P.tu||D.fight||EV||D.town&&D.town.hos||d>26||T0-v.t>200||v.modernParty&&(!PT.includes(v.p)||v.p.ko)||!v.modernParty&&!props.includes(v.p)){xGone();return}if(v.started){xGone();return}return}
+  if(v.legacy){if(v.started&&mode!=='play')return;if(EW||pl.sail||pl.dead||P.tu||D.fight||EV||D.town&&D.town.hos||d>26||T0-v.t>200||!legacyEligible(v.e)||v.party&&!PT.includes(v.p)||v.existing&&!props.includes(v.p)){xGone();return}if(v.started)v.started=false;return}
+  if(EW||d>26||T0-v.t>200){xGone();return}return
+ }
+ if(TEST&&!window.__xv&&!window.__ev)return;
+ if(pl.sail){if(evSeaSafe())evTryFixed(true);return}
+ if(!legacySafe())return;if(evTryFixed(false))return;
+ // Only a real travelling party can offer party anecdotes; no unrelated roadside actor is randomly generated.
+ if(P.dk||!PT.length)return;if(P.xt==null||P.xt>T1+90)P.xt=T1+14;if(T1<P.xt)return;P.xt=T1+rr(26,46);const nt=night()>.6,at=D.town?nt?'tk':'t':nt?'fn':'f',l=EVX.filter(e=>e.p&&xOk(e,at));if(l.length&&!modernPartyOffer(pick(l)))P.xt=T1+6
 }
 
-let xtk=0;function xTick(dt){xtk-=dt;if(xtk>0)return;xtk=.5;if(XV){const d=dist(XV.p,pl);if(XV.modernVisible){if(XV.started&&mode!=='play')return;if(EW||pl.sail||pl.dead||P.tu||D.fight||EV||D.town&&D.town.hos||d>26||T0-XV.t>200||XV.modernParty&&(!PT.includes(XV.p)||XV.p.ko)||!XV.modernParty&&!props.includes(XV.p)){xGone();return}if(XV.started){xGone();return}if(XV.e.hl&&XV.p.F&&!(XV.p.st>T0)&&d<9&&R()<.12){XV.p.say=XV.e.hl;XV.p.st=T0+3.5}return}if(XV.legacy){if(XV.started&&mode!=='play')return;if(EW||pl.sail||pl.dead||P.tu||D.fight||EV||D.town&&D.town.hos||d>26||T0-XV.t>200||!legacyEligible(XV.e)||XV.party&&!PT.includes(XV.p)||XV.existing&&!props.includes(XV.p)){xGone();return}if(XV.started){XV.started=false}return}if(EW||d>26||T0-XV.t>200){xGone();return}if(XV.e.hl&&XV.p.F&&!(XV.p.st>T0)&&d<9&&R()<.12){XV.p.say=XV.e.hl;XV.p.st=T0+3.5}return}
- if(pl.sail&&!pl.dead&&mode==='play'&&!EV&&!(TEST&&!window.__xv)){if(P.xs==null||P.xs>T1+200)P.xs=T1+22;if(T1>=P.xs){P.xs=T1+rr(80,130);const e=xPick('s');if(e)runX(e)}return}
- if(mode!=='play'||TEST&&!window.__xv||pl.sail||EW||D.fight||EV||pl.dead||pl.cbt>0||P.dk||JG()||D.town&&(D.town.hos||bty(D.town)>0&&D.town.al>T1))return;if(P.xt==null||P.xt>T1+90)P.xt=T1+14;if(T1<P.xt)return;P.xt=T1+rr(26,46);const nt=night()>.6,at=D.town?nt?'tk':'t':nt?'fn':'f',e=xPick(at+(nearSea()?'w':''));if(!e)return;if(e.p){if(!modernPartyOffer(e))P.xt=T1+6;return}if(!xSpawn(e))P.xt=T1+6}
 {const u0=update;update=function(dt){u0(dt);if(D&&P&&P.cls)xTick(dt)};
 const s0=sleepT;sleepT=function(){s0();if(TEST&&!window.__xv||JG()||R()>.42)return;const e=xPick('z');if(e)setTimeout(()=>{if(mode==='play')runX(e)},TEST?0:1900)};
 const w0=warp;warp=function(x,y){xGone();w0(x,y)};
 // 사건 표시
-const j0=jArt;jArt=function(g,p){if(p.a==='evo'){const h=PRR&&PRP[p.art]?prD(g,p.art,p.aw,Math.round(p.aw*.2)):40;xMk(g,-h-10);if(pl.np===p)tag(g,p.n,0,-h-34,'#ffe3a0',13);return}j0(g,p);if(p.xv&&!(p.st>T0&&p.say))xMk(g,-(sprH(p.F)||50)*1.1-(pl.np===p?30:12))}}
+const j0=jArt;jArt=function(g,p){if(p.fixedPirate){g.save();if(DSI){dsWv(g,150);dsShip(g,150)}else shipA(g);g.restore();g.save();g.translate(0,-13);j0(g,p);g.restore();if(!(p.st>T0&&p.say))xMk(g,-(sprH(p.F)||58)-30);return}if(p.a==='evo'){const h=PRR&&PRP[p.art]?prD(g,p.art,p.aw,Math.round(p.aw*.2)):40;xMk(g,-h-10);if(pl.np===p)tag(g,p.n,0,-h-34,'#ffe3a0',13);return}j0(g,p);if(p.xv&&!(p.st>T0&&p.say))xMk(g,-(sprH(p.F)||50)*1.1-(pl.np===p?30:12))}}
 {const d0=drawC;drawC=function(g,p){d0(g,p);if(XV&&(XV.legacy&&XV.party||XV.modernParty)&&XV.p===p&&!XV.started){g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));xMk(g,-(sprH(p.F)||58)*1.1-10);g.restore()}};
 const p0=drawProp;drawProp=function(g,p){p0(g,p);if(XV&&XV.legacy&&XV.existing&&XV.p===p&&!XV.started){g.save();g.translate(sX(p.x,p.y),sY(p.x,p.y));xMk(g,-82);g.restore()}}}
 function xMk(g,y){const b=Math.sin(T0*4)*3;g.font='900 30px "Gothic A1",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#3a1238';g.strokeText('?',0,y+b);g.fillStyle='#ff9ae0';g.fillText('?',0,y+b)}
@@ -4114,7 +4201,15 @@ function seaG(g,i,j,X,Y,h,ds,no){if(!SEAT){SEAT=txT(8,'#2f78a8',.26);for(let v=0
 {const s0=shipA,b0=boatF;shipA=function(g,me){if(!PRR){s0(g,me);return}const b=Math.sin(T0*2)*2;g.translate(0,b);g.globalAlpha=.35;el(g,0,8,50,14,'#dff2ff');g.globalAlpha=1;g.save();g.scale(-1,1);epD(g,'boat',108,20);g.restore()};boatF=function(g){if(!PRR){b0(g);return}const[X,Y,w,h,a,b]=EPP.boat,H=108,z=H/h,c=.72;g.save();g.scale(-1,1);g.drawImage(EPI,X,Y+h*c,w,h*(1-c),-(a+b)/2*z,20-H*(1-c),w*z,H*(1-c));g.restore()}}
 Promise.resolve(TXI.decode()).then(txGo).catch(()=>{TXI.onload=txGo;if(TXI.complete&&TXI.width)txGo()});
 // 해적선에 다가가면 말을 건다
-{const u0=update;let pt=0;update=function(dt){u0(dt);if(!D||!P||!pl.sail||mode!=='play'||EV||TEST&&!window.__pir)return;pt-=dt;if(pt>0)return;pt=.4;for(let y=-3;y<4;y++)for(let x=-3;x<4;x++){const i=((pl.x+x|0)%N+N)%N,j=pl.y+y|0;if(!cPir(i,j)||!ocean(i,j))continue;const k='pr'+(i>>7)+'_'+(j>>7);P.prs=P.prs||{};if(P.prs[k]===day())return;P.prs={[k]:day()};runX(EVP);return}}}
+// The two original pirate stories use actual visible vessels at existing deterministic pirate areas.
+const EV_PIRATE_LEG={id:'piratLegacy',at:'x',v:['두건 쓴 여자','darkw'],hl:'잠깐! 이야기 좀 하지!'};
+const EV_PIRATE_SPOTS=new Map;
+function evPirateSpot(i,j){const k='pr'+(i>>7)+'_'+(j>>7);if(EV_PIRATE_SPOTS.has(k))return EV_PIRATE_SPOTS.get(k);let p=null,b=Infinity;
+ for(let y=j-4;y<=j+4;y++)for(let x=i-4;x<=i+4;x++){const a=rowWrap(x)+.5,c=y+.5,d=rowDist(i+.5,j+.5,a,c);if(d>=b||!rowShallow(a,c)||!rowLandingReach(a,c))continue;p={x:a,y:c,v:-1,m:'s',key:k,pirate:true};b=d}
+ EV_PIRATE_SPOTS.set(k,p);return p}
+function runSeaLegacyPirate(v){const e=seaLegacyPirate();talk(e.w,()=>{win('<h2>'+e.t+'</h2>'+e.o.map((q,i)=>'<button class="bt" data-l="'+i+'">'+q[0]+(q[1]?'<small>'+q[1]+'</small>':'')+'</button>').join(''));let done=false;$('ov').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(done||XV!==v)return;done=true;closeUI();xGone();const t=e.o[+b.dataset.l][2]();if(typeof t==='string'){lg(t);save();if(!TEST)talk([['sys',t]],save)}})})}
+{const u0=update;let pt=0;update=function(dt){u0(dt);if(!evSeaSafe()||XV||TEST&&!window.__pir)return;pt-=dt;if(pt>0)return;pt=.4;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){const i=rowWrap(pl.x+x|0),j=pl.y+y|0;if(!cPir(i,j)||!ocean(i,j))continue;const s=evPirateSpot(i,j);if(!s||dist(s,pl)>11||(P.prs||{})[s.key]===day())continue;const e=hs(i>>7,j>>7,713)<.5?EVP:EV_PIRATE_LEG;if(xSpawn(e,s))return}}}
+
 
 // 싸우는 상대가 나무에 가려지지 않게
 let tHT=-1,tHL=[];function trHid(k,X,Y){if(!trBig(k))return false;if(tHT!==T0){tHT=T0;tHL=[];if(!EW){for(const e of ens)if(!e.dead&&!e.hid&&tHL.length<8&&Math.abs(e.x-pl.x)+Math.abs(e.y-pl.y)<(e.el||e.boss?14:8))tHL.push([sX(e.x,e.y),sY(e.x,e.y)]);if(XV)tHL.push([sX(XV.p.x,XV.p.y),sY(XV.p.x,XV.p.y)])}}for(const q of tHL){const d=Y+16-q[1];if(d>0&&d<150&&Math.abs(X-q[0])<56)return true}return false}
@@ -4760,9 +4855,10 @@ function genN(id){const o=NPC[id],g=(P.gen||{})[id];if(!o||!g||!o.nm||o.g1===g||
 // ----- 복수 -----
 let VGC=null;const vgRel=q=>`${q.vn}의 ${{남편:'아내',아내:'남편'}[q.rel]?q.rel:q.rel}`;
 const vgSee=q=>{const a=(NPC[q.id]||XT[q.id]||{}).race;return a};
-function vgE(q){const id=q.id;if(!XT[id]&&!NPC[id]){const v=VIL[q.vi];if(v)rosV(v)}const o=NPC[id]||XT[id];if(!o)return null;return{id:'vg_'+id,rp:1,at:'f',t:'복수',v:[q.n,o.sp||skOf(o,o.job)||'vm2'],hl:q.t==='kid'?'…아저씨가 그랬죠?':q.t==='forgive'?'…당신이로군요.':'드디어 찾았다.',w:['s:.'],o:[],vg:q,run:()=>vgMeet(q)}}
+function vgE(q){if(q.t==='hire')return{id:'vg_'+q.id,rp:1,at:'f',t:'자객의 습격',v:['고용된 자객','bandit'],hl:'전할 말이 있다.',w:['s:.'],o:[],vg:q,run:()=>vgFight(q,3+Math.min(3,P.lv/8|0),'bandit')};const id=q.id;if(!XT[id]&&!NPC[id]){const v=VIL[q.vi];if(v)rosV(v)}const o=NPC[id]||XT[id];if(!o)return null;return{id:'vg_'+id,rp:1,at:'f',t:'복수',v:[q.n,o.sp||skOf(o,o.job)||'vm2'],hl:q.t==='kid'?'…아저씨가 그랬죠?':q.t==='forgive'?'…당신이로군요.':'드디어 찾았다.',w:['s:.'],o:[],vg:q,run:()=>vgMeet(q)}}
 {const r0=runX;runX=function(e){if(e.run){AU.on=false;J.x=J.y=0;pads();const f=e.run;xGone();f();return}r0(e)};
-const s0=xSpawn;xSpawn=function(e){const r=s0(e);if(r&&e.vg&&XV){const id=e.vg.id,o=NPC[id]||XT[id];XV.p.F=NPC[id]&&!NPC[id].cz?nfig(id):Object.assign(figOf(o),{wp:e.vg.t==='kid'||e.vg.t==='forgive'?0:WP.dagc?WP.dagc('#c6cdd4'):0});XV.p.xid=id;XV.p.lk1=0;XV.p.vg=1}return r}}
+const s0=xSpawn;xSpawn=function(e,...a){const r=s0(e,...a);if(r&&e.vg&&e.vg.t!=='hire'&&XV){const id=e.vg.id,o=NPC[id]||XT[id];XV.p.F=NPC[id]&&!NPC[id].cz?nfig(id):Object.assign(figOf(o),{wp:e.vg.t==='kid'||e.vg.t==='forgive'?0:WP.dagc?WP.dagc('#c6cdd4'):0});XV.p.xid=id;XV.p.lk1=0;XV.p.vg=1}return r}}
+{const p0=popl;popl=function(){p0();const v=XV,q=v?.e?.vg;if(!EW&&q&&q.t!=='hire')props=props.filter(p=>p===v.p||p.door||p.hd||p.id!==q.id&&p.nid!==q.id&&p.xid!==q.id)}}
 const VGS={duel:['jg.wow:누, 누구세요?','v.mad:{V}. 내 {R}의 이름이다. 기억은 하나?','j.sad:……','v.mad:난 매일 밤 그 이름을 불렀어. 이제 네 차례다.'],kid:['v.sad:우리 {R} 이름은 {V}예요. 아저씨가 죽였죠.','s:아이의 손에는 나무칼이 들려 있다. 너무 꽉 쥐어서 손가락이 하얗다.','j.sad:…….','v.mad:나, 매일 연습했어요. 하루도 안 빼고.'],forgive:['v.sad:{V}. 내 {R}이었소. 웃음소리가 컸지.','j.sad:…제가, 그랬습니다.','v:알고 왔소. 칼은 안 가져왔고.','v.sad:묻고 싶은 게 하나 있어서. …마지막에, 무슨 말을 했소?']};
 const vgT=(l,q)=>l.map(t=>{const m=/^(v|j|jg|s)(?:\.(\w+))?:(.*)$/.exec(t);return[m[1]==='v'?q.id:m[1]==='s'?'sys':'jg',fixJ(m[3].replace(/\{V\}예요/g,EV_(shN(q.vn))?shN(q.vn)+'이에요':shN(q.vn)+'예요').replace(/\{V\}/g,shN(q.vn)).replace(/\{R\}이었소/g,(q.me||q.rel)+(EV_(q.me||q.rel)?'이었소':'였소')).replace(/\{R\}/g,q.me||q.rel)),m[2]||'']});
 const vgEnd=(q,t,m)=>{q.done=1;P.vd=P.vd.filter(x=>x!==q);if(t)lg(t);save()},mrd=(id,w)=>{const o=NPC[id]||XT[id];P.kl[id]=T1+DAYL*7;onMurder(id,w)};
@@ -4777,16 +4873,16 @@ function vgMeet(q){const t=q.t,id=q.id,L=vgT(VGS[t]||VGS.duel,q);talk(L,()=>{
 // 진 쪽이 재규라면 원한은 거기서 풀린다
 {const d0=deadUI;deadUI=function(){const q=VGC;if(!q||EW){d0();return}VGC=null;const g=Math.round(P.gold*.4);P.gold-=g;P.fd[q.id]=-35;P.vgd=(P.vgd||0)+1;vgEnd(q,`${q.vn}의 ${q.rel} ${shN(q.n)}에게 복수를 당했다. 그는 마지막 순간에 칼을 비껴 찔렀다.`);if(EV&&EV.id==='amb')EV=null;ens=ens.filter(e=>e.ev!=='amb');if(TEST){d0();return}talk([[q.id,`${shN(q.vn)}… 봤지? 끝났어. 이제 끝났어.`,'sad'],['sys',`${js(shN(q.n),'은','는')} 칼을 심장 옆 두 치에 꽂고 돌아섰다. 주머니에서 ${g}골드가 사라졌다. 장례 값이라고 했다.`]],d0)}}
 let vgt=0;function vgTick(dt){vgt-=dt;if(vgt>0)return;vgt=.5;if(P.sdy!==day()){P.sdy=day();genTk();try{socDay()}catch(e){console.error(e)}}
- if(XV&&XV.e.vg&&mode==='play'&&!EW){const p=XV.p,d=dist(p,pl);if(d<1.9){p.mv=0;runX(XV.e);return}}
- if(!(P.vd||[]).length||mode!=='play'||EW||EV||XV||pl.sail||pl.dead||pl.cbt>0||D.fight||P.dk||JG()||TEST&&!window.__vg)return;const q=P.vd.find(q=>!q.done&&day()>=q.d);if(!q)return;if(q.nt>T1)return;q.nt=T1+18;
+ // A revenge actor remains at the fixed home-village site and waits for deliberate interaction.
+ if(!(P.vd||[]).length||mode!=='play'||EW||EV||XV||pl.sail||pl.dead||pl.cbt>0||D.fight||P.dk||JG()||TEST&&!window.__vg)return;const q=P.vd.find(q=>!q.done&&day()>=q.d&&q.t!=='poison'&&(q.t==='law'||(()=>{const v=VIL[q.vi]||VIL[vlOf(q.id)]||VIL[VST];return v&&dist(v,pl)<v.R+30})()));if(!q||q.nt>T1)return;q.nt=T1+18;
  if(ded(q.id)){vgEnd(q);return}if(q.t==='grown'){q.t='duel';q.n=q.n}
- if(q.t==='hire'){if(D.town){return}vgFight(q,3+Math.min(3,P.lv/8|0),'bandit');return}
+ // Hired assassins preserve the original fight outcome, after speaking to their visible actor at the fixed site.
  if(q.t==='law'){const v=VIL[q.vi]||VIL[0],n=own(v);P.bty[n]=(P.bty[n]||0)+Math.round(xG(300));(P.cr[n]=P.cr[n]||{})['살인']=((P.cr[n]||{})['살인']||0)+1;talk([['sys',`벽보가 새로 붙었다. "${q.vn}을 죽인 자를 찾습니다. 안경, 체크 셔츠, 마흔둘." 그 밑에 삐뚤삐뚤한 글씨. "제 ${q.me||q.rel}입니다."`.replace('을 죽인',EV_(q.vn)?'을 죽인':'를 죽인')],['jg','(…글씨가, 눈물에 번졌네.)','sad']],()=>{toast(`${NAT[n].n} 현상금이 크게 올랐다`,'#ff8a7a');vgEnd(q,`${q.vn}의 ${q.rel} ${js(shN(q.n),'이','가')} 관청 앞에 엎드려 현상금을 걸었다.`)});return}
- if(q.t==='poison')return;if(D.town&&D.town.hos)return;const e=vgE(q);if(!e){vgEnd(q);return}if(!xSpawn(e))q.nt=T1+5;else sfx('no')}
+ if(q.t==='poison')return;if(D.town&&D.town.hos)return;const e=vgE(q);if(!e){vgEnd(q);return}const s=evFixedSite(e,false,true);if(!s||dist(s,pl)>11||!xSpawn(e,s))q.nt=T1+5;else sfx('no')}
 // 잠든 사이의 독
-{const s0=sleepT;sleepT=function(){s0();const q=(P.vd||[]).find(q=>q.t==='poison'&&!q.done&&day()>=q.d);if(!q||TEST&&!window.__vg)return;q.done=1;setTimeout(()=>{if(mode!=='play'){q.done=0;return}const ok=R()<xOdd({k:'눈치',p:.42});talk(ok?[['sys','새벽, 문틈으로 그림자가 들어왔다. 물잔에 무언가를 떨어뜨리고 나가려던 손목을 붙잡았다.'],['jg','…누구세요.','wow'],[q.id,`${shN(q.vn)}. 그 이름이면 충분하잖아.`,'mad']]:[['sys','물맛이 썼다. 천장이 두 개가 되고, 세 개가 되었다.'],['sys',`베개 밑에 쪽지가 있었다. "${shN(q.vn)}의 몫. - ${q.rel} ${shN(q.n)}"`],['jg','…죽을 만큼은, 안 넣었네. 손이 떨렸나 봐.','sad']],()=>{if(ok){cvw(q.id,q.n,['"…놔. 소리 지를 거야."',['놓아준다','',()=>{closeUI();mor(5);P.fd[q.id]=-60;vgEnd(q,`${q.vn}의 ${q.rel}의 손목을 놓아주었다. 물잔은 내가 치웠다.`)},'p'],['경비병을 부른다','',()=>{closeUI();mor(-3);vgEnd(q,`${q.vn}의 ${q.rel} ${js(shN(q.n),'이','가')} 경비병에게 끌려갔다. 끝까지 나를 보고 있었다.`)}]],0)}else{pl.hp=Math.max(1,pl.hp*.15);T1+=DAYL*.5;vgEnd(q,`${q.vn}의 ${q.rel} ${shN(q.n)}의 독을 마시고 하루를 앓았다.`)}})},TEST?0:2100)}}
+{const s0=sleepT;sleepT=function(){const where=EW?.v?.i??D.town?.i;s0();const q=(P.vd||[]).find(q=>q.t==='poison'&&!q.done&&day()>=q.d&&where===(VIL[q.vi]?q.vi:vlOf(q.id)));if(!q||TEST&&!window.__vg)return;q.done=1;setTimeout(()=>{if(mode!=='play'){q.done=0;return}const ok=R()<xOdd({k:'눈치',p:.42});talk(ok?[['sys','새벽, 문틈으로 그림자가 들어왔다. 물잔에 무언가를 떨어뜨리고 나가려던 손목을 붙잡았다.'],['jg','…누구세요.','wow'],[q.id,`${shN(q.vn)}. 그 이름이면 충분하잖아.`,'mad']]:[['sys','물맛이 썼다. 천장이 두 개가 되고, 세 개가 되었다.'],['sys',`베개 밑에 쪽지가 있었다. "${shN(q.vn)}의 몫. - ${q.rel} ${shN(q.n)}"`],['jg','…죽을 만큼은, 안 넣었네. 손이 떨렸나 봐.','sad']],()=>{if(ok){cvw(q.id,q.n,['"…놔. 소리 지를 거야."',['놓아준다','',()=>{closeUI();mor(5);P.fd[q.id]=-60;vgEnd(q,`${q.vn}의 ${q.rel}의 손목을 놓아주었다. 물잔은 내가 치웠다.`)},'p'],['경비병을 부른다','',()=>{closeUI();mor(-3);vgEnd(q,`${q.vn}의 ${q.rel} ${js(shN(q.n),'이','가')} 경비병에게 끌려갔다. 끝까지 나를 보고 있었다.`)}]],0)}else{pl.hp=Math.max(1,pl.hp*.15);T1+=DAYL*.5;vgEnd(q,`${q.vn}의 ${q.rel} ${shN(q.n)}의 독을 마시고 하루를 앓았다.`)}})},TEST?0:2100)}}
 // 복수자는 걸어온다
-{const u0=update;update=function(dt){u0(dt);if(!P||!P.cls||!pl)return;if(XV&&XV.e.vg&&mode==='play'&&!EW){const p=XV.p,d=dist(p,pl);if(d>1.7){const s=Math.min(d,(XV.e.vg.t==='kid'?2.2:2.9)*dt),x=p.x+(pl.x-p.x)/d*s,y=p.y+(pl.y-p.y)/d*s;if(at(x,y)===1){p.x=x;p.y=y}else if(at(x,p.y)===1)p.x=x;else if(at(p.x,y)===1)p.y=y;p.mv=1;p.ph=(p.ph||0)+dt*13;p.dir=pl.x-pl.y>p.x-p.y?1:-1;p.back=0}}vgTick(dt)}
+{const u0=update;update=function(dt){u0(dt);if(!P||!P.cls||!pl)return;vgTick(dt)}
 const e0=sprE;sprE=function(g,e,s){if(e.pf&&SPK){fig(g,e.pf,s);return true}return e0(g,e,s)};
 const h0=hitCit;hitCit=function(c){const id=c.id||c.nid,w=isP(id)&&gone(id);if(isP(id)&&!w)fdUp(id,-22,1);h0(c);if(isP(id)&&!w&&gone(id))onMurder(id)};
 const z0=start;start=function(...a){for(const k in NPC)if(NPC[k].g1){}const r=z0(...a);if(P){for(const id in P.gen||{})genN(id);for(const v of VIL)v.fm=null}return r}}
@@ -8544,7 +8640,7 @@ Object.assign(FUR,{
  twg:(g,p)=>{if(!EW||!EW.dr)return;const s=p.vt?1:-1;for(let i=-3;i<4;i++){const x=i*14*-s*.92,y=i*7;ln(g,[x,y+4,x,y-74],OL,7);ln(g,[x,y+3,x,y-73],'#4a4256',4);Pa(g,`M${x-5} ${y-72}L${x} ${y-88}L${x+5} ${y-72}Z`,'#6a5a80',OL,1.6)}for(const h of[-18,-52]){ln(g,[-42*-s*.92,-21+h,42*-s*.92,21+h],OL,8);ln(g,[-42*-s*.92,-21+h,42*-s*.92,21+h],'#5a5068',5)}el(g,0,-36,11,11,'#7a3ab0',OL,2);el(g,0,-36,4.5,4.5,'#e0b0ff')}});
 
 // 적진 한가운데에는 길거리 사건도 집 매매도 없다
-{const x0=xSpawn;xSpawn=function(e){return!EW&&RG[(pl.y|0)*N+(pl.x|0)]===14&&nxOn()?0:x0(e)};const z0=salS;salS=function(g,p){return nkV(VIL[p.v])?1:z0(g,p)}}
+{const x0=xSpawn;xSpawn=function(e,...a){return!EW&&RG[(pl.y|0)*N+(pl.x|0)]===14&&nxOn()?0:x0(e,...a)};const z0=salS;salS=function(g,p){return nkV(VIL[p.v])?1:z0(g,p)}}
 // ===== 여마왕 루나 =====  흑탑의 숨은 일곱째 층
 XT.lnq=Object.assign({},XT.lun,{sp:'lnq',race:'demon',cm:0});NM.lnq='여마왕 루나';
 const nx7=()=>!!(P.fl&&P.fl.luna&&!P.fl.lq&&!P.dk),lqN=()=>typeof luNat==='function'?luNat().size:0;
@@ -9945,7 +10041,7 @@ P=fresh();setCls();recalc();fit();title();if(document.fonts&&document.fonts.read
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v109';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.textContent='v110';d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
 /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
 :root{
