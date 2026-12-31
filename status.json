@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T12:29+09:00",
+ "updated": "2026-12-31T12:38+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 196,
-  "last_work": "2026-12-31T12:27+09:00",
-  "last_commit": "elf: elf6_act08, elf7_01",
+  "done": 198,
+  "last_work": "2026-12-31T12:36+09:00",
+  "last_commit": "elf: elf7_02, elf7_act01",
   "jobs": [
    {
     "job": "elf1",
@@ -61,10 +61,9 @@
     "job": "elf7",
     "name": "엘라 숲 (Ella Forest)",
     "total": 23,
-    "done": 1,
+    "done": 3,
     "broken": [],
     "open": [
-     "elf7_02.png",
      "elf7_03.png",
      "elf7_04.png",
      "elf7_05.png",
@@ -78,7 +77,6 @@
      "elf7_13.png",
      "elf7_14.png",
      "elf7_15.png",
-     "elf7_act01.png",
      "elf7_act02.png",
      "elf7_act03.png",
      "elf7_act04.png",
