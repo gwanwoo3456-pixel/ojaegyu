@@ -1,0 +1,11 @@
+--- a/play.html
++++ b/play.html
+@@ -9370,7 +9370,7 @@
+ {const n0=nbD;nbD=function(g,n,k,bw,mx,by,fl){const r=n0(g,n,k,bw,mx,by,fl);if(!r&&r!==0||r===0&&k!=='well')return r;const key=n+k;if(!LFP[key])return r;const q=NHD[key],f=g.getTransform(),sd=(f.e+f.f)*0+n*3;if(q){const z=HMW[key][0]/q[2];lfAt(g,key,z,u=>-(u-q[4])*z,by-q[3]*z,sd)}else{const[X,Y,w,h,a,b]=NBP[n][k],z=Math.min(bw/(b-a),mx),x=(a+b)/2;lfAt(g,key,z,u=>(u-x)*z*(fl?-1:1),by-h*z,sd)}return r};
+ const b0=blHouse;blHouse=function(g,p){const r=b0(g,p);if(r&&p.tp==='smith'&&BLP.smith){const[ax,by,z]=BLK.smith,[,,w,h]=BLP.smith;g.save();g.translate(0,13);g.scale(1.45,1.45);lfAt(g,'0smith',z,u=>u*z-w*z*ax,by*z-h*z,1);g.restore()}return r}}
+ // Dedicated estate art, exactly aligned to the original shop's physical pivot.
+-const EST_ART={0:['estate_n00_v1',335,281,0,0,0],3:['estate_n03_v1',336,314,1,335,0]};
++const EST_ART={0:['estate_n00_v1',335,281,0,0,0],3:['estate_n03_v1',336,314,1,335,0],8:['estate_n08_v1',386,363,1,384,1]};
+ function estateExterior(g,p){const v=VIL[p.v],q=v&&!v.far&&EST_ART[v.rg];if(!q)return false;const[name,w,h,a,b,fl]=q,m=vnIm(name);if(!m||m.naturalWidth!==w||m.naturalHeight!==h)return false;const z=v.rg===0?.725:232/(b-a),left=v.rg===0?-117.794375:-(a+b)/2*z,by=v.rg===0?16.625:22;nbS(g,226);g.save();if(fl)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(m,left,by-h*z,w*z,h*z);g.restore();dStep(g,p);return true}
+ {const b0=bldA;bldA=function(g,p){if(p.tp==='estate'&&estateExterior(g,p))return;b0(g,p)}}
+ // Moon Shadow inn has a genuine painted hot-spring steam plume in the original inn art.

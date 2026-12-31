@@ -1,0 +1,182 @@
+--- a/play.html
++++ b/play.html
+@@ -792,7 +792,7 @@
+  for(const c of CMP){const v=VIL[NAT[c.nat].v0];let x,y;if(c.ev==='rescue'){const o=VIL.filter(o=>o.rg===c.nat);const w=o[1]||o[0];let t=0;do{const a=SR()*TAU,d=w.R+10+SR()*8;x=w.x+Math.cos(a)*d|0;y=w.y+Math.sin(a)*d|0}while(t++<400&&!(at(x,y)===1&&at(x+1,y)===1&&at(x,y+1)===1&&flow[y*N+x]>=0))}else{x=v.x+9;y=v.y+9;let t=0;while(t++<300&&!(at(x,y)===1&&at(x+1,y)===1&&at(x,y+1)===1&&at(x-1,y)===1)){x=v.x+(SR()*20-10|0);y=v.y+(SR()*20-10|0)}}
+   c.p=prop('npc',x,y,1,{id:'c_'+c.id,cm:c.id});NPC['c_'+c.id]={n:c.n,race:c.race,s:c.s,h:c.h,b:c.b,cm:c.id,p:c.p}}
+  PORT.forEach(p=>{const v=VIL[p.v],id='d'+p.i;NPC[id]={v:v.i,sv:'cap',port:p.i,race:NAT[p.rg].race,s:'cap',h:'#2a3a5a',b:'#33507a',bd:1,n:'선장 '+pname(NAT[p.rg].race,p.i*9+3,0)};NM[id]=NPC[id].n;let c=[p.x|0,p.y|0];for(const k of[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1]])if(at(c[0]+k[0],c[1]+k[1])===1&&at(c[0]+k[0]*2,c[1]+k[1]*2)===1){c=[c[0]+k[0],c[1]+k[1]];break}NPC[id].p=prop('npc',c[0],c[1],1,{id});pbk({k:'dock',x:p.x+p.dx*2.2,y:p.y+p.dy*2.2,dx:p.dx,dy:p.dy})});for(const o of ISL){for(let i=0;i<3;i++){const x=o.x+(SR()*6-3|0),y=o.y+(SR()*6-3|0);if(at(x,y)===1)prop(i===2?'shrine':'chest',x,y,0)}}
+- VIL.forEach(estatePlace);bfsM([S0,...[1,2,3,4,5,6].map(c=>VIL[NAT[CONT.indexOf(c)].v0])].map(v=>[v.x+2.5,v.y+5.5]));BAD=0;for(const id in NPC){const p=NPC[id].p,q=(p.y|0)*N+(p.x|0);if(![1,-1,N,-N].some(k=>flow[q+k]>=0))BAD++}
++ VIL.forEach(estatePlace);VIL.forEach(tradeAppendShop);bfsM([S0,...[1,2,3,4,5,6].map(c=>VIL[NAT[CONT.indexOf(c)].v0])].map(v=>[v.x+2.5,v.y+5.5]));BAD=0;for(const id in NPC){const p=NPC[id].p,q=(p.y|0)*N+(p.x|0);if(![1,-1,N,-N].some(k=>flow[q+k]>=0))BAD++}
+  // 지도
+  const im=(w,f)=>{const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N),hx={};for(let q=0;q<N*N;q++){const s=f(q);if(!s)continue;let v=hx[s];if(!v){const m=s[0]==='r'?s.match(/[\d.]+/g).map(Number):[1,3,5].map(i=>parseInt(s.substr(i,2),16));v=hx[s]=m}d.data[q*4]=v[0];d.data[q*4+1]=v[1];d.data[q*4+2]=v[2];d.data[q*4+3]=255}g.putImageData(d,0,0);mapD=new Uint32Array(d.data.buffer);return c};
+  for(const v of VIL)for(const t of v.gates||[]){const[ox,oy]=t.o,ax=Math.floor(t.a[0]),ay=Math.floor(t.a[1]);let L=0;for(let k=0;k<9&&!L;k++){const z=RO[(ay-oy*k)*N+ax-ox*k];if(z===2||z===6)L=k}for(let k=-3;k<(L||3);k++)for(let w=-2;w<3;w++){const q=(ay-oy*k+(ox?w:0))*N+ax-ox*k+(oy?w:0);if(M[q]===1&&(RO[q]===5||!RO[q]))RO[q]=1}}
+@@ -804,6 +804,46 @@
+ const HP1=[[-4,-5],[3,-6],[9,-5],[-7,2],[9,4],[-4,9],[4,10]],HP2=[[-4,-6],[4,-7],[11,-6],[-9,-2],[-9,5],[11,2],[12,9],[-4,10],[5,11],[-10,-9],[3,-12]];
+ const HPC=[[1,-6,.9],[-6,2,1.05],[7,-5,.8],[9,9,.95],[-5,9,1.05],[-10,6,.85],[3,-11,1],[9,-11,.9],[12,-3,1.05],[12,4,.85],[4,12,1],[-12,-3,.95],[16,10,1],[15,-9,.9],[-13,12,1],[10,16,.9],[-2,16,1.05],[17,1,.95],[5,-16,.85],[12,-16,1]];
+ function npcAt(id,v,o,d){NPC[id]=Object.assign({v:v.i},d);NM[id]=d.n;NPC[id].p=prop('npc',v.x+o[0],v.y+o[1],1,{id})}
++// Small villages previously had no actual shop. Append a real building only
++// after original lots (and any previously reserved service lot), never renumber them.
++function tradeAppendShop(v){
++ if(v.bl.some(b=>b.tp==='shop'))return;
++ const n=NAT[v.rg],hc=mix(n.col,.72),st=n.race==='elf'||n.race==='dark'?1:n.race==='orc'||n.race==='troll'||n.race==='beast'?2:n.bio===5?3:0;
++ const R=v.R,X=v.x,Y=v.y,road=q=>[1,2,6].includes(RO[q]),inside=(x,y)=>Math.abs(x-X)<R-1&&Math.abs(y-Y)<R-1,wide=(x,y)=>x>3&&y>3&&x<N-4&&y<N-4&&Math.abs(x-X)<R+16&&Math.abs(y-Y)<R+16,anchors=[],outer=[];
++ const key=(x,y)=>y*N+x,keep=[[X+1,Y],[X+3,Y+2],[X+2.5,Y+5.5]],near=[];for(let j=Math.max(0,Math.floor((Y-R-18)/32));j<=Math.min(BW-1,Math.floor((Y+R+18)/32));j++)for(let i=Math.max(0,Math.floor((X-R-18)/32));i<=Math.min(BW-1,Math.floor((X+R+18)/32));i++)for(const p of BKT[j*BW+i]||[])if(p&&Math.abs(p.x-X)<R+18&&Math.abs(p.y-Y)<R+18)near.push(p);
++ for(let y=Y-R+5;y<=Y+R-4;y++)for(let x=X-R+5;x<=X+R-4;x++)anchors.push({x,y,d:Math.hypot(x-X,y-Y)+hs(x,y,v.i+391)*2});
++ anchors.sort((p,q)=>p.d-q.d||p.y-q.y||p.x-q.x);
++ const gates=v.gates||[],campNear=camps.filter(c=>Math.abs(c.x-X)<R+18&&Math.abs(c.y-Y)<R+18);
++ if(gates.length)for(let y=Y-R-13;y<=Y+R+13;y++)for(let x=X-R-13;x<=X+R+13;x++){const d=Math.max(Math.abs(x-X),Math.abs(y-Y));if(d<R+3||d>R+13||!wide(x,y))continue;
++ const g=Math.min(...gates.map(t=>Math.hypot(x-(t.a[0]+t.b[0])/2,y-(t.a[1]+t.b[1])/2)));if(g<=15)outer.push({x,y,d:g+hs(x,y,v.i+391)*2})}
++ outer.sort((p,q)=>p.d-q.d||p.y-q.y||p.x-q.x);
++ const tryLot=(c,pad,ex=false)=>{const{x,y}=c,body=(i,j)=>i>=x-2&&i<=x&&j>=y-2&&j<=y;
++  if(keep.some(p=>p[0]>=x-3&&p[0]<=x+1&&p[1]>=y-3&&p[1]<=y+1)||near.some(p=>p.x>=x-2.4&&p.x<=x+1.4&&p.y>=y-2.4&&p.y<=y+1.4))return null;
++  for(let j=y-2-pad;j<=y+pad;j++)for(let i=x-2-pad;i<=x+pad;i++){if(!(ex?wide(i,j):inside(i,j))||at(i,j)!==1||body(i,j)&&(RG[key(i,j)]!==v.rg||v.fs&&v.fs.has(key(i,j))|| (ex?(Math.max(Math.abs(i-X),Math.abs(j-Y))<=R||![0,5].includes(RO[key(i,j)])):RO[key(i,j)]!==5)))return null}
++  if(ex&&campNear.some(p=>Math.hypot(p.x-(x-1),p.y-(y-1))<6))return null;
++  const dr=nDoorP(v,'shop',x,y),dx=Math.floor(dr[0]),dy=Math.floor(dr[1]);
++  if(!(ex?wide(dx,dy):inside(dx,dy))||at(dx,dy)!==1||body(dx,dy)||RG[key(dx,dy)]!==v.rg||v.fs&&v.fs.has(key(dx,dy))||v.bl.some(b=>Math.hypot(b.dr[0]-dr[0],b.dr[1]-dr[1])<2.4))return null;
++  if(gc_footprintMask(dr[0],dr[1],.28,(i,j)=>at(i,j)!==1||body(i,j)))return null;
++  const queue=[[dx,dy,0]],from=new Map([[key(dx,dy),null]]);let end=null;
++  for(let k=0;k<queue.length;k++){const[i,j,d0]=queue[k],q=key(i,j);if(road(q)){end=q;break}if(ex&&d0>=12)continue;
++   for(const[d,e]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=i+d,w=j+e,z=key(u,w);if(from.has(z)||!(ex?wide(u,w):inside(u,w))||body(u,w)||at(u,w)!==1||RG[z]!==v.rg||v.fs&&v.fs.has(z))continue;from.set(z,q);queue.push([u,w,d0+1])}}
++  if(end==null)return null;const path=[];for(let q=end;q!=null;q=from.get(q))path.push(q);
++  return{x,y,dr,path,ex}
++ };
++ let a=null;for(const pad of[1,0]){for(const c of anchors){a=tryLot(c,pad);if(a)break}if(a)break}
++ if(!a)for(const pad of[1,0]){for(const c of outer){a=tryLot(c,pad,true);if(a)break}if(a)break}
++ if(!a){v.tradeLotMissing=1;return}
++ const{x,y,dr,path,ex}=a,k=v.bl.length,B={k,tp:'shop',dr,tradeNew:1,tradeOuter:ex?1:0};
++ v.bl.push(B);pbk({k:'house',tp:'shop',x:x+.5,y:y+.5,c:mix(hc,.78+hs(v.i,k,33)*.34),sn:n.bio===2,v:v.i,st});
++ for(let p=0;p<3;p++)for(let q=0;q<3;q++)M[key(x-p,y-q)]=3;
++ for(const q of path)if(RO[q]===5||ex&&!RO[q])RO[q]=v.s===1?6:2;nDoorR(v,x,y,dr);
++ // New small-village merchant is deterministic; all original citizens, camps,
++ // home IDs and random generation remain untouched.
++ const i=v.i,j=3,w=hs(i,j,12)<.45,rc=hs(i,j,13)<.2?hp_(['human','half','dwarf','elf','beast'],i,j,14):n.race,old=PNK;PNK=n.nk||0;
++ let d;try{d={v:i,race:rc,s:RACE[rc].skull?'none':w?hp_(['long','bun'],i,j,15):hp_(['short','bald','cap','short'],i,j,16),h:hp_(['#2c211c','#4a3020','#7a4a28','#b5792f','#8a8680','#8a3a24','#d8cfc0'],i,j,17),b:hp_(['#6f7d4f','#8a5a44','#4f6f86','#8f6f9a','#a5783a','#5f7f6f','#93505a'],i,j,18),bd:!w&&hs(i,j,19)<.4,nk:PNK,nm:pname(rc,i*7+j,w),sv:'trade',n:n.n.split(' ')[0]+' 상인'}}finally{PNK=old}
++ const id='m'+i;NPC[id]=d;NM[id]=d.n;B.npc=id;d.p=pbk({k:'npc',id,door:1,hd:1,b:k,x:dr[0],y:dr[1]})
++
++}
+ function build(v){PNK=NAT[v.rg].nk||0;try{build0(v)}finally{PNK=0}}
+ function build0(v){const n=NAT[v.rg],A=ACT[n.bio],R0=v.R,i=v.i,nH=[0,4,6,14][v.s];v.doors=[];v.bl=[];const hc=mix(n.col,.72),sw=0,TP=v.cap?['inn','smith','shop','guild','temple','sale']:v.s===2?['elder','inn','smith','shop','guild',v.home?'home':'temple','sale']:['elder','inn','guild','sale'],st=n.race==='elf'||n.race==='dark'?1:n.race==='orc'||n.race==='troll'||n.race==='beast'?2:n.bio===5?3:0;streets(v);const HT=gTP(v,TP),HL=lots(v,HT);HL.forEach((h,k)=>{let[a,b]=h;if(sw)[a,b]=[b,a];const tp=HT[k]||'home',dr=nDoorP(v,tp,v.x+a,v.y+b),q=.78+hs(i,k,33)*.34,B={k,tp,dr};v.bl.push(B);pbk({k:'house',tp,x:v.x+a+.5,y:v.y+b+.5,c:tp==='elder'?mix(n.col,.95):tp==='temple'?'#c8b890':tp==='sale'?'#8a7a68':mix(hc,q),sn:n.bio===2,v:i,st});for(let p=0;p<3;p++)for(let r=0;r<3;r++)M[(v.y+b-r)*N+v.x+a-p]=3;nDoorR(v,v.x+a,v.y+b,dr);if(tp==='home')v.doors.push(dr);if(tp==='home'||tp==='sale')pbk({k:'bdoor',x:dr[0],y:dr[1],v:i,b:k})});
+  const inD=(id,tp,d)=>{const B=v.bl.find(b=>b.tp===tp);NPC[id]=Object.assign({v:i},d);NM[id]=d.n;B.npc=id;NPC[id].p=pbk({k:'npc',id,door:1,hd:1,b:B.k,x:B.dr[0],y:B.dr[1]})};
+@@ -6376,31 +6416,34 @@
+  const u=tuTradeStage(),v=LV(),valid=w=>w&&w!==v&&NPC['m'+w.i]&&cOf(w.x+2.5,w.y+5.5)===cOf(v.x+2.5,v.y+5.5);
+  if(u&&Number.isInteger(u.tradeDest)&&valid(VIL[u.tradeDest]))return LNA.nb=VIL[u.tradeDest];
+  if(valid(LNA.nb)){if(u){u.tradeDest=LNA.nb.i;save()}return LNA.nb}
+- const L=VIL.filter(valid).sort((a,b)=>dist(a,v)-dist(b,v)),w=(!EW&&L.find(w=>nav(v.x+2.5,v.y+5.5,w.x+2.5,w.y+5.5)))||L[0];
++ const all=VIL.filter(valid),old=all.filter(w=>w.s>1),L=(old.length?old:all).sort((a,b)=>dist(a,v)-dist(b,v)),w=(!EW&&L.find(w=>nav(v.x+2.5,v.y+5.5,w.x+2.5,w.y+5.5)))||L[0];
+  if(w){LNA.nb=w;if(u){u.tradeDest=w.i;save()}}return w
+ }
+ function tuTradeRoom(v){return !!(v&&EW&&EW.in&&EW.v===v&&EW.b&&EW.b.tp==='shop')}
+-function tuTradeMerchant(v){const id='m'+v.i;return tuTradeRoom(v)?EW.pr.find(p=>p.nid===id&&p.k==='jp'&&p.F&&!p.hid&&!gone(id))||null:null}
++function tuTradeMerchant(v){if(!v)return null;const id='m'+v.i;return tuTradeRoom(v)?EW.pr.find(p=>p.nid===id&&p.k==='jp'&&p.F&&!p.hid&&!gone(id))||null:null}
++const tradeDoor=v=>v&&NPC['m'+v.i]?.p;
++function tradeActorReady(v,p=pl&&pl.np){return !!(v&&pl&&!pl.dead&&p&&p===tuTradeMerchant(v)&&pl.np===p&&props.includes(p)&&dist(pl,p)<2.3&&tuMayorSight(p))}
++function tradeManualWait(){AU.on=false;AU.d=null;AU.r=false;hold=false;pads()}
+ function tuTradeCoach(v){if(!v)return null;const p=t3Prop('co',v);if(!EW&&D.town===v&&!dyn.includes(p)){dyn.push(p);popl()}return p}
+ function tuTradeGuide(){
+  const u=tuTradeStage(),v=LV(),w=tuTradeDest();if(!u)return;
+  LNA.mRoom=EW||null;let p=null;
+- if(EW){const m=u.st===1&&u.tradeArrived&&tuTradeMerchant(w);p=m?(tuMayorGuide(m)||m):EW.pr.find(p=>p.k==='jp'&&p.a==='exit')}
+- else if(!u.st){const q=LNA.p.T;p={x:q[0],y:q[1]}}
++ if(EW){const m=!u.st?tuTradeMerchant(v):u.st===1&&u.tradeArrived&&tuTradeMerchant(w);p=m?(tuMayorGuide(m)||m):EW.pr.find(p=>p.k==='jp'&&p.a==='exit')}
++ else if(!u.st)p=tradeDoor(v)
+  else if(u.st===.5)p=tuTradeCoach(v);
+- else if(u.st===1){if(!tuTradeCargo(u)&&!u.tradeSold)p=tuTradeCoach(w);else p=NPC['m'+w.i]?.p}
++ else if(u.st===1){if(!tuTradeCargo(u)&&!u.tradeSold)p=tuTradeCoach(w);else p=tradeDoor(w)}
+  LNA.tg=p?{x:p.x,y:p.y}:null;
+ }
+ function tuTradeHint(u){
+  const w=tuTradeDest(),name=w?.n||'옆 마을';
+- if(EW){if(u.st===1&&u.tradeArrived&&tuTradeMerchant(w))return ['상인에게 말 걸기','밀을 골라 팔기 단추를 눌러요'];return ['밖으로 나가기','노란 화살표를 따라가요']}
++ if(EW){if(!u.st&&tuTradeMerchant(LV()))return ['상인에게 말 걸기','밀을 한 개 이상 챙긴 뒤 준비 완료를 눌러요'];if(u.st===1&&u.tradeArrived&&tuTradeMerchant(w))return ['상인에게 말 걸기','밀을 골라 팔기 단추를 눌러요'];return ['밖으로 나가기','노란 화살표를 따라가요']}
+  if(u.st===.5)return ['마차 정류장으로 가기','마부 가까이 가서 대화 단추를 눌러요'];
+  if(u.st===1)return !tuTradeCargo(u)&&!u.tradeSold?['별밭에서 가져올 밀 준비','마부에게 말을 걸어 별밭마을로 돌아가요']:[name+' 교역소로 가기','상점 문을 열고 상인에게 밀을 팔아요'];
+- return ['장터에서 밀 챙기기',tuCnt()?'밀 1개 이상을 남겨 두세요':'밀을 사거나 거둔 뒤 장터를 다시 찾아요']
++ return ['교역소로 가기','교역소 문으로 들어가 상인에게 말 걸어요']
+ }
+ function tuTradeMode(v){
+  const u=tuTradeStage();if(!u)return '';
+- if(!u.st&&v===LV()&&tuTradeNear(v))return 'home';
++ if(!u.st&&v===LV()&&tuTradeRoom(v)&&tuTradeMerchant(v))return 'home';
+  if(u.st===1&&u.tradeArrived&&v===tuTradeDest()&&tuTradeRoom(v)&&tuTradeMerchant(v))return 'sell';
+  return ''
+ }
+@@ -6413,14 +6456,14 @@
+  const u=tuTradeStage();if(!u||i!==0||tuTradeMode(v)!=='sell')return;
+  const carried=Math.min(n,u.tradeCargo||0);if(carried<=0)return;u.tradeCargo=Math.max(0,(u.tradeCargo||0)-carried);u.tradeQualified=(u.tradeQualified||0)+carried;u.tradeSold=(u.tradeSold||0)+n;u.tradeRevenue=(u.tradeRevenue||0)+coins;u.tradeCost=(u.tradeCost||0)+cost
+ }
+-function tuTradeHomeOpen(){
+- const u=tuTradeStage(),v=LV(),w=tuTradeDest();if(!u||u.st||LNA.nx||!tuTradeNear(v))return;
+- LNA.arm=1;tuHint();const open=()=>{if(P.tu!==u)return;tradeUI(v)};
+- if(u.tradeHomeTalk){open();return}
+- luT([['lun',`여기 장터예요. 밀 한 개를 사는 값은 지금 ${trB(v,0)}골드, ${w.n}에서 팔면 ${trS(w,0)}골드예요!`,'joy'],['sys','이미 거둔 밀도 가져가면 된다. 밀을 최소 한 개 남겨 두고, 필요하면 더 산다. 표시된 실제 가격은 세금과 흥정에 따라 달라진다.']],()=>{u.tradeHomeTalk=1;save();open()})
++function tuTradeHomeOpen(p){
++ const u=tuTradeStage(),v=LV(),w=tuTradeDest();if(!u||u.st||LNA.nx||mode!=='play'||!w||!tradeActorReady(v,p))return false;
++ tradeManualWait();LNA.nx=1;LNA.tg=null;tuHint();const open=()=>{if(P.tu!==u)return;LNA.nx=0;if(tradeActorReady(v,p))tradeUI(v);else{tuTradeGuide();tuShow()}};
++ if(u.tradeHomeTalk){open();return true}
++ luT([['lun',`여기 교역소예요. 밀 한 개를 사는 값은 지금 ${trB(v,0)}골드, ${w.n}에서 팔면 ${trS(w,0)}골드예요!`,'joy'],['sys','이미 거둔 밀도 가져가면 된다. 밀을 최소 한 개 남겨 두고, 필요하면 더 산다. 표시된 실제 가격은 세금과 흥정에 따라 달라진다.']],()=>{if(P.tu!==u)return;u.tradeHomeTalk=1;save();open()});return true
+ }
+ function tuTradeHomeDone(v){
+- const u=tuTradeStage();if(!u||u.st||v!==LV()||!tuTradeNear(v)||LNA.nx)return false;
++ const u=tuTradeStage();if(!u||u.st||v!==LV()||!tuTradeRoom(v)||!tuTradeMerchant(v)||LNA.nx)return false;
+  LNA.tradeHomeOpen=0;
+  if(!tuCnt()){tuTradeGuide();tuShow();return false}
+  u.st=.5;u.tradeHomeReady=1;LNA.nx=1;LNA.arm=0;save();tuHint();
+@@ -6456,7 +6499,7 @@
+  });return true
+ }
+ function tuTradeMerchantStart(p){
+- const u=tuTradeStage(),w=tuTradeDest();if(!u||u.st!==1||!u.tradeArrived||u.tradeSold||LNA.nx||mode!=='play'||pl.dead||!w||p!==tuTradeMerchant(w)||pl.np!==p||dist(p,pl)>=2.3||!tuMayorSight(p))return false;
++ const u=tuTradeStage(),w=tuTradeDest();if(!u||u.st!==1||!u.tradeArrived||u.tradeSold||LNA.nx||mode!=='play'||!w||!tradeActorReady(w,p))return false;
+  if(!tuCnt()){tuTradeGuide();tuShow();return false}
+  AU.on=false;AU.d=null;AU.r=false;hold=false;LNA.tg=null;tuHint();const open=()=>{if(P.tu===u)tradeUI(w)};
+  if(u.tradeSellTalk){open();return true}
+@@ -6591,6 +6634,7 @@
+  if(u&&u.s==='m'&&u.i){
+   if(u.tradeRide&&!pl.cch&&!EW){tuTradeResumeRide();return}
+   if(u.tradeSold&&!u.tradeFinished&&!LNA.nx){tuTradeFinish();return}
++  if(!u.st&&!LNA.nx&&LNA.tradeHomeOpen){LNA.tradeHomeOpen=0;if(tuCnt()&&tuTradeHomeDone(LV()))return;tuTradeGuide();tuShow()}
+   if(!LNA.nx&&LNA.mRoom!==(EW||null)){tuTradeGuide();tuShow()}
+  }if(EW)return;
+  if(!u){luS-=dt;if(luS<=0){luS=1.5;luWorld()}return}
+@@ -6608,8 +6652,7 @@
+  else if(u.s==='k'&&u.i){if(!LNA.arm){if(!LNA.tg)LNA.tg={x:LNA.p.F[0],y:LNA.p.F[1]};if(nr){LNA.arm=1;LNA.tg=null;LNA.nx=1;tuPlay('K',()=>{LNA.nx=0;tuMobs()})}}else if(!ens.some(e=>e.tut&&!e.dead))ok(()=>tuS('q'))}
+  else if(u.s==='q'&&u.i){if(pl.cds.some(c=>c>0)&&!u.sk){u.sk=1;tuShow()}if(!u.po&&P.pot<1)P.pot=1;if(!u.po&&pl.hp>=S.HP*.95)pl.hp=S.HP*.6;if(!u.sk&&pl.mp<S.MP*.6)pl.mp=S.MP;if(u.sk&&u.ds&&u.po)ok(()=>after(.7,()=>luT([['lun','완벽해요! 위험하면 부끄러워 말고 도망치고요.','joy'],['jg','도망치는 건 자신 있어요. 42년 했거든요.','flat'],['lun','…오늘은 안 도망쳤잖아요.','flat'],['jg','(어. 그러네.)','wow']],()=>tuPlay('H',tuNext))))}
+  else if(u.s==='m'&&u.i){
+-  if(!u.st){if(LNA.tradeHomeOpen){LNA.tradeHomeOpen=0;if(tuCnt()&&tuTradeHomeDone(LV()))return;tuTradeGuide();tuShow()}if(!LNA.tg)tuTradeGuide();const near=LNA.tg&&dist(pl,LNA.tg)<2.6;if(!near)LNA.arm=0;else if(!LNA.arm)tuTradeHomeOpen()}
+-  else if(!LNA.tg){tuTradeGuide();tuShow()}
++  if(!LNA.tg){tuTradeGuide();tuShow()}
+  }
+  else if(u.s==='g'&&u.i){tuGearStart(u);const e=!!(P.gear.b&&P.gear.b.n==='루나가 고쳐 준 장화'),k=tuGearReady(u);if(e!==!!u.eq||k!==!!u.up){u.eq=e?1:0;u.up=k?1:0;tuShow()}if(e&&k)ok(()=>luT([['jg','…딱 맞아요. 발이 안 시려요.','wow'],['lun','헤헤. 그거 신고 멀리멀리 가요. 자, 저는 지도를 마저 그려야 해서!','joy']],()=>tuPlay('G',()=>tuGearFinish(u))))}
+  else if(u.s==='e'&&u.i){if(!u.w2&&nr){u.w2=1;LNA.tg=null;luT([['lun','짠! 여기가 놀이마당이에요. 뭐부터 할래요?','joy']],()=>{tuShow();tuFair()})}else if(u.w2&&!u.fr){if(!LNA.tg&&dist(pl,{x:LNA.p.T[0],y:LNA.p.T[1]})>4)LNA.tg={x:LNA.p.T[0],y:LNA.p.T[1]};if(LNA.tg&&dist(pl,LNA.tg)<2.2){u.w=0;LNA.tg=null;tuFair()}else if(dist(pl,{x:LNA.p.T[0],y:LNA.p.T[1]})<=4){if((u.w=(u.w||0)+dt)>6){u.w=0;LNA.tg=null;tuFair()}}else u.w=0}else if(u.fr)tuFest()}
+@@ -6626,10 +6669,16 @@
+ {const a0=act;act=function(byA){const v=P&&P.tu&&LV(),p=pl&&pl.np;if(p&&p.estateClerk&&byA===1){AU.on=false;AU.d=null;AU.r=false;pads();return}if(tuEstateStage(v)&&p&&p.estateClerk&&p.xid==='re'+v.i){
+  if(byA===1){tuEstateWait();return}if(tuEstateStart(p))return;return
+  }return a0(byA)}}
+-// Day five: the coach and the neighbor's shopkeeper are the real actors.
++// Shop door is a building entrance, never an outdoor trade dialogue.
++// Automatic approach may guide the player, but only a manual action enters or talks.
++{const a0=act;act=function(byA){const p=pl&&pl.np;if(p){const id=p.nid||p.id,c=NPC[id],v=c&&VIL[c.v],door=!!(c&&c.sv==='trade'&&p.door&&p.hd&&p===c.p),actor=!!(v&&p===tuTradeMerchant(v));if(door||actor){
++ if(byA===1){tradeManualWait();return}if(door){if(EW||!props.includes(p)||dist(pl,p)>=2.3||!tuMayorSight(p)){tradeManualWait();return}}
++ else if(!tradeActorReady(v,p)){tradeManualWait();return}
++ }}return a0(byA)}}
++// Day five: the coach and the home/neighbor shopkeepers are real actors.
+ {const a0=act;act=function(byA){const u=tuTradeStage(),p=pl&&pl.np;if(u&&p){
+- const w=tuTradeDest(),coach=(u.st===.5&&p.t3==='co'&&p.xid==='co'+LV().i)||(u.st===1&&u.tradeArrived&&!tuTradeCargo(u)&&!u.tradeSold&&p.t3==='co'&&p.xid==='co'+w?.i),merchant=u.st===1&&u.tradeArrived&&w&&p===tuTradeMerchant(w);
+- if(coach||merchant){if(byA===1){AU.on=false;AU.d=null;AU.r=false;pads();return}if(coach?tuTradeCoachStart(p):tuTradeMerchantStart(p))return;return}
++ const w=tuTradeDest(),coach=(u.st===.5&&p.t3==='co'&&p.xid==='co'+LV().i)||(u.st===1&&u.tradeArrived&&!tuTradeCargo(u)&&!u.tradeSold&&p.t3==='co'&&p.xid==='co'+w?.i),home=!u.st&&p===tuTradeMerchant(LV()),merchant=u.st===1&&u.tradeArrived&&w&&p===tuTradeMerchant(w);
++ if(coach||home||merchant){if(byA===1){AU.on=false;AU.d=null;AU.r=false;pads();return}if(coach?tuTradeCoachStart(p):home?tuTradeHomeOpen(p):tuTradeMerchantStart(p))return;return}
+  }return a0(byA)}}
+ // 말 걸기, 선물, 구르기, 물약을 지켜본다
+ {const mk=id=>{const u=P&&P.tu;if(!u||u.s!=='p'||!u.i||!isP(id))return;u.t=u.t||[];if(!u.t.includes(id)){u.t.push(id);u.c=0;tuShow()}},c0=citTalk;citTalk=function(c,...a){mk(c.id);return c0(c,...a)};const n0=npcUI;npcUI=function(id,...a){mk(id);return n0(id,...a)};const g0=gvD;gvD=function(id,...a){const u=P.tu;if(u&&u.s==='p'){u.gf=1;tuShow()}return g0(id,...a)};const d0=dash;dash=function(){const a=pl.dcd;d0();const u=P.tu;if(u&&u.s==='q'&&u.i&&pl.dcd>a&&!u.ds){u.ds=1;tuShow()}};const p0=potion;potion=function(){const a=P.pot;p0();const u=P.tu;if(u&&u.s==='q'&&u.i&&P.pot<a&&!u.po){u.po=1;tuShow()}}}
+@@ -7062,10 +7111,10 @@
+ const trB=(v,i)=>Math.max(1,Math.round(gp(v,i)*(1-hgl(v).d))),trS=(v,i)=>{const p=Math.round(gp(v,i)*(.95+lr('merc')*.02)*(1+hgl(v).d));return P.king===own(v)?p:Math.round(p*(1-TAX(own(v))/100))};
+ let TRD=null;
+ {const W=[1,2,3,4,9,12,13,17],s0=sxOf,o0=openLn;sxOf=function(id){return isMc(id)?W.includes(mcRg(id))?'w':'m':s0(id)};openLn=function(id,...a){const o=o0(id,...a);return isMc(id)&&!P.dk&&!(P.fb&&P.fb[0])&&rpV(id)>-2?MCL[mcRg(id)][0]:o}}
+-tradeUI=function(v){if(!window.WKD){return}const lesson=tuTradeMode(v);if(lesson==='home')LNA.tradeHomeOpen=1;const n=v.rg%18,L=MCL[n];let sel=TRD&&TRD.v===v.i?TRD.sel:0,q=1,mood=0,say=L[0],mt=0;mode='ui';hold=false;jend();const ov=$('ov'),mid='m'+v.i,nm=isMc(mid)?NPC[mid].n:`${NAT[v.rg].n} 상인`;TRD={v:v.i,sel};
++tradeUI=function(v){if(!window.WKD||!tradeActorReady(v)){return}const lesson=tuTradeMode(v);if(lesson==='home')LNA.tradeHomeOpen=1;const n=v.rg%18,L=MCL[n];let sel=TRD&&TRD.v===v.i?TRD.sel:0,q=1,mood=0,say=L[0],mt=0;mode='ui';hold=false;jend();const ov=$('ov'),mid='m'+v.i,nm=isMc(mid)?NPC[mid].n:`${NAT[v.rg].n} 상인`;TRD={v:v.i,sel};
+  ov.innerHTML=`<div class="trd"><canvas id="trm" width="400" height="430"></canvas><div class="trs"><b>${nm}</b><p id="trq"></p></div><div class="trp"><div class="trh"><b>${NAT[v.rg].n.split(' ')[0]} 교역소</b><span id="trg"></span></div><div class="trc"><i><u id="tru"></u></i><em id="trn"></em></div><div class="trl" id="trl"></div><div class="trd2" id="trd2"></div></div><button id="trk">흥정하기</button><button id="trbg"></button>${X}</div>`;ov.className='on trd_';ov.style.visibility='';ov.querySelector('.x').onclick=lesson?()=>tuTradeClose(v,lesson):closeUI;
+  const cnt=()=>Object.values(P.gd).reduce((a,b)=>a+(b?b[0]:0),0),face=(k,s)=>{mood=k;say=s;$('trq').textContent=s;const c=$('trm');mcDraw(c,n,k,()=>$('trm')===c&&mood===k);c.classList.remove('hop','shk');void c.offsetWidth;c.classList.add(k===1?'shk':'hop')};
+- const best=i=>{let b=0,t=null;for(const o of VIL)if(P.vis[o.i]&&o.i!==v.i&&o.s>1){const p=Math.round(gp(o,i)*(.95+lr('merc')*.02)*(P.king===own(o)?1:1-TAX(own(o))/100));if(p>b){b=p;t=o}}return[t,b]};
++ const best=i=>{let b=0,t=null;for(const o of VIL)if(P.vis[o.i]&&o.i!==v.i&&NPC['m'+o.i]){const p=Math.round(gp(o,i)*(.95+lr('merc')*.02)*(P.king===own(o)?1:1-TAX(own(o))/100));if(p>b){b=p;t=o}}return[t,b]};
+  const list=()=>{$('trg').textContent=`${P.gold.toLocaleString()}골드`;const c=cnt(),m=gcap();$('tru').style.width=Math.min(100,c/m*100)+'%';const wt=Math.round((1-wtMul())*100);$('trn').textContent=`짐 ${c}/${m}${wt?` · 걸음 -${wt}%`:''}`;$('trn').style.color=wt?'#ff9a7a':'';{const k=(P.pk||0)+1,b=$('trbg'),z=PKS[k];if(b){b.style.display=z&&!P.tu?'':'none';if(lesson==='home'){b.style.display='';b.disabled=!tuCnt();b.innerHTML='밀 준비 완료<small>최소 1개 보유</small>';b.onclick=()=>{if(tuCnt())tuTradeClose(v,'home')}}else if(lesson==='sell'&&tuTradeStage()?.tradeSold){b.style.display='';b.disabled=false;b.innerHTML='거래 완료<small>실제 판매 확인</small>';b.onclick=()=>tuTradeClose(v,'sell')}else if(z){b.innerHTML=`${z[0]}<small>${z[2].toLocaleString()}골드 · 짐 ${z[1]}칸</small>`;b.disabled=P.gold<z[2];b.onclick=()=>{P.gold-=z[2];P.pk=k;sfx('leg');lg(`${js(z[0],'을','를')} 샀다. 이제 더 많이 싣고 다닐 수 있다.`);save();list();det()}}}}$('trl').innerHTML=GOODS.map((g,i)=>{const p=trB(v,i),h=P.gd[i]||[0,0],r=gp(v,i)/g[1];return`<button data-i="${i}" class="${i===sel?'on':''}"><img src="${wkURL(32+i)}" alt=""><b>${g[0]}</b><span class="${r<.85?'lo':r>1.2?'hi':''}">${p}${r<.85?' ▼':r>1.2?' ▲':''}</span>${h[0]?`<em>${h[0]}</em>`:''}</button>`}).join('');$('trl').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=TRD.sel=+b.dataset.i;q=1;sfx('ui');list();det()})};
+  const det=()=>{const g=GOODS[sel],b=trB(v,sel),s=trS(v,sel),h=P.gd[sel]||[0,0],mb=Math.max(0,Math.min(gcap()-cnt(),Math.floor(P.gold/b))),mx=Math.max(1,mb,h[0]);q=Math.max(1,Math.min(q,mx));const[t,bp]=best(sel),ref=h[0]?h[1]:b,tip=h[0]?`산 값 ${Math.round(h[1])} · 지금 팔면 ${s>=h[1]?'+':''}${Math.round(s-h[1])}`:`보통 ${g[1]}골드`,tp=t?`${t.n}에서 ${bp}골드 (${bp>=ref?'+':''}${Math.round(bp-ref)})`:'다른 마을에 가 보면 값을 비교해 준다';
+   $('trd2').innerHTML=`<div class="tri"><b>${g[0]}</b> <span>${tip}</span><small>${tp}</small></div><div class="trn2"><button data-q="-1">−</button><b>${q}</b><button data-q="1">+</button><button data-q="99">최대</button></div><button id="trb" ${mb>=q?'':'disabled'}>사기<small>${(b*q).toLocaleString()}골드</small></button><button id="trv" ${h[0]>=q&&tuTradeSellable(v,sel,q)?'':'disabled'}>팔기<small>${(s*q).toLocaleString()}골드</small></button>`;
