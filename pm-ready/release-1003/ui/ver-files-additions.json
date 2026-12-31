@@ -1,0 +1,874 @@
+{
+  "ui/menu_icons/astell/icon-0.webp": [
+    "812d6d7177",
+    115950
+  ],
+  "ui/menu_icons/astell/icon-1.webp": [
+    "cc075bdf36",
+    131940
+  ],
+  "ui/menu_icons/astell/icon-10.webp": [
+    "1d9ee38cde",
+    124700
+  ],
+  "ui/menu_icons/astell/icon-11.webp": [
+    "77e65158af",
+    133110
+  ],
+  "ui/menu_icons/astell/icon-2.webp": [
+    "5eebeedc5e",
+    136276
+  ],
+  "ui/menu_icons/astell/icon-3.webp": [
+    "2b1b8e62af",
+    121420
+  ],
+  "ui/menu_icons/astell/icon-4.webp": [
+    "7a9d97cb0d",
+    123536
+  ],
+  "ui/menu_icons/astell/icon-5.webp": [
+    "59bc8e82bb",
+    155370
+  ],
+  "ui/menu_icons/astell/icon-6.webp": [
+    "9c871b40f0",
+    129052
+  ],
+  "ui/menu_icons/astell/icon-7.webp": [
+    "abfbe01a0b",
+    97654
+  ],
+  "ui/menu_icons/astell/icon-8.webp": [
+    "4f932b31fb",
+    126776
+  ],
+  "ui/menu_icons/astell/icon-9.webp": [
+    "366394c9d3",
+    162660
+  ],
+  "ui/menu_icons/bellona/icon-0.webp": [
+    "5b8c114f40",
+    128652
+  ],
+  "ui/menu_icons/bellona/icon-1.webp": [
+    "bcc189c3c1",
+    140502
+  ],
+  "ui/menu_icons/bellona/icon-10.webp": [
+    "78da9bc082",
+    146444
+  ],
+  "ui/menu_icons/bellona/icon-11.webp": [
+    "86cdf0d1c7",
+    160362
+  ],
+  "ui/menu_icons/bellona/icon-2.webp": [
+    "b8b61050ad",
+    137956
+  ],
+  "ui/menu_icons/bellona/icon-3.webp": [
+    "50731a26f6",
+    134168
+  ],
+  "ui/menu_icons/bellona/icon-4.webp": [
+    "170a2bcd02",
+    131282
+  ],
+  "ui/menu_icons/bellona/icon-5.webp": [
+    "0fd9d65374",
+    151868
+  ],
+  "ui/menu_icons/bellona/icon-6.webp": [
+    "44a5587379",
+    142280
+  ],
+  "ui/menu_icons/bellona/icon-7.webp": [
+    "8f75c08012",
+    112442
+  ],
+  "ui/menu_icons/bellona/icon-8.webp": [
+    "2811c717de",
+    146690
+  ],
+  "ui/menu_icons/bellona/icon-9.webp": [
+    "68443b61e9",
+    179228
+  ],
+  "ui/menu_icons/cheongram/icon-0.webp": [
+    "396143c8cc",
+    114670
+  ],
+  "ui/menu_icons/cheongram/icon-1.webp": [
+    "9e45371825",
+    128566
+  ],
+  "ui/menu_icons/cheongram/icon-10.webp": [
+    "43a62bcc4b",
+    112776
+  ],
+  "ui/menu_icons/cheongram/icon-11.webp": [
+    "dcd56ef8db",
+    140114
+  ],
+  "ui/menu_icons/cheongram/icon-2.webp": [
+    "d6c00a5cbb",
+    126218
+  ],
+  "ui/menu_icons/cheongram/icon-3.webp": [
+    "baf40a5cc5",
+    98006
+  ],
+  "ui/menu_icons/cheongram/icon-4.webp": [
+    "50893286b3",
+    118694
+  ],
+  "ui/menu_icons/cheongram/icon-5.webp": [
+    "ac7ad4329a",
+    142052
+  ],
+  "ui/menu_icons/cheongram/icon-6.webp": [
+    "c28683d1f4",
+    133176
+  ],
+  "ui/menu_icons/cheongram/icon-7.webp": [
+    "769b45cfee",
+    98350
+  ],
+  "ui/menu_icons/cheongram/icon-8.webp": [
+    "c3afc6ec87",
+    126262
+  ],
+  "ui/menu_icons/cheongram/icon-9.webp": [
+    "16f0f517cc",
+    150852
+  ],
+  "ui/menu_icons/frosthelm/icon-0.webp": [
+    "99e6ce61fc",
+    139290
+  ],
+  "ui/menu_icons/frosthelm/icon-1.webp": [
+    "0776e8fab3",
+    138536
+  ],
+  "ui/menu_icons/frosthelm/icon-10.webp": [
+    "42e47a83cb",
+    119994
+  ],
+  "ui/menu_icons/frosthelm/icon-11.webp": [
+    "9db4f58c5f",
+    147026
+  ],
+  "ui/menu_icons/frosthelm/icon-2.webp": [
+    "fc995b803c",
+    145766
+  ],
+  "ui/menu_icons/frosthelm/icon-3.webp": [
+    "cb9fececd8",
+    128266
+  ],
+  "ui/menu_icons/frosthelm/icon-4.webp": [
+    "2b4b420539",
+    127868
+  ],
+  "ui/menu_icons/frosthelm/icon-5.webp": [
+    "9197562eb4",
+    136628
+  ],
+  "ui/menu_icons/frosthelm/icon-6.webp": [
+    "4bc2f6e96d",
+    138428
+  ],
+  "ui/menu_icons/frosthelm/icon-7.webp": [
+    "87f711f9d4",
+    91054
+  ],
+  "ui/menu_icons/frosthelm/icon-8.webp": [
+    "bb4208cc6f",
+    128810
+  ],
+  "ui/menu_icons/frosthelm/icon-9.webp": [
+    "c2355dbf2c",
+    156928
+  ],
+  "ui/menu_icons/gold-dragon/icon-0.webp": [
+    "d68fc2d871",
+    134190
+  ],
+  "ui/menu_icons/gold-dragon/icon-1.webp": [
+    "f54aa35e6a",
+    143054
+  ],
+  "ui/menu_icons/gold-dragon/icon-10.webp": [
+    "fe5538b4ed",
+    127742
+  ],
+  "ui/menu_icons/gold-dragon/icon-11.webp": [
+    "9775c124b5",
+    161360
+  ],
+  "ui/menu_icons/gold-dragon/icon-2.webp": [
+    "64165cc4bf",
+    139466
+  ],
+  "ui/menu_icons/gold-dragon/icon-3.webp": [
+    "b8b63745b7",
+    140180
+  ],
+  "ui/menu_icons/gold-dragon/icon-4.webp": [
+    "e48d727987",
+    128278
+  ],
+  "ui/menu_icons/gold-dragon/icon-5.webp": [
+    "74490f94a6",
+    151744
+  ],
+  "ui/menu_icons/gold-dragon/icon-6.webp": [
+    "4b39dfd81a",
+    134836
+  ],
+  "ui/menu_icons/gold-dragon/icon-7.webp": [
+    "dd1120f3e2",
+    111784
+  ],
+  "ui/menu_icons/gold-dragon/icon-8.webp": [
+    "099030e62d",
+    135742
+  ],
+  "ui/menu_icons/gold-dragon/icon-9.webp": [
+    "2cd7a85422",
+    169868
+  ],
+  "ui/menu_icons/greenfield/icon-0.webp": [
+    "d1b2021022",
+    115312
+  ],
+  "ui/menu_icons/greenfield/icon-1.webp": [
+    "3fd538a9f0",
+    121050
+  ],
+  "ui/menu_icons/greenfield/icon-10.webp": [
+    "c239c0bde5",
+    110912
+  ],
+  "ui/menu_icons/greenfield/icon-11.webp": [
+    "de2fcf1901",
+    143336
+  ],
+  "ui/menu_icons/greenfield/icon-2.webp": [
+    "06ecfc9b65",
+    132972
+  ],
+  "ui/menu_icons/greenfield/icon-3.webp": [
+    "207c0d4de6",
+    134486
+  ],
+  "ui/menu_icons/greenfield/icon-4.webp": [
+    "da9d2249fe",
+    120364
+  ],
+  "ui/menu_icons/greenfield/icon-5.webp": [
+    "d2006eba55",
+    147658
+  ],
+  "ui/menu_icons/greenfield/icon-6.webp": [
+    "8813ede6fa",
+    135936
+  ],
+  "ui/menu_icons/greenfield/icon-7.webp": [
+    "720b41f732",
+    83078
+  ],
+  "ui/menu_icons/greenfield/icon-8.webp": [
+    "05aef4b916",
+    130522
+  ],
+  "ui/menu_icons/greenfield/icon-9.webp": [
+    "d9ea0e6d28",
+    150298
+  ],
+  "ui/menu_icons/grosh/icon-0.webp": [
+    "c89f60937e",
+    126532
+  ],
+  "ui/menu_icons/grosh/icon-1.webp": [
+    "659fb8c77a",
+    146636
+  ],
+  "ui/menu_icons/grosh/icon-10.webp": [
+    "281c541339",
+    119240
+  ],
+  "ui/menu_icons/grosh/icon-11.webp": [
+    "8b2f8996e5",
+    164100
+  ],
+  "ui/menu_icons/grosh/icon-2.webp": [
+    "4398864130",
+    167556
+  ],
+  "ui/menu_icons/grosh/icon-3.webp": [
+    "dc5dd95683",
+    147506
+  ],
+  "ui/menu_icons/grosh/icon-4.webp": [
+    "d39db8f3e5",
+    135210
+  ],
+  "ui/menu_icons/grosh/icon-5.webp": [
+    "665111052a",
+    158266
+  ],
+  "ui/menu_icons/grosh/icon-6.webp": [
+    "33c2887d02",
+    148354
+  ],
+  "ui/menu_icons/grosh/icon-7.webp": [
+    "8c931918af",
+    124560
+  ],
+  "ui/menu_icons/grosh/icon-8.webp": [
+    "b919f6b18d",
+    142886
+  ],
+  "ui/menu_icons/grosh/icon-9.webp": [
+    "f75ff00c5e",
+    164298
+  ],
+  "ui/menu_icons/harkan/icon-0.webp": [
+    "e1e1897dd8",
+    133400
+  ],
+  "ui/menu_icons/harkan/icon-1.webp": [
+    "b62fa0603e",
+    136030
+  ],
+  "ui/menu_icons/harkan/icon-10.webp": [
+    "6d765eae46",
+    121080
+  ],
+  "ui/menu_icons/harkan/icon-11.webp": [
+    "6d90dc7c7d",
+    160398
+  ],
+  "ui/menu_icons/harkan/icon-2.webp": [
+    "04fab84751",
+    142194
+  ],
+  "ui/menu_icons/harkan/icon-3.webp": [
+    "8496e7df50",
+    135326
+  ],
+  "ui/menu_icons/harkan/icon-4.webp": [
+    "0c06557559",
+    131978
+  ],
+  "ui/menu_icons/harkan/icon-5.webp": [
+    "3c28902211",
+    159164
+  ],
+  "ui/menu_icons/harkan/icon-6.webp": [
+    "9b3b357a67",
+    152242
+  ],
+  "ui/menu_icons/harkan/icon-7.webp": [
+    "667fdb0e58",
+    111754
+  ],
+  "ui/menu_icons/harkan/icon-8.webp": [
+    "e2caf86d1b",
+    136364
+  ],
+  "ui/menu_icons/harkan/icon-9.webp": [
+    "2655feca81",
+    175344
+  ],
+  "ui/menu_icons/icon-0.webp": [
+    "d4f6d9e9d1",
+    74132
+  ],
+  "ui/menu_icons/icon-1.webp": [
+    "f09960c220",
+    90698
+  ],
+  "ui/menu_icons/icon-10.webp": [
+    "96ae0c8466",
+    70820
+  ],
+  "ui/menu_icons/icon-11.webp": [
+    "c1fd154a9e",
+    91258
+  ],
+  "ui/menu_icons/icon-2.webp": [
+    "c1e596ae83",
+    92294
+  ],
+  "ui/menu_icons/icon-3.webp": [
+    "9d62cef64a",
+    69714
+  ],
+  "ui/menu_icons/icon-4.webp": [
+    "4e5bdf151c",
+    82254
+  ],
+  "ui/menu_icons/icon-5.webp": [
+    "95ad53408c",
+    90500
+  ],
+  "ui/menu_icons/icon-6.webp": [
+    "2268bd137b",
+    92564
+  ],
+  "ui/menu_icons/icon-7.webp": [
+    "98fb728ce4",
+    56868
+  ],
+  "ui/menu_icons/icon-8.webp": [
+    "5392f0f903",
+    89248
+  ],
+  "ui/menu_icons/icon-9.webp": [
+    "107066b560",
+    111218
+  ],
+  "ui/menu_icons/jaegyu-native.webp": [
+    "5637be15d4",
+    9594
+  ],
+  "ui/menu_icons/karadum/icon-0.webp": [
+    "3c1c124401",
+    130016
+  ],
+  "ui/menu_icons/karadum/icon-1.webp": [
+    "8cb9d80f35",
+    148488
+  ],
+  "ui/menu_icons/karadum/icon-10.webp": [
+    "7f602f6987",
+    139788
+  ],
+  "ui/menu_icons/karadum/icon-11.webp": [
+    "8ce165c455",
+    167080
+  ],
+  "ui/menu_icons/karadum/icon-2.webp": [
+    "4727c475fe",
+    152132
+  ],
+  "ui/menu_icons/karadum/icon-3.webp": [
+    "35eca8d74c",
+    119310
+  ],
+  "ui/menu_icons/karadum/icon-4.webp": [
+    "a2dc64afc2",
+    141824
+  ],
+  "ui/menu_icons/karadum/icon-5.webp": [
+    "126f9f332e",
+    155774
+  ],
+  "ui/menu_icons/karadum/icon-6.webp": [
+    "17eef7d1db",
+    147426
+  ],
+  "ui/menu_icons/karadum/icon-7.webp": [
+    "f9db746fce",
+    106400
+  ],
+  "ui/menu_icons/karadum/icon-8.webp": [
+    "a6a5d55c85",
+    146598
+  ],
+  "ui/menu_icons/karadum/icon-9.webp": [
+    "6423828668",
+    182530
+  ],
+  "ui/menu_icons/luminar/icon-0.webp": [
+    "a49a97dce5",
+    103614
+  ],
+  "ui/menu_icons/luminar/icon-1.webp": [
+    "2fb03a42d3",
+    123296
+  ],
+  "ui/menu_icons/luminar/icon-10.webp": [
+    "72cfbe49ff",
+    93908
+  ],
+  "ui/menu_icons/luminar/icon-11.webp": [
+    "f6dc52436f",
+    135298
+  ],
+  "ui/menu_icons/luminar/icon-2.webp": [
+    "bb806c324e",
+    136300
+  ],
+  "ui/menu_icons/luminar/icon-3.webp": [
+    "c5d9508ab9",
+    83012
+  ],
+  "ui/menu_icons/luminar/icon-4.webp": [
+    "825d57f8fc",
+    105960
+  ],
+  "ui/menu_icons/luminar/icon-5.webp": [
+    "f9fbf54aa3",
+    125678
+  ],
+  "ui/menu_icons/luminar/icon-6.webp": [
+    "851369a408",
+    126564
+  ],
+  "ui/menu_icons/luminar/icon-7.webp": [
+    "0ea2c249ea",
+    79164
+  ],
+  "ui/menu_icons/luminar/icon-8.webp": [
+    "067f06391e",
+    127856
+  ],
+  "ui/menu_icons/luminar/icon-9.webp": [
+    "7d96f20027",
+    146532
+  ],
+  "ui/menu_icons/moonshade/icon-0.webp": [
+    "2bbbc82ecd",
+    119670
+  ],
+  "ui/menu_icons/moonshade/icon-1.webp": [
+    "6dc9bb5d81",
+    137144
+  ],
+  "ui/menu_icons/moonshade/icon-10.webp": [
+    "31bea9e7c0",
+    122030
+  ],
+  "ui/menu_icons/moonshade/icon-11.webp": [
+    "ccee680324",
+    153330
+  ],
+  "ui/menu_icons/moonshade/icon-2.webp": [
+    "efa099d836",
+    146458
+  ],
+  "ui/menu_icons/moonshade/icon-3.webp": [
+    "6f16262c30",
+    128024
+  ],
+  "ui/menu_icons/moonshade/icon-4.webp": [
+    "1f57cdbcb3",
+    133080
+  ],
+  "ui/menu_icons/moonshade/icon-5.webp": [
+    "025ec05829",
+    147368
+  ],
+  "ui/menu_icons/moonshade/icon-6.webp": [
+    "50418311f7",
+    141350
+  ],
+  "ui/menu_icons/moonshade/icon-7.webp": [
+    "85c31503ee",
+    88756
+  ],
+  "ui/menu_icons/moonshade/icon-8.webp": [
+    "b9ee603c06",
+    127658
+  ],
+  "ui/menu_icons/moonshade/icon-9.webp": [
+    "938160d303",
+    171090
+  ],
+  "ui/menu_icons/nox/icon-0.webp": [
+    "bcc09703b5",
+    107668
+  ],
+  "ui/menu_icons/nox/icon-1.webp": [
+    "5c332f7694",
+    120628
+  ],
+  "ui/menu_icons/nox/icon-10.webp": [
+    "0a80ea4a43",
+    110308
+  ],
+  "ui/menu_icons/nox/icon-11.webp": [
+    "1ba7756816",
+    124816
+  ],
+  "ui/menu_icons/nox/icon-2.webp": [
+    "cdbf4ad5a7",
+    134220
+  ],
+  "ui/menu_icons/nox/icon-3.webp": [
+    "e60dab60c4",
+    126914
+  ],
+  "ui/menu_icons/nox/icon-4.webp": [
+    "2c31c1d312",
+    108400
+  ],
+  "ui/menu_icons/nox/icon-5.webp": [
+    "2b570adc25",
+    123608
+  ],
+  "ui/menu_icons/nox/icon-6.webp": [
+    "5a03072812",
+    127526
+  ],
+  "ui/menu_icons/nox/icon-7.webp": [
+    "d5134c9561",
+    82354
+  ],
+  "ui/menu_icons/nox/icon-8.webp": [
+    "4365de1301",
+    117278
+  ],
+  "ui/menu_icons/nox/icon-9.webp": [
+    "30b8491163",
+    151440
+  ],
+  "ui/menu_icons/roen/icon-0.webp": [
+    "27eb473fe2",
+    94954
+  ],
+  "ui/menu_icons/roen/icon-1.webp": [
+    "4c020219fe",
+    124986
+  ],
+  "ui/menu_icons/roen/icon-10.webp": [
+    "e51cd0e716",
+    101630
+  ],
+  "ui/menu_icons/roen/icon-11.webp": [
+    "158afbfd67",
+    131910
+  ],
+  "ui/menu_icons/roen/icon-2.webp": [
+    "51bfcf961a",
+    120036
+  ],
+  "ui/menu_icons/roen/icon-3.webp": [
+    "9e448bac92",
+    65402
+  ],
+  "ui/menu_icons/roen/icon-4.webp": [
+    "cb8b35f0a2",
+    107756
+  ],
+  "ui/menu_icons/roen/icon-5.webp": [
+    "961c7dc49e",
+    131736
+  ],
+  "ui/menu_icons/roen/icon-6.webp": [
+    "d681d090ce",
+    122984
+  ],
+  "ui/menu_icons/roen/icon-7.webp": [
+    "fb1978c0d2",
+    85474
+  ],
+  "ui/menu_icons/roen/icon-8.webp": [
+    "27d4593a55",
+    120852
+  ],
+  "ui/menu_icons/roen/icon-9.webp": [
+    "328e2c7cb1",
+    153038
+  ],
+  "ui/menu_icons/shahra/icon-0.webp": [
+    "0328b53e17",
+    119912
+  ],
+  "ui/menu_icons/shahra/icon-1.webp": [
+    "9344c1b0d2",
+    130634
+  ],
+  "ui/menu_icons/shahra/icon-10.webp": [
+    "d4d722a23f",
+    159928
+  ],
+  "ui/menu_icons/shahra/icon-11.webp": [
+    "d30a848d5f",
+    168360
+  ],
+  "ui/menu_icons/shahra/icon-2.webp": [
+    "fe253c4343",
+    148480
+  ],
+  "ui/menu_icons/shahra/icon-3.webp": [
+    "45a6090377",
+    138880
+  ],
+  "ui/menu_icons/shahra/icon-4.webp": [
+    "0b8d1c2bca",
+    131538
+  ],
+  "ui/menu_icons/shahra/icon-5.webp": [
+    "e987206732",
+    153434
+  ],
+  "ui/menu_icons/shahra/icon-6.webp": [
+    "6af5c41ac7",
+    143280
+  ],
+  "ui/menu_icons/shahra/icon-7.webp": [
+    "2a37717480",
+    123794
+  ],
+  "ui/menu_icons/shahra/icon-8.webp": [
+    "87622f4d8f",
+    137306
+  ],
+  "ui/menu_icons/shahra/icon-9.webp": [
+    "5e9fee7d91",
+    167872
+  ],
+  "ui/menu_icons/sylvanes/icon-0.webp": [
+    "d719041769",
+    113514
+  ],
+  "ui/menu_icons/sylvanes/icon-1.webp": [
+    "a93ebc00a7",
+    132232
+  ],
+  "ui/menu_icons/sylvanes/icon-10.webp": [
+    "04dc6e024f",
+    116368
+  ],
+  "ui/menu_icons/sylvanes/icon-11.webp": [
+    "76f23e4fa2",
+    142930
+  ],
+  "ui/menu_icons/sylvanes/icon-2.webp": [
+    "8942d7bf20",
+    138422
+  ],
+  "ui/menu_icons/sylvanes/icon-3.webp": [
+    "36bf01f66d",
+    102346
+  ],
+  "ui/menu_icons/sylvanes/icon-4.webp": [
+    "0c9dde3e7f",
+    129054
+  ],
+  "ui/menu_icons/sylvanes/icon-5.webp": [
+    "1b54ad83d8",
+    150102
+  ],
+  "ui/menu_icons/sylvanes/icon-6.webp": [
+    "4614f80cc7",
+    140110
+  ],
+  "ui/menu_icons/sylvanes/icon-7.webp": [
+    "a38f341cbb",
+    104726
+  ],
+  "ui/menu_icons/sylvanes/icon-8.webp": [
+    "11f02530ad",
+    129634
+  ],
+  "ui/menu_icons/sylvanes/icon-9.webp": [
+    "6d4e088efe",
+    160880
+  ],
+  "ui/menu_icons/urgan/icon-0.webp": [
+    "239b79e1b8",
+    119038
+  ],
+  "ui/menu_icons/urgan/icon-1.webp": [
+    "747b9315fc",
+    139680
+  ],
+  "ui/menu_icons/urgan/icon-10.webp": [
+    "4eee73d0a1",
+    124110
+  ],
+  "ui/menu_icons/urgan/icon-11.webp": [
+    "9d2187eaad",
+    143642
+  ],
+  "ui/menu_icons/urgan/icon-2.webp": [
+    "058b9db791",
+    147518
+  ],
+  "ui/menu_icons/urgan/icon-3.webp": [
+    "cad8077e73",
+    124640
+  ],
+  "ui/menu_icons/urgan/icon-4.webp": [
+    "c36a19d06d",
+    127402
+  ],
+  "ui/menu_icons/urgan/icon-5.webp": [
+    "6cfb7ad853",
+    150650
+  ],
+  "ui/menu_icons/urgan/icon-6.webp": [
+    "85e74ec03d",
+    139570
+  ],
+  "ui/menu_icons/urgan/icon-7.webp": [
+    "b9c93b01e3",
+    107448
+  ],
+  "ui/menu_icons/urgan/icon-8.webp": [
+    "5507a5972c",
+    130492
+  ],
+  "ui/menu_icons/urgan/icon-9.webp": [
+    "991fededcb",
+    158870
+  ],
+  "ui/menu_icons/valka/icon-0.webp": [
+    "dce0f0488b",
+    99176
+  ],
+  "ui/menu_icons/valka/icon-1.webp": [
+    "23c90fd99d",
+    123152
+  ],
+  "ui/menu_icons/valka/icon-10.webp": [
+    "2c7b7bb992",
+    93072
+  ],
+  "ui/menu_icons/valka/icon-11.webp": [
+    "e0f5127b07",
+    122204
+  ],
+  "ui/menu_icons/valka/icon-2.webp": [
+    "9ef0785937",
+    124104
+  ],
+  "ui/menu_icons/valka/icon-3.webp": [
+    "5480c87594",
+    91298
+  ],
+  "ui/menu_icons/valka/icon-4.webp": [
+    "c92ff04e96",
+    109544
+  ],
+  "ui/menu_icons/valka/icon-5.webp": [
+    "0efc53ee25",
+    121072
+  ],
+  "ui/menu_icons/valka/icon-6.webp": [
+    "7cc884d57d",
+    121182
+  ],
+  "ui/menu_icons/valka/icon-7.webp": [
+    "663d836f0b",
+    80364
+  ],
+  "ui/menu_icons/valka/icon-8.webp": [
+    "a34295f9d7",
+    111772
+  ],
+  "ui/menu_icons/valka/icon-9.webp": [
+    "842d094635",
+    152994
+  ],
+  "ui/speech_bubble_a.webp": [
+    "6fdbbeff8e",
+    466974
+  ]
+}

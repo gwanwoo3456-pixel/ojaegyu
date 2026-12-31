@@ -1,0 +1,1745 @@
+{
+  "ui/menu_icons/icon-5.webp": {
+    "sha1prefix": "95ad53408c",
+    "sha256": "3230626a080d5b0d9c6f1af362d4d1388d50c3bb212d31ee9cb1bbfefb1e76fd",
+    "bytes": 90500,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/jaegyu-native.webp": {
+    "sha1prefix": "5637be15d4",
+    "sha256": "ab875c8fd031539b2adb953712dfae9d0a1d1b92b9bcb7c4eda0f6db59f90ec3",
+    "bytes": 9594,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-0.webp": {
+    "sha1prefix": "d4f6d9e9d1",
+    "sha256": "fe5b4a80fb34c040e80e654bcf3c94f86c91fe853922d8a52c6e032f665542c0",
+    "bytes": 74132,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-9.webp": {
+    "sha1prefix": "107066b560",
+    "sha256": "89b68e27426af1a43dbd5ddc6b45a9a79906ae3a6dcd77b371497c2a368cb65e",
+    "bytes": 111218,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-8.webp": {
+    "sha1prefix": "5392f0f903",
+    "sha256": "8764c3aad17ce5de936873c2ef8af70a385c6eab2b451727f46dbeb60cf6bb45",
+    "bytes": 89248,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-11.webp": {
+    "sha1prefix": "c1fd154a9e",
+    "sha256": "66c2fabcb4b6d0a292df396aafd5f094c8306a577b5209251367ced88f3cd7c6",
+    "bytes": 91258,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-4.webp": {
+    "sha1prefix": "4e5bdf151c",
+    "sha256": "6936d809ac44ecd607be8a86827e1d559b390d544aa8edc49d38ebd528c4ea04",
+    "bytes": 82254,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-7.webp": {
+    "sha1prefix": "98fb728ce4",
+    "sha256": "0996de9a59aa50112a4cf5ecc58350c9c245f0dac9e10f2b186d78e837a2ee9f",
+    "bytes": 56868,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-6.webp": {
+    "sha1prefix": "2268bd137b",
+    "sha256": "b0a4550870237272feea6a9d507efa82005cc4953eff63c02a528ec7e64a2213",
+    "bytes": 92564,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-1.webp": {
+    "sha1prefix": "f09960c220",
+    "sha256": "26f62bb2e86aefc1251d1bafeb099573cc3c50261ea85315e7ac1bfc5e9482ab",
+    "bytes": 90698,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-3.webp": {
+    "sha1prefix": "9d62cef64a",
+    "sha256": "f7b4b745579de4012073185220d801b30e6080f31d4993a06a5f966107077649",
+    "bytes": 69714,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-2.webp": {
+    "sha1prefix": "c1e596ae83",
+    "sha256": "9c3f4f03be7f70e7e4568eb6342300699ecd8398b26133e9c2200b54bf07bac2",
+    "bytes": 92294,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/icon-10.webp": {
+    "sha1prefix": "96ae0c8466",
+    "sha256": "d54c14a0dbda0e9fadb55a87681385caa4f8e13280a8c8fe21fc7d29f79ec79c",
+    "bytes": 70820,
+    "lazyCountryAsset": false,
+    "core": false,
+    "load": "first menu open"
+  },
+  "ui/menu_icons/nox/icon-5.webp": {
+    "sha1prefix": "2b570adc25",
+    "sha256": "3a88dd5481909439a2e906acf0a96024dd3a1b73a8132b3bb462fb825b70e758",
+    "bytes": 123608,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-0.webp": {
+    "sha1prefix": "bcc09703b5",
+    "sha256": "dd8fa17c8478d03b7cbff48a6fea272dae9c4bd2c2481c3de24e8ae3761290ab",
+    "bytes": 107668,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-9.webp": {
+    "sha1prefix": "30b8491163",
+    "sha256": "bca8192b19eda50da79c72108f952bfdd7b4d90b0f5fc0c8d366db658c6ed3c1",
+    "bytes": 151440,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-8.webp": {
+    "sha1prefix": "4365de1301",
+    "sha256": "4c3daceb09efc6c64338fdd32243614acab3020076bd30d858e5480a37787aec",
+    "bytes": 117278,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-11.webp": {
+    "sha1prefix": "1ba7756816",
+    "sha256": "0729fc8b12d38927b37e662b6e3354be1167dd00d9fe5f85bbacf4d20a9167c3",
+    "bytes": 124816,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-4.webp": {
+    "sha1prefix": "2c31c1d312",
+    "sha256": "61acdb557257e79889794d6f2b51c62c696bef8d4c56cdf56461d6b479b33456",
+    "bytes": 108400,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-7.webp": {
+    "sha1prefix": "d5134c9561",
+    "sha256": "a587c0d8c162db08d6ec21fc3208d2949acb873fbbdf0fac13b36fa810c95674",
+    "bytes": 82354,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-6.webp": {
+    "sha1prefix": "5a03072812",
+    "sha256": "fbaf549e3f5cf9caec0f342763e268715858da576a3b3588fe5537c6c8a55f33",
+    "bytes": 127526,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-1.webp": {
+    "sha1prefix": "5c332f7694",
+    "sha256": "bceede0a9b5d6f71e7b4924e7c6b2809c0e0af0475230c74ca065ff9fe0fd1b0",
+    "bytes": 120628,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-3.webp": {
+    "sha1prefix": "e60dab60c4",
+    "sha256": "7b33ec9040cd6f65cadaed8bd0ef773ab3607dfc26bad9fd47ee13dd12f430b9",
+    "bytes": 126914,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-2.webp": {
+    "sha1prefix": "cdbf4ad5a7",
+    "sha256": "02acda94b4063709f35c4422989186f9953f419f09941c07172d92f05cb7abb9",
+    "bytes": 134220,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/nox/icon-10.webp": {
+    "sha1prefix": "0a80ea4a43",
+    "sha256": "430b7481fdd9d379c6cf3e7c33d2800a63c48997ba8a7b4068668f387cc70f44",
+    "bytes": 110308,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-5.webp": {
+    "sha1prefix": "59bc8e82bb",
+    "sha256": "3020d5959327759ea91c094a2bb180bcec97fc6643dab4a0ef0050155a2e69e5",
+    "bytes": 155370,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-0.webp": {
+    "sha1prefix": "812d6d7177",
+    "sha256": "83e2ebe077b6ed92b8e09a30b152f59c192f66e33fc6245c52fe1b527d225a7a",
+    "bytes": 115950,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-9.webp": {
+    "sha1prefix": "366394c9d3",
+    "sha256": "3b1bb21db262365a2403f29cf4dd3cdac1b8f9781360e8553cabd675bdca5b05",
+    "bytes": 162660,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-8.webp": {
+    "sha1prefix": "4f932b31fb",
+    "sha256": "879819bb2326f37fc3b47da8e488d223c76330d47ef81b597f1ff7eef7c56df0",
+    "bytes": 126776,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-11.webp": {
+    "sha1prefix": "77e65158af",
+    "sha256": "66a27b1a272c46e0577e1dc03c9c60c0b5a71c1f8e012571948a206f1524b13b",
+    "bytes": 133110,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-4.webp": {
+    "sha1prefix": "7a9d97cb0d",
+    "sha256": "ead44b5e3199e362e166fb94396dd948e80b6643fb64dc449141211295fb6108",
+    "bytes": 123536,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-7.webp": {
+    "sha1prefix": "abfbe01a0b",
+    "sha256": "4489856f32936165c3c8a495ed99b97794622b46f9ddb13eb8d974cba8a38fac",
+    "bytes": 97654,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-6.webp": {
+    "sha1prefix": "9c871b40f0",
+    "sha256": "4ec8701236b8c4c8c6cf9ee1cdfd35941d453b0cc06ed06eb6329d7e0c320e7e",
+    "bytes": 129052,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-1.webp": {
+    "sha1prefix": "cc075bdf36",
+    "sha256": "6b6ca31ab8076d680987ac0b34a90ebe8fe840b54cc0e66064fc9a1feecf67bb",
+    "bytes": 131940,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-3.webp": {
+    "sha1prefix": "2b1b8e62af",
+    "sha256": "7949352fba67179192b3bc3a9be6aaf4398c71b3f71fd413f7a9daeffae7d12b",
+    "bytes": 121420,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-2.webp": {
+    "sha1prefix": "5eebeedc5e",
+    "sha256": "ff90abfc1ea988768df7099bd6b9559e1edc8324984d0de207b3f71259a8d4d4",
+    "bytes": 136276,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/astell/icon-10.webp": {
+    "sha1prefix": "1d9ee38cde",
+    "sha256": "8753ef4c0dd767936cd36c43e71b75045fa4f4b884b8e8b0ff556aedd02252cb",
+    "bytes": 124700,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-5.webp": {
+    "sha1prefix": "74490f94a6",
+    "sha256": "e276d757b9683a55f291bbf7b23dc3cab85ce7608e6e380409fef5372bbfe5ff",
+    "bytes": 151744,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-0.webp": {
+    "sha1prefix": "d68fc2d871",
+    "sha256": "7f609325eb1e73ac3fdcaa64362230af40fef578ad8bec18e39ef1da84a0130d",
+    "bytes": 134190,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-9.webp": {
+    "sha1prefix": "2cd7a85422",
+    "sha256": "ab8573a169244c7dc91fac868dd42f902afc21ea4d8876c37988cc752d991a5e",
+    "bytes": 169868,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-8.webp": {
+    "sha1prefix": "099030e62d",
+    "sha256": "51c7704db0e471c5f65e268e7cff23aea67965407ab25c2cd74ade3b45f7594c",
+    "bytes": 135742,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-11.webp": {
+    "sha1prefix": "9775c124b5",
+    "sha256": "ce4787f1a8240bbda2f3029a812efa29582766c85413e07e73b28cb138574896",
+    "bytes": 161360,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-4.webp": {
+    "sha1prefix": "e48d727987",
+    "sha256": "f2d75bd6b96b9245468f0186da06b32a35326c8ca461afecb2fd4789fc258f8b",
+    "bytes": 128278,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-7.webp": {
+    "sha1prefix": "dd1120f3e2",
+    "sha256": "9385c81479ce38613fa510d0710f83f003682729e549a96989add65b10a79b6c",
+    "bytes": 111784,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-6.webp": {
+    "sha1prefix": "4b39dfd81a",
+    "sha256": "e4fd59a210252ff97adeba745a9f86b2942089b580ce5a8052feb6870e9b1013",
+    "bytes": 134836,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-1.webp": {
+    "sha1prefix": "f54aa35e6a",
+    "sha256": "b052b5cb28095c876312a57f3a40480855aed0f4c4f8bda2adc664f999d836d7",
+    "bytes": 143054,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-3.webp": {
+    "sha1prefix": "b8b63745b7",
+    "sha256": "64f45c51101e473f64f2fabd3ed950aca04364ecf67f2ade9e646130a7084d74",
+    "bytes": 140180,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-2.webp": {
+    "sha1prefix": "64165cc4bf",
+    "sha256": "81be5364d2fe13c2be64df9530d14aa589d1b1a9f91c3d5ee07bcdde4b606f09",
+    "bytes": 139466,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/gold-dragon/icon-10.webp": {
+    "sha1prefix": "fe5538b4ed",
+    "sha256": "53b30addcfb2c144a95bb44a988249c6d8dc16a157d37cd7eeb6e80715031430",
+    "bytes": 127742,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-5.webp": {
+    "sha1prefix": "d2006eba55",
+    "sha256": "fe6a285b7dcde720dfe23b74f09fc043bae0e98173fd453cbb7dc6e942340b3a",
+    "bytes": 147658,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-0.webp": {
+    "sha1prefix": "d1b2021022",
+    "sha256": "e7f02c4853b9105a524f3915a112c4742d3bf8230bec55abe016a1e8e27e6e3f",
+    "bytes": 115312,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-9.webp": {
+    "sha1prefix": "d9ea0e6d28",
+    "sha256": "0e75b55700c07a808a99b6ae7d7bb00afd89f7e2a34db23321766cf6e2bc2472",
+    "bytes": 150298,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-8.webp": {
+    "sha1prefix": "05aef4b916",
+    "sha256": "f08315904e846d959651f03e27ab46fc06d219b6dc929bf35c23e86c9782c5b6",
+    "bytes": 130522,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-11.webp": {
+    "sha1prefix": "de2fcf1901",
+    "sha256": "f06c9c63bb54e84ec93c5c1717a843e939f5d5ce17d48144a5d48bac9fb03113",
+    "bytes": 143336,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-4.webp": {
+    "sha1prefix": "da9d2249fe",
+    "sha256": "e874c6b8afac8937114e5b6a488ca03bad48150d45622c6d2b0fe492cf6f8779",
+    "bytes": 120364,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-7.webp": {
+    "sha1prefix": "720b41f732",
+    "sha256": "0568c117f78393ea1727047ae451fe9bf2ac3eac12ff46155701646b7b3060d4",
+    "bytes": 83078,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-6.webp": {
+    "sha1prefix": "8813ede6fa",
+    "sha256": "524d0ded20fda4b98b8e0386e8128c86b8f082150e81832c0c88495c3c18a5ff",
+    "bytes": 135936,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-1.webp": {
+    "sha1prefix": "3fd538a9f0",
+    "sha256": "e8889bd85df9774d2842229ff4f9c09574ee1571ef54e28c67366b57d12db4cc",
+    "bytes": 121050,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-3.webp": {
+    "sha1prefix": "207c0d4de6",
+    "sha256": "9872e5381a7649f2a88e92fb2ad40d5345f10a2e7e89f138d24bcf26505e738d",
+    "bytes": 134486,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-2.webp": {
+    "sha1prefix": "06ecfc9b65",
+    "sha256": "1113386c2fbcce71514782c286a3c6cce40502833ea8fbc332c363944cc4f629",
+    "bytes": 132972,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/greenfield/icon-10.webp": {
+    "sha1prefix": "c239c0bde5",
+    "sha256": "9377bfcb92b0465daffae335c3b8be0991a7c59053d99c18ba782c9c42739d74",
+    "bytes": 110912,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-5.webp": {
+    "sha1prefix": "e987206732",
+    "sha256": "849e7d04472e8fac6056bcbe478e8f7dbaa909863dadd2da02033e7a21527a32",
+    "bytes": 153434,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-0.webp": {
+    "sha1prefix": "0328b53e17",
+    "sha256": "5c408475b4979afca10f54d2120443c7889ac378ed6232747b9f3a2cc46d02bc",
+    "bytes": 119912,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-9.webp": {
+    "sha1prefix": "5e9fee7d91",
+    "sha256": "5a14669908ce8d07b86f75ad53813dd7644e921abfe18a3cdff1a0127b66756a",
+    "bytes": 167872,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-8.webp": {
+    "sha1prefix": "87622f4d8f",
+    "sha256": "e7eb5a1068bc7f2b8023c33a0b0da18e0801146a780fba7f5d4f2e3197f892e2",
+    "bytes": 137306,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-11.webp": {
+    "sha1prefix": "d30a848d5f",
+    "sha256": "527edf98e6a931374a72df8087d8150f5e52181dc39ce2b7e239c296514e0c0c",
+    "bytes": 168360,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-4.webp": {
+    "sha1prefix": "0b8d1c2bca",
+    "sha256": "0bdf210bf1e8e0a0e1c8783c6ad0dd095203c37b3652a5859f9cf800d331a60f",
+    "bytes": 131538,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-7.webp": {
+    "sha1prefix": "2a37717480",
+    "sha256": "96a371dd996a6f02b8b9235d37288243aa58b49eb19330a8be20690b21f0fd4c",
+    "bytes": 123794,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-6.webp": {
+    "sha1prefix": "6af5c41ac7",
+    "sha256": "c765a73311113936783a65074775df1b8a9e89a53a185307fdfe4ea6343aef7b",
+    "bytes": 143280,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-1.webp": {
+    "sha1prefix": "9344c1b0d2",
+    "sha256": "ade1c85101042bfb921df4f2cd2c826b8eb41b6fe1138fee37588b3a8ce1cc9b",
+    "bytes": 130634,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-3.webp": {
+    "sha1prefix": "45a6090377",
+    "sha256": "0d087c3bc0e03cddb3de7ab35711805ade5c7a7317524d67a822a7fe07417753",
+    "bytes": 138880,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-2.webp": {
+    "sha1prefix": "fe253c4343",
+    "sha256": "9b030932e9641626c6f7699aa83d8635859f22c6a7674d07ddfb825d1b05c142",
+    "bytes": 148480,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/shahra/icon-10.webp": {
+    "sha1prefix": "d4d722a23f",
+    "sha256": "81da14ac0ce75b0f7bf791107448f831d4ae8366cff427bedfc110d67cb81599",
+    "bytes": 159928,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-5.webp": {
+    "sha1prefix": "3c28902211",
+    "sha256": "f8e164acb2cac8568eeda461337e7aa3c14f9ff45b767752dc1c0fbc52e0897d",
+    "bytes": 159164,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-0.webp": {
+    "sha1prefix": "e1e1897dd8",
+    "sha256": "eb92d2d4ed6e79d2a1587f7689871661875a9d02c93f9089692c60ee47a11d7b",
+    "bytes": 133400,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-9.webp": {
+    "sha1prefix": "2655feca81",
+    "sha256": "32b6e6b47ce38eaaf26e4de920c06867570e0e5b7d5e5e7d8c3de03159e4fd07",
+    "bytes": 175344,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-8.webp": {
+    "sha1prefix": "e2caf86d1b",
+    "sha256": "b13bd51a7c60c1e8acb352d5b34ee53d678fba9787e75792de59ebc3b5a0464e",
+    "bytes": 136364,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-11.webp": {
+    "sha1prefix": "6d90dc7c7d",
+    "sha256": "6f338d3ed1b5097af216cbfe45563a9028485ef22ccc73b29e41ba836cba494d",
+    "bytes": 160398,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-4.webp": {
+    "sha1prefix": "0c06557559",
+    "sha256": "d570ee6ff7fcaa87947d6a7f0608673393dfa9f6d2ac5c2aeb864b0a6715930f",
+    "bytes": 131978,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-7.webp": {
+    "sha1prefix": "667fdb0e58",
+    "sha256": "68659272846c917ff7c312cb96b05cd04bf89437a325c5e068614a929413ea7c",
+    "bytes": 111754,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-6.webp": {
+    "sha1prefix": "9b3b357a67",
+    "sha256": "3a4468ec653c5b23e066c0e01db95e3e6ffbc4b6c47480d246e8c945aaa3a2a3",
+    "bytes": 152242,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-1.webp": {
+    "sha1prefix": "b62fa0603e",
+    "sha256": "547195c153f18e0c2c4e762fdda677176112b168967d1daf88c5ece53267a08a",
+    "bytes": 136030,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-3.webp": {
+    "sha1prefix": "8496e7df50",
+    "sha256": "16eb437bd3ea5db90f68d6838685b50deab6ecce408bd935306d2679ac7f359b",
+    "bytes": 135326,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-2.webp": {
+    "sha1prefix": "04fab84751",
+    "sha256": "057702aca4484911c8b752d74eb4d8d0528ae102623d2ff18c33c2a00d61a1f6",
+    "bytes": 142194,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/harkan/icon-10.webp": {
+    "sha1prefix": "6d765eae46",
+    "sha256": "ee8b3d04b19481ced5d4fb95abae1039b5e8816e30d25402921d0b2048809594",
+    "bytes": 121080,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-5.webp": {
+    "sha1prefix": "1b54ad83d8",
+    "sha256": "8041528ff2e6ba8525689964958238e5d37ec202e6e9ccf56b10ff21606ed693",
+    "bytes": 150102,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-0.webp": {
+    "sha1prefix": "d719041769",
+    "sha256": "f637e24b7ec337ede2749fe7f4f348650ed7420b827c65da8dc4c0812d3f169f",
+    "bytes": 113514,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-9.webp": {
+    "sha1prefix": "6d4e088efe",
+    "sha256": "674a27d042aaf5b6940a587df352dbb9ce2cc335ebc14aea3b7d1fa55ecd09cd",
+    "bytes": 160880,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-8.webp": {
+    "sha1prefix": "11f02530ad",
+    "sha256": "6792e9bc85bf28dccb7cb9902e957044b2fff54383ef7dd09104a645568fc514",
+    "bytes": 129634,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-11.webp": {
+    "sha1prefix": "76f23e4fa2",
+    "sha256": "e58f00c057e74bb53216c191fa4a6fc84c6dba7fbde4cfdd00b3bef4d5bd567c",
+    "bytes": 142930,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-4.webp": {
+    "sha1prefix": "0c9dde3e7f",
+    "sha256": "dd71a805aa6874a006efa62f03db068a05b0d0bfb215d6760afc0eee871d7ec0",
+    "bytes": 129054,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-7.webp": {
+    "sha1prefix": "a38f341cbb",
+    "sha256": "0920c917efef20e89738520267974b63b7c1022f0c7fb014f8e334613646c4e3",
+    "bytes": 104726,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-6.webp": {
+    "sha1prefix": "4614f80cc7",
+    "sha256": "619db84c682aa7e3bd56a69ea0795810e51a98827e9a11f3899ba4e57f8558d7",
+    "bytes": 140110,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-1.webp": {
+    "sha1prefix": "a93ebc00a7",
+    "sha256": "0a6134bc755894b8d2b316707f3d30bbef4ebccd11471a1d3cbeaa5f089fad8d",
+    "bytes": 132232,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-3.webp": {
+    "sha1prefix": "36bf01f66d",
+    "sha256": "cc12d8010c8e02e7481b9e0a1d81f2c6c2f6d52c06f535a1f88f30c683bda23b",
+    "bytes": 102346,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-2.webp": {
+    "sha1prefix": "8942d7bf20",
+    "sha256": "1a2d9bf348d844f1c0fdfecd24b7947a7bb6cb40c20d3f64a35da1e705848062",
+    "bytes": 138422,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/sylvanes/icon-10.webp": {
+    "sha1prefix": "04dc6e024f",
+    "sha256": "3f74d3cc883ecacce2cfa49195503ba154fa5738c208a75f18b07aaf296c2b56",
+    "bytes": 116368,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-5.webp": {
+    "sha1prefix": "126f9f332e",
+    "sha256": "ba2af4476321865b2462ffb897613594da130cbe14a63c99f292b5c69f32eac6",
+    "bytes": 155774,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-0.webp": {
+    "sha1prefix": "3c1c124401",
+    "sha256": "a45cdc30d851b97ff71a671ebb9e744776d544a91dc7f553e5ddf93177d7e41d",
+    "bytes": 130016,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-9.webp": {
+    "sha1prefix": "6423828668",
+    "sha256": "43dd8d8754a48765d49403693f650bee4fd7dd44bd17feebc0033d9107bf305c",
+    "bytes": 182530,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-8.webp": {
+    "sha1prefix": "a6a5d55c85",
+    "sha256": "cb0b9be43700a49fad8c343b68f7e3c804fa30b390cd033d367da4dd150066ad",
+    "bytes": 146598,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-11.webp": {
+    "sha1prefix": "8ce165c455",
+    "sha256": "101604731c5fcdd168829373476e8b7bc2f4702f8363849537ddf5d0c75739de",
+    "bytes": 167080,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-4.webp": {
+    "sha1prefix": "a2dc64afc2",
+    "sha256": "8f0650ef9df73b0f83665cbdc4d9d6fd3f7128c308cffcb776d3c553c6e0c9c8",
+    "bytes": 141824,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-7.webp": {
+    "sha1prefix": "f9db746fce",
+    "sha256": "05de33089adb4b414fcd208b4016a765a954608f47c2543c53a14716ea821b35",
+    "bytes": 106400,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-6.webp": {
+    "sha1prefix": "17eef7d1db",
+    "sha256": "31e486a02876098ed95a730e77866618aa7b1483036f4c0dda2ee662850b9fb2",
+    "bytes": 147426,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-1.webp": {
+    "sha1prefix": "8cb9d80f35",
+    "sha256": "953939817801a42a6018bc79796d563ba9ebc9559bed409410000e1882ea33fa",
+    "bytes": 148488,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-3.webp": {
+    "sha1prefix": "35eca8d74c",
+    "sha256": "3bb0f6810946a481180dc856c0c5e3e810668c3f8067b6add4d9afbefbd78317",
+    "bytes": 119310,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-2.webp": {
+    "sha1prefix": "4727c475fe",
+    "sha256": "0408ee8463b14f6dc5c0b5220047abf5ac1243aee0db2311caae34e1de226627",
+    "bytes": 152132,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/karadum/icon-10.webp": {
+    "sha1prefix": "7f602f6987",
+    "sha256": "103d769ee09e28baec112fdaf8a308f168e452394eca9cfd07e0dc0e5af31667",
+    "bytes": 139788,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-5.webp": {
+    "sha1prefix": "f9fbf54aa3",
+    "sha256": "5e6f7faa7366308264912927e328fd044bc23f25dc02046b5a53623173f123be",
+    "bytes": 125678,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-0.webp": {
+    "sha1prefix": "a49a97dce5",
+    "sha256": "608cb5dc6cc0209ba671db496f976bf624850277099b0960afa63ae7d013f491",
+    "bytes": 103614,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-9.webp": {
+    "sha1prefix": "7d96f20027",
+    "sha256": "3f741f986efc1c762d06a6210ad4a079029f2cd08c7cf469a8cfe4d3783c7f9c",
+    "bytes": 146532,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-8.webp": {
+    "sha1prefix": "067f06391e",
+    "sha256": "a7c32b8ac27a3218b8b4611a1a2f3170cc3cb439a4a8152fe1cacdf7ab96e0fa",
+    "bytes": 127856,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-11.webp": {
+    "sha1prefix": "f6dc52436f",
+    "sha256": "fec6f832d3902ea7f11d2499eac7b4f493bb01663f75cb66a82a882cef313a6e",
+    "bytes": 135298,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-4.webp": {
+    "sha1prefix": "825d57f8fc",
+    "sha256": "a1769299235ac84c1417d989604063e6e20fd4b65cc80fb759d19a8a140edbf2",
+    "bytes": 105960,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-7.webp": {
+    "sha1prefix": "0ea2c249ea",
+    "sha256": "a4d388ed2429fd395672ff383acfd784ace3093090f5a37a26ab28e242cbcc1e",
+    "bytes": 79164,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-6.webp": {
+    "sha1prefix": "851369a408",
+    "sha256": "669dd4a9535c630bd83772616d774153d10da2abd98e5496ad4586fee9655fa7",
+    "bytes": 126564,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-1.webp": {
+    "sha1prefix": "2fb03a42d3",
+    "sha256": "2b4a0082d081800623cd815bde9eb47adcee4f9b6ccd2558c7038aadab6f72c8",
+    "bytes": 123296,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-3.webp": {
+    "sha1prefix": "c5d9508ab9",
+    "sha256": "4b1b7d6b23400bfb738704e41a2b0f689576cfd2454dda1eaa11a43739229834",
+    "bytes": 83012,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-2.webp": {
+    "sha1prefix": "bb806c324e",
+    "sha256": "53c5847e2c19e93a529da839cc85e189bee692f27c00f5389d55042046f70e88",
+    "bytes": 136300,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/luminar/icon-10.webp": {
+    "sha1prefix": "72cfbe49ff",
+    "sha256": "d852cba5d34075bed12180f82ca17b82c04adf039f0341600b95722048c31cf9",
+    "bytes": 93908,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-5.webp": {
+    "sha1prefix": "665111052a",
+    "sha256": "3c3dfaf32d8d5a04dfa8e01a850c68af2a87c609b6e807fa42cd5e0a49933ca6",
+    "bytes": 158266,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-0.webp": {
+    "sha1prefix": "c89f60937e",
+    "sha256": "57d8a81194e43662b71abaeb07912ecf34b07cc9c38e54c5213c307057d2a0b6",
+    "bytes": 126532,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-9.webp": {
+    "sha1prefix": "f75ff00c5e",
+    "sha256": "b92c6ec406ee10e186a0ad5d967573ee1c7ce3d26df7367a8f7f7826cc521f89",
+    "bytes": 164298,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-8.webp": {
+    "sha1prefix": "b919f6b18d",
+    "sha256": "132d86f2ab232d022661dfc1701aa5d38c23ef96fcbd6c165d7790de5d0bbf71",
+    "bytes": 142886,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-11.webp": {
+    "sha1prefix": "8b2f8996e5",
+    "sha256": "b065606d23f9b06495356941207402bac1ca1271c52b14d58e948043a9ca2c14",
+    "bytes": 164100,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-4.webp": {
+    "sha1prefix": "d39db8f3e5",
+    "sha256": "fc4497aa48e63da8f1c3c2aeb797f9cf2c371d13c1647c3a4a34b8f805e13a40",
+    "bytes": 135210,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-7.webp": {
+    "sha1prefix": "8c931918af",
+    "sha256": "bbe1d00ddeccb27d33c65a0c011c50b0b36922356cea2d25c9828f8a19e6e67d",
+    "bytes": 124560,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-6.webp": {
+    "sha1prefix": "33c2887d02",
+    "sha256": "f94d396f1accce72749ba88211b5c1908643a18cf0c0970fded1c218c543bcb1",
+    "bytes": 148354,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-1.webp": {
+    "sha1prefix": "659fb8c77a",
+    "sha256": "6d45894e0acf8340f8aabd692480b7a0129627fa6ca1f8b43df83f5762761b37",
+    "bytes": 146636,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-3.webp": {
+    "sha1prefix": "dc5dd95683",
+    "sha256": "ddaa085fdd1c2761dd5c06133ed8fb47d37ac1841265b6fc3d3dc82419b54180",
+    "bytes": 147506,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-2.webp": {
+    "sha1prefix": "4398864130",
+    "sha256": "078636bf3e8a728a2d3929139d5ad07c32ea1e0146872fe2e2bcad7d1b4d3a06",
+    "bytes": 167556,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/grosh/icon-10.webp": {
+    "sha1prefix": "281c541339",
+    "sha256": "76b74bc09ca09c4e7f53e3a59cb55f0f4dc3829d74d5f690929205a91c602f36",
+    "bytes": 119240,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-5.webp": {
+    "sha1prefix": "9197562eb4",
+    "sha256": "e19821f8b1d2e97d13aa688a6f7ae4d9d4bdd08b193d9b602316dc9a26f89973",
+    "bytes": 136628,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-0.webp": {
+    "sha1prefix": "99e6ce61fc",
+    "sha256": "066d4917b9be92005eccf6d8604ae982b1f94f3ef3f6fc9cbfaae36d6f5f1ed3",
+    "bytes": 139290,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-9.webp": {
+    "sha1prefix": "c2355dbf2c",
+    "sha256": "c6ea5696b39eeb1b79a6aa45ff57d128ad0e980a25b733e3ef6e0d5677f3134b",
+    "bytes": 156928,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-8.webp": {
+    "sha1prefix": "bb4208cc6f",
+    "sha256": "eae045b5c81e2f6e55265b01871e14fc92da0b30140b619da255cac76f593666",
+    "bytes": 128810,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-11.webp": {
+    "sha1prefix": "9db4f58c5f",
+    "sha256": "2a12bc689c884c42c95e9840d149dfe98e275160200a38dac952129c1060252a",
+    "bytes": 147026,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-4.webp": {
+    "sha1prefix": "2b4b420539",
+    "sha256": "b6711a34d5c3a82b146cf5e4b6d09d7f3f2479ba1d57623360da84f68c1ae518",
+    "bytes": 127868,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-7.webp": {
+    "sha1prefix": "87f711f9d4",
+    "sha256": "2bd26e9464746088a4a67ee11aaefc80ede53d6e23e0f1fb4c9e80a260639032",
+    "bytes": 91054,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-6.webp": {
+    "sha1prefix": "4bc2f6e96d",
+    "sha256": "67e86e668ff4a7a82ad65ca42e196d16225cfded0db280927f38b6beb6aa087c",
+    "bytes": 138428,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-1.webp": {
+    "sha1prefix": "0776e8fab3",
+    "sha256": "38755b5e10edcc1af6bdf303aa1a2a09c015b01c6e08a3d750e84e500f03d453",
+    "bytes": 138536,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-3.webp": {
+    "sha1prefix": "cb9fececd8",
+    "sha256": "811851b389a01891230a7c998d40eda3d6030445cec26f1c60c5eed055704c4c",
+    "bytes": 128266,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-2.webp": {
+    "sha1prefix": "fc995b803c",
+    "sha256": "f8826fe2658204241a301179a0ed8e8116a0a674233288a1f2b86b46135a761a",
+    "bytes": 145766,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/frosthelm/icon-10.webp": {
+    "sha1prefix": "42e47a83cb",
+    "sha256": "c8a5e2233c02904b510e36875422226f0b2bc7a3f69948f90223c4afc0892b26",
+    "bytes": 119994,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-5.webp": {
+    "sha1prefix": "025ec05829",
+    "sha256": "f109f033be781860ac7b45eeeca9daa36bbc77ddd8f9886cafb698a49e28face",
+    "bytes": 147368,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-0.webp": {
+    "sha1prefix": "2bbbc82ecd",
+    "sha256": "d7955e3749771a7bd4cadd317949a5592a6aff86ca6f0aeb6b7f48d8e088b319",
+    "bytes": 119670,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-9.webp": {
+    "sha1prefix": "938160d303",
+    "sha256": "577a5bda7b3f4ab803ec6756b178034a231b32308dd93f46663f6ffeb6e088ab",
+    "bytes": 171090,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-8.webp": {
+    "sha1prefix": "b9ee603c06",
+    "sha256": "02afc5874908a19049015fc3563ba2740a26bbb8cc9876d528e540a080f61db6",
+    "bytes": 127658,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-11.webp": {
+    "sha1prefix": "ccee680324",
+    "sha256": "d48e3dc733107d1e542b0cc4415d72aa446e84e8f3be8483b79aa2aaf4a5566d",
+    "bytes": 153330,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-4.webp": {
+    "sha1prefix": "1f57cdbcb3",
+    "sha256": "d9844865bebe0e8bf2b0abafc615a17c25473fd8df336c533e69f3a76fa97b19",
+    "bytes": 133080,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-7.webp": {
+    "sha1prefix": "85c31503ee",
+    "sha256": "eb7c4bd4a6c2c9680eaf3fb52ff18b364a1e208468e22416e1f2eb1e051b6047",
+    "bytes": 88756,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-6.webp": {
+    "sha1prefix": "50418311f7",
+    "sha256": "f87b48cc022b49bb91633382bc673317615d8eae321a70e95fedb1eb1875d03b",
+    "bytes": 141350,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-1.webp": {
+    "sha1prefix": "6dc9bb5d81",
+    "sha256": "e7829dce76e99e6bd7a3769970ef004f7c96d716a6a51d798aed2ad92ad84682",
+    "bytes": 137144,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-3.webp": {
+    "sha1prefix": "6f16262c30",
+    "sha256": "5837d908ccfc5147a88c71d194054b37759f5fc21b4bf7a6a70a5f5b35266d1c",
+    "bytes": 128024,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-2.webp": {
+    "sha1prefix": "efa099d836",
+    "sha256": "e6bf53d2f342ad173fe825bff535901fbcb98dc0483eee7df0edaf2402f25bac",
+    "bytes": 146458,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/moonshade/icon-10.webp": {
+    "sha1prefix": "31bea9e7c0",
+    "sha256": "785fb97c377b12cf67699f9811fb9ff7414b444e2a2135baa63cbd34c2b417bb",
+    "bytes": 122030,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-5.webp": {
+    "sha1prefix": "0fd9d65374",
+    "sha256": "dbe080d4c59f975ef75bc4e1b11f91ab624a9f0dbbd86dde42f582431d69d8aa",
+    "bytes": 151868,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-0.webp": {
+    "sha1prefix": "5b8c114f40",
+    "sha256": "f6d3e74931876421671345d1e4753319ef900e709bb97fc6fb72a163894d2074",
+    "bytes": 128652,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-9.webp": {
+    "sha1prefix": "68443b61e9",
+    "sha256": "94fb91662d4d3d391903e70f1429a45f398cdf755a0a06fdc9066712c26b3d3f",
+    "bytes": 179228,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-8.webp": {
+    "sha1prefix": "2811c717de",
+    "sha256": "7359fd07522fd9fe0b5c6504a61b4959dc25b2c8be50f2afcb4ea11a03cfb000",
+    "bytes": 146690,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-11.webp": {
+    "sha1prefix": "86cdf0d1c7",
+    "sha256": "015425bf4da20fc957faca384f39fccd3a4055052f01ae93d71a975d70e95490",
+    "bytes": 160362,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-4.webp": {
+    "sha1prefix": "170a2bcd02",
+    "sha256": "e97c8ad3e71c804376b41a2728de35dda8d1ab070e56c4064c5182f7f343d38b",
+    "bytes": 131282,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-7.webp": {
+    "sha1prefix": "8f75c08012",
+    "sha256": "da130db5fbd78725c0f094a12c268dc60b281a6984d6235c986bfc960c08f387",
+    "bytes": 112442,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-6.webp": {
+    "sha1prefix": "44a5587379",
+    "sha256": "4187f20145dab00f7424ffe6dd0a1f8aa9ebd25ac1013a1e42947425f5a4e3cb",
+    "bytes": 142280,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-1.webp": {
+    "sha1prefix": "bcc189c3c1",
+    "sha256": "de675e29d5669bffd55001b9300f1a1d2d975a1345c99f0ee31831619eb58321",
+    "bytes": 140502,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-3.webp": {
+    "sha1prefix": "50731a26f6",
+    "sha256": "b7bcdf13760e09c8f8e7566399c5eb36b2f61240838ce29a0d21dd109ed6c25d",
+    "bytes": 134168,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-2.webp": {
+    "sha1prefix": "b8b61050ad",
+    "sha256": "2ffeb8db6bf19138df482b627fec8f0e434e4a61562073d0376d87743ed385e9",
+    "bytes": 137956,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/bellona/icon-10.webp": {
+    "sha1prefix": "78da9bc082",
+    "sha256": "da704734b39964b4f9e6cd56567028ee43f41413fd9dead20ff766fb3a718632",
+    "bytes": 146444,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-5.webp": {
+    "sha1prefix": "6cfb7ad853",
+    "sha256": "ff36ede1a505c9a1bfccf074c117690e11bf19c414249aa946d791850affdb1c",
+    "bytes": 150650,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-0.webp": {
+    "sha1prefix": "239b79e1b8",
+    "sha256": "c20ecba3148ee0c32e2856c79bc28c3b01378889a60c484cf39860a688f67b22",
+    "bytes": 119038,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-9.webp": {
+    "sha1prefix": "991fededcb",
+    "sha256": "3e84758bac4566ef1b0e0a0193c51d00d19b0defb1c21b6f6a0175053c7d7bf8",
+    "bytes": 158870,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-8.webp": {
+    "sha1prefix": "5507a5972c",
+    "sha256": "7c2462cae898d1352afcd3210add81332df3d88dd8bcec0fd1b8b78514ae2b0a",
+    "bytes": 130492,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-11.webp": {
+    "sha1prefix": "9d2187eaad",
+    "sha256": "ba5f0ba7979f6ae3f35f5a1cad1fdd5f04a71195da6fe9e7fbb3bf696d2c87f1",
+    "bytes": 143642,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-4.webp": {
+    "sha1prefix": "c36a19d06d",
+    "sha256": "8930e1eb39aea2c55442c2874dcfde0e474542bde9ec29fe954fdee14d7e02bb",
+    "bytes": 127402,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-7.webp": {
+    "sha1prefix": "b9c93b01e3",
+    "sha256": "b0444399a4c5ea0275acf4eaab29651aaa3f5c23655e0e01138d0ecf6aad08b3",
+    "bytes": 107448,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-6.webp": {
+    "sha1prefix": "85e74ec03d",
+    "sha256": "9bd38aa4d168e24fb7c39c01dbc1be9b0bc808551fd97ad97e3c42ce46a2f2ee",
+    "bytes": 139570,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-1.webp": {
+    "sha1prefix": "747b9315fc",
+    "sha256": "03c1bf74a50c3a5e3f17bec53d92ee1a794bddc2379893ef0ed7aa09c019fc70",
+    "bytes": 139680,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-3.webp": {
+    "sha1prefix": "cad8077e73",
+    "sha256": "0ace266bb0b431d50fdb4b6fd56e7eab85ddc0e3d64ed6bcaf280b61a8290f3a",
+    "bytes": 124640,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-2.webp": {
+    "sha1prefix": "058b9db791",
+    "sha256": "ba67038632e797c4c991da971332a55bdc8cb88853c3cf2e728ab7ea629cccce",
+    "bytes": 147518,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/urgan/icon-10.webp": {
+    "sha1prefix": "4eee73d0a1",
+    "sha256": "6776ce20a8164da47e33a8ecd4e4063449daf7b166598d06fb0341194db9cda4",
+    "bytes": 124110,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-5.webp": {
+    "sha1prefix": "ac7ad4329a",
+    "sha256": "9af85ff8ef28215401f7cf8588f0e015a3d9b71a203f3b93f38ec95f2e9bffb2",
+    "bytes": 142052,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-0.webp": {
+    "sha1prefix": "396143c8cc",
+    "sha256": "e7d23078e73ead47323a683767c6ad2b21675bec7cfb58959cedf46494bd0d59",
+    "bytes": 114670,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-9.webp": {
+    "sha1prefix": "16f0f517cc",
+    "sha256": "44d004dbf47b76e0e76aeed652d99bade79b7b349647bbe1f78b57cce140a242",
+    "bytes": 150852,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-8.webp": {
+    "sha1prefix": "c3afc6ec87",
+    "sha256": "ac49f2bcb7eb0b50a255c5bd8d0bc6ba5783e2faf5b52edb66d670eeb7087334",
+    "bytes": 126262,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-11.webp": {
+    "sha1prefix": "dcd56ef8db",
+    "sha256": "054c5ed091bd9a29df18069ee8f9703b290da36d48fdfa0979187066060285e7",
+    "bytes": 140114,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-4.webp": {
+    "sha1prefix": "50893286b3",
+    "sha256": "24bc672e008798e0d704e7eea9039ceaa5be5463573b27f9f82a1d874c1b0f74",
+    "bytes": 118694,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-7.webp": {
+    "sha1prefix": "769b45cfee",
+    "sha256": "4f14f9cf7722b9712dc4b3c188bcb7cb9594cd309a58e1a2a59fef05282253e8",
+    "bytes": 98350,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-6.webp": {
+    "sha1prefix": "c28683d1f4",
+    "sha256": "3ed0ad45d19f7c210a35d610020f851dd5a3c44d85ade18b67ddd9aecab84261",
+    "bytes": 133176,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-1.webp": {
+    "sha1prefix": "9e45371825",
+    "sha256": "dc912071bee62fa9cbc0116ee4b7ec2d5c3fe0126d1e9d498469ad7f51f3114c",
+    "bytes": 128566,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-3.webp": {
+    "sha1prefix": "baf40a5cc5",
+    "sha256": "69b7717bd70a40dde193e3f881fe362895f94fef3ebd42194dff1904c9e72353",
+    "bytes": 98006,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-2.webp": {
+    "sha1prefix": "d6c00a5cbb",
+    "sha256": "875665bd11664473fd1360372ae49b5a519ec83bef671943e8052baf3598bbc9",
+    "bytes": 126218,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/cheongram/icon-10.webp": {
+    "sha1prefix": "43a62bcc4b",
+    "sha256": "2874f9dea4046e11665b9eb75094aacefdb5960672d6686081323574f8b43b74",
+    "bytes": 112776,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-5.webp": {
+    "sha1prefix": "0efc53ee25",
+    "sha256": "202d820aabbcb80a9490b9b4ac8d7fc880bb5fd3333161ec3a1d1399bfcc3a34",
+    "bytes": 121072,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-0.webp": {
+    "sha1prefix": "dce0f0488b",
+    "sha256": "15ac8c2742f5ca7e2b97e981bdf3623a1a879c8ab607aee17d65117d06cd4814",
+    "bytes": 99176,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-9.webp": {
+    "sha1prefix": "842d094635",
+    "sha256": "e7dcde57f7be6209df6553ae1f25e6f869ac9354987d66bdde1341d25f4480bb",
+    "bytes": 152994,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-8.webp": {
+    "sha1prefix": "a34295f9d7",
+    "sha256": "1dcaaed09e12e8ebca816ce537d9548bcfc6f1c6f8822584135e59131a5dd8d5",
+    "bytes": 111772,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-11.webp": {
+    "sha1prefix": "e0f5127b07",
+    "sha256": "92b828845128e4c8f44ae2c5343e0d31deef4b0f7ad09e253fc5fd5a2d51b68a",
+    "bytes": 122204,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-4.webp": {
+    "sha1prefix": "c92ff04e96",
+    "sha256": "e1328dc88942db30c9eaee08766d857d4661318001f1bc36a46124b48def82ca",
+    "bytes": 109544,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-7.webp": {
+    "sha1prefix": "663d836f0b",
+    "sha256": "f3585e8c5ab9978440b8cbad4d26e0541d44a4bf0e6301e46d91446b13f13b69",
+    "bytes": 80364,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-6.webp": {
+    "sha1prefix": "7cc884d57d",
+    "sha256": "1717546a87f14282c4a8ddc1e755658967de4ec427ab7b3361b7f5323ac7c31a",
+    "bytes": 121182,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-1.webp": {
+    "sha1prefix": "23c90fd99d",
+    "sha256": "2b776632f1c6ff62c49b61e1784b459bd90040f80bbbed90aa19d8933dac2c8b",
+    "bytes": 123152,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-3.webp": {
+    "sha1prefix": "5480c87594",
+    "sha256": "75dee23460e9f2cc698688640c910a0f61b6aa5f3f0ad26c5922f10888636a34",
+    "bytes": 91298,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-2.webp": {
+    "sha1prefix": "9ef0785937",
+    "sha256": "12f0baa06b681d517a863f90437ae083b46fa07f98b6a1eca480d02115d26a61",
+    "bytes": 124104,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/valka/icon-10.webp": {
+    "sha1prefix": "2c7b7bb992",
+    "sha256": "43f0e6fc19c3f434d5a35e17c74bef98fb83a6c0fc93164b2c488791c91deb92",
+    "bytes": 93072,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-5.webp": {
+    "sha1prefix": "961c7dc49e",
+    "sha256": "ae485517cf925567bd2acffdaaca4105f1b2b78185ee4b9c36c62d132a0a294d",
+    "bytes": 131736,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-0.webp": {
+    "sha1prefix": "27eb473fe2",
+    "sha256": "ab887ed3042fd23ac58f05639132bda62b3d1a0376645a5c410843bb71cc53f5",
+    "bytes": 94954,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-9.webp": {
+    "sha1prefix": "328e2c7cb1",
+    "sha256": "6f9c1a2028c83d572f214e371e7e4aa31b8abba1c4b0f7b6b2000768927a2266",
+    "bytes": 153038,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-8.webp": {
+    "sha1prefix": "27d4593a55",
+    "sha256": "2afda1d2e20b7fdf315fbc0871a4cf00475ca63519783a9a4170415502ecd851",
+    "bytes": 120852,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-11.webp": {
+    "sha1prefix": "158afbfd67",
+    "sha256": "27b38902458160c32e88c698e748e5157c9930e004836daf086d8f9adb5b615b",
+    "bytes": 131910,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-4.webp": {
+    "sha1prefix": "cb8b35f0a2",
+    "sha256": "ebbcea7c3d6825f22585b9dc02ebfa77cb27cfb776e968ca977fa2c6df0e0054",
+    "bytes": 107756,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-7.webp": {
+    "sha1prefix": "fb1978c0d2",
+    "sha256": "736716c9c8b31dbaea24c52b1ef21e8f5e0de507c931fef7466a0c79f49a74ba",
+    "bytes": 85474,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-6.webp": {
+    "sha1prefix": "d681d090ce",
+    "sha256": "c747425d76af9c281a765a9ea4f87b4d7c33694456f7bb3add7ec9b1340a416f",
+    "bytes": 122984,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-1.webp": {
+    "sha1prefix": "4c020219fe",
+    "sha256": "75c4c55fbd679cc0b3f40b68906c64d926f450bd64c68795ed7734079cd20c58",
+    "bytes": 124986,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-3.webp": {
+    "sha1prefix": "9e448bac92",
+    "sha256": "c5beb347caf61d893be026242ad01e11c3365c01673977d59134119a74dd9fd3",
+    "bytes": 65402,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-2.webp": {
+    "sha1prefix": "51bfcf961a",
+    "sha256": "8a52dc2339c8f3d8ba7af09171058ea199cd2c5281a9abff008ecec45e0b1524",
+    "bytes": 120036,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/menu_icons/roen/icon-10.webp": {
+    "sha1prefix": "e51cd0e716",
+    "sha256": "06e126828c05bb102a2551dd8b7b8d2f5c271e802e31308a07397e052886eb7e",
+    "bytes": 101630,
+    "lazyCountryAsset": true,
+    "core": false,
+    "load": "selected country only"
+  },
+  "ui/speech_bubble_a.webp": {
+    "sha1prefix": "6fdbbeff8e",
+    "sha256": "c14b7c085d7b11a7d7b6bdad2538b5eed2f50c77042a7d5a2f0cf6cb4ff97852",
+    "bytes": 466974,
+    "core": false,
+    "load": "optional asynchronous boot image; original skin until decoded"
+  }
+}

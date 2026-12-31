@@ -1,0 +1,522 @@
+{
+  "archive": "ui-17nation-speechA-assets-only.zip",
+  "archive_bytes": 28178733,
+  "archive_sha256": "4be9183ec28744bef6a2502b180579b7059f281f0cf34d129c9583bfb5006bf5",
+  "raw_chunk_max": 450000,
+  "base64_chunk_max_chars": 600000,
+  "parts": [
+    {
+      "file": "chunks/ui-assets.part-000.b64",
+      "raw_offset": 0,
+      "raw_bytes": 450000,
+      "raw_sha256": "3ee9122f24b69da3b74e509e5ea4ef6791fff5d6360395a097fa0e7ead10d132",
+      "base64_chars": 600000,
+      "base64_sha256": "3d47c84653457d84a95d9a997fec14d9289f2d97698dbd6edb72a2e86b6e2020"
+    },
+    {
+      "file": "chunks/ui-assets.part-001.b64",
+      "raw_offset": 450000,
+      "raw_bytes": 450000,
+      "raw_sha256": "ff315818cbe314fb627d090f430acebb4ac3797c53a639357db29d1eef82b31e",
+      "base64_chars": 600000,
+      "base64_sha256": "76defdbc0008cdd5301103dd531210ff0f049a26b01aae713aa6de20a34fc3fe"
+    },
+    {
+      "file": "chunks/ui-assets.part-002.b64",
+      "raw_offset": 900000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c68c17d41a000592ab406d9137e11753d89744f8888d73af009c047905fd3638",
+      "base64_chars": 600000,
+      "base64_sha256": "c4437362163d9d261043c5ef0fcde917405e804c84cc315485ef5a4008308fd5"
+    },
+    {
+      "file": "chunks/ui-assets.part-003.b64",
+      "raw_offset": 1350000,
+      "raw_bytes": 450000,
+      "raw_sha256": "bd8954765252bcdd60d9a6def8c6ec97f878185ded88764b3c255eb02c420a71",
+      "base64_chars": 600000,
+      "base64_sha256": "1188e6ee885d8054d63c554298e88db08cd2ff0c9ee14a51e080cfd603a4bfaa"
+    },
+    {
+      "file": "chunks/ui-assets.part-004.b64",
+      "raw_offset": 1800000,
+      "raw_bytes": 450000,
+      "raw_sha256": "8773f2f1d68769a1b42fb2c7111a3870bab542f1576f22b8736e4979daffe397",
+      "base64_chars": 600000,
+      "base64_sha256": "05d8ea987320abd0b55856804ab6e31f4f1f228ebdebc180c7a80be952d2205e"
+    },
+    {
+      "file": "chunks/ui-assets.part-005.b64",
+      "raw_offset": 2250000,
+      "raw_bytes": 450000,
+      "raw_sha256": "1acd32d8543d9586bf79caa2dce0ef03ea5969d9764b996babf102595d301981",
+      "base64_chars": 600000,
+      "base64_sha256": "ec64d3bbf96afb031a62f1aaf45bc93ff00d0666c33fb32f192f8ca4a3a2f0ef"
+    },
+    {
+      "file": "chunks/ui-assets.part-006.b64",
+      "raw_offset": 2700000,
+      "raw_bytes": 450000,
+      "raw_sha256": "abca503707681c1de73633e1bc1abfff9392f131546131b478cf438502d2c316",
+      "base64_chars": 600000,
+      "base64_sha256": "4ed09f3515df95c48fb2ad68e504e138d3cef69cbd9dc92539f4b03623bf30d3"
+    },
+    {
+      "file": "chunks/ui-assets.part-007.b64",
+      "raw_offset": 3150000,
+      "raw_bytes": 450000,
+      "raw_sha256": "7c68cf60ba8eaba67eb885002babbddf38414d1a183d1aafe4af10bb49cf0393",
+      "base64_chars": 600000,
+      "base64_sha256": "113e247f49067775cc0ae0385062e9a9e51e705236942b2a44af6929ae5bb86e"
+    },
+    {
+      "file": "chunks/ui-assets.part-008.b64",
+      "raw_offset": 3600000,
+      "raw_bytes": 450000,
+      "raw_sha256": "2e4849b76f6d91f1d9a51a6a4e1865921ea17706ddee7ce4619c2644f662ad3a",
+      "base64_chars": 600000,
+      "base64_sha256": "9bce16aa66308b8249376e2b52a789df5aa16d7fea8cafeab498755ce52df1a9"
+    },
+    {
+      "file": "chunks/ui-assets.part-009.b64",
+      "raw_offset": 4050000,
+      "raw_bytes": 450000,
+      "raw_sha256": "e4d0528a7b742e5f1ffc50b6b7db445c7fa55f02ef903f04517245c1ceeaea4f",
+      "base64_chars": 600000,
+      "base64_sha256": "acd174a0ec21501ebb080cf7294fba2718c0f11917d7f6ff377210bcfb6ef0cc"
+    },
+    {
+      "file": "chunks/ui-assets.part-010.b64",
+      "raw_offset": 4500000,
+      "raw_bytes": 450000,
+      "raw_sha256": "5ae64bf9764232f2190ac6954d07f650b0a547455d6a1143a84c3ae5208d44a6",
+      "base64_chars": 600000,
+      "base64_sha256": "9f083ca7154ae7bf182ce6431c45415b96217e5e48802a9c501256cb71cb9586"
+    },
+    {
+      "file": "chunks/ui-assets.part-011.b64",
+      "raw_offset": 4950000,
+      "raw_bytes": 450000,
+      "raw_sha256": "d45ea09fce47efb3f170f4cdc9fa8aade6a7176a326b419c91d9a577060e4e7a",
+      "base64_chars": 600000,
+      "base64_sha256": "ca6adb5230cb6894d079556737a874be4f0bb7844d248a520ed6661462ef7455"
+    },
+    {
+      "file": "chunks/ui-assets.part-012.b64",
+      "raw_offset": 5400000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c5f5900c32408075e382fc542c974dad6661633a7c81d17fb8b97bfeb3cfd596",
+      "base64_chars": 600000,
+      "base64_sha256": "b186793c70c5f45edc7a9b6275e6cb2dc0c28713e5c950bdf0648a6ce3558f18"
+    },
+    {
+      "file": "chunks/ui-assets.part-013.b64",
+      "raw_offset": 5850000,
+      "raw_bytes": 450000,
+      "raw_sha256": "324d07e7f04c59386389644fe2fa4efe2b3c48ca3403374f87057d582b525a9b",
+      "base64_chars": 600000,
+      "base64_sha256": "3fa3815e5ea0dd3fd539091b5868a4f7a093ceca222e65fbf113f30fe3e83800"
+    },
+    {
+      "file": "chunks/ui-assets.part-014.b64",
+      "raw_offset": 6300000,
+      "raw_bytes": 450000,
+      "raw_sha256": "1b5c0c8f6ba52547a5155013f1d0eaeccd23b0a93f0909e52db530a0b84c9111",
+      "base64_chars": 600000,
+      "base64_sha256": "ae0e34d03889dc961e60a590570539bc3701bc2aee05c2ece5b9fd537bf1b2fc"
+    },
+    {
+      "file": "chunks/ui-assets.part-015.b64",
+      "raw_offset": 6750000,
+      "raw_bytes": 450000,
+      "raw_sha256": "5504db852506c87671a5b1190a2b4a9ff6c825bbce8ea3f10bef4490f5a046d8",
+      "base64_chars": 600000,
+      "base64_sha256": "bc365b19998e95c871255d83b8f1ac31b74851af51d7c10e792c60fd5bf04a8c"
+    },
+    {
+      "file": "chunks/ui-assets.part-016.b64",
+      "raw_offset": 7200000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c8675822b2ecc34d207456c722e9958db041f802d5b9a57e620ecd05eb9e31cc",
+      "base64_chars": 600000,
+      "base64_sha256": "9f8af3d62d9cbc065d9e1392a215168b4911e4aeac3af0142acaf878c6a9b3ca"
+    },
+    {
+      "file": "chunks/ui-assets.part-017.b64",
+      "raw_offset": 7650000,
+      "raw_bytes": 450000,
+      "raw_sha256": "3ca41fba7717b20ee9dce5cbf10b571d2bcb5213082bd53748d0c155771e0389",
+      "base64_chars": 600000,
+      "base64_sha256": "4779d773b888e617ef5dcabbb2da8bc156472658a6114f0c30f7048185c7115b"
+    },
+    {
+      "file": "chunks/ui-assets.part-018.b64",
+      "raw_offset": 8100000,
+      "raw_bytes": 450000,
+      "raw_sha256": "fdcff6e334151b3a92d2a2d3c04416d4b0de56a970f2d203dac5dabc8659dd30",
+      "base64_chars": 600000,
+      "base64_sha256": "af9a5abbee5b1bc49defd863a304e995bdc885e045aaa5b727374e0000c05701"
+    },
+    {
+      "file": "chunks/ui-assets.part-019.b64",
+      "raw_offset": 8550000,
+      "raw_bytes": 450000,
+      "raw_sha256": "06e0d9cb72c21321207dc1f5f1365a018bcb270d1a35a1db5d864cd69ba956c9",
+      "base64_chars": 600000,
+      "base64_sha256": "09357df40a1a9c5ec0b84fa903484f4a91b989acf502599b7807f78bf182abe7"
+    },
+    {
+      "file": "chunks/ui-assets.part-020.b64",
+      "raw_offset": 9000000,
+      "raw_bytes": 450000,
+      "raw_sha256": "499160a686e76218cc9d231118bbea00f12a94146f7c402b2f34e54457c33e52",
+      "base64_chars": 600000,
+      "base64_sha256": "4af9dc1430a9154ef0bea186b218334be8e30738ede955d09a89901fc65e598e"
+    },
+    {
+      "file": "chunks/ui-assets.part-021.b64",
+      "raw_offset": 9450000,
+      "raw_bytes": 450000,
+      "raw_sha256": "4e4f9ceb8b02b739e5332277d5082b91ac3df2899a4901258ac0861e294963a5",
+      "base64_chars": 600000,
+      "base64_sha256": "691db89bc042491d63b11fdf2b174d0c9b2664ea693efa119deee2ca9eb52d65"
+    },
+    {
+      "file": "chunks/ui-assets.part-022.b64",
+      "raw_offset": 9900000,
+      "raw_bytes": 450000,
+      "raw_sha256": "6d1584ac06fba0a60f1b5dd612a21b853beb2746742d55d252ef09230ccbb65b",
+      "base64_chars": 600000,
+      "base64_sha256": "4e24cecde3bd60b4161af18244eb33584da771db548995e746bdfd2d39d4eeb9"
+    },
+    {
+      "file": "chunks/ui-assets.part-023.b64",
+      "raw_offset": 10350000,
+      "raw_bytes": 450000,
+      "raw_sha256": "f47dcb813cedc42520c82c5cb2b1bb329a56b15ad92f534426c029feba1f8150",
+      "base64_chars": 600000,
+      "base64_sha256": "5da2e65cf9efe8e74317eeb2f51a908147a00ffea2a0c339b5d7ff2056bdcb7b"
+    },
+    {
+      "file": "chunks/ui-assets.part-024.b64",
+      "raw_offset": 10800000,
+      "raw_bytes": 450000,
+      "raw_sha256": "311db9495cabd017791099bf9a5496aab9f9a50147e24967f9c3309e2b0e92d9",
+      "base64_chars": 600000,
+      "base64_sha256": "2acb526c5c00ce93a5bfc393344b7b129153232fd694e60537ed9183481a6295"
+    },
+    {
+      "file": "chunks/ui-assets.part-025.b64",
+      "raw_offset": 11250000,
+      "raw_bytes": 450000,
+      "raw_sha256": "b6415510eef4ec36c867f13feac1596c58003e6abcb66fc3055859815e8dd558",
+      "base64_chars": 600000,
+      "base64_sha256": "b7de0ddea4c1e56426b34297240ba261051aa3e6b3df8fa8c0a124afa01817d7"
+    },
+    {
+      "file": "chunks/ui-assets.part-026.b64",
+      "raw_offset": 11700000,
+      "raw_bytes": 450000,
+      "raw_sha256": "06adf22468397e624fd4d5adfd50a1bbc155d7a2fb102dbaf5a40c0f48b5b8c3",
+      "base64_chars": 600000,
+      "base64_sha256": "c0a8d427d2fbbc26e70971108e28d24bd93331fcfa057a3503d67032993cfa00"
+    },
+    {
+      "file": "chunks/ui-assets.part-027.b64",
+      "raw_offset": 12150000,
+      "raw_bytes": 450000,
+      "raw_sha256": "5ee6302c481ebb78e1f812906e62c67dededc1f58037fedbb3132f57b0c3c780",
+      "base64_chars": 600000,
+      "base64_sha256": "efb1ab09653730abd1b76760370c8e8e29bb50285648846512b77a4794a0e9bb"
+    },
+    {
+      "file": "chunks/ui-assets.part-028.b64",
+      "raw_offset": 12600000,
+      "raw_bytes": 450000,
+      "raw_sha256": "732a757e2f1ca9753344b5953c8abc7909280c82db954449d38a468183c49ade",
+      "base64_chars": 600000,
+      "base64_sha256": "9e9c21b169505321ab82b307fbc7813e1c2d2a3d9bfde78d936b6526a8cda310"
+    },
+    {
+      "file": "chunks/ui-assets.part-029.b64",
+      "raw_offset": 13050000,
+      "raw_bytes": 450000,
+      "raw_sha256": "a94e90a4b081d19009df7f60685333bcf3f735559b863c2f7740461c62a54de2",
+      "base64_chars": 600000,
+      "base64_sha256": "adfe95a34eab024be935d7b4e5f696b88f2d21e462b26117ed7a13c6ddbebe4d"
+    },
+    {
+      "file": "chunks/ui-assets.part-030.b64",
+      "raw_offset": 13500000,
+      "raw_bytes": 450000,
+      "raw_sha256": "bca94a2abc0c552d710e0c7646673dc64099e95ce1df2e2317371a2e5878bb2d",
+      "base64_chars": 600000,
+      "base64_sha256": "6399b00496641549a65414435e7e620317a500f5556eac3aaef7acd1542470b8"
+    },
+    {
+      "file": "chunks/ui-assets.part-031.b64",
+      "raw_offset": 13950000,
+      "raw_bytes": 450000,
+      "raw_sha256": "d07cfa7a61bcd052d1c2155da37f0d4a11c1e43b49e57a701a9c0b4cec85b715",
+      "base64_chars": 600000,
+      "base64_sha256": "97ff8df6a5a101a49116a814db4231d2d5025d937e8c3226a30ad23839e8801c"
+    },
+    {
+      "file": "chunks/ui-assets.part-032.b64",
+      "raw_offset": 14400000,
+      "raw_bytes": 450000,
+      "raw_sha256": "bf49090757ce24883313fe759b2eb438ca85ef282eb31e65a37530f87f722967",
+      "base64_chars": 600000,
+      "base64_sha256": "8c5dbcc772093e2111bd3fe0dc725cb13e931b79b75e1a79f0af686ba7cee53c"
+    },
+    {
+      "file": "chunks/ui-assets.part-033.b64",
+      "raw_offset": 14850000,
+      "raw_bytes": 450000,
+      "raw_sha256": "7b0a78f72284efa812c034bca1dae8817e3cf13639527df2710283821e5bd3c4",
+      "base64_chars": 600000,
+      "base64_sha256": "7e675308f3d82591a504e5f8a9d94080fda8aead6b4d408bf7ea0892760a49a7"
+    },
+    {
+      "file": "chunks/ui-assets.part-034.b64",
+      "raw_offset": 15300000,
+      "raw_bytes": 450000,
+      "raw_sha256": "9292eff8e6f7ecbd57dbeefd4dd1f60859e21fcfca492a00e822d99f2d2693fe",
+      "base64_chars": 600000,
+      "base64_sha256": "c1eb27bae4db3bbecad1a579db6f00fc76aba9e72e033ea0e9eafb8dc390794e"
+    },
+    {
+      "file": "chunks/ui-assets.part-035.b64",
+      "raw_offset": 15750000,
+      "raw_bytes": 450000,
+      "raw_sha256": "f1f73d6d3333c7bb2aaed538e509de779e08b7948b41b00f1cf2c788c51a7295",
+      "base64_chars": 600000,
+      "base64_sha256": "73c6719f8e44b35fc9195f791d4f6d658d2de9b62af1057ec837f53f81e594b0"
+    },
+    {
+      "file": "chunks/ui-assets.part-036.b64",
+      "raw_offset": 16200000,
+      "raw_bytes": 450000,
+      "raw_sha256": "2163959d2be0cd5b3493413de6ce36b90615caf0b6168473a4b6c579c8e79c83",
+      "base64_chars": 600000,
+      "base64_sha256": "c51b2d467619005b42a32b081528718fd23e2050c1b2b7dac519a3d737eac524"
+    },
+    {
+      "file": "chunks/ui-assets.part-037.b64",
+      "raw_offset": 16650000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c040a785a70fb71f796a55765035c0e3029c1dac79b4bbb23c1762a3fa85e3f9",
+      "base64_chars": 600000,
+      "base64_sha256": "831fe3014c5a79362997afd68ac7ea0c3962b986af5649a3d6567860432e42c7"
+    },
+    {
+      "file": "chunks/ui-assets.part-038.b64",
+      "raw_offset": 17100000,
+      "raw_bytes": 450000,
+      "raw_sha256": "568b185e43b80eeae5e4e1922a3dd34d420daf42e1527fc6ddad8a42f07c6419",
+      "base64_chars": 600000,
+      "base64_sha256": "d80d51ac86bc903620d25246b295873afa6e691b1e5845b1094277ca51605f20"
+    },
+    {
+      "file": "chunks/ui-assets.part-039.b64",
+      "raw_offset": 17550000,
+      "raw_bytes": 450000,
+      "raw_sha256": "e9dc428d2b8907dabf6dd766c02fa8896bc2d80f5cb0104cda40a7c9e3a34539",
+      "base64_chars": 600000,
+      "base64_sha256": "2dbd70166ab631c5bcaf576fec9bdf645ff76bda49dad14ab8b9a46495040128"
+    },
+    {
+      "file": "chunks/ui-assets.part-040.b64",
+      "raw_offset": 18000000,
+      "raw_bytes": 450000,
+      "raw_sha256": "df64ebbc9ea5af078b8b4fafcf4f81cf929622c4c69cb80efa4b7f67191e2421",
+      "base64_chars": 600000,
+      "base64_sha256": "9f80610f738393a3f29c20aec61d008d1628fbd298615bc5e2b778b6c527ae29"
+    },
+    {
+      "file": "chunks/ui-assets.part-041.b64",
+      "raw_offset": 18450000,
+      "raw_bytes": 450000,
+      "raw_sha256": "b1299afa9d0b6378d6d558be159d885a00684c9eb31a5271229b8164040a6d03",
+      "base64_chars": 600000,
+      "base64_sha256": "bec35fb888c0555cde76d70fd636cd79a3f1f73dc3bf5d9ac5cec9d96e24435e"
+    },
+    {
+      "file": "chunks/ui-assets.part-042.b64",
+      "raw_offset": 18900000,
+      "raw_bytes": 450000,
+      "raw_sha256": "607a5e0355f9f6957ad2ed52fac32cdc0a0fa90d40b56c967d1d4964797a76d0",
+      "base64_chars": 600000,
+      "base64_sha256": "c2c958999ece34c4239b904d4d137148a7cb6a07557b3ff1f0b35a54bad4a620"
+    },
+    {
+      "file": "chunks/ui-assets.part-043.b64",
+      "raw_offset": 19350000,
+      "raw_bytes": 450000,
+      "raw_sha256": "f2f966c3236e24a17863d18d76ddc3295f591b58a839efcc43c55552d4ad2612",
+      "base64_chars": 600000,
+      "base64_sha256": "84934ef10bdcbec3f2ff03a0b1973b90acde834616248a37c5481b6d3020607e"
+    },
+    {
+      "file": "chunks/ui-assets.part-044.b64",
+      "raw_offset": 19800000,
+      "raw_bytes": 450000,
+      "raw_sha256": "0c6f473246ad11f20b7af14c32ff85070f061a22d4d78126e9d4e914bc4c4e21",
+      "base64_chars": 600000,
+      "base64_sha256": "f0eafa7f68bcdee8018e6a4b10897c3e36d5c87e937714da53e8d4b29a9893e3"
+    },
+    {
+      "file": "chunks/ui-assets.part-045.b64",
+      "raw_offset": 20250000,
+      "raw_bytes": 450000,
+      "raw_sha256": "74d19abd55617dc12c1537c022cac9d014a037aec4942d48479d0d903af28133",
+      "base64_chars": 600000,
+      "base64_sha256": "550548f7641bb620fcff345fdd30e6c8f79ffeb03088b93a861469a2c10b5eb1"
+    },
+    {
+      "file": "chunks/ui-assets.part-046.b64",
+      "raw_offset": 20700000,
+      "raw_bytes": 450000,
+      "raw_sha256": "15a579b9b8d70051cbb1d3fa278d90e5c409262eab19b452001c7e3eac8525fa",
+      "base64_chars": 600000,
+      "base64_sha256": "99d6ecbb7c1f9a1b06d1313a5c96321f55e3f054f661c7683c79b117447e25ac"
+    },
+    {
+      "file": "chunks/ui-assets.part-047.b64",
+      "raw_offset": 21150000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c9333a30e2bc747cb214520ebc6aacd65c7ebbb506eb6a25684786ea20cc2a45",
+      "base64_chars": 600000,
+      "base64_sha256": "50418c427afd53ac6862212123d76bd5979188ac4acc25511a6641e433f1eb86"
+    },
+    {
+      "file": "chunks/ui-assets.part-048.b64",
+      "raw_offset": 21600000,
+      "raw_bytes": 450000,
+      "raw_sha256": "792c0bd0b75dad08c3ae2bbb11e9fd2d9726aa6b2a25c84fa3dc3847d8419619",
+      "base64_chars": 600000,
+      "base64_sha256": "1300cafa40bf528b92bed77dece66463eee93cc250c893f72b884ba09317624d"
+    },
+    {
+      "file": "chunks/ui-assets.part-049.b64",
+      "raw_offset": 22050000,
+      "raw_bytes": 450000,
+      "raw_sha256": "c039db03730bdbf7afdcb6c94499a50862518a9341382a34b19c8bb937d880ef",
+      "base64_chars": 600000,
+      "base64_sha256": "c1eb0994f5de409cd358506be5ac8327afbeba7394c2d88bc3afe7b8fd9003be"
+    },
+    {
+      "file": "chunks/ui-assets.part-050.b64",
+      "raw_offset": 22500000,
+      "raw_bytes": 450000,
+      "raw_sha256": "d8f3b4b8f56b92960baa9d272cdc9e04cb77d9d01b85b792bd2f71cadf7b6be4",
+      "base64_chars": 600000,
+      "base64_sha256": "d264e7c13bcb96357f550f8514879195cac3ae78b62fb0143ebbb46e52067fa0"
+    },
+    {
+      "file": "chunks/ui-assets.part-051.b64",
+      "raw_offset": 22950000,
+      "raw_bytes": 450000,
+      "raw_sha256": "6b74105548de4175f84cc6d2ff7d3363b6941d3339c53ef6de5b71ad34f12a6a",
+      "base64_chars": 600000,
+      "base64_sha256": "e9b72217362459bc8f8806a7e19a27ecf9cd062dae202eb9121551ea8d89fec7"
+    },
+    {
+      "file": "chunks/ui-assets.part-052.b64",
+      "raw_offset": 23400000,
+      "raw_bytes": 450000,
+      "raw_sha256": "63a8b44f046a2be12079e0de8430224f21899265d721067baab610727563c418",
+      "base64_chars": 600000,
+      "base64_sha256": "5ede8236f2b619f2392a3d5fd1a93c53bb889c24a7e965f5fa2751f726a6b292"
+    },
+    {
+      "file": "chunks/ui-assets.part-053.b64",
+      "raw_offset": 23850000,
+      "raw_bytes": 450000,
+      "raw_sha256": "e05548bef450e2b7a81e1b4aa63c77a3e69774bb71b6f4804a6734f1baa2d011",
+      "base64_chars": 600000,
+      "base64_sha256": "9930646f1e3b2b67d47cbfca9b810fbb7056e43699c3653dc7aacf7c96ffc4ab"
+    },
+    {
+      "file": "chunks/ui-assets.part-054.b64",
+      "raw_offset": 24300000,
+      "raw_bytes": 450000,
+      "raw_sha256": "89a81528a6d7b1b327f8d5a4c6ca5082fe60596588805ad670724c1c9c0bffd4",
+      "base64_chars": 600000,
+      "base64_sha256": "d6f8238d9f7783af6164d7443442617dc199292687b3f4bbe9fd5dd6b8c50c4f"
+    },
+    {
+      "file": "chunks/ui-assets.part-055.b64",
+      "raw_offset": 24750000,
+      "raw_bytes": 450000,
+      "raw_sha256": "10641bef4748a42496e5b6a0f458ed70a7edffd2ececd482bce787abb8f90307",
+      "base64_chars": 600000,
+      "base64_sha256": "176cf20c199360d7fd6c570a157679dac7d51572747a73972b8cf794df89a6f1"
+    },
+    {
+      "file": "chunks/ui-assets.part-056.b64",
+      "raw_offset": 25200000,
+      "raw_bytes": 450000,
+      "raw_sha256": "bba4aaf33c46e15772efd566993fc1eb97ef7faa052e0f19b9fc0ea3b2f71f83",
+      "base64_chars": 600000,
+      "base64_sha256": "00243d2ac71ac9f6c7189d2c3e7b0194864a0a91d8b8134bc3eebdebaef0cc68"
+    },
+    {
+      "file": "chunks/ui-assets.part-057.b64",
+      "raw_offset": 25650000,
+      "raw_bytes": 450000,
+      "raw_sha256": "fd85cad7be27ef89e886b66219e6724f91f158bdcf0ee7321376b2b105b12480",
+      "base64_chars": 600000,
+      "base64_sha256": "730bdb2335c7830663dd0858023361d26727c4c1945f752f13aa2042bc52051b"
+    },
+    {
+      "file": "chunks/ui-assets.part-058.b64",
+      "raw_offset": 26100000,
+      "raw_bytes": 450000,
+      "raw_sha256": "4aa1b7ee147d5f54c7606632ec75b1fe9ddb5da92f148afe415cf4b7b2abbfe3",
+      "base64_chars": 600000,
+      "base64_sha256": "aca168463039ad61a3a3c271bfc18657fd09a691bcce957f9684eb47d0776b6a"
+    },
+    {
+      "file": "chunks/ui-assets.part-059.b64",
+      "raw_offset": 26550000,
+      "raw_bytes": 450000,
+      "raw_sha256": "f918d6ba17e2ae8a2b9850c601a2a946512524a016a595d6f50fb0733273c949",
+      "base64_chars": 600000,
+      "base64_sha256": "dcdad28677eaa37d457be0e43d99559e35417f4558db5a1cc09ef95ffba4f71e"
+    },
+    {
+      "file": "chunks/ui-assets.part-060.b64",
+      "raw_offset": 27000000,
+      "raw_bytes": 450000,
+      "raw_sha256": "220343a098908eb265bd30a8893b71dea18a54e254070adde8a7b671bdac9b00",
+      "base64_chars": 600000,
+      "base64_sha256": "6ebe76604e12e322737c02967dc9ade2759c439e9889e143f8eeeb25badaaa90"
+    },
+    {
+      "file": "chunks/ui-assets.part-061.b64",
+      "raw_offset": 27450000,
+      "raw_bytes": 450000,
+      "raw_sha256": "a8ada2083f4c8eba3fa1fb374e56ea39d24b2bb7dca3a56c4e8f7928e3d4a989",
+      "base64_chars": 600000,
+      "base64_sha256": "a7e6d6a8f3f916159e14dc446dcb77124df4fb2be32cc1f54a4e62378168ded3"
+    },
+    {
+      "file": "chunks/ui-assets.part-062.b64",
+      "raw_offset": 27900000,
+      "raw_bytes": 278733,
+      "raw_sha256": "8061b956430b907ee0fa05abeaf109be0085a328cb06c5e937f4c0f8a2b982b3",
+      "base64_chars": 371644,
+      "base64_sha256": "6027ab5c279f485e77a229e059b07b6ad105a40ac6fdd02d9eb8f259d2fe90d8"
+    }
+  ],
+  "parts_count": 63,
+  "joined_base64_chars": 37571644,
+  "joined_base64_sha256": "4474b40f5987bd10a7909d93fd2ac33e0b7878c43071556e542c8220368382bb",
+  "asset_manifest": "asset-manifest.json",
+  "asset_manifest_sha256": "de24b02a5273c1003bca9fa1d99cde6c97359ae622ab78e6b60b9c48077fb426",
+  "runtime_files": 218,
+  "runtime_bytes": 28274524,
+  "core_additions": 0,
+  "sorted_paths": true
+}
