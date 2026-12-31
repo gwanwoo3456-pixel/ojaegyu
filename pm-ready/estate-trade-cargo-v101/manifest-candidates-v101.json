@@ -1,0 +1,56 @@
+{
+  "vn/estate_n03_v1.webp": {
+    "bytes": 146614,
+    "sha1_10": "fd908070bf",
+    "sha256": "47f0bac69a697008f6a90e0dd680acfd60abaa6e3d3bcea83a6f304159589668",
+    "local": "estate-n08-integration/candidate/vn/estate_n03_v1.webp"
+  },
+  "vn/estate_far_v1.webp": {
+    "bytes": 157406,
+    "sha1_10": "751967cf4b",
+    "sha256": "78f04e9ca0a950fb74ddae4996a078512c5a148223cc59e86898d26b7ebdc3ae",
+    "local": "estate-n08-integration/candidate/vn/estate_far_v1.webp"
+  },
+  "vn/estate_n00_v1.webp": {
+    "bytes": 130804,
+    "sha1_10": "c776e00f16",
+    "sha256": "50ffb8e0b039ca9e8c717b4b09d66b1d086b07c7077ad135b8c499db6afb6a48",
+    "local": "estate-n08-integration/candidate/vn/estate_n00_v1.webp"
+  },
+  "vn/estate_n08_v1.webp": {
+    "bytes": 146822,
+    "sha1_10": "10e40d09d7",
+    "sha256": "93f0db923715a26bcd6d4ad8e3fbcf9351b40478e065a93aa15cdfa270ded9fd",
+    "local": "estate-n08-integration/candidate/vn/estate_n08_v1.webp"
+  },
+  "vn/env_trade_gold_dragon_v1.webp": {
+    "bytes": 336570,
+    "sha1_10": "0c837a525e",
+    "sha256": "ef65268542c365092dcbf4eed2b591c41a0bb22cfc96dab52c023d40215bdca9",
+    "local": "trade-art-v97/vn/env_trade_gold_dragon_v1.webp"
+  },
+  "vn/env_trade_bellona_v1.webp": {
+    "bytes": 412020,
+    "sha1_10": "1ee20c29a1",
+    "sha256": "766a536864be5566abae4f7a193f0cf42bda4c72775b99acde12187c0f7eda8f",
+    "local": "trade-art-v97/vn/env_trade_bellona_v1.webp"
+  },
+  "vn/env_trade_valkheim_v1.webp": {
+    "bytes": 339504,
+    "sha1_10": "30ef1e2b0a",
+    "sha256": "a4314ffb1d57999bf783c467c3b2f673520405327684c3ca5e8c2eb92e70abc7",
+    "local": "trade-art-v97/vn/env_trade_valkheim_v1.webp"
+  },
+  "vn/estate_n02_v1.webp": {
+    "bytes": 118296,
+    "sha1_10": "d7c4b9cb42",
+    "sha256": "ae602ebae8402cc1320d6a7cd2e4ec4ac8f23b3ce7780c89966d13ae69e098e5",
+    "local": "estate-n02-art/vn/estate_n02_v1.webp"
+  },
+  "vn/estate_n01_v1.webp": {
+    "bytes": 145894,
+    "sha1_10": "60598081d3",
+    "sha256": "e9c95f1a802017458f0bd73d2de985cfb15c42a01745536a0d262486269b41fa",
+    "local": "estate-n01-art/vn/estate_n01_v1.webp"
+  }
+}
