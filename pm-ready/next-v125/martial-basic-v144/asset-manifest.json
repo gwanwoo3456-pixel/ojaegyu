@@ -1,0 +1,38 @@
+{
+  "0b_mon_effort_1": {
+    "sha256": "6d997ebe6d5f1af4bfafbca64462602941a0fdd06df110662985c6c4d11d7e34",
+    "bytes": 3812,
+    "file": "voices/hap.mp3",
+    "duration": 0.4
+  },
+  "0m_mon_punch": {
+    "sha256": "57ae584323841627a53e863ca7ee67fd6a50c935e1a381a5b11919a08146347f",
+    "bytes": 8588,
+    "file": "impacts/punch.mp3",
+    "duration": 0.33
+  },
+  "0b_mon_effort_2": {
+    "sha256": "8083f74984256fbdceb9bd8bd09bdc34b700ed8d317969ff39926982d525bc35",
+    "bytes": 4316,
+    "file": "voices/hop.mp3",
+    "duration": 0.48
+  },
+  "0m_mon_kick": {
+    "sha256": "9db9cd85af692189dc6124c24e00b2b6b1e3f2b7ed18412325c6baf5dfd6c7eb",
+    "bytes": 10316,
+    "file": "impacts/kick.mp3",
+    "duration": 0.44
+  },
+  "0b_mon_effort_3": {
+    "sha256": "8358d18a04be43e0ebe79356c7686f5cc16d492a2fd92e7110d5c13cefbee64c",
+    "bytes": 6236,
+    "file": "voices/yaat.mp3",
+    "duration": 0.67
+  },
+  "0m_mon_palm": {
+    "sha256": "d62030bb001d7a263507afe98c993a31d1f1c8eca470d96275a60e9f8896b4f4",
+    "bytes": 6716,
+    "file": "impacts/palm-style.mp3",
+    "duration": 0.32
+  }
+}
