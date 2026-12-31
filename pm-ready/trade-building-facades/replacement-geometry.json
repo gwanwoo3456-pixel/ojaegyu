@@ -1,0 +1,164 @@
+[
+  {
+    "nation": 3,
+    "name": "bellona",
+    "original": "trade_n03.png",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "original_sha256": "89c8921f206d60701dbfcb2c1df97aeb8f509bab2a8fff2786ba4340133fea38",
+    "original_bytes": 2421946,
+    "alpha_bbox": [
+      90,
+      8,
+      1178,
+      1202
+    ],
+    "ground_contact_original": [
+      944,
+      1162
+    ],
+    "asset": "vn/env_trade_bellona_v1.webp",
+    "asset_dimensions": [
+      512,
+      562
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "asset_sha256": "766a536864be5566abae4f7a193f0cf42bda4c72775b99acde12187c0f7eda8f",
+    "asset_sha1": "1ee20c29a1",
+    "asset_bytes": 412020,
+    "crop_scale": 0.47058823529411764,
+    "draw_width": 232,
+    "draw_height": 254.66,
+    "draw_scale": 0.453125,
+    "flip": false,
+    "anchor_px": [
+      247.4,
+      549.68
+    ],
+    "draw_local_xy": [
+      -112.103,
+      -249.074
+    ],
+    "ground_contact_world": [
+      70,
+      -3.0
+    ],
+    "ground_contact_asset": [
+      401.882,
+      543.059
+    ]
+  },
+  {
+    "nation": 6,
+    "name": "valkheim",
+    "original": "trade_n06.png",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "original_sha256": "273960bdc45682b8540079f9ab549866813ad318693d15cedf2adac4b695cdc4",
+    "original_bytes": 2256303,
+    "alpha_bbox": [
+      63,
+      22,
+      1187,
+      1226
+    ],
+    "ground_contact_original": [
+      994,
+      1115
+    ],
+    "asset": "vn/env_trade_valkheim_v1.webp",
+    "asset_dimensions": [
+      512,
+      548
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "asset_sha256": "a4314ffb1d57999bf783c467c3b2f673520405327684c3ca5e8c2eb92e70abc7",
+    "asset_sha1": "30ef1e2b0a",
+    "asset_bytes": 339504,
+    "crop_scale": 0.4555160142348754,
+    "draw_width": 232,
+    "draw_height": 248.31,
+    "draw_scale": 0.453125,
+    "flip": false,
+    "anchor_px": [
+      278.43,
+      500.086
+    ],
+    "draw_local_xy": [
+      -126.164,
+      -226.601
+    ],
+    "ground_contact_world": [
+      66,
+      -1.0
+    ],
+    "ground_contact_asset": [
+      424.085,
+      497.879
+    ]
+  },
+  {
+    "nation": 16,
+    "name": "gold_dragon",
+    "original": "trade_n16.png",
+    "original_dimensions": [
+      1254,
+      1254
+    ],
+    "original_sha256": "f059dfae3a3c125cea2791237898ffeb97626bd0c1358cd016fba78057d1b7ef",
+    "original_bytes": 2516470,
+    "alpha_bbox": [
+      13,
+      22,
+      1241,
+      1141
+    ],
+    "ground_contact_original": [
+      252,
+      1038
+    ],
+    "asset": "vn/env_trade_gold_dragon_v1.webp",
+    "asset_dimensions": [
+      512,
+      467
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "asset_sha256": "ef65268542c365092dcbf4eed2b591c41a0bb22cfc96dab52c023d40215bdca9",
+    "asset_sha1": "0c837a525e",
+    "asset_bytes": 336570,
+    "crop_scale": 0.4169381107491857,
+    "draw_width": 232,
+    "draw_height": 211.61,
+    "draw_scale": 0.453125,
+    "flip": true,
+    "anchor_px": [
+      293.855,
+      450.092
+    ],
+    "draw_local_xy": [
+      -133.153,
+      -203.948
+    ],
+    "ground_contact_world": [
+      88,
+      -12.0
+    ],
+    "ground_contact_asset": [
+      99.648,
+      423.609
+    ]
+  }
+]
