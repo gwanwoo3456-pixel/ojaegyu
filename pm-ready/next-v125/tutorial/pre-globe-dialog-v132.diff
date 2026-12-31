@@ -1,0 +1,52 @@
+--- a/play.html
++++ b/play.html
+@@ -10224,21 +10224,30 @@
+ function fitPre(){
+  const e=$('tk'),g=$('g');if(!LS||!isPre()||!e.classList.contains('preGlobe'))return;
+  const w=g.offsetWidth,h=g.offsetHeight,cs=getComputedStyle(g),px=k=>Math.max(0,parseFloat(cs.getPropertyValue(k))||0),stp=g.classList.contains('stp')?44:0;
+- const left=Math.max(stp,px('--sal'))+12,right=Math.max(stp,px('--sar'))+12,avail=w-left-right,gap=20;
++ const left=Math.max(stp,px('--sal'))+16,right=Math.max(stp,px('--sar'))+16,avail=w-left-right;
+  const A=[];for(const id of ['tkl','tkr']){
+   const c=$(id);if(c.classList.contains('no'))continue;
+   let d;try{d=c.getContext('2d').getImageData(0,0,c.width,c.height).data}catch(_){continue}
+-  let lo=c.width,hi=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]){if(x<lo)lo=x;if(x>hi)hi=x}
++  let lo=c.width,hi=-1,top=c.height;const rowLo=new Int16Array(c.height),rowHi=new Int16Array(c.height);rowLo.fill(c.width);rowHi.fill(-1);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]){if(x<lo)lo=x;if(x>hi)hi=x;if(y<top)top=y;if(x<rowLo[y])rowLo[y]=x;if(x>rowHi[y])rowHi[y]=x}
+   if(hi<lo)continue;const z=h*DUI.ph*(parseFloat(c.style.getPropertyValue('--k'))||1)/c.height;
+-  A.push({c,lo,hi:hi+1,z,L:id==='tkl'});
++  A.push({c,lo,hi:hi+1,top,rowLo,rowHi,z,L:id==='tkl'});
+  }
+- if(!A.length||avail<160)return;
+- const boxW=Math.min(Math.max(244,h*.9),Math.max(180,avail*.57)),total=A.reduce((a,q)=>a+(q.hi-q.lo)*q.z,0),padL=A.some(q=>q.L)?0:9,padR=A.some(q=>!q.L)?0:9;
+- const factor=Math.min(1,Math.max(1,avail-boxW-A.length*gap-padL-padR)/Math.max(1,total));
+- const widths=A.map(q=>(q.hi-q.lo)*q.z*factor),group=boxW+widths.reduce((a,b)=>a+b,0)+A.length*gap+padL+padR;
+- let x=left+(avail-group)/2+padL;for(let i=0;i<A.length;i++)if(A[i].L){const q=A[i],z=q.z*factor;q.c.style.setProperty('--preX',(x-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i]+gap}
+- e.style.setProperty('--preBoxLeft',x+'px');e.style.setProperty('--preBoxW',boxW+'px');x+=boxW;
+- for(let i=0;i<A.length;i++)if(!A[i].L){const q=A[i],z=q.z*factor;x+=gap;q.c.style.setProperty('--preX',(x-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i]}
++ if(!A.length||avail<180)return;
++ // Compact single-speaker group, not the wide two-speaker reserved panel.
++ // Use the actual opaque bounds (not transparent canvas margins), then
++ // place both portraits and the painted panel as one safe-area-centred unit.
++ const single=A.length===1,gap=12,boxW=Math.min(single?290:330,Math.max(single?234:244,h*(single?.72:.78)),avail*(single?.64:.57));
++ for(const q of A)q.z=Math.min(q.z,h*(single?.48:.58)/Math.max(1,q.c.height-q.top),avail*(single?.30:.32)/Math.max(1,q.hi-q.lo));
++ const total=A.reduce((a,q)=>a+(q.hi-q.lo)*q.z,0),factor=Math.min(1,Math.max(1,avail-boxW-A.length*gap)/Math.max(1,total));
++ // Measure the painted dialogue/nameplate's real vertical band. An emotion
++ // icon floating above the face must not artificially push the panel away.
++ e.style.setProperty('--preBoxW',boxW+'px');
++ const panel=e.querySelector('.tb'),name=$('tkn'),panelTop=Math.min(panel.offsetTop,panel.offsetTop+name.offsetTop)-10,panelBottom=panel.offsetTop+panel.offsetHeight+10,bottom=h-12-px('--sab');
++ const widths=A.map(q=>{const z=q.z*factor;let lo=q.c.width,hi=-1;for(let y=0;y<q.c.height;y++){const yy=bottom-(q.c.height-y)*z;if(yy+z<panelTop||yy>panelBottom)continue;lo=Math.min(lo,q.rowLo[y]);hi=Math.max(hi,q.rowHi[y])}const near=hi<0?(q.L?q.hi:q.lo):(q.L?hi+1:lo),full=(q.hi-q.lo)*z,trim=Math.min(36,Math.max(0,(q.L?q.hi-near:near-q.lo)*z));return{full,near:full-trim}});
++ const group=boxW+widths.reduce((sum,q)=>sum+q.near,0)+A.length*gap;
++ let x=left+(avail-group)/2;for(let i=0;i<A.length;i++)if(A[i].L){const q=A[i],z=q.z*factor;q.c.style.setProperty('--preX',(x-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i].near+gap}
++ e.style.setProperty('--preBoxLeft',x+'px');x+=boxW;
++ for(let i=0;i<A.length;i++)if(!A[i].L){const q=A[i],z=q.z*factor;x+=gap;q.c.style.setProperty('--preX',(x-(widths[i].full-widths[i].near)-q.lo*z)+'px');q.c.style.setProperty('--preH',(q.c.height*z)+'px');x+=widths[i].near}
+ }
+ const b0=bust;bust=function(c,...a){const r=b0(c,...a);if((c.id==='tkl'||c.id==='tkr')&&isPre())queue();return r};
+ const n0=nxt;nxt=function(...a){const r=n0(...a),e=$('tk'),on=isPre();e.classList.toggle('preGlobe',on);if(on){fitPre();queue()}else{e.style.removeProperty('--preBoxLeft');e.style.removeProperty('--preBoxW');for(const id of ['tkl','tkr']){const c=$(id);c.style.removeProperty('--preX');c.style.removeProperty('--preH')}}return r};
+@@ -10246,6 +10255,8 @@
+ const st=document.createElement('style');st.textContent=`
+ #g.ls #tk.preGlobe .tb{left:var(--preBoxLeft,calc((var(--w) - 256px)/2))!important;right:auto!important;width:var(--preBoxW,256px)!important;max-width:none!important;box-sizing:border-box;transform:none!important}
+ #g.ls #tk.preGlobe :is(#tkl,#tkr){left:var(--preX,0px)!important;right:auto!important;height:var(--preH,calc(var(--ph)*var(--k,1)))!important;bottom:calc(12px + var(--sab))!important;transform-origin:50% 100%}
++#g.ls #tk.preGlobe canvas.hop{animation:preGlobeHop .28s ease-out}
++@keyframes preGlobeHop{0%,100%{transform:none}35%{transform:translateY(-8px)}}
+ `;document.head.appendChild(st)
+ }
+ 
