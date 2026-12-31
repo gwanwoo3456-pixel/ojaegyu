@@ -1,0 +1,1906 @@
+{
+  "0f_war_1": {
+    "skill": "\ud68c\uc804 \ubca0\uae30",
+    "asset_sha256": "2943467963a7d8a671866f3c199a1e0eb6e5e5967fd46b4259320944a52b89d9",
+    "sha256": "2943467963a7d8a671866f3c199a1e0eb6e5e5967fd46b4259320944a52b89d9",
+    "duration": 0.699092970521542,
+    "bytes": 61704,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -22.93566603374314,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.13,
+        "gain": 1
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.13,
+        "pitch_ratio": 1.04,
+        "gain": 0.72
+      },
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0.29,
+        "pitch_ratio": 0.88,
+        "gain": 0.66
+      }
+    ]
+  },
+  "0f_war_2": {
+    "skill": "\ub3cc\uc9c4 \uac15\ud0c0",
+    "asset_sha256": "a0a8e0867d22928a08194c3a8abccd523fffb98c29b8506ded3a10db2d2a149c",
+    "sha256": "a0a8e0867d22928a08194c3a8abccd523fffb98c29b8506ded3a10db2d2a149c",
+    "duration": 0.593718820861678,
+    "bytes": 52410,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -23.41108928710197,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.79,
+        "gain": 0.91
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.17,
+        "pitch_ratio": 1.18,
+        "gain": 0.76
+      }
+    ]
+  },
+  "0f_war_3": {
+    "skill": "\ub300\uc9c0 \uac15\ud0c0",
+    "asset_sha256": "fd7122bfc7d567cd5564133f764a27dfc431a7dc4340693f69cb975aa6dc3be6",
+    "sha256": "fd7122bfc7d567cd5564133f764a27dfc431a7dc4340693f69cb975aa6dc3be6",
+    "duration": 1.0765532879818593,
+    "bytes": 94996,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -23.815742441730823,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.9,
+        "gain": 0.48
+      },
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0.18,
+        "pitch_ratio": 0.77,
+        "gain": 0.94
+      },
+      {
+        "source": {
+          "name": "shield_block",
+          "source_id": 636102,
+          "author": "fonografico",
+          "page": "https://freesound.org/people/fonografico/sounds/636102/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/636/636102_11705708-hq.mp3",
+          "source_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0",
+          "start": 0,
+          "end": 0.78,
+          "seconds": 0.78,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -23.270000457763672,
+          "sha256": "2967f7eefb8d7cf5694477ed1b05195419b1b8ce2d67f9bbc012de3b43864706",
+          "note": "practical shield-like metal box hit"
+        },
+        "offset_seconds": 0.18,
+        "pitch_ratio": 0.87,
+        "gain": 0.4
+      }
+    ]
+  },
+  "0f_war_4": {
+    "skill": "\uc804\ud22c \ud568\uc131",
+    "asset_sha256": "2a4292d30bc9b217fdfb56520f43cce3399c8f1adac9ded195d7c8a5ef165f9f",
+    "sha256": "2a4292d30bc9b217fdfb56520f43cce3399c8f1adac9ded195d7c8a5ef165f9f",
+    "duration": 1.0129931972789115,
+    "bytes": 89390,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -24.314394280671237,
+    "layers": [
+      {
+        "source": {
+          "name": "shield_block",
+          "source_id": 636102,
+          "author": "fonografico",
+          "page": "https://freesound.org/people/fonografico/sounds/636102/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/636/636102_11705708-hq.mp3",
+          "source_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0",
+          "start": 0,
+          "end": 0.78,
+          "seconds": 0.78,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -23.270000457763672,
+          "sha256": "2967f7eefb8d7cf5694477ed1b05195419b1b8ce2d67f9bbc012de3b43864706",
+          "note": "practical shield-like metal box hit"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.77,
+        "gain": 0.7
+      },
+      {
+        "source": {
+          "name": "punch_02",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 7.25,
+          "end": 7.63,
+          "seconds": 0.38,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.389999389648438,
+          "sha256": "b22a9df87d988bb16483137f9fccf71b7d8f9041aa50efe4845e4b47506e4f81",
+          "note": "second practical punch take"
+        },
+        "offset_seconds": 0.34,
+        "pitch_ratio": 0.74,
+        "gain": 0.7
+      }
+    ]
+  },
+  "0f_mag_1": {
+    "skill": "\ud654\uc5fc\uad6c",
+    "asset_sha256": "57d7f773a043df3b7eb837ecef78cf6fdb7a170a367eb9a934ef918b6e002bb1",
+    "sha256": "57d7f773a043df3b7eb837ecef78cf6fdb7a170a367eb9a934ef918b6e002bb1",
+    "duration": 0.7824036281179139,
+    "bytes": 69052,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -25.67451547300064,
+    "layers": [
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.13,
+        "gain": 0.96
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.18,
+        "pitch_ratio": 0.83,
+        "gain": 0.35
+      }
+    ]
+  },
+  "0f_mag_2": {
+    "skill": "\uc5f0\uc1c4 \ubc88\uac1c",
+    "asset_sha256": "52c2e4956e1a9d4ed6500c096d850e575d9bb7a26f164744c9a9ba8e7330db9e",
+    "sha256": "52c2e4956e1a9d4ed6500c096d850e575d9bb7a26f164744c9a9ba8e7330db9e",
+    "duration": 0.8236054421768707,
+    "bytes": 72686,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -30.362991606840826,
+    "layers": [
+      {
+        "source": {
+          "name": "electric_crackle",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 0.04,
+          "end": 0.63,
+          "seconds": 0.59,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -27.700000762939453,
+          "sha256": "0f015de9aa8f7b6e81b758828af94fd6850f25ba3c6afbc1792645a76b227593",
+          "note": "actual recorded sparks, short crackle"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.2,
+        "gain": 0.92
+      },
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0.16,
+        "pitch_ratio": 1.38,
+        "gain": 0.7
+      },
+      {
+        "source": {
+          "name": "electric_crackle",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 0.04,
+          "end": 0.63,
+          "seconds": 0.59,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -27.700000762939453,
+          "sha256": "0f015de9aa8f7b6e81b758828af94fd6850f25ba3c6afbc1792645a76b227593",
+          "note": "actual recorded sparks, short crackle"
+        },
+        "offset_seconds": 0.38,
+        "pitch_ratio": 1.33,
+        "gain": 0.55
+      }
+    ]
+  },
+  "0f_mag_3": {
+    "skill": "\uc5bc\uc74c \ud3ed\ubc1c",
+    "asset_sha256": "384bc1291a4d8044d083edf1d70b69c05ce4e72508422d1de8ef670ab56f35bf",
+    "sha256": "384bc1291a4d8044d083edf1d70b69c05ce4e72508422d1de8ef670ab56f35bf",
+    "duration": 0.6538775510204081,
+    "bytes": 57716,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -21.14613766244732,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_clash_02",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 1.54,
+          "end": 1.89,
+          "seconds": 0.35,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.149999618530273,
+          "sha256": "36b8498f8c9e7b9e1790c50c50992ae1a50e1ee15512027f3f5e62aa1e69a6ab",
+          "note": "same source distinct second clash"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.23,
+        "gain": 0.66
+      },
+      {
+        "source": {
+          "name": "sword_clash_03",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 3.62,
+          "end": 4.27,
+          "seconds": 0.65,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.90999984741211,
+          "sha256": "5eabb871cc442674b7ed77c59e9363aaf05b7861197cd960b54f10e21ff977d6",
+          "note": "same source distinct third clash"
+        },
+        "offset_seconds": 0.15,
+        "pitch_ratio": 1.29,
+        "gain": 0.63
+      },
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0.08,
+        "pitch_ratio": 1.31,
+        "gain": 0.38
+      }
+    ]
+  },
+  "0f_mag_4": {
+    "skill": "\uc6b4\uc11d\uc6b0",
+    "asset_sha256": "f7844e5a8a08e022621b7bd45cd98d03177e7718380412e3d03281535b9937fc",
+    "sha256": "f7844e5a8a08e022621b7bd45cd98d03177e7718380412e3d03281535b9937fc",
+    "duration": 0.7366666666666667,
+    "bytes": 65018,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -21.097458431475683,
+    "layers": [
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.79,
+        "gain": 0.85
+      },
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0.2,
+        "pitch_ratio": 0.7,
+        "gain": 0.72
+      },
+      {
+        "source": {
+          "name": "punch_01",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 4.29,
+          "end": 4.55,
+          "seconds": 0.26,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.260000228881836,
+          "sha256": "2b4bee6befdfd0b85d8875308ec23fa1f2939de1eef6b24b2b745bcb1ed5fb16",
+          "note": "practical leather football and cloth punch Foley"
+        },
+        "offset_seconds": 0.39,
+        "pitch_ratio": 0.75,
+        "gain": 0.53
+      }
+    ]
+  },
+  "0f_arc_1": {
+    "skill": "\ub2e4\ubc1c \uc0ac\uaca9",
+    "asset_sha256": "8f2f64e47a5479c475ea68f8b1c7f7e36d0f57ea2be1cdaf83526f17081c705d",
+    "sha256": "8f2f64e47a5479c475ea68f8b1c7f7e36d0f57ea2be1cdaf83526f17081c705d",
+    "duration": 0.5298866213151927,
+    "bytes": 46780,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -25.60667628478995,
+    "layers": [
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.08,
+        "gain": 0.93
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.1,
+        "pitch_ratio": 1.17,
+        "gain": 0.82
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.2,
+        "pitch_ratio": 0.97,
+        "gain": 0.73
+      }
+    ]
+  },
+  "0f_arc_2": {
+    "skill": "\ud3ed\ubc1c \ud654\uc0b4",
+    "asset_sha256": "4544046e93ca62ef3ca8ca680047a8e3101fef30801b2bf3a757d067dd8e6beb",
+    "sha256": "4544046e93ca62ef3ca8ca680047a8e3101fef30801b2bf3a757d067dd8e6beb",
+    "duration": 0.7157369614512472,
+    "bytes": 63172,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.854042558950862,
+    "layers": [
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.91,
+        "gain": 0.9
+      },
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0.22,
+        "pitch_ratio": 1.17,
+        "gain": 0.57
+      }
+    ]
+  },
+  "0f_arc_3": {
+    "skill": "\ud6c4\ud1f4 \uc0ac\uaca9",
+    "asset_sha256": "51b8bc3af9f2664cea97126ad924ea5b6f30c431dac1667d19b1dcd95410edfd",
+    "sha256": "51b8bc3af9f2664cea97126ad924ea5b6f30c431dac1667d19b1dcd95410edfd",
+    "duration": 0.5494557823129251,
+    "bytes": 48506,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.960651415224085,
+    "layers": [
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.91,
+        "gain": 0.5
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.08,
+        "pitch_ratio": 1.2,
+        "gain": 0.95
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.21,
+        "pitch_ratio": 1.12,
+        "gain": 0.67
+      }
+    ]
+  },
+  "0f_arc_4": {
+    "skill": "\ud654\uc0b4\ube44",
+    "asset_sha256": "a1bb02cbfd6f89c71858ab579731b698a2a2a4c4b5167dcabbee007d05c8e453",
+    "sha256": "a1bb02cbfd6f89c71858ab579731b698a2a2a4c4b5167dcabbee007d05c8e453",
+    "duration": 0.7178231292517007,
+    "bytes": 63356,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.077282729584816,
+    "layers": [
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.94,
+        "gain": 0.84
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.12,
+        "pitch_ratio": 1.19,
+        "gain": 0.52
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.23,
+        "pitch_ratio": 1.03,
+        "gain": 0.77
+      },
+      {
+        "source": {
+          "name": "bow_release",
+          "source_id": 534941,
+          "author": "JoeDinesSound",
+          "page": "https://freesound.org/people/JoeDinesSound/sounds/534941/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/534/534941_579267-hq.mp3",
+          "source_sha256": "71b804d88bb110a8c9dc650ec0803f491aa2186bb83dbda17301035718eae5fb",
+          "start": 0.17,
+          "end": 0.49,
+          "seconds": 0.32,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -24.84000015258789,
+          "sha256": "0a194049a6c78d6fadd902fc0795ad2e6db932246c045947171e9f745f72f15c",
+          "note": "actual longbow release from exterior recording"
+        },
+        "offset_seconds": 0.35,
+        "pitch_ratio": 0.87,
+        "gain": 0.55
+      }
+    ]
+  },
+  "0f_sum_1": {
+    "skill": "\ud574\uace8 \uc18c\ud658",
+    "asset_sha256": "3448e1fb34bc6b8219ae391a7094cbba93fcdf283be5a989b0f27054789057d9",
+    "sha256": "3448e1fb34bc6b8219ae391a7094cbba93fcdf283be5a989b0f27054789057d9",
+    "duration": 0.9752154195011338,
+    "bytes": 86058,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -24.021888942829158,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_clash_01",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 0.59,
+          "end": 1.12,
+          "seconds": 0.53,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.8700008392334,
+          "sha256": "154e0ae207c383089fc3c26ce634631138977fc730bf8f8ffc79f51e59628cf0",
+          "note": "recorded sword against metal, first clash"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.88,
+        "gain": 0.56
+      },
+      {
+        "source": {
+          "name": "sword_clash_02",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 1.54,
+          "end": 1.89,
+          "seconds": 0.35,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.149999618530273,
+          "sha256": "36b8498f8c9e7b9e1790c50c50992ae1a50e1ee15512027f3f5e62aa1e69a6ab",
+          "note": "same source distinct second clash"
+        },
+        "offset_seconds": 0.12,
+        "pitch_ratio": 1.1,
+        "gain": 0.68
+      },
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0.16,
+        "pitch_ratio": 0.92,
+        "gain": 0.49
+      }
+    ]
+  },
+  "0f_sum_2": {
+    "skill": "\uc800\uc8fc\uc758 \ubd88\uaf43",
+    "asset_sha256": "1673aca22e7f09f6e79ebd6cc2572ae2116bb09d8c0fb3561199a359d8cafae2",
+    "sha256": "1673aca22e7f09f6e79ebd6cc2572ae2116bb09d8c0fb3561199a359d8cafae2",
+    "duration": 1.013514739229025,
+    "bytes": 89436,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.973109158735028,
+    "layers": [
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.74,
+        "gain": 0.83
+      },
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0.19,
+        "pitch_ratio": 0.82,
+        "gain": 0.68
+      }
+    ]
+  },
+  "0f_sum_3": {
+    "skill": "\uace8\ub818 \uc18c\ud658",
+    "asset_sha256": "bf5213ecd627722330aef2e90c1c990c3e134f1cdf5372316a664e1bd5b08380",
+    "sha256": "bf5213ecd627722330aef2e90c1c990c3e134f1cdf5372316a664e1bd5b08380",
+    "duration": 1.2242857142857142,
+    "bytes": 108026,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -23.93611639064003,
+    "layers": [
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.65,
+        "gain": 0.81
+      },
+      {
+        "source": {
+          "name": "shield_block",
+          "source_id": 636102,
+          "author": "fonografico",
+          "page": "https://freesound.org/people/fonografico/sounds/636102/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/636/636102_11705708-hq.mp3",
+          "source_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0",
+          "start": 0,
+          "end": 0.78,
+          "seconds": 0.78,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -23.270000457763672,
+          "sha256": "2967f7eefb8d7cf5694477ed1b05195419b1b8ce2d67f9bbc012de3b43864706",
+          "note": "practical shield-like metal box hit"
+        },
+        "offset_seconds": 0.11,
+        "pitch_ratio": 0.7,
+        "gain": 0.46
+      },
+      {
+        "source": {
+          "name": "punch_01",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 4.29,
+          "end": 4.55,
+          "seconds": 0.26,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.260000228881836,
+          "sha256": "2b4bee6befdfd0b85d8875308ec23fa1f2939de1eef6b24b2b745bcb1ed5fb16",
+          "note": "practical leather football and cloth punch Foley"
+        },
+        "offset_seconds": 0.28,
+        "pitch_ratio": 0.69,
+        "gain": 0.75
+      }
+    ]
+  },
+  "0f_sum_4": {
+    "skill": "\ub9dd\uc790\uc758 \uad70\uc138",
+    "asset_sha256": "7f7eaf323ce35889b6d10f5499747f2c5de2548b6ff671a05e816d82cc4d0478",
+    "sha256": "7f7eaf323ce35889b6d10f5499747f2c5de2548b6ff671a05e816d82cc4d0478",
+    "duration": 1.0173696145124718,
+    "bytes": 89776,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -22.24536271582622,
+    "layers": [
+      {
+        "source": {
+          "name": "electric_crackle",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 0.04,
+          "end": 0.63,
+          "seconds": 0.59,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -27.700000762939453,
+          "sha256": "0f015de9aa8f7b6e81b758828af94fd6850f25ba3c6afbc1792645a76b227593",
+          "note": "actual recorded sparks, short crackle"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.77,
+        "gain": 0.66
+      },
+      {
+        "source": {
+          "name": "sword_clash_03",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 3.62,
+          "end": 4.27,
+          "seconds": 0.65,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.90999984741211,
+          "sha256": "5eabb871cc442674b7ed77c59e9363aaf05b7861197cd960b54f10e21ff977d6",
+          "note": "same source distinct third clash"
+        },
+        "offset_seconds": 0.15,
+        "pitch_ratio": 0.82,
+        "gain": 0.72
+      },
+      {
+        "source": {
+          "name": "sword_clash_01",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 0.59,
+          "end": 1.12,
+          "seconds": 0.53,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.8700008392334,
+          "sha256": "154e0ae207c383089fc3c26ce634631138977fc730bf8f8ffc79f51e59628cf0",
+          "note": "recorded sword against metal, first clash"
+        },
+        "offset_seconds": 0.32,
+        "pitch_ratio": 0.76,
+        "gain": 0.55
+      },
+      {
+        "source": {
+          "name": "punch_02",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 7.25,
+          "end": 7.63,
+          "seconds": 0.38,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.389999389648438,
+          "sha256": "b22a9df87d988bb16483137f9fccf71b7d8f9041aa50efe4845e4b47506e4f81",
+          "note": "second practical punch take"
+        },
+        "offset_seconds": 0.49,
+        "pitch_ratio": 0.76,
+        "gain": 0.62
+      }
+    ]
+  },
+  "0f_pal_1": {
+    "skill": "\uc2e0\uc131 \uac15\ud0c0",
+    "asset_sha256": "3bd90f04be4eb4c9e7d853f04f7664a60d7aad94fc2af7d815f06417008749ce",
+    "sha256": "3bd90f04be4eb4c9e7d853f04f7664a60d7aad94fc2af7d815f06417008749ce",
+    "duration": 0.8578911564625851,
+    "bytes": 75710,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -24.226855081699625,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.02,
+        "gain": 0.73
+      },
+      {
+        "source": {
+          "name": "shield_block",
+          "source_id": 636102,
+          "author": "fonografico",
+          "page": "https://freesound.org/people/fonografico/sounds/636102/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/636/636102_11705708-hq.mp3",
+          "source_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0",
+          "start": 0,
+          "end": 0.78,
+          "seconds": 0.78,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -23.270000457763672,
+          "sha256": "2967f7eefb8d7cf5694477ed1b05195419b1b8ce2d67f9bbc012de3b43864706",
+          "note": "practical shield-like metal box hit"
+        },
+        "offset_seconds": 0.13,
+        "pitch_ratio": 1.15,
+        "gain": 0.69
+      },
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0.2,
+        "pitch_ratio": 1.14,
+        "gain": 0.45
+      }
+    ]
+  },
+  "0f_pal_2": {
+    "skill": "\ucd95\ubcf5",
+    "asset_sha256": "11ea52498e56c386023ae7c1bc4f78a7c2628181e2b9d468a825cc9d8cb47890",
+    "sha256": "11ea52498e56c386023ae7c1bc4f78a7c2628181e2b9d468a825cc9d8cb47890",
+    "duration": 0.6267800453514739,
+    "bytes": 55326,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -22.53142173178501,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_clash_03",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 3.62,
+          "end": 4.27,
+          "seconds": 0.65,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.90999984741211,
+          "sha256": "5eabb871cc442674b7ed77c59e9363aaf05b7861197cd960b54f10e21ff977d6",
+          "note": "same source distinct third clash"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.18,
+        "gain": 0.51
+      },
+      {
+        "source": {
+          "name": "electric_crackle",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 0.04,
+          "end": 0.63,
+          "seconds": 0.59,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -27.700000762939453,
+          "sha256": "0f015de9aa8f7b6e81b758828af94fd6850f25ba3c6afbc1792645a76b227593",
+          "note": "actual recorded sparks, short crackle"
+        },
+        "offset_seconds": 0.1,
+        "pitch_ratio": 1.12,
+        "gain": 0.29
+      }
+    ]
+  },
+  "0f_pal_3": {
+    "skill": "\uc2e0\uc131 \ubc29\ud328",
+    "asset_sha256": "c6ebc44063782889a4449b546dcbf161342669aed9a45d6e68f3de3b73df7625",
+    "sha256": "c6ebc44063782889a4449b546dcbf161342669aed9a45d6e68f3de3b73df7625",
+    "duration": 0.7722675736961451,
+    "bytes": 68158,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -24.76987278373365,
+    "layers": [
+      {
+        "source": {
+          "name": "shield_block",
+          "source_id": 636102,
+          "author": "fonografico",
+          "page": "https://freesound.org/people/fonografico/sounds/636102/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/636/636102_11705708-hq.mp3",
+          "source_sha256": "481cdd4e31df685b6132b8d2eca794047d9d65d88318e8eea43c339ac98f08b0",
+          "start": 0,
+          "end": 0.78,
+          "seconds": 0.78,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -23.270000457763672,
+          "sha256": "2967f7eefb8d7cf5694477ed1b05195419b1b8ce2d67f9bbc012de3b43864706",
+          "note": "practical shield-like metal box hit"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.01,
+        "gain": 1
+      },
+      {
+        "source": {
+          "name": "sword_clash_02",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 1.54,
+          "end": 1.89,
+          "seconds": 0.35,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.149999618530273,
+          "sha256": "36b8498f8c9e7b9e1790c50c50992ae1a50e1ee15512027f3f5e62aa1e69a6ab",
+          "note": "same source distinct second clash"
+        },
+        "offset_seconds": 0.12,
+        "pitch_ratio": 1.06,
+        "gain": 0.4
+      }
+    ]
+  },
+  "0f_pal_4": {
+    "skill": "\uc2ec\ud310\uc758 \ube5b",
+    "asset_sha256": "2c38ac783713d6d5458934e613f79b3965513769eea78577a1f03110c04b4605",
+    "sha256": "2c38ac783713d6d5458934e613f79b3965513769eea78577a1f03110c04b4605",
+    "duration": 0.7942630385487528,
+    "bytes": 70098,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -22.367467804033772,
+    "layers": [
+      {
+        "source": {
+          "name": "sword_clash_01",
+          "source_id": 568790,
+          "author": "Fenodyrie",
+          "page": "https://freesound.org/people/Fenodyrie/sounds/568790/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/568/568790_6371307-hq.mp3",
+          "source_sha256": "ccf982cbc3840ba1e685941b9f6553c4d0faf054bac2d82329cc2c6e3bbc5b29",
+          "start": 0.59,
+          "end": 1.12,
+          "seconds": 0.53,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.8700008392334,
+          "sha256": "154e0ae207c383089fc3c26ce634631138977fc730bf8f8ffc79f51e59628cf0",
+          "note": "recorded sword against metal, first clash"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.16,
+        "gain": 0.61
+      },
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0.16,
+        "pitch_ratio": 0.95,
+        "gain": 0.68
+      },
+      {
+        "source": {
+          "name": "electric_crackle",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 0.04,
+          "end": 0.63,
+          "seconds": 0.59,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -27.700000762939453,
+          "sha256": "0f015de9aa8f7b6e81b758828af94fd6850f25ba3c6afbc1792645a76b227593",
+          "note": "actual recorded sparks, short crackle"
+        },
+        "offset_seconds": 0.29,
+        "pitch_ratio": 1.17,
+        "gain": 0.55
+      }
+    ]
+  },
+  "0f_thf_1": {
+    "skill": "\uadf8\ub9bc\uc790 \uc77c\uaca9",
+    "asset_sha256": "cc4ebdd63a9a1f91b002b1c3b9029e6abaddd9f947c4bdcf5cf5a4c63b5e748d",
+    "sha256": "cc4ebdd63a9a1f91b002b1c3b9029e6abaddd9f947c4bdcf5cf5a4c63b5e748d",
+    "duration": 0.4,
+    "bytes": 35324,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -23.693407315510868,
+    "layers": [
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.25,
+        "gain": 0.91
+      },
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0.1,
+        "pitch_ratio": 1.27,
+        "gain": 0.69
+      }
+    ]
+  },
+  "0f_thf_2": {
+    "skill": "\uce7c\ub0a0 \ubd80\ucc44",
+    "asset_sha256": "0f028c18310dab1a934af8c898cab4653fdfe380c32dec0b0599c9100cd58ddf",
+    "sha256": "0f028c18310dab1a934af8c898cab4653fdfe380c32dec0b0599c9100cd58ddf",
+    "duration": 0.7061904761904761,
+    "bytes": 62330,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -26.9812190360132,
+    "layers": [
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.19,
+        "gain": 0.91
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.1,
+        "pitch_ratio": 1.35,
+        "gain": 0.66
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.23,
+        "pitch_ratio": 1.05,
+        "gain": 0.6
+      }
+    ]
+  },
+  "0f_thf_3": {
+    "skill": "\uc5f0\ub9c9",
+    "asset_sha256": "459210f3d00bbd1fd8ce534c7c32086e9901eeea01e6cb53f6b7a71f71e3a18e",
+    "sha256": "459210f3d00bbd1fd8ce534c7c32086e9901eeea01e6cb53f6b7a71f71e3a18e",
+    "duration": 0.767891156462585,
+    "bytes": 67772,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -24.80390585098986,
+    "layers": [
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.36,
+        "gain": 0.56
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.11,
+        "pitch_ratio": 0.76,
+        "gain": 0.6
+      }
+    ]
+  },
+  "0f_thf_4": {
+    "skill": "\uc8fd\uc74c\uc758 \ub09c\ubb34",
+    "asset_sha256": "606846d06f8fb4708db2c8a71607c7a4cb7c03d3f0d27ca46b7cfe5eecfec8b2",
+    "sha256": "606846d06f8fb4708db2c8a71607c7a4cb7c03d3f0d27ca46b7cfe5eecfec8b2",
+    "duration": 0.6973469387755102,
+    "bytes": 61550,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -23.192407998274014,
+    "layers": [
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.4,
+        "gain": 0.91
+      },
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0.1,
+        "pitch_ratio": 1.13,
+        "gain": 0.75
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.2,
+        "pitch_ratio": 1.23,
+        "gain": 0.73
+      },
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0.33,
+        "pitch_ratio": 0.98,
+        "gain": 0.65
+      }
+    ]
+  },
+  "0f_mon_1": {
+    "skill": "\ubc31\uc5f4\uac01",
+    "asset_sha256": "b2574a8bf57a8129d7a4b61103d79e81ba3b951bbbe00ef3f9078faeeb3ca2d2",
+    "sha256": "b2574a8bf57a8129d7a4b61103d79e81ba3b951bbbe00ef3f9078faeeb3ca2d2",
+    "duration": 0.5475963718820862,
+    "bytes": 48342,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -21.23290956902646,
+    "layers": [
+      {
+        "source": {
+          "name": "punch_01",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 4.29,
+          "end": 4.55,
+          "seconds": 0.26,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -19.260000228881836,
+          "sha256": "2b4bee6befdfd0b85d8875308ec23fa1f2939de1eef6b24b2b745bcb1ed5fb16",
+          "note": "practical leather football and cloth punch Foley"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 1.18,
+        "gain": 0.82
+      },
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0.11,
+        "pitch_ratio": 1.13,
+        "gain": 0.88
+      },
+      {
+        "source": {
+          "name": "punch_02",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 7.25,
+          "end": 7.63,
+          "seconds": 0.38,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.389999389648438,
+          "sha256": "b22a9df87d988bb16483137f9fccf71b7d8f9041aa50efe4845e4b47506e4f81",
+          "note": "second practical punch take"
+        },
+        "offset_seconds": 0.22,
+        "pitch_ratio": 1.16,
+        "gain": 0.63
+      }
+    ]
+  },
+  "0f_mon_2": {
+    "skill": "\ube44\ub8e1\uac01",
+    "asset_sha256": "83b0560c35a8388494594faa86c6eb1cedb4131dc7726ec66f31b6666966f914",
+    "sha256": "83b0560c35a8388494594faa86c6eb1cedb4131dc7726ec66f31b6666966f914",
+    "duration": 0.5494557823129251,
+    "bytes": 48506,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -21.877483445043488,
+    "layers": [
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.91,
+        "gain": 0.71
+      },
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0.15,
+        "pitch_ratio": 0.88,
+        "gain": 0.94
+      }
+    ]
+  },
+  "0f_mon_3": {
+    "skill": "\uc6b4\uae30\uc870\uc2dd",
+    "asset_sha256": "d7c6502195b9a3765812b84ac14f9ece40283fa6205ba7b6ffeb5dabd66cce6b",
+    "sha256": "d7c6502195b9a3765812b84ac14f9ece40283fa6205ba7b6ffeb5dabd66cce6b",
+    "duration": 0.8856689342403629,
+    "bytes": 78160,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -28.989668838635772,
+    "layers": [
+      {
+        "source": {
+          "name": "electric_crackle_alt",
+          "source_id": 396470,
+          "author": "kev_durr",
+          "page": "https://freesound.org/people/kev_durr/sounds/396470/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/396/396470_5415774-hq.mp3",
+          "source_sha256": "11d14640af7799238736ed289138cd88fc632464b6a99aebd07c65581793225c",
+          "start": 4.2,
+          "end": 4.95,
+          "seconds": 0.75,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -29.280000686645508,
+          "sha256": "fe8a364d710c2a439e2730d49a4cd39db868a54948b6a0aeecfe1230445498d2",
+          "note": "alternate recorded spark transient"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.94,
+        "gain": 0.4
+      },
+      {
+        "source": {
+          "name": "knife_swish",
+          "source_id": 485269,
+          "author": "Joao_Janz",
+          "page": "https://freesound.org/people/Joao_Janz/sounds/485269/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
+          "source_sha256": "bac5913c8e5ee5b785ea0ea5e52456c5eb7c9f1e3c7444767bf44b730a4b0715",
+          "start": 0,
+          "end": 0.5,
+          "seconds": 0.5,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -25.639999389648438,
+          "sha256": "b3a1f1c5be58cf13143d4050b08974135874dc8b8f8fc35ec69170bdcd28ec6e",
+          "note": "recorded knife swing, Tascam DR40"
+        },
+        "offset_seconds": 0.21,
+        "pitch_ratio": 0.74,
+        "gain": 0.32
+      }
+    ]
+  },
+  "0f_mon_4": {
+    "skill": "\uc6a9\uad8c \uc7a5\ud48d",
+    "asset_sha256": "f2073fdbf745da23742faa5d9c35b02c1ac289901800c8077a090d38be044f32",
+    "sha256": "f2073fdbf745da23742faa5d9c35b02c1ac289901800c8077a090d38be044f32",
+    "duration": 0.6785941043083901,
+    "bytes": 59896,
+    "peak_dbfs": -5.0,
+    "rms_dbfs": -20.86246034470517,
+    "layers": [
+      {
+        "source": {
+          "name": "punch_03",
+          "source_id": 549930,
+          "author": "Seansy220",
+          "page": "https://freesound.org/people/Seansy220/sounds/549930/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/549/549930_2640582-hq.mp3",
+          "source_sha256": "155f54c995b9c82f7ed4557a43b3deb203f754777b73383131a4b10a9a54a613",
+          "start": 16.1,
+          "end": 16.41,
+          "seconds": 0.31,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -18.690000534057617,
+          "sha256": "31029307ea37ba3c565b5d165977505d9b500faaea354198b456084efd93bc2a",
+          "note": "third practical punch take"
+        },
+        "offset_seconds": 0,
+        "pitch_ratio": 0.76,
+        "gain": 0.94
+      },
+      {
+        "source": {
+          "name": "fire_burst",
+          "source_id": 181577,
+          "author": "kingsrow",
+          "page": "https://freesound.org/people/kingsrow/sounds/181577/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/181/181577_1857065-hq.mp3",
+          "source_sha256": "32a39e33c5d5069ab2739f26740b2273af3644101180875f775d47a5bb55720b",
+          "start": 1.6,
+          "end": 2.18,
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -22.239999771118164,
+          "sha256": "3bbb5057b8845a8650d1fc044771c1e0667c9b78e6a3450e94e8229a4b91118d",
+          "note": "actual ignition whoosh in fire recording"
+        },
+        "offset_seconds": 0.03,
+        "pitch_ratio": 1.05,
+        "gain": 0.73
+      },
+      {
+        "source": {
+          "name": "sword_swing",
+          "source_id": 353708,
+          "author": "SamsterBirdies",
+          "page": "https://freesound.org/people/SamsterBirdies/sounds/353708/",
+          "license": "CC0 1.0",
+          "preview": "https://cdn.freesound.org/previews/353/353708_5487341-hq.mp3",
+          "source_sha256": "f0e7a92b09b65c0d9b1ef8506fee9305ca5b7e62dbe39e77aaf6cb21c20af2a2",
+          "start": 0.23,
+          "end": 0.59,
+          "seconds": 0.36,
+          "peak_dbfs": -3.0,
+          "rms_dbfs": -20.040000915527344,
+          "sha256": "9be7943d5a0e1420c34b293429126f0baf452d58dbb57e290d64cc4fedb2017d",
+          "note": "actual sword swing past microphone"
+        },
+        "offset_seconds": 0.26,
+        "pitch_ratio": 0.86,
+        "gain": 0.53
+      }
+    ]
+  }
+}

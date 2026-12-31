@@ -1,0 +1,54 @@
+--- a/play.html
++++ b/play.html
+@@ -7048,12 +7048,14 @@
+ const RV_HERO=['0v_hero_1','0v_hero_2','0v_hero_3','0v_hero_4'];
+ const RV_MON=['0v_slime_death','0v_canine_death','0v_small_death','0v_monster_death','0v_demon_death'];
+ const SF_TARGET_PRIME=['0m_slime_hit_v2','0m_flesh_hit','0m_sword_strike','0m_orc_wolf_attack','0m_beast_death','0p_player_guard',...RV_HERO,...RV_MON];
+-const SF_COMBAT_EXPECTED=[...new Set([...Object.values(SF_CLASS_PRIME).flat(),...SF_TARGET_PRIME])];
++// User-approved recorded Foley composites: each unique cast; no generated tones.
++const RF_CLASS_PRIME=Object.fromEntries(Object.keys(SF_CLASS_PRIME).map(c=>[c,[1,2,3,4].map(i=>'0f_'+c+'_'+i)]));
++const SF_COMBAT_EXPECTED=[...new Set([...Object.values(SF_CLASS_PRIME).flat(),...SF_TARGET_PRIME,...Object.values(RF_CLASS_PRIME).flat()])];
+ let sfLastNew=null,sfLastStock=null;
+ function sfMarkCombat(k){if(mode!=='play'||OW||ac?.state!=='running')return;if(SF_COMBAT_EXPECTED.includes(k))sfLastNew={k,t:performance.now()};else if(['21','22','23'].includes(k))sfLastStock={k,t:performance.now()}}
+ function sfWarm(ow=false){if(!ac||ac.state!=='running'||sfMute()||!window.SFD)return;const now=performance.now(),active=Object.values(SFB).filter(e=>e.pending).length;let free=2-active;if(free<=0)return;const cur=SF_CLASS_PRIME[P?.cls]||SF_CLASS_PRIME.war,opening=[];
+  if(OW&&OWT?.S){for(let i=OW.i;i<Math.min(OW.i+5,OWT.S.length);i++){const q=OWT.S[i],e=q?.[6],l=e?.sx;if(Array.isArray(l)){for(const a of Array.isArray(l[0])?l:[l])if(a[0])opening.push(a[0])}if(e?.car)opening.push('0o_car_approach','0o_car_horn','0o_car_crash','06','07','38')}}
+- const order=[...opening,cur[0],'21','22','0m_slime_hit_v2','0m_flesh_hit','23',RV_HERO[0],RV_MON[0],...cur.slice(1),...RV_HERO,...RV_MON,...SF_TARGET_PRIME,...SF_COMBAT_EXPECTED,...Object.keys(SFD)];for(const k of new Set(order)){const q=SFD[k],e=SFB[k];if(!q||q[3]||(!ow&&!opening.includes(k)&&k>='30')||e?.b||e?.pending||e?.retryAt>now)continue;sfBuf(k);if(--free<=0)break}}
++ const order=[...opening,cur[0],'21','22','0m_slime_hit_v2','0m_flesh_hit','23',RV_HERO[0],RV_MON[0],...cur.slice(1),...(RF_CLASS_PRIME[P?.cls]||RF_CLASS_PRIME.war),...RV_HERO,...RV_MON,...SF_TARGET_PRIME,...SF_COMBAT_EXPECTED,...Object.keys(SFD)];for(const k of new Set(order)){const q=SFD[k],e=SFB[k];if(!q||q[3]||(!ow&&!opening.includes(k)&&k>='30')||e?.b||e?.pending||e?.retryAt>now)continue;sfBuf(k);if(--free<=0)break}}
+ const sfMute=()=>!ac||!SND.on||TEST&&!window.__mu;
+ // 한 번 울린다: 이름, 크기, 높낮이, 뒤로 미룰 시간
+ function sfPlay(k,v=1,p=1,at=0){if(sfMute())return false;const b=sfBuf(k);if(!b)return false;const s=ac.createBufferSource(),g=ac.createGain(),n=ac.currentTime+at;s.buffer=b;s.playbackRate.value=p;g.gain.value=v;s.connect(g);g.connect(mst);s.start(n,SFB[k].o);sfMarkCombat(k);if(window.__sl)__sl.push([k,OW?OW.cut:-1,mode]);return true}
+@@ -7133,7 +7135,7 @@
+ 
+ // ===== 음악 듣기와 출처 =====
+ const SFN={30:'볼 짝짝',31:'배낭',32:'잡동사니',33:'귀뚜라미',34:'와장창',35:'구두',36:'계산대',37:'질주',38:'트럭 충돌',39:'심장',40:'유리',41:'빛',42:'추락',43:'짚더미',44:'괭이 딱',45:'물',46:'오리',47:'반창고',48:'폭죽',49:'연필',50:'땅울림',51:'도망',52:'군화',53:'대검',54:'돌격',55:'쓰러짐',56:'방패',57:'금 감',58:'마지막 마법',59:'사라짐',60:'다시 일어섬'};
+-function sfDiagLabel(k){if(!k)return '없음';const a={'0v_hero_1':'재규 녹음 기합','0v_hero_2':'재규 녹음 기합','0v_hero_3':'재규 녹음 기합','0v_hero_4':'재규 녹음 강한 기합','0v_slime_death':'슬라임 사망 녹음','0v_canine_death':'늑대 사망 녹음','0v_small_death':'소형 몬스터 음성','0v_monster_death':'몬스터 사망 녹음','0v_demon_death':'마족·보스 음성',21:'공통 휘두르기',22:'공통 타격',23:'슬라임 사망','0c_war_swing':'전사 검 휘두르기','0c_mag_launch':'마법 투사체','0c_arc_launch':'활 발사','0c_sum_launch':'소환 투사체','0c_pal_bash':'신성 타격','0c_thf_swish':'단검 휘두르기','0m_martial_impact':'권술 타격','0m_slime_hit_v2':'슬라임 피격','0m_flesh_hit':'육체 타격','0m_sword_strike':'금속 타격','0m_orc_wolf_attack':'오크·늑대 공격','0m_beast_death':'야수 사망','0p_player_guard':'보호막 방어'};if(a[k])return a[k];for(const c in CLS)for(let j=0;j<4;j++)if((c==='mag'&&j===1?'0c_mag_skill2':SW1_IDS[c+':'+j])===k)return CLS[c].sk[j].n;return '신규 전투음'}
++function sfDiagLabel(k){if(!k)return '없음';const rf=/^0f_(war|mag|arc|sum|pal|thf|mon)_([1-4])$/.exec(k);if(rf)return CLS[rf[1]].sk[+rf[2]-1].n+' 실제 녹음 효과';const a={'0v_hero_1':'재규 녹음 기합','0v_hero_2':'재규 녹음 기합','0v_hero_3':'재규 녹음 기합','0v_hero_4':'재규 녹음 강한 기합','0v_slime_death':'슬라임 사망 녹음','0v_canine_death':'늑대 사망 녹음','0v_small_death':'소형 몬스터 음성','0v_monster_death':'몬스터 사망 녹음','0v_demon_death':'마족·보스 음성',21:'공통 휘두르기',22:'공통 타격',23:'슬라임 사망','0c_war_swing':'전사 검 휘두르기','0c_mag_launch':'마법 투사체','0c_arc_launch':'활 발사','0c_sum_launch':'소환 투사체','0c_pal_bash':'신성 타격','0c_thf_swish':'단검 휘두르기','0m_martial_impact':'권술 타격','0m_slime_hit_v2':'슬라임 피격','0m_flesh_hit':'육체 타격','0m_sword_strike':'금속 타격','0m_orc_wolf_attack':'오크·늑대 공격','0m_beast_death':'야수 사망','0p_player_guard':'보호막 방어'};if(a[k])return a[k];for(const c in CLS)for(let j=0;j<4;j++)if((c==='mag'&&j===1?'0c_mag_skill2':SW1_IDS[c+':'+j])===k)return CLS[c].sk[j].n;return '신규 전투음'}
+ function sfDiagText(){const cur=SF_CLASS_PRIME[P?.cls]||SF_CLASS_PRIME.war,have=SF_COMBAT_EXPECTED.filter(k=>window.SFD?.[k]).length,ready=cur.filter(k=>SFB[k]?.b).length,last=sfLastNew?sfDiagLabel(sfLastNew.k):'아직 없음',stock=sfLastStock?sfDiagLabel(sfLastStock.k):'아직 없음';return '신규 전투음 '+have+'/'+SF_COMBAT_EXPECTED.length+'개 · 현재 직업 '+ready+'/'+cur.length+'개 준비 · '+(SND.on&&ac?.state==='running'?'재생 가능':SND.on?'소리 준비 중':'소리 꺼짐')+' · 최근 신규: '+last+' · 최근 공통: '+stock}
+ function muUI(){const nm={k:'수도',c:'큰 도시',t:'작은 마을'},ET={ed:'엔딩',go:'고르돈',dr:'용',bo:'보스',ba:'전투',wr:'전쟁',so:'슬픈 순간',pa:'왕궁',pl:'들판',fo:'숲',sn:'눈밭',de:'사막',mo:'산',dm:'마왕의 땅',ea:'동방 들판',sa:'바다',ni:'밤',du:'지하 던전',ca:'동굴',ru:'유적',in:'여관과 길드',te:'성당',jl:'감옥',wo:'일터',fe:'축제',vi:'추격전'};
+  const bt=(k,t)=>muHas(k)?`<button class="bt" data-m="${k}" style="flex:1 1 90px;min-width:0;margin:3px;padding:9px 4px">${t}</button>`:'',rw=h=>`<div style="display:flex;flex-wrap:wrap;margin:0 -3px 8px">${h}</div>`;
+@@ -10345,6 +10347,16 @@
+ setInterval(sw1Sweep,80);document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const q of sw1Playing)sw1Stop(q)});addEventListener('pagehide',()=>{for(const q of sw1Playing)sw1Stop(q)});
+ // General combat audio contrast. Existing sample bytes, original cue cadence and RNG untouched.
+ let combatMixG=null,combatMixOwner=null,combatMixPhase=null,combatMixDuckAt=-Infinity;
++let rfLast=-Infinity,rfOwner=null;
++function rfSkillFoley(cls,i){
++ if(!combatMixActive()||pl.dead||!Number.isInteger(i)||i<0||i>3||P.cls!==cls)return false;
++ const id=RF_CLASS_PRIME[cls]?.[i];if(!id)return false;
++ if(rfOwner!==ac){rfOwner=ac;rfLast=-Infinity}
++ const n=ac.currentTime;if(n-rfLast<.065)return false;
++ // Single short recorded layer, no delayed callback/sound on rejection/cold decode.
++ // Leave existing staged release and real hit cues in place, keep new layer below voice.
++ if(!sfPlay(id,.74,1))return false;rfLast=n;return true
++}
+ function combatMixActive(){return !!(ac&&ac.state==='running'&&mode==='play'&&!OW&&!document.hidden&&P&&pl&&!pl.sail&&!sfMute())}
+ function combatMusicBus(){if(!ac)return null;if(!combatMixG||combatMixOwner!==ac){combatMixG=ac.createGain();combatMixG.gain.value=1;combatMixG.connect(ac.destination);combatMixOwner=ac;combatMixDuckAt=-Infinity}return combatMixG}
+ function combatMixReset(){if(!combatMixG||combatMixOwner!==ac||combatMixDuckAt===-Infinity)return;const p=combatMixG.gain,n=ac.currentTime;try{p.cancelScheduledValues(n);p.setValueAtTime(1,n)}catch(_){}combatMixDuckAt=-Infinity}
+@@ -10352,7 +10364,7 @@
+ function combatMixShape(q,role){if(!q)return q;const r=q.slice(),m=role==='skill'?1.8:2.05;r[1]=Math.min(.24,r[1]*m);r[6]=Math.min(.13,r[6]*m);return r}
+ function combatMixWith(role,f){const old=combatMixPhase;combatMixPhase=role;try{return f()}finally{combatMixPhase=old}}
+ {const basic=cs117BasicStart;cs117BasicStart=function(...a){if(!combatMixActive())return basic(...a);const r=combatMixWith('basic',()=>basic(...a));return typeof r==='function'?()=>{if(combatMixActive())combatMixDuck(.72);return r()}:r};
+- const skill=cs116SkillSound;cs116SkillSound=function(...a){return combatMixActive()?combatMixWith('skill',()=>skill(...a)):skill(...a)};
++ const skill=cs116SkillSound;cs116SkillSound=function(...a){const r=combatMixActive()?combatMixWith('skill',()=>skill(...a)):skill(...a);rfSkillFoley(a[0],a[1]);return r};
+  const tr=cs116Transient;cs116Transient=function(q,heavy){const role=combatMixPhase;if(!combatMixActive()||!['basic','skill'].includes(role))return tr(q,heavy);const ok=tr(combatMixShape(q,role),heavy);if(ok)combatMixDuck(role==='skill'?.64:.73);return ok};
+  const play=sfPlay;sfPlay=function(k,v=1,p=1,at=0){if(!combatMixActive())return play(k,v,p,at);const c=MFC,role=combatMixPhase,isNew=/^0[cm]_/.test(k);let gain=v,duck=null;
+   if(role==='basic'&&k==='21'){const id=cs117BasicContext?.id,ready=id&&SFB[id]?.b;gain=v*(ready?1.13:.58);duck=.73}
