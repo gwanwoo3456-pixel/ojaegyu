@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:32+09:00",
+ "updated": "2026-12-31T17:37+09:00",
  "hd": {
   "worker": "쥐과장",
   "branch": "art",
@@ -13,6 +13,31 @@
    "images": 7335
   }
  },
+ "scene": {
+  "worker": "쥐과장",
+  "branch": "art",
+  "guide": "jobs/cut84/README.md",
+  "last_work": null,
+  "total": 1,
+  "done": 0
+ },
+ "gear": {
+  "worker": "쥐과장",
+  "branch": "art",
+  "guide": "jobs/GEAR.md",
+  "last_work": null,
+  "total": 95,
+  "done": 0
+ },
+ "order": [
+  "hd1",
+  "cut84",
+  "hd2",
+  "gear1",
+  "gear2",
+  "gear3",
+  "gear4"
+ ],
  "images": {
   "worker": "쥐과장",
   "branch": "art",
@@ -42,6 +67,19 @@
      "c28_1_walk2.png",
      "c28_1_life.png",
      "c28_1_act.png"
+    ]
+   },
+   {
+    "job": "cut84",
+    "name": "오프닝 84번: 병사 뒤 배를 31번 배로 (cut 84 start picture)",
+    "kind": "scene",
+    "state": "WAIT",
+    "note": "hd1 10장이 다 올라온 뒤 시작",
+    "total": 1,
+    "done": 0,
+    "broken": [],
+    "open": [
+     "cut84_start.png"
     ]
    },
    {
@@ -184,6 +222,149 @@
      "g126_walk2.png",
      "g126_life.png",
      "g126_act.png"
+    ]
+   },
+   {
+    "job": "gear1",
+    "name": "장비 시범 1단계: 디자인 20종 (gear pilot, designs)",
+    "kind": "gear",
+    "state": "WAIT",
+    "note": "hd2 완료와 대표님 지시 뒤",
+    "total": 20,
+    "done": 0,
+    "broken": [],
+    "open": [
+     "new-w-001_design.png",
+     "new-w-003_design.png",
+     "new-w-046_design.png",
+     "new-w-047_design.png",
+     "new-w-091_design.png",
+     "new-w-135_design.png",
+     "new-w-182_design.png",
+     "new-w-227_design.png",
+     "new-w-272_design.png",
+     "new-h-002_design.png",
+     "new-h-010_design.png",
+     "new-a-002_design.png",
+     "new-a-007_design.png",
+     "new-a-013_design.png",
+     "new-g-001_design.png",
+     "new-g-010_design.png",
+     "new-b-001_design.png",
+     "new-b-010_design.png",
+     "new-r-003_design.png",
+     "new-r-012_design.png"
+    ]
+   },
+   {
+    "job": "gear2",
+    "name": "장비 시범 2단계: 8방향 부품 (gear pilot, 8 directions)",
+    "kind": "gear",
+    "state": "WAIT",
+    "note": "gear1 합격 뒤",
+    "total": 25,
+    "done": 0,
+    "broken": [],
+    "open": [
+     "new-w-001_dir.png",
+     "new-w-003_dir.png",
+     "new-w-046_dir.png",
+     "new-w-047_dir.png",
+     "new-w-091_dir.png",
+     "new-w-091_state.png",
+     "new-w-135_dir.png",
+     "new-w-135_state.png",
+     "new-w-182_dir.png",
+     "new-w-227_dir.png",
+     "new-w-227_state.png",
+     "new-w-272_dir.png",
+     "new-w-272_state.png",
+     "new-h-002_dir.png",
+     "new-h-010_dir.png",
+     "new-g-001_dir.png",
+     "new-g-001_grip.png",
+     "new-g-010_dir.png",
+     "new-g-010_grip.png",
+     "new-b-001_dir.png",
+     "new-b-001_step.png",
+     "new-b-010_dir.png",
+     "new-b-010_step.png",
+     "new-r-003_dir.png",
+     "new-r-012_dir.png"
+    ]
+   },
+   {
+    "job": "gear3",
+    "name": "장비 시범 3단계: 갑옷 착용 몸 (gear pilot, worn armor)",
+    "kind": "gear",
+    "state": "WAIT",
+    "note": "gear2 합격 뒤",
+    "total": 15,
+    "done": 0,
+    "broken": [],
+    "open": [
+     "new-a-002_walk1.png",
+     "new-a-002_walk2.png",
+     "new-a-002_walk3.png",
+     "new-a-002_walk4.png",
+     "new-a-002_stand.png",
+     "new-a-007_walk1.png",
+     "new-a-007_walk2.png",
+     "new-a-007_walk3.png",
+     "new-a-007_walk4.png",
+     "new-a-007_stand.png",
+     "new-a-013_walk1.png",
+     "new-a-013_walk2.png",
+     "new-a-013_walk3.png",
+     "new-a-013_walk4.png",
+     "new-a-013_stand.png"
+    ]
+   },
+   {
+    "job": "gear4",
+    "name": "장비 시범 4단계: 7직업 공격과 28기술 (gear pilot, attacks and skills)",
+    "kind": "gear",
+    "state": "WAIT",
+    "note": "gear3 합격 뒤",
+    "total": 35,
+    "done": 0,
+    "broken": [],
+    "open": [
+     "war_basic.png",
+     "war_skill1.png",
+     "war_skill2.png",
+     "war_skill3.png",
+     "war_skill4.png",
+     "mag_basic.png",
+     "mag_skill1.png",
+     "mag_skill2.png",
+     "mag_skill3.png",
+     "mag_skill4.png",
+     "arc_basic.png",
+     "arc_skill1.png",
+     "arc_skill2.png",
+     "arc_skill3.png",
+     "arc_skill4.png",
+     "sum_basic.png",
+     "sum_skill1.png",
+     "sum_skill2.png",
+     "sum_skill3.png",
+     "sum_skill4.png",
+     "pal_basic.png",
+     "pal_skill1.png",
+     "pal_skill2.png",
+     "pal_skill3.png",
+     "pal_skill4.png",
+     "thf_basic.png",
+     "thf_skill1.png",
+     "thf_skill2.png",
+     "thf_skill3.png",
+     "thf_skill4.png",
+     "mon_basic.png",
+     "mon_skill1.png",
+     "mon_skill2.png",
+     "mon_skill3.png",
+     "mon_skill4.png"
     ]
    },
    {
