@@ -1,0 +1,35 @@
+{
+  "scope": "class selection only; no assets, unrelated files or main changes",
+  "base_main_commit": "6ad29b223f37bba678627147ee0cbbb801233058",
+  "base_main_sha256": "da644611c3b0e6f129812b76d56b0b7684685cce2b5f5ef98df590c9b3ecfc59",
+  "candidate_sha256": "c145c4340933797d34c239580cae859d8d48e7b54c8c824eee1665c7ff777a06",
+  "files": {
+    "class-select-v140.diff": {
+      "bytes": 8035,
+      "sha256": "4cdb69c2290550cf87036ba767f61664fb23d138641b005623de0519aaf8cb85"
+    },
+    "README.md": {
+      "bytes": 1251,
+      "sha256": "0a78124bb243492ef516e7b104baf3b0dc0077f695944f7473200c86860792d0"
+    }
+  },
+  "native": {
+    "selections": "21/21",
+    "stable_wide_rect_delta_css_px": 0,
+    "target_source_anchor_only_hilt": "26/26",
+    "other_classes_pixel_exact": "65/65",
+    "world_pixel_exact": "91/91",
+    "center_fire_removed": "21/21",
+    "state_same": true,
+    "script_syntax": "5/5",
+    "exact_apply_reverse": true,
+    "physical_iphone": false
+  },
+  "local_coapply_only": {
+    "v139_four_order_permutations": 24,
+    "sha256_before_version_changes": "e56a92caab0e2f738956a8db061b6411dcac9986b3ccd3b30ad436b288c1068b",
+    "exact_reverse": true,
+    "v140_class_hd1_sha256_before_version_changes": "66220d39f9cf78ee094a64ec38b9cd95acb7c69edabbf45c34923bfd93fec002",
+    "hd1_not_authorized_by_this_stage": true
+  }
+}
