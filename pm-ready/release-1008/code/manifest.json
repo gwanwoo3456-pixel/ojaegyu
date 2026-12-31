@@ -1,0 +1,43 @@
+{
+  "base_commit": "cc70f0645a28aee089a4941e3f1ae4f6ed24da69",
+  "base": {
+    "play.html": "3b70d82d3efb70d5378a9e8e0e178bf9f63144d325c148ef1d69cff85c1a512c",
+    "ver.json": "bfdd8f555136777cead1b621c38bb0afffd0ac8f9b8e760a6a8196d91e763b2a",
+    "README.md": "6ed9a5beab1f8910c3c3766ec8ecb939794872fcf02eff1a3eb310e534eba9ec"
+  },
+  "versionless": "daff2a0af99b0148ce5daa33950a9e12eac5bccaea5a0d16b8110c32f098d955",
+  "version": "1.008",
+  "internal": 152,
+  "play_diff": "76b8f5cdd425a7611d33c09d0db2dab623bc7721a90ada2b8208e49250c7efa1",
+  "files": {
+    "play.html": {
+      "sha256": "fb4cf8546d42734063c0f8231f33c6f37572b12d7467872accdc241a86815f6d",
+      "sha1prefix": "d203b643f2",
+      "bytes": 4699388
+    },
+    "ver.json": {
+      "sha256": "7c51695fcff25e842474c781b02433a195905256864d93e5e682736dc4d33273",
+      "sha1prefix": "35d5f628dc",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "7cb2657d08f30cacf8051d2354f2c01776f14101a954481645e1fb65f894b7d9",
+      "sha1prefix": "7b38656cc4",
+      "bytes": 96
+    }
+  },
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html"
+  ],
+  "bgm_unchanged": true,
+  "syntax_inline": 6,
+  "forward_reverse_exact": true,
+  "scope": [
+    "smith visual enhanced item icon",
+    "17 nation marshal dialogue",
+    "fallen town door notice with combat stale state correction"
+  ],
+  "status": "Local exact verified 3-group standalone QA; version badge only stamped, official deployment pending"
+}
