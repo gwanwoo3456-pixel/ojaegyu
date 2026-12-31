@@ -1,0 +1,83 @@
+GEAR1 - 장비 시범 1단계: 디자인 20종 (gear pilot, designs) - 20 images
+Read jobs/GEAR.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom.
+
+
+=== new-w-001_design.png
+new-w-001 [로엔 수련검] one-handed short sword. short straight steel blade, round brass cross guard, reddish brown leather grip
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-003_design.png
+new-w-003 [은엽 넝쿨 대검] two-handed great sword. very long and wide silver green blade, cross guard wrapped in vines, amber gem in the guard
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-046_design.png
+new-w-046 [별물 결정봉] short magic wand. short dark blue crystal rod, a silver ring with stars around the tip, tiny glass bottle hanging as decoration
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-047_design.png
+new-w-047 [서리 수정 지팡이] long two-handed magic staff. long white wooden staff, layered blue ice crystals on top, silver feather decoration
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-091_design.png
+new-w-091 [은엽 달빛 장궁] long bow. tall bow of silvery wood, small crescent moons at both ends, blue silk string
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-135_design.png
+new-w-135 [초급 봉인 수첩] magic book. thin dark brown book, blue sealing thread wound around it, rounded corners, no letters
+1 BAG ICON: closed book, three-quarter view, fills about 440 px. 2 front cover. 3 open book from above with empty pages. 4 back cover. 5 spine. 6 close-up of the sealing thread.
+
+=== new-w-182_design.png
+new-w-182 [태양 문장 심판 망치] two-handed war hammer. golden round drum shaped hammer head with an engraved sun, long handle, red cloth ribbon
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-w-227_design.png
+new-w-227 [월영 반달 쌍검] pair of twin blades, one for each hand. two matching half moon shaped blades, navy blue cord, white crescent marks
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-w-272_design.png
+new-w-272 [금룡 비늘 용권갑] pair of claw gauntlets, one for each hand. golden dragon scales over the back of the hand, three short claws, jade wrist band
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-h-002_design.png
+new-h-002 [별밭 풀잎 모자] leather hat. light green round leather cap, small straw brim, three leaves of grass at the side
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 left side. 6 close-up of its most special part.
+
+=== new-h-010_design.png
+new-h-010 [피의 송곳니 뿔투구] horned helmet. red leather skull cap, two short ivory horns, black studs
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 left side. 6 close-up of its most special part.
+
+=== new-a-002_design.png
+new-a-002 [별밭 작업 조끼] short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 left side. 6 close-up of its most special part. Drawn empty, like on an invisible body: no head, no hands, no legs, no person.
+
+=== new-a-007_design.png
+new-a-007 [새벽 성소 흰 법의] long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 left side. 6 close-up of its most special part. Drawn empty, like on an invisible body: no head, no hands, no legs, no person.
+
+=== new-a-013_design.png
+new-a-013 [철산 룬판갑] heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 left side. 6 close-up of its most special part. Drawn empty, like on an invisible body: no head, no hands, no legs, no person.
+
+=== new-g-001_design.png
+new-g-001 [로엔 작업 가죽장갑] pair of work gloves. short reddish brown leather gloves, navy blue seams, patches on the fingers
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-g-010_design.png
+new-g-010 [철산 대장장이 룬장갑] pair of blacksmith gauntlets. black iron plates over the back of the hand, engraved orange rune lines, dark leather cuffs
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-b-001_design.png
+new-b-001 [로엔 돌길 장화] pair of boots. gray brown leather boots with a round toe, up to just below the knee, soles with iron studs
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-b-010_design.png
+new-b-010 [서리홀 얼음송곳 장화] pair of fur boots. white fur around the ankle, blue gray iron toe cap, small ice claws under the sole
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part. Always both pieces of the pair, in 3 one behind the other.
+
+=== new-r-003_design.png
+new-r-003 [아스텔 별자국 은반지] ring. thin silver ring, navy blue five pointed star gem, white groove
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.
+
+=== new-r-012_design.png
+new-r-012 [철혼의 금룡 반지] ring. a golden dragon coiled into a ring, red ruby eyes, jade scales
+1 BAG ICON: the whole item, three-quarter view, fills about 440 px. 2 front. 3 right side. 4 back. 5 seen from above. 6 close-up of its most special part.

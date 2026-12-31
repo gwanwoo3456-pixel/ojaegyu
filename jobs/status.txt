@@ -1,5 +1,10 @@
 hd1 OPEN 최우선. 시범 2명
+cut84 WAIT hd1 10장이 다 올라온 뒤 시작
 hd2 WAIT hd1 합격 뒤 시작
+gear1 WAIT hd2 완료와 대표님 지시 뒤
+gear2 WAIT gear1 합격 뒤
+gear3 WAIT gear2 합격 뒤
+gear4 WAIT gear3 합격 뒤
 lum1 HOLD 대표님 지시로 보류
 lum2 HOLD 대표님 지시로 보류
 lum3 HOLD 대표님 지시로 보류

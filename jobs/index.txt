@@ -1,5 +1,10 @@
 hd1
+cut84
 hd2
+gear1
+gear2
+gear3
+gear4
 elf1
 elf2
 elf3

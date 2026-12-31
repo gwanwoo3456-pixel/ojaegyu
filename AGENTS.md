@@ -7,12 +7,14 @@ You may only add files in `jobs/<job>/out/` and `preview.png`.
 
 ## Which job?
 Look into `jobs/status.txt`. Only a job with `OPEN` may be drawn. `WAIT` and `HOLD` mean: do not start.
-1. **`jobs/hd1`: the CURRENT job.** HD faces and smooth movement for people who already exist, 10 pilot images. **Read `jobs/HD.md` and follow it.** For hd jobs the rules of `jobs/HD.md` count, not the sections about LOOK and ACTION images below.
-2. `jobs/hd2` (별밭마을, 26 people, 130 images): waits for the approval of hd1.
-3. **ON HOLD, do not draw:** `jobs/lum1` to `jobs/lum7`. Everything below from "Jobs lum1 to lum7" on belongs to them and is kept for later.
-4. FINISHED, never draw or change anything there: `jobs/elf1` to `jobs/elf7`, `jobs/film`, `jobs/opening`, `jobs/star`.
+1. **`jobs/hd1`: the CURRENT job.** HD faces and smooth movement for people who already exist, 10 pilot images. **Read `jobs/HD.md` and follow it.** For the hd, cut84 and gear jobs only their own guide counts, not the sections about LOOK and ACTION images below.
+2. `jobs/cut84` (1 picture for the opening film, `jobs/cut84/README.md`): waits until all 10 pictures of hd1 are uploaded.
+3. `jobs/hd2` (별밭마을, 26 people, 130 images): waits for the approval of hd1.
+4. `jobs/gear1` to `jobs/gear4` (20 pilot items, 95 images, `jobs/GEAR.md`): wait until hd2 is complete and the owner says so.
+5. **ON HOLD, do not draw:** `jobs/lum1` to `jobs/lum7`. Everything below from "Jobs lum1 to lum7" on belongs to them and is kept for later.
+6. FINISHED, never draw or change anything there: `jobs/elf1` to `jobs/elf7`, `jobs/film`, `jobs/opening`, `jobs/star`.
 
-**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `hd:` (or `lum:` for the lum jobs) is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
+**Only one worker at a time.** Before you start, run `git log origin/art -20 --format="%cr %s"`. If the newest commit that begins with `hd:`, `cut:`, `gear:` or `lum:` is younger than 20 minutes and is not from your own current run, another run is still working: stop at once and change nothing.
 If no job is open, change nothing and stop.
 
 Work without stopping and without asking until the open job is complete. Push finished pictures to the branch `art` after every 2 pictures. If `art` has moved, pull with rebase first. Never force push.

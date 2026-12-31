@@ -1,0 +1,335 @@
+{
+ "name": "장비 시범 4단계: 7직업 공격과 28기술 (gear pilot, attacks and skills)",
+ "kind": "gear",
+ "items": [
+  "new-a-002",
+  "new-a-007",
+  "new-a-013",
+  "new-w-001",
+  "new-w-046",
+  "new-w-091",
+  "new-w-135",
+  "new-w-182",
+  "new-w-227",
+  "new-w-272"
+ ],
+ "cells": {
+  "war_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "war_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "war_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "war_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "war_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "mag_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "mag_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "mag_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "mag_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "mag_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "arc_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "arc_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "arc_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "arc_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "arc_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "sum_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "sum_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "sum_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "sum_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "sum_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "pal_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "pal_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "pal_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "pal_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "pal_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "thf_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "thf_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "thf_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "thf_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "thf_skill4.png": [
+   384,
+   256,
+   16
+  ],
+  "mon_basic.png": [
+   384,
+   256,
+   16
+  ],
+  "mon_skill1.png": [
+   384,
+   256,
+   16
+  ],
+  "mon_skill2.png": [
+   384,
+   256,
+   16
+  ],
+  "mon_skill3.png": [
+   384,
+   256,
+   16
+  ],
+  "mon_skill4.png": [
+   384,
+   256,
+   16
+  ]
+ },
+ "map": {
+  "war_basic.png": [
+   "new-a-013",
+   "new-w-001"
+  ],
+  "war_skill1.png": [
+   "new-a-013",
+   "new-w-001"
+  ],
+  "war_skill2.png": [
+   "new-a-013",
+   "new-w-001"
+  ],
+  "war_skill3.png": [
+   "new-a-013",
+   "new-w-001"
+  ],
+  "war_skill4.png": [
+   "new-a-013",
+   "new-w-001"
+  ],
+  "mag_basic.png": [
+   "new-a-007",
+   "new-w-046"
+  ],
+  "mag_skill1.png": [
+   "new-a-007",
+   "new-w-046"
+  ],
+  "mag_skill2.png": [
+   "new-a-007",
+   "new-w-046"
+  ],
+  "mag_skill3.png": [
+   "new-a-007",
+   "new-w-046"
+  ],
+  "mag_skill4.png": [
+   "new-a-007",
+   "new-w-046"
+  ],
+  "arc_basic.png": [
+   "new-a-002",
+   "new-w-091"
+  ],
+  "arc_skill1.png": [
+   "new-a-002",
+   "new-w-091"
+  ],
+  "arc_skill2.png": [
+   "new-a-002",
+   "new-w-091"
+  ],
+  "arc_skill3.png": [
+   "new-a-002",
+   "new-w-091"
+  ],
+  "arc_skill4.png": [
+   "new-a-002",
+   "new-w-091"
+  ],
+  "sum_basic.png": [
+   "new-a-007",
+   "new-w-135"
+  ],
+  "sum_skill1.png": [
+   "new-a-007",
+   "new-w-135"
+  ],
+  "sum_skill2.png": [
+   "new-a-007",
+   "new-w-135"
+  ],
+  "sum_skill3.png": [
+   "new-a-007",
+   "new-w-135"
+  ],
+  "sum_skill4.png": [
+   "new-a-007",
+   "new-w-135"
+  ],
+  "pal_basic.png": [
+   "new-a-013",
+   "new-w-182"
+  ],
+  "pal_skill1.png": [
+   "new-a-013",
+   "new-w-182"
+  ],
+  "pal_skill2.png": [
+   "new-a-013",
+   "new-w-182"
+  ],
+  "pal_skill3.png": [
+   "new-a-013",
+   "new-w-182"
+  ],
+  "pal_skill4.png": [
+   "new-a-013",
+   "new-w-182"
+  ],
+  "thf_basic.png": [
+   "new-a-002",
+   "new-w-227"
+  ],
+  "thf_skill1.png": [
+   "new-a-002",
+   "new-w-227"
+  ],
+  "thf_skill2.png": [
+   "new-a-002",
+   "new-w-227"
+  ],
+  "thf_skill3.png": [
+   "new-a-002",
+   "new-w-227"
+  ],
+  "thf_skill4.png": [
+   "new-a-002",
+   "new-w-227"
+  ],
+  "mon_basic.png": [
+   "new-a-002",
+   "new-w-272"
+  ],
+  "mon_skill1.png": [
+   "new-a-002",
+   "new-w-272"
+  ],
+  "mon_skill2.png": [
+   "new-a-002",
+   "new-w-272"
+  ],
+  "mon_skill3.png": [
+   "new-a-002",
+   "new-w-272"
+  ],
+  "mon_skill4.png": [
+   "new-a-002",
+   "new-w-272"
+  ]
+ }
+}

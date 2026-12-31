@@ -1,0 +1,190 @@
+{
+ "name": "장비 시범 1단계: 디자인 20종 (gear pilot, designs)",
+ "kind": "gear",
+ "items": [
+  "new-a-002",
+  "new-a-007",
+  "new-a-013",
+  "new-b-001",
+  "new-b-010",
+  "new-g-001",
+  "new-g-010",
+  "new-h-002",
+  "new-h-010",
+  "new-r-003",
+  "new-r-012",
+  "new-w-001",
+  "new-w-003",
+  "new-w-046",
+  "new-w-047",
+  "new-w-091",
+  "new-w-135",
+  "new-w-182",
+  "new-w-227",
+  "new-w-272"
+ ],
+ "cells": {
+  "new-w-001_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-003_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-046_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-047_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-091_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-135_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-182_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-227_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-w-272_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-h-002_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-h-010_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-a-002_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-a-007_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-a-013_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-g-001_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-g-010_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-b-001_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-b-010_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-r-003_design.png": [
+   512,
+   512,
+   6
+  ],
+  "new-r-012_design.png": [
+   512,
+   512,
+   6
+  ]
+ },
+ "map": {
+  "new-w-001_design.png": [
+   "new-w-001"
+  ],
+  "new-w-003_design.png": [
+   "new-w-003"
+  ],
+  "new-w-046_design.png": [
+   "new-w-046"
+  ],
+  "new-w-047_design.png": [
+   "new-w-047"
+  ],
+  "new-w-091_design.png": [
+   "new-w-091"
+  ],
+  "new-w-135_design.png": [
+   "new-w-135"
+  ],
+  "new-w-182_design.png": [
+   "new-w-182"
+  ],
+  "new-w-227_design.png": [
+   "new-w-227"
+  ],
+  "new-w-272_design.png": [
+   "new-w-272"
+  ],
+  "new-h-002_design.png": [
+   "new-h-002"
+  ],
+  "new-h-010_design.png": [
+   "new-h-010"
+  ],
+  "new-a-002_design.png": [
+   "new-a-002"
+  ],
+  "new-a-007_design.png": [
+   "new-a-007"
+  ],
+  "new-a-013_design.png": [
+   "new-a-013"
+  ],
+  "new-g-001_design.png": [
+   "new-g-001"
+  ],
+  "new-g-010_design.png": [
+   "new-g-010"
+  ],
+  "new-b-001_design.png": [
+   "new-b-001"
+  ],
+  "new-b-010_design.png": [
+   "new-b-010"
+  ],
+  "new-r-003_design.png": [
+   "new-r-003"
+  ],
+  "new-r-012_design.png": [
+   "new-r-012"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+GEAR3 - 장비 시범 3단계: 갑옷 착용 몸 (gear pilot, worn armor) - 15 images
+Read jobs/GEAR.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom.
+The person is always Jaegyu from jobs/gear_ref/jaegyu_walk.png. The armor looks like jobs/gear1/out/<id>_design.png.
+
+=== new-a-002_walk1.png
+new-a-002 [별밭 작업 조끼] Jaegyu wears this: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking E. 9-16 walking SE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-002_walk2.png
+new-a-002 [별밭 작업 조끼] Jaegyu wears this: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking S. 9-16 walking SW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-002_walk3.png
+new-a-002 [별밭 작업 조끼] Jaegyu wears this: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking W. 9-16 walking NW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-002_walk4.png
+new-a-002 [별밭 작업 조끼] Jaegyu wears this: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking N. 9-16 walking NE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-002_stand.png
+new-a-002 [별밭 작업 조끼] Jaegyu wears this: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. 1-8 standing calmly, facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12 rolling forward to the right: start, curled up, over the back, standing up. 13 small hit, upper body jerks back. 14 hard hit. 15 falling backwards. 16 lying on the back, head left. No blood.
+
+=== new-a-007_walk1.png
+new-a-007 [새벽 성소 흰 법의] Jaegyu wears this: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking E. 9-16 walking SE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-007_walk2.png
+new-a-007 [새벽 성소 흰 법의] Jaegyu wears this: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking S. 9-16 walking SW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-007_walk3.png
+new-a-007 [새벽 성소 흰 법의] Jaegyu wears this: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking W. 9-16 walking NW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-007_walk4.png
+new-a-007 [새벽 성소 흰 법의] Jaegyu wears this: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking N. 9-16 walking NE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-007_stand.png
+new-a-007 [새벽 성소 흰 법의] Jaegyu wears this: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. 1-8 standing calmly, facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12 rolling forward to the right: start, curled up, over the back, standing up. 13 small hit, upper body jerks back. 14 hard hit. 15 falling backwards. 16 lying on the back, head left. No blood.
+
+=== new-a-013_walk1.png
+new-a-013 [철산 룬판갑] Jaegyu wears this: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking E. 9-16 walking SE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-013_walk2.png
+new-a-013 [철산 룬판갑] Jaegyu wears this: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking S. 9-16 walking SW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-013_walk3.png
+new-a-013 [철산 룬판갑] Jaegyu wears this: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking W. 9-16 walking NW. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-013_walk4.png
+new-a-013 [철산 룬판갑] Jaegyu wears this: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. Walking, one loop of 8 steps: contact left foot, down, passing, up, contact right foot, down, passing, up. 1-8 walking N. 9-16 walking NE. (E = right, S = toward us, W = left, N = away. SE, SW, NW, NE are between.)
+
+=== new-a-013_stand.png
+new-a-013 [철산 룬판갑] Jaegyu wears this: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Bare hands without gloves, his simple brown shoes, bare head, no weapon. 1-8 standing calmly, facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12 rolling forward to the right: start, curled up, over the back, standing up. 13 small hit, upper body jerks back. 14 hard hit. 15 falling backwards. 16 lying on the back, head left. No blood.

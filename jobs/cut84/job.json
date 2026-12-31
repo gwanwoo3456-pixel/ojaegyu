@@ -1,0 +1,9 @@
+{
+ "name": "오프닝 84번: 병사 뒤 배를 31번 배로 (cut 84 start picture)",
+ "kind": "scene",
+ "map": {
+  "cut84_start.png": [
+   "cut84"
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+GEAR2 - 장비 시범 2단계: 8방향 부품 (gear pilot, 8 directions) - 25 images
+Read jobs/GEAR.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom.
+All drawings of one item have the same design as its approved picture in jobs/gear1/out/<id>_design.png.
+
+=== new-w-001_dir.png
+new-w-001 [로엔 수련검] one-handed short sword. short straight steel blade, round brass cross guard, reddish brown leather grip
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when hanging at the hip, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-003_dir.png
+new-w-003 [은엽 넝쿨 대검] two-handed great sword. very long and wide silver green blade, cross guard wrapped in vines, amber gem in the guard
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when worn on the back, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-046_dir.png
+new-w-046 [별물 결정봉] short magic wand. short dark blue crystal rod, a silver ring with stars around the tip, tiny glass bottle hanging as decoration
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when hanging at the hip, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-047_dir.png
+new-w-047 [서리 수정 지팡이] long two-handed magic staff. long white wooden staff, layered blue ice crystals on top, silver feather decoration
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when worn on the back, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-091_dir.png
+new-w-091 [은엽 달빛 장궁] long bow. tall bow of silvery wood, small crescent moons at both ends, blue silk string
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when worn across the back, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-091_state.png
+new-w-091 [은엽 달빛 장궁] long bow. tall bow of silvery wood, small crescent moons at both ends, blue silk string
+The bow at four strengths of pull. 1-4 facing SE: 1 string at rest, 2 half pulled, 3 fully pulled, bow bent, 4 just released. 5-8 facing SW. 9-12 facing NE. 13-16 facing NW. String and bow are drawn together. No arrow, no hands.
+
+=== new-w-135_dir.png
+new-w-135 [초급 봉인 수첩] magic book. thin dark brown book, blue sealing thread wound around it, rounded corners, no letters
+1-8: only the closed book, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when hanging closed on the belt, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-135_state.png
+new-w-135 [초급 봉인 수첩] magic book. thin dark brown book, blue sealing thread wound around it, rounded corners, no letters
+The book: 1-4 facing SE: 1 closed, 2 half open, 3 fully open, 4 open, a page turning. 5-8 facing SW. 9-12 facing NE. 13-16 facing NW. Empty pages, no letters, no hands.
+
+=== new-w-182_dir.png
+new-w-182 [태양 문장 심판 망치] two-handed war hammer. golden round drum shaped hammer head with an engraved sun, long handle, red cloth ribbon
+1-8: only the weapon, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when worn on the back, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-227_dir.png
+new-w-227 [월영 반달 쌍검] pair of twin blades, one for each hand. two matching half moon shaped blades, navy blue cord, white crescent marks
+1-8: only the piece for the RIGHT hand, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when hanging at the hip, handle up, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-227_state.png
+new-w-227 [월영 반달 쌍검] pair of twin blades, one for each hand. two matching half moon shaped blades, navy blue cord, white crescent marks
+1-8: only the piece for the LEFT hand, held out in the directions 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-16: both blades crossed and ready in front of a body that faces the same 8 directions. No hands, no person.
+
+=== new-w-272_dir.png
+new-w-272 [금룡 비늘 용권갑] pair of claw gauntlets, one for each hand. golden dragon scales over the back of the hand, three short claws, jade wrist band
+1-8: only the piece for the RIGHT hand, no hand, no person. As it looks when it is held out in this direction: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Same real length in all; it only looks shorter when it points toward us or away.
+9-16: the item put away, as it looks when hanging on the belt, for a body that faces the same 8 directions in the same order. Only the item, no person.
+
+=== new-w-272_state.png
+new-w-272 [금룡 비늘 용권갑] pair of claw gauntlets, one for each hand. golden dragon scales over the back of the hand, three short claws, jade wrist band
+1-8: only the piece for the LEFT hand, claws pointing in the directions 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12: right gauntlet with an open palm facing SE, SW, NE, NW. 13-16: left gauntlet with an open palm facing SE, SW, NE, NW. No arms, no person.
+
+=== new-h-002_dir.png
+new-h-002 [별밭 풀잎 모자] leather hat. light green round leather cap, small straw brim, three leaves of grass at the side
+No head, no hair, no person. For a head that faces: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away).
+1-8: the FRONT part: everything of it that lies in front of the head. 9-16: the BACK part for the same 8 directions: only what is behind the head (inner rim, back brim, horn on the far side). Front and back part of one direction fit together and have the same size.
+
+=== new-h-010_dir.png
+new-h-010 [피의 송곳니 뿔투구] horned helmet. red leather skull cap, two short ivory horns, black studs
+No head, no hair, no person. For a head that faces: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away).
+1-8: the FRONT part: everything of it that lies in front of the head. 9-16: the BACK part for the same 8 directions: only what is behind the head (inner rim, back brim, horn on the far side). Front and back part of one direction fit together and have the same size.
+
+=== new-g-001_dir.png
+new-g-001 [로엔 작업 가죽장갑] pair of work gloves. short reddish brown leather gloves, navy blue seams, patches on the fingers
+Only the glove, filled as if a hand were inside, cut cleanly at the cuff. No arm. 1-8: RIGHT glove as a loose fist, arm hanging, body facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-16: LEFT glove, the same 8 directions.
+
+=== new-g-001_grip.png
+new-g-001 [로엔 작업 가죽장갑] pair of work gloves. short reddish brown leather gloves, navy blue seams, patches on the fingers
+Only the glove, no arm, no weapon. 1-8: RIGHT glove closed around an invisible handle (there is an opening where the handle goes through), for a handle that points: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12: RIGHT glove, open palm with spread fingers, body facing SE, SW, NE, NW. 13-16: LEFT glove, open palm, the same four.
+
+=== new-g-010_dir.png
+new-g-010 [철산 대장장이 룬장갑] pair of blacksmith gauntlets. black iron plates over the back of the hand, engraved orange rune lines, dark leather cuffs
+Only the glove, filled as if a hand were inside, cut cleanly at the cuff. No arm. 1-8: RIGHT glove as a loose fist, arm hanging, body facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-16: LEFT glove, the same 8 directions.
+
+=== new-g-010_grip.png
+new-g-010 [철산 대장장이 룬장갑] pair of blacksmith gauntlets. black iron plates over the back of the hand, engraved orange rune lines, dark leather cuffs
+Only the glove, no arm, no weapon. 1-8: RIGHT glove closed around an invisible handle (there is an opening where the handle goes through), for a handle that points: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-12: RIGHT glove, open palm with spread fingers, body facing SE, SW, NE, NW. 13-16: LEFT glove, open palm, the same four.
+
+=== new-b-001_dir.png
+new-b-001 [로엔 돌길 장화] pair of boots. gray brown leather boots with a round toe, up to just below the knee, soles with iron studs
+Only the boot, no leg, cut cleanly at the top. 1-8: RIGHT boot flat on the ground, toe pointing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-16: LEFT boot, the same 8 directions.
+
+=== new-b-001_step.png
+new-b-001 [로엔 돌길 장화] pair of boots. gray brown leather boots with a round toe, up to just below the knee, soles with iron studs
+Only the boot, no leg. RIGHT boot: 1-4 heel on the ground, toe up, facing SE, SW, NE, NW. 5-8 standing on the toes, heel up, same four. LEFT boot: 9-12 heel on the ground, 13-16 on the toes, same four.
+
+=== new-b-010_dir.png
+new-b-010 [서리홀 얼음송곳 장화] pair of fur boots. white fur around the ankle, blue gray iron toe cap, small ice claws under the sole
+Only the boot, no leg, cut cleanly at the top. 1-8: RIGHT boot flat on the ground, toe pointing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). 9-16: LEFT boot, the same 8 directions.
+
+=== new-b-010_step.png
+new-b-010 [서리홀 얼음송곳 장화] pair of fur boots. white fur around the ankle, blue gray iron toe cap, small ice claws under the sole
+Only the boot, no leg. RIGHT boot: 1-4 heel on the ground, toe up, facing SE, SW, NE, NW. 5-8 standing on the toes, heel up, same four. LEFT boot: 9-12 heel on the ground, 13-16 on the toes, same four.
+
+=== new-r-003_dir.png
+new-r-003 [아스텔 별자국 은반지] ring. thin silver ring, navy blue five pointed star gem, white groove
+The ring on the middle finger of a bare hand, large and clear. 1-8: RIGHT hand as a loose fist, body facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Where the ring cannot be seen from this side, draw the hand without it. 9-12: open RIGHT hand, body facing SE, SW, NE, NW. 13-16: the ring alone, no hand: front, three-quarter, side, from above.
+
+=== new-r-012_dir.png
+new-r-012 [철혼의 금룡 반지] ring. a golden dragon coiled into a ring, red ruby eyes, jade scales
+The ring on the middle finger of a bare hand, large and clear. 1-8: RIGHT hand as a loose fist, body facing: 1 E (to the right), 2 SE (right and toward us), 3 S (toward us), 4 SW (left and toward us), 5 W (to the left), 6 NW (left and away), 7 N (away from us), 8 NE (right and away). Where the ring cannot be seen from this side, draw the hand without it. 9-12: open RIGHT hand, body facing SE, SW, NE, NW. 13-16: the ring alone, no hand: front, three-quarter, side, from above.

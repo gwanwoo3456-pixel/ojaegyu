@@ -1,0 +1,143 @@
+GEAR4 - 장비 시범 4단계: 7직업 공격과 28기술 (gear pilot, attacks and skills) - 35 images
+Read jobs/GEAR.md first. Names in brackets are only for the owner. Never draw them. Work from top to bottom.
+The person is always Jaegyu. No fire, light, smoke, arrows or summoned creatures: the game adds them.
+
+=== war_basic.png
+[전사 기본 공격] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== war_skill1.png
+[전사 회전 베기 whirling cut] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 1. Reference: jobs/gear_ref/skill_war.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== war_skill2.png
+[전사 돌진 강타 charging blow] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 2. Reference: jobs/gear_ref/skill_war.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== war_skill3.png
+[전사 대지 강타 ground smash] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 3. Reference: jobs/gear_ref/skill_war.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== war_skill4.png
+[전사 전투 함성 battle cry] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 4. Reference: jobs/gear_ref/skill_war.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mag_basic.png
+[마법사 기본 공격] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mag_skill1.png
+[마법사 화염구 fire ball] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 1. Reference: jobs/gear_ref/skill_mag.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mag_skill2.png
+[마법사 연쇄 번개 chain lightning] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 2. Reference: jobs/gear_ref/skill_mag.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mag_skill3.png
+[마법사 얼음 폭발 ice burst] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 3. Reference: jobs/gear_ref/skill_mag.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mag_skill4.png
+[마법사 운석우 meteor rain] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 4. Reference: jobs/gear_ref/skill_mag.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== arc_basic.png
+[궁수 기본 공격] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== arc_skill1.png
+[궁수 다발 사격 volley] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 1. Reference: jobs/gear_ref/skill_arc.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== arc_skill2.png
+[궁수 폭발 화살 exploding arrow] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 2. Reference: jobs/gear_ref/skill_arc.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== arc_skill3.png
+[궁수 후퇴 사격 backward jump shot] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 3. Reference: jobs/gear_ref/skill_arc.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== arc_skill4.png
+[궁수 화살비 arrow rain] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 4. Reference: jobs/gear_ref/skill_arc.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== sum_basic.png
+[소환술사 기본 공격] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== sum_skill1.png
+[소환술사 해골 소환 skeleton call] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 1. Reference: jobs/gear_ref/skill_sum.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== sum_skill2.png
+[소환술사 저주의 불꽃 cursed flame] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 2. Reference: jobs/gear_ref/skill_sum.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== sum_skill3.png
+[소환술사 골렘 소환 golem call] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 3. Reference: jobs/gear_ref/skill_sum.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== sum_skill4.png
+[소환술사 망자의 군세 army of the dead] Jaegyu wears new-a-007 [새벽 성소 흰 법의]: long robe. long pure white robe to the ankles, sleeves with gold trim, small blue holy sign on the chest.
+Skill 4. Reference: jobs/gear_ref/skill_sum.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== pal_basic.png
+[팔라딘 기본 공격] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 9 and 10. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== pal_skill1.png
+[팔라딘 신성 강타 holy blow] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 1. Reference: jobs/gear_ref/skill_pal.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== pal_skill2.png
+[팔라딘 축복 blessing] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 2. Reference: jobs/gear_ref/skill_pal.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== pal_skill3.png
+[팔라딘 신성 방패 holy shield] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 3. Reference: jobs/gear_ref/skill_pal.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== pal_skill4.png
+[팔라딘 심판의 빛 light of judgement] Jaegyu wears new-a-013 [철산 룬판갑]: heavy plate armor. wide black iron breastplate, silver rune grooves without readable letters, red copper rivets, iron plates on shoulders and hips.
+Skill 4. Reference: jobs/gear_ref/skill_pal.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== thf_basic.png
+[도둑 기본 공격] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 11 and 12. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== thf_skill1.png
+[도둑 그림자 일격 shadow strike] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 1. Reference: jobs/gear_ref/skill_thf.png, rows 1 and 2. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== thf_skill2.png
+[도둑 칼날 부채 fan of blades] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 2. Reference: jobs/gear_ref/skill_thf.png, rows 3 and 4. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== thf_skill3.png
+[도둑 연막 smoke bomb] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 3. Reference: jobs/gear_ref/skill_thf.png, rows 5 and 6. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== thf_skill4.png
+[도둑 죽음의 난무 dance of death] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 4. Reference: jobs/gear_ref/skill_thf.png, rows 7 and 8. Same poses, same order as in the reference, the hands closed as if they held the weapon, but the weapon itself is NOT drawn. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mon_basic.png
+[무도사 기본 공격] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Basic attack. Reference: jobs/gear_ref/basic_attack.png, rows 13 and 14. Same poses, same order as in the reference, both fists closed, feet and palms free. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mon_skill1.png
+[무도사 백열각 hundred kicks] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 1. Reference: jobs/gear_ref/skill_mon.png, rows 1 and 2. Same poses, same order as in the reference, both fists closed, feet and palms free. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mon_skill2.png
+[무도사 비룡각 flying dragon kick] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 2. Reference: jobs/gear_ref/skill_mon.png, rows 3 and 4. Same poses, same order as in the reference, both fists closed, feet and palms free. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mon_skill3.png
+[무도사 운기조식 breathing exercise] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 3. Reference: jobs/gear_ref/skill_mon.png, rows 5 and 6. Same poses, same order as in the reference, both fists closed, feet and palms free. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.
+
+=== mon_skill4.png
+[무도사 용권 장풍 whirlwind palm] Jaegyu wears new-a-002 [별밭 작업 조끼]: short work vest. amber colored leather vest, checked lining, front pocket, hemp rope belt, worn over a plain white shirt.
+Skill 4. Reference: jobs/gear_ref/skill_mon.png, rows 7 and 8. Same poses, same order as in the reference, both fists closed, feet and palms free. Bare hands, brown shoes, bare head. 1-8 seen from the front, 9-16 the same eight poses seen from the back.

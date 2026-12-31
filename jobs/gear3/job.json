@@ -1,0 +1,133 @@
+{
+ "name": "장비 시범 3단계: 갑옷 착용 몸 (gear pilot, worn armor)",
+ "kind": "gear",
+ "items": [
+  "new-a-002",
+  "new-a-007",
+  "new-a-013"
+ ],
+ "cells": {
+  "new-a-002_walk1.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-002_walk2.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-002_walk3.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-002_walk4.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-002_stand.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-007_walk1.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-007_walk2.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-007_walk3.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-007_walk4.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-007_stand.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-013_walk1.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-013_walk2.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-013_walk3.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-013_walk4.png": [
+   384,
+   256,
+   16
+  ],
+  "new-a-013_stand.png": [
+   384,
+   256,
+   16
+  ]
+ },
+ "map": {
+  "new-a-002_walk1.png": [
+   "new-a-002"
+  ],
+  "new-a-002_walk2.png": [
+   "new-a-002"
+  ],
+  "new-a-002_walk3.png": [
+   "new-a-002"
+  ],
+  "new-a-002_walk4.png": [
+   "new-a-002"
+  ],
+  "new-a-002_stand.png": [
+   "new-a-002"
+  ],
+  "new-a-007_walk1.png": [
+   "new-a-007"
+  ],
+  "new-a-007_walk2.png": [
+   "new-a-007"
+  ],
+  "new-a-007_walk3.png": [
+   "new-a-007"
+  ],
+  "new-a-007_walk4.png": [
+   "new-a-007"
+  ],
+  "new-a-007_stand.png": [
+   "new-a-007"
+  ],
+  "new-a-013_walk1.png": [
+   "new-a-013"
+  ],
+  "new-a-013_walk2.png": [
+   "new-a-013"
+  ],
+  "new-a-013_walk3.png": [
+   "new-a-013"
+  ],
+  "new-a-013_walk4.png": [
+   "new-a-013"
+  ],
+  "new-a-013_stand.png": [
+   "new-a-013"
+  ]
+ }
+}
