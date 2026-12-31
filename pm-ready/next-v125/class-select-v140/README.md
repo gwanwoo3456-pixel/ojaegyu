@@ -1,0 +1,6 @@
+# v140 직업선택 시각 수정 — 검수 완료, 통합 대기
+- Base main `6ad29b223f37bba678627147ee0cbbb801233058`, play SHA256 `da644611c3b0e6f129812b76d56b0b7684685cce2b5f5ef98df590c9b3ecfc59`.
+- Apply only `class-select-v140.diff` to current compatible main. Verified v140 result SHA256 `c145c4340933797d34c239580cae859d8d48e7b54c8c824eee1665c7ff777a06` before version/manifest changes.
+- Class selection only: warrior club / thief knife artificial handle extension 0.8→0.12; original art, blade, grip/rotation, world render retained. Remove central campfire, fire sparks and center glow; retain selection highlight. No new assets or gameplay/save/audio changes.
+- Native Chromium: 7×3 selections at 568×320,844×390,1536×706. 26/26 target isolated draws exact source/hand transform, only two handle destination calls changed; other 65/65 and normal world 91/91 pixels exact. Stable wide 7/7 exact stats and layout, no fire in 21/21. State unchanged. 5 inline scripts syntax, apply/reverse exact.
+- HD1 remains a separate official art gate; do not treat coapply check as permission to deploy it. Claude may integrate only the approved selection fix with current audio/save. Physical iPhone not tested. No direct main publish performed.
