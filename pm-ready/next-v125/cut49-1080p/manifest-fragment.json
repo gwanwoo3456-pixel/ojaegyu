@@ -1,0 +1,23 @@
+{
+  "baseVersion": 142,
+  "files": {
+    "op/49.mp4": [
+      "823523817c",
+      8172415
+    ],
+    "op/49.webp": [
+      "d0cb8037b7",
+      451174
+    ],
+    "play.html": [
+      "3edf7e59f9",
+      4415665
+    ]
+  },
+  "sha256": {
+    "op/49.mp4": "85208e44be7ab1778e7e9ffcf6137e1ed9382572cb165961746763275ae814b7",
+    "op/49.webp": "d69bdbbb919e1acc81cb34e47b606f666c1104211b3fd678b8c43525c4f0f7e2",
+    "play.html": "71f428ee71f4f4492a223345bb454190ca855141db861171a9a871ea86569b99"
+  },
+  "note": "Do not force version; recompute actual play.html hash after latest main rebase"
+}

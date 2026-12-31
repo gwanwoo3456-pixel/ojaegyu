@@ -1,0 +1,336 @@
+{
+  "baseVersion": 142,
+  "baseCommit": "bdfbd793befd56d0666f632275bc382544398614",
+  "videoSource": {
+    "width": 1728,
+    "height": 1152,
+    "duration": 6.041667,
+    "frames": 145,
+    "fps": 24,
+    "sha256": "ecc96177efa253db6562fccd233f9a07498eceea0b6915b63400c20e1a639327",
+    "audioStreamRemoved": true
+  },
+  "sourceVideoCrop": [
+    0,
+    90,
+    1728,
+    972
+  ],
+  "output": [
+    1920,
+    1080
+  ],
+  "scaleRatio": 1.1111111111111112,
+  "native": [
+    {
+      "view": [
+        844,
+        390
+      ],
+      "row": 0,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "row": 1,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "row": 2,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "row": 3,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "poster": true,
+      "aspect": 1.5,
+      "noGlError": true
+    },
+    {
+      "view": [
+        568,
+        320
+      ],
+      "row": 0,
+      "screen": [
+        568,
+        320
+      ],
+      "nativePixelScaleRatio": 1.0000000342726707,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        568,
+        320
+      ],
+      "row": 1,
+      "screen": [
+        568,
+        320
+      ],
+      "nativePixelScaleRatio": 1.0000000342726707,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        568,
+        320
+      ],
+      "row": 2,
+      "screen": [
+        568,
+        320
+      ],
+      "nativePixelScaleRatio": 1.0000000342726707,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        568,
+        320
+      ],
+      "row": 3,
+      "screen": [
+        568,
+        320
+      ],
+      "nativePixelScaleRatio": 1.0000000342726707,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        568,
+        320
+      ],
+      "poster": true,
+      "aspect": 1.5,
+      "noGlError": true
+    },
+    {
+      "view": [
+        932,
+        430
+      ],
+      "row": 0,
+      "screen": [
+        932,
+        430
+      ],
+      "nativePixelScaleRatio": 0.9999999827183484,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        932,
+        430
+      ],
+      "row": 1,
+      "screen": [
+        932,
+        430
+      ],
+      "nativePixelScaleRatio": 0.9999999827183484,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        932,
+        430
+      ],
+      "row": 2,
+      "screen": [
+        932,
+        430
+      ],
+      "nativePixelScaleRatio": 0.9999999827183484,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        932,
+        430
+      ],
+      "row": 3,
+      "screen": [
+        932,
+        430
+      ],
+      "nativePixelScaleRatio": 0.9999999827183484,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        932,
+        430
+      ],
+      "poster": true,
+      "aspect": 1.5,
+      "noGlError": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "row": 0,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "row": 1,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "row": 2,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "row": 3,
+      "screen": [
+        844,
+        390
+      ],
+      "nativePixelScaleRatio": 1.0000000045197834,
+      "videoView": [
+        1920,
+        1080
+      ],
+      "noGLerror": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "poster": true,
+      "aspect": 1.5,
+      "noGlError": true
+    }
+  ],
+  "issues": [],
+  "physicaliPhoneNotTested": true
+}
