@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T11:42+09:00",
+ "updated": "2026-12-31T11:50+09:00",
  "images": {
   "worker": "쥐과장",
   "branch": "art",
   "guide": "AGENTS.md",
   "total": 218,
-  "done": 188,
-  "last_work": "2026-12-31T11:41+09:00",
-  "last_commit": "elf: elf6_act05, elf6_11",
+  "done": 190,
+  "last_work": "2026-12-31T11:48+09:00",
+  "last_commit": "elf: elf6_12, elf6_act06",
   "jobs": [
    {
     "job": "elf1",
@@ -53,14 +53,12 @@
     "job": "elf6",
     "name": "아브 빛골 (Abh Light Valley)",
     "total": 23,
-    "done": 16,
+    "done": 18,
     "broken": [],
     "open": [
-     "elf6_12.png",
      "elf6_13.png",
      "elf6_14.png",
      "elf6_15.png",
-     "elf6_act06.png",
      "elf6_act07.png",
      "elf6_act08.png"
     ]
