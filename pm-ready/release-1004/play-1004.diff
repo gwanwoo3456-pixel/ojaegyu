@@ -1,0 +1,419 @@
+--- a/play.html
++++ b/play.html
+@@ -247,7 +247,7 @@
+  <div class="pad" id="pad"></div>
+  <div class="bot"><div class="orb"><i id="oH"></i><span id="tH"></span></div><div class="mid"><span id="hL"></span><div class="xp"><i id="oX"></i></div></div><div class="orb m"><i id="oM"></i><span id="tM"></span></div></div>
+ </div>
+-<canvas id="sc"></canvas><button id="rnk">건너뛰기</button><div id="tk"><canvas id="tkl" width="400" height="480"></canvas><canvas id="tkr" width="400" height="480"></canvas><div class="tb"><b id="tkn"></b><span id="tkt"></span><small>톡 하면 다음</small><button id="tks">건너뛰기</button></div></div>
++<canvas id="sc"></canvas><button id="rnk">건너뛰기</button><div id="tk"><canvas id="tkl" width="400" height="480"></canvas><canvas id="tkr" width="400" height="480"></canvas><div class="tb"><b id="tkn"></b><span id="tkt"></span><small aria-label="다음 대화">▼</small><button id="tks">건너뛰기</button></div></div>
+ <div id="ov"></div>
+ <div id="tt"></div>
+ </div>
+@@ -6602,7 +6602,7 @@
+  // 말풍선
+  if(o.cut===69)o.ow69XY=ow69Mouth(o,cx,cy,toS);if(o.cut===45)o.ow45XY=ow45Mouth(o,cx,cy,toS);if(o.cut===65)o.ow65XY=ow65Mouth(o,cx,cy,toS);
+  if(!(o.wp>0&&o.wp<.5&&0)&&(o.cut!==26||o.eye||o.ct>1.5||o.i>0&&OWS[o.i-1][0]===26)){if(o.bb&&!o.eye&&o.cut===26&&o.i&&OWS[o.i-1][0]!==26&&!o.w9){o.w9=1;o.bb.a=0;o.st=0}if(o.ol&&o.ol.R){const a=o.ol.R,b=o.bb&&o.bb.R;if(o.ol.S[6]&&o.ol.S[6].w===e.w||b&&a[0]<b[0]+b[2]+12&&b[0]<a[0]+a[2]+12&&a[1]<b[1]+b[3]+12&&b[1]<a[1]+a[3]+12)o.ol=null;else{const al=cl(1.6-o.st,0,1);if(al>0)owBub(g,o.ol,toS,al);else o.ol=null}}if(o.bb)owBub(g,o.bb,toS,1)}else if(o.bb){o.bb.a=0;o.st=0}
+- if(o.st>.9&&!o.wp&&!go){g.globalAlpha=.55+.35*Math.sin(t*4);g.font='700 12px "Gothic A1",sans-serif';g.textAlign='right';g.shadowColor='#000';g.shadowBlur=4;g.fillStyle='#fff';g.fillText('톡 하면 다음 ▶',W-(pt?14:46),H-10);g.shadowBlur=0;g.globalAlpha=1}
++ if(o.st>.9&&!o.wp&&!go){g.globalAlpha=.55+.35*Math.sin(t*4);g.font='700 12px "Gothic A1",sans-serif';g.textAlign='right';g.shadowColor='#000';g.shadowBlur=4;g.fillStyle='#fff';g.fillText('▼',W-(pt?14:46),H-10);g.shadowBlur=0;g.globalAlpha=1}
+  // 컷과 컷 사이: 비스듬한 흰 여백이 지나간다
+  if(o.wp){if(o.end){g.globalAlpha=Math.min(1,o.wp*1.1);g.fillStyle='#fff8e8';g.fillRect(0,0,W,H);g.globalAlpha=1}else if(!(OWS[Math.max(0,o.i)][6]||{}).go&&!(OWS[Math.max(0,o.i)][6]||{}).up&&!(o.cut>=0&&owC(o.cut).fl)&&o.cut!==8){const k=o.wp*2-1,sl=H*.3,bw=W+sl*2,x=k*(bw+sl)-(-0),e2=x<0?x:x;g.fillStyle='#fdfaf4';g.beginPath();g.moveTo(-sl-e2+sl,0);g.lineTo(-e2+W+sl*1.0,0);g.lineTo(-e2+W,H);g.lineTo(-e2-sl,H);g.closePath();g.fill();g.fillStyle='#1a1012';for(const X of[-e2-0,-e2+W+sl]){g.beginPath();g.moveTo(X-4,0);g.lineTo(X+4,0);g.lineTo(X+4-sl,H);g.lineTo(X-4-sl,H);g.fill()}}}}
+ 
+@@ -7057,8 +7057,8 @@
+  if(luB&&luB.dead){luB=null;luWin();return}luB=null;
+  if(d<v.R*.75&&T1>(P.fl.gno||0)&&!bty(v)){P.fl.gno=T1+40;AU.on=false;talk([['gen','호오. 그 안경, 기억난다. 꼬마 마법사 뒤에 숨어 있던 녀석이군.','flat'],['jg',P.lv<14?'(손이 떨린다. 아직은… 이길 수 없어.)':'오래 기다렸어요. 이날만.',P.lv<14?'sad':'cool'],['gen','도망칠 텐가, 죽을 텐가.','joy']],()=>{win(`<h2>군단장 카르자크</h2><p>루나를 앗아 간 자가 눈앞에 서 있다.</p><button class="bt p" id="u1">싸운다<small>권장 레벨 18</small></button><button class="bt" id="u2">물러난다<small>아직은 때가 아니다</small></button>`);on('u1',()=>{closeUI();luDuel()});on('u2',()=>{closeUI();const q=luPts();warp(...q.F);P.fl.gno=T1+60;toast('언젠가 반드시 돌아온다','#ffd0a0')})})}}
+ function luDuel(){const p=luPts();warp(...p.F);const[x,y]=luAt(pl.x+3.2,pl.y-3.2),e=mon('brute',x,y,{ml:17,st:'go',nm:'카르자크',gx:1,el:1});e.mh*=1.5;e.hp=e.mh;e.sp=2.7;e.r=.5;e.hx=x;e.hy=y;luB=e;bgm('boss');banner('군단장 카르자크','루나의 원수')}
+-function luWin(){const v=LV();P.fl.gend=day();delete P.own[v.i];v.of=null;v.ct=null;try{mkBF();polMap()}catch(e){}dropItem(pl.x,pl.y,mkItem(Math.round(6+P.lv*.8),3));P.fame+=20;news('별밭마을 해방. 군단장 카르자크 달아나다',1);lg('카르자크를 물리쳤다. 그는 크게 다친 채 바다 건너로 달아났다. 별밭마을이 다시 사람의 땅이 되었다.');bgm('town');
+- talk([['gen','어째서냐… 그때는 떨기만 하던 녀석이….','mad'],['jg','지금도 떨려요. 그런데 이제 안 도망가요.','cool'],['gen','…흑탑으로 와라, 안경. 다섯 번째 층이다. 거기서 끝을 내자.','mad'],['sys','카르자크의 몸이 검은 연기에 휩싸여 사라졌다. 바닥에는 부러진 뿔 조각만 남았다.'],['sys','마을 사람들이 하나둘 돌아왔다. 누군가 언덕 아래 작은 무덤에 꽃을 놓았다.'],['jg','루나 씨. 늦어서 미안해요.','sad']],()=>{mor(10);save();banner('별밭마을 해방','루나의 무덤이 생겼다')})}
++function luWin(){const v=LV();P.fl.gend=day();delete P.own[v.i];v.of=null;v.ct=null;try{mkBF();polMap()}catch(e){}dropItem(pl.x,pl.y,(P.fl.gwr={m:10,it:mkItem(Math.round(6+P.lv*.8),3)}).it);P.fame+=20;news('별밭마을 해방. 군단장 카르자크 달아나다',1);lg('카르자크를 물리쳤다. 그는 크게 다친 채 바다 건너로 달아났다. 별밭마을이 다시 사람의 땅이 되었다.');bgm('town');
++ talk([['gen','어째서냐… 그때는 떨기만 하던 녀석이….','mad'],['jg','지금도 떨려요. 그런데 이제 안 도망가요.','cool'],['gen','…흑탑으로 와라, 안경. 다섯 번째 층이다. 거기서 끝을 내자.','mad'],['sys','카르자크의 몸이 검은 연기에 휩싸여 사라졌다. 바닥에는 부러진 뿔 조각만 남았다.'],['sys','마을 사람들이 하나둘 돌아왔다. 누군가 언덕 아래 작은 무덤에 꽃을 놓았다.'],['jg','루나 씨. 늦어서 미안해요.','sad']],()=>{luPay();save();banner('별밭마을 해방','루나의 무덤이 생겼다')})}
+ function luGrave(){const n=luNat().size,f=(P.fl.nt||0)>=18;win(`<h2>루나의 무덤</h2><p>"세계를 한 바퀴 돌 마법사, 여기 잠들다."</p><p style="color:var(--dim)">수첩에 적은 나라 ${n}/18</p><button class="bt p" id="u1">이야기를 들려준다</button>${f?'<button class="bt p" id="u2">수첩의 마지막 장을 쓴다<small>엔딩: 루나의 세계일주</small></button>':''}<button class="bt" id="u3">일어선다</button>`);on('u1',()=>{closeUI();const L=[...luNat()],m=NAT[L[(P.fl.gi=(P.fl.gi||0)+1)%L.length]].n;talk(pick([[['jg',`이번에는 ${m} 이야기예요. 루나 씨가 봤으면 분명 뛰어다녔을 거예요.`,'joy'],['sys','바람이 불어 수첩이 한 장 넘어갔다.']],[['jg','2인분, 아직 안 먹었어요. 같이 먹기로 했으니까.','sad'],['sys','무덤 옆에 핀 작은 꽃이 흔들렸다.']],[['jg','저 오늘도 안 도망쳤어요. 칭찬해 줘요.','flat'],['sys','어디선가 웃음소리가 들린 것 같았다.']]]),()=>save())});on('u2',()=>{closeUI();ending('tour')});on('u3',closeUI)}
+ {const j0=jArt;jArt=function(g,p){if(p.a!=='lgr'){j0(g,p);return}if(SPX&&SPX.grv&&vnIm('grv'))spD(g,'grv',P.fl.gi?'g1':'g0',0,16,.27);if(pl.np===p)tag(g,'루나의 무덤',0,-104,'#cfe0ff',13)}}
+ // 엔딩
+@@ -7919,6 +7919,11 @@
+ function equip(it,q){if(cargoIs(it))return false;const o=P.gear[it.s],inB_=P.bag.includes(it);if(o){const[w,h]=szOf(o),ig=[it],p=inB_&&bagAt(w,h,it.x,it.y,bagOcc(ig))?[it.x,it.y]:bagFree(w,h,ig);if(!p)return false;o.x=p[0];o.y=p[1];o.nw=0}if(inB_)P.bag.splice(P.bag.indexOf(it),1);if(o)P.bag.push(o);P.gear[it.s]=it;if(P.off)delete P.off[it.s];it.nw=0;recalc();if(!q)sfx('item');save();return true}
+ function dropIt(it){if(cargoIs(it)){ivMsg('교역품은 교역소에서 판매하세요');return false}if(pl.sail){ivMsg('바다에는 버릴 수 없다');return false}const i=P.bag.indexOf(it);if(i<0)return false;P.bag.splice(i,1);const a=[[pl.fx,pl.fy],[1,0],[0,1],[-1,0],[0,-1]].find(([x,y])=>at(pl.x+x*.8,pl.y+y*.8)===1)||[0,0];loot.push({k:'i',x:pl.x+a[0]*.8,y:pl.y+a[1]*.8,it,t:0,nd:1});sfx('sw');save();return true}
+ {const s0=start;start=function(x,y){let migrated=false;if(P&&P.bag){bagFix();migrated=cargoInit()}const r=s0(x,y);if(migrated)save();return r}}
++// 별밭마을 해방 보상 장부 P.fl.gwr={m:아직 안 준 선행, it:아직 못 주운 전설 장비}. 해방과 같은 순간에 적히고, 주면 지운다
++// 대화 도중 꺼져도 다음에 켤 때 남은 것만 한 번 준다. 장부가 없는 옛 저장은 건드리지 않는다
++function luPay(){const q=P&&P.fl&&P.fl.gwr;if(!q)return;const m=q.m;q.m=0;if(!q.it)delete P.fl.gwr;if(m)mor(m)}
++{const t0=bagTake;bagTake=function(it){const q=P&&P.fl&&P.fl.gwr,o=q&&q.it;if(!o||!it||it.id!==o.id||it.s!==o.s)return t0(it);q.it=null;if(!q.m)delete P.fl.gwr;const ok=t0(it);if(!ok){q.it=o;P.fl.gwr=q}return ok};
++const s0=start;start=function(...a){const r=s0(...a),q=P&&P.fl&&P.fl.gwr;if(q){const it=q.it;luPay();delete P.fl.gwr;if(it&&![...Object.values(P.gear||{}),...(P.bag||[]),...(P.stash||[]),P.jl&&P.jl.w].some(i=>i&&i.id===it.id&&i.s===it.s))take(it);save()}return r}}
+ // ---- 그림 ----
+ const ivC={};function ivURL(it){const k=itK(it),[w,h]=szOf(it),q=k+w+h;if(ivC[q])return ivC[q];if(!ICK||!ICD[k])return'';const u=52,c=document.createElement('canvas');c.width=w*u;c.height=h*u;const g=c.getContext('2d'),d=ICD[k],up=it.s==='w'&&!/^(bow|glove)/.test(k),sw=up?d[3]:d[2],sh=up?d[2]:d[3],z=Math.min((w*u-8)/sw,(h*u-8)/sh);g.imageSmoothingQuality='high';g.translate(c.width/2,c.height/2);if(up)g.rotate(-Math.PI/2);g.drawImage(ICI,d[0],d[1],d[2],d[3],-d[2]*z/2,-d[3]*z/2,d[2]*z,d[3]*z);return ivC[q]=c.toDataURL()}
+ const ivIm=it=>{if(cargoIs(it))return cargoIcon(it);const u=ivURL(it);return u?`<img src="${u}" alt="" draggable="false">`:svg(IC[it.s],RC[it.r])},ivBet=it=>!cargoIs(it)&&calc({...P.gear,[it.s]:it}).P>S.P;
+@@ -10434,7 +10439,7 @@
+ function menuUI(){const m=Math.round(P.time/60);win(`${X}<h2>잠시 숨 고르기</h2><p>플레이 ${m}분 · 처치 ${P.kills.toLocaleString()} · 최고 ${P.best}연속</p><p>왼쪽 화면을 누르고 끌면 이동, 오른쪽 큰 버튼을 누르고 있으면 계속 공격해요. 바닥이 붉어지면 구르기로 피하세요.</p><p>키보드: WASD 이동, 스페이스 공격, 1~4 스킬, Shift 구르기, Q 물약, M 지도, L 나의 이야기, R 자동</p><button class="bt p" id="u1">계속하기</button><button class="bt" id="u2">소리 ${SND.on?'끄기':'켜기'}</button>${!D.town&&!D.fight&&!EW?'<button class="bt" id="u3">마지막 마을로 귀환</button>':''}${EW&&EW.dg&&!D.fight?'<button class="bt" id="u6">던전에서 나가기</button>':''}<button class="bt" id="u5">화면을 ${ORI==='l'?'세로':'가로'}로 바꾸기</button><button class="bt" id="u4">저장하고 타이틀로</button>`);on('u5',()=>{setOri(ORI==='l'?'p':'l');menuUI()});on('u1',closeUI);on('u2',()=>{SND.on=!SND.on;try{localStorage.setItem('jg-snd',SND.on?'1':'0')}catch(e){}if(SND.on)au();else{rvVoiceStop();rvUltimateStop();rvGeneralStop()}menuUI()});on('u6',()=>{closeUI();fade('',dgOut)});on('u3',()=>{closeUI();goTown()});on('u4',()=>{closeUI();title()})}
+ // 시작 화면 단추 (그림은 tbdata.js)
+ const TBN={go:'모험 시작',on:'이어하기',re:'처음부터',ok:'새로 시작',no:'취소'};
+-function ttBt(id,k,sub){const[b,w,h]=TBI[k],p=k==='go'||k==='on';return`<button class="tb${p?' p':''}" id="${id}" aria-label="${TBN[k]}${sub?', '+sub:''}"><img src="data:image/webp;base64,${b}" width="${w}" height="${h}" alt="" draggable="false">${sub?`<span>${sub}</span>`:''}</button>`}
++function ttBt(id,k,sub){const[b,w,h]=TBI[k],p=k==='go'||k==='on';return`<button class="tb${p?' p':''}" id="${id}" aria-label="${TBN[k]}${sub?', '+sub:''}" data-g-label="${TBN[k]}"><img src="data:image/webp;base64,${b}" width="${w}" height="${h}" alt="" draggable="false">${sub?`<span>${sub}</span>`:''}</button>`}
+ function title(){if(D)save();mode='title';AU.on=false;$('hud').style.visibility='hidden';const s=load(),t=$('tt');t.style.display='';t.innerHTML=`<canvas></canvas><div class="tx"><h1>오재규,<br>이세계에 가다</h1><p>소개팅에서 차인 날, 그는 용사가 되었다</p>${ROT?'<p class="rh">휴대폰을 왼쪽으로 눕혀서 즐기세요</p>':''}</div><div class="bb">${s?ttBt('t1','on',`레벨 ${s.lv} ${(CLS[s.cls]||CLS.war).n}`)+ttBt('t2','re'):ttBt('t2','go')}</div>`;drawTitle();
+  const go=(f)=>{const bb=t.querySelector('.bb');bb.innerHTML='<p class="tw">바다와 대륙을 만드는 중…</p>';setTimeout(()=>{t.style.display='none';t.innerHTML='';$('hud').style.visibility='';mode='play';setCls();recalc();pl={hp:S.HP,mp:S.MP};const savedX=P.px,savedY=P.py,restore=!f&&P.wv===5&&!P.sl&&!P.jl;start(savedX,savedY);if(restore)gcRecoverSavedOverlap(savedX,savedY);pads();hud(1);f&&f();if(P.jl){const j=P.jl;jailIn(VIL[j.v],j.d,j.exe,{re:1,w:j.w,dig:j.dig,sd:j.sd,key:j.key,open:j.open,box:j.box})}},TEST?0:60)};const st=()=>{P=fresh();go(opening)},bd=()=>{on('t1',()=>{P=s;go(P.cls?0:opening)});on('t2',()=>{if(!s){st();return}const bb=t.querySelector('.bb'),h=bb.innerHTML;sfx('ui');bb.innerHTML='<p class="tw">지금까지의 모험이 지워져요. 새로 시작할까요?</p>'+ttBt('t3','ok')+ttBt('t4','no');on('t3',st);on('t4',()=>{sfx('ui');bb.innerHTML=h;bd()})})};bd()}
+ // ===== 루나의 수첩 18개국 HUD =====  저장은 P.fl.luHide 하나만 더한다
+@@ -10695,7 +10700,7 @@
+  // Compact single-speaker group, not the wide two-speaker reserved panel.
+  // Use the actual opaque bounds (not transparent canvas margins), then
+  // place both portraits and the painted panel as one safe-area-centred unit.
+- const single=A.length===1,gap=12,boxW=Math.min(single?290:330,Math.max(single?234:244,h*(single?.72:.78)),avail*(single?.64:.57));
++ const single=A.length===1,gap=12,G=document.documentElement.classList.contains("ui-g-ready"),boxW=G?Math.min(single?390:430,Math.max(single?260:280,h*(single?.95:1.05)),avail*(single?.66:.58)):Math.min(single?290:330,Math.max(single?234:244,h*(single?.72:.78)),avail*(single?.64:.57));
+  for(const q of A)q.z=Math.min(q.z,h*(single?.48:.58)/Math.max(1,q.c.height-q.top),avail*(single?.30:.32)/Math.max(1,q.hi-q.lo));
+  const total=A.reduce((a,q)=>a+(q.hi-q.lo)*q.z,0),factor=Math.min(1,Math.max(1,avail-boxW-A.length*gap)/Math.max(1,total));
+  // Measure the painted dialogue/nameplate's real vertical band. An emotion
+@@ -11041,7 +11046,7 @@
+ 
+ let ICON_HUB_COMMON_READY=false,ICON_HUB_COMMON_LOADING=null;
+ function iconHubCommonReady(){
+- if(!ICON_HUB_COMMON_LOADING)ICON_HUB_COMMON_LOADING=Promise.all([...Array.from({length:12},(_,i)=>'ui/menu_icons/icon-'+i+'.webp'),'ui/menu_icons/jaegyu-native.webp'].map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=src}))).then(r=>ICON_HUB_COMMON_READY=r.every(Boolean));
++ if(!ICON_HUB_COMMON_LOADING)ICON_HUB_COMMON_LOADING=Promise.all(Array.from({length:12},(_,i)=>'ui/menu_icons/icon-'+i+'.webp').map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=src}))).then(r=>ICON_HUB_COMMON_READY=r.every(Boolean));
+  return ICON_HUB_COMMON_LOADING;
+ }
+ function iconHubStyle(){const ov=$('ov'),w=ov?.firstElementChild;if(mode!=='ui'||!w?.classList.contains('win')||w.classList.contains('icon-hub'))return;
+@@ -11053,7 +11058,6 @@
+ const top=document.createElement('header');top.className='icon-hub-top';top.append(h,p[0]);if(x)top.appendChild(x);w.prepend(top);
+ const content=document.createElement('div');content.className='icon-hub-content';
+ const c=document.createElement('aside');c.className='icon-hub-character';
+-const art=document.createElement('img');art.src='ui/menu_icons/jaegyu-native.webp';art.alt='';art.draggable=false;c.appendChild(art);
+ const nm=document.createElement('strong');nm.textContent=NM.jg||'오재규';c.appendChild(nm);p.slice(1).forEach(q=>c.appendChild(q));content.appendChild(c);
+ const grid=document.createElement('nav');grid.className='icon-hub-grid';grid.setAttribute('aria-label','게임 메뉴');
+ for(const b of buttons){const small=b.querySelector('small'),desc=small?.textContent||'',title=Array.from(b.childNodes).filter(q=>q!==small).map(q=>q.textContent).join('').trim();const label=document.createElement('span');label.className='icon-hub-label';label.textContent=title;const icon=document.createElement('img');iconHubNationImage(icon,ICON_HUB_INDEX[title]??11,affiliation.theme);icon.alt='';icon.draggable=false;b.classList.add('icon-hub-action');b.setAttribute('aria-label',desc?title+' · '+desc:title);b.title=desc?title+' · '+desc:title;b.replaceChildren(icon,label);if(small){small.classList.add('icon-hub-description');b.appendChild(small)}grid.appendChild(b)}
+@@ -11062,11 +11066,11 @@
+ {const originalHub=hubUI;hubUI=function(...a){const r=originalHub.apply(this,a);iconHubStyle();return r}}
+ 
+ // Original speech illustration: retain the released skin if optional art is unavailable.
+-{const art=new Image();art.onload=()=>{if(art.naturalWidth>0)document.documentElement.classList.add('speech-a-ready')};art.src='ui/speech_bubble_a.webp'}
++{const readyG=()=>{const root=document.documentElement;if(getComputedStyle(root).getPropertyValue('--g146-configured').trim()!=='1')return;const files=['panel','dialogue','name','button','button-active','button-pressed','button-disabled','tab','tab-active','slot','close','next'];Promise.all(files.map(k=>new Promise(resolve=>{const art=new Image();art.onload=()=>resolve(art.naturalWidth>0&&art.naturalHeight>0);art.onerror=()=>resolve(false);art.src='ui/g146/'+k+'.webp'}))).then(q=>{if(q.every(Boolean))root.classList.add('ui-g-ready')})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',readyG,{once:true});else readyG()}
+ /*TEST*/
+ }
+ </script>
+-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.003';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
++<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.004';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+ /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
+    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
+ :root{
+@@ -11478,44 +11482,288 @@
+ #g #ov .icon-hub-action:disabled{opacity:.5}
+ @media(max-height:350px),(max-width:700px){#g #ov .win.icon-hub{padding:4px 7px!important}#g #ov .icon-hub-top>h2{font-size:22px!important}#g #ov .icon-hub-top{gap:10px}#g #ov .icon-hub-content{gap:6px}#g #ov .icon-hub-character>strong{font-size:17px}#g #ov .icon-hub-character>p{font-size:11px}#g #ov .icon-hub-grid{gap:3px 4px}#g #ov .icon-hub-grid>.bt.icon-hub-action{flex-basis:calc((100% - 12px)/4);height:clamp(70px,calc(var(--h)*.23),88px)!important}#g #ov .icon-hub-action>.icon-hub-label{font-size:12px}}
+ </style>
+-<style id="speech-a-original-v145">
+-/* Original cream illustrated speech bubble; visual-only. Existing talk/nxt callbacks,
+-   portrait geometry, safe margins, pre-globe/globe placement and speaker metadata untouched.
+-   Keep dedicated notebook/system and portrait-mode fallback as originally implemented. */
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) .tb{
+- background:none!important;background-color:transparent!important;background-image:none!important;
+- border:0!important;border-color:transparent!important;border-image:none!important;border-image-source:none!important;
+- box-shadow:none!important;color:#382e28!important;text-shadow:none!important;
+-}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) .tb::before{
+- content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
+- background:url("ui/speech_bubble_a.webp") center/100% 100% no-repeat!important;
+- clip-path:none!important;filter:drop-shadow(0 3px 4px #10191988);pointer-events:none;
+-}
+-html.speech-a-ready #g.ls #tk.me:not(.nbk):not(.sy) .tb::before{transform:scaleX(-1);transform-origin:center}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) .tb::after{content:none!important;display:none!important}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) #tkt{
+- color:#392f2c!important;text-shadow:none!important;
+-}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) #tkn:not(:empty){
+- background:none!important;background-color:transparent!important;border:0!important;border-image:none!important;border-image-source:none!important;
+- clip-path:none!important;box-shadow:none!important;
+- color:#fff3de!important;text-shadow:0 2px 2px #172124,0 0 5px #172124!important;
+- padding:1px 6px!important;
+-}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) #tkn:not(:empty)::after{content:" ●";color:#9fd0ff;font-size:12px;text-shadow:0 1px 2px #172124}
+-html.speech-a-ready #g.ls #tk.me:not(.nbk):not(.sy) #tkn:not(:empty)::after{color:#ffaaa8}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) canvas:not(.off):not(.no){filter:drop-shadow(0 3px 5px #10141495)}
+-html.speech-a-ready #g.ls #tk:not(.nbk):not(.sy) .tb small{
+- left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%);
+- width:max-content!important;height:auto!important;min-width:0!important;
+- font-size:11px!important;line-height:1.1!important;color:#685248!important;
+- background:none!important;clip-path:none!important;animation:none!important;text-shadow:none!important
+-}
+-html.speech-a-ready #g.ls #tk.op:not(.nbk):not(.sy) #tks{
+- background:#112226a8!important;border:0!important;border-image:none!important;border-image-source:none!important;
+- border-radius:20px!important;clip-path:none!important;color:#fff3de!important;min-height:44px!important;
+-}
++<style id="g146-semantic-theme">
++/* G — approved matte casual ivory + muted blue-grey. Actual asset-only skin.
++   No G paint is visible until all exact required WebPs + measured slice config
++   have loaded. Keep original layout, DOM handlers, scroll and game state.
++   ROOT CSS selector survives lay()/rotation resetting #g.className. */
++:root{
++ --g-ivory:#f5f1e6;--g-paper:#f3ead4;--g-ink:#292a27;--g-muted:#566366;
++ --g-accent:#465e6b;--g-selected:#dfe7e8;--g-line:#83969d;--g-soft:#e9e6dc;
++ --g-good:#365d43;--g-bad:#8d3930;--g-disabled:#666962;
++ --g-panel:url("ui/g146/panel.webp");--g-dialogue:url("ui/g146/dialogue.webp");
++ --g-name:url("ui/g146/name.webp");--g-button:url("ui/g146/button.webp");
++ --g-active:url("ui/g146/button-active.webp");--g-pressed:url("ui/g146/button-pressed.webp");
++ --g-disabled-art:url("ui/g146/button-disabled.webp");--g-tab:url("ui/g146/tab.webp");
++ --g-tab-active:url("ui/g146/tab-active.webp");--g-slot:url("ui/g146/slot.webp");
++ --g-close:url("ui/g146/close.webp");--g-next:url("ui/g146/next.webp");
++ /* Slice vars intentionally supplied only by the verified asset metadata. */
++}
++/* The user's exact continuation glyph request is independent of the G kit. */
++#g #tk .tb small{
++ font-size:12px!important;line-height:1.1!important;background:none!important;background-image:none!important;
++ clip-path:none!important;width:max-content!important;height:auto!important;min-width:0!important;
++ color:#fff5e7!important;text-shadow:0 1px 2px #201c18!important;animation:none!important;
++}
++html.ui-g-ready{
++ --ui-frame:var(--g-panel);--ui-dialog:var(--g-dialogue);--ui-dialog-red:var(--g-dialogue);--ui-dialog-gold:var(--g-dialogue);
++ --ui-button:var(--g-button);--ui-selected:var(--g-active);--ui-pressed:var(--g-pressed);
++ --ui-title:var(--g-tab);--ui-close:var(--g-close);
++ --ui-name-blue:var(--g-name);--ui-name-red:var(--g-name);--ui-name-gold:var(--g-name);
++ --ui-slot:var(--g-slot);--ui-cell:var(--g-slot);--ui-cell-selected:var(--g-slot);
++ --ui-cell-uncommon:var(--g-slot);--ui-cell-rare:var(--g-slot);--ui-cell-epic:var(--g-slot);
++ --ui-frame-slice:var(--g-panel-slice);--ui-dialog-slice:var(--g-dialogue-slice);
++ --ui-button-slice:var(--g-button-slice);--ui-name-slice:var(--g-name-slice);--ui-title-slice:var(--g-tab-slice);
++ --ui-ink:var(--g-ivory);--ui-text:var(--g-ink);--ui-gold:var(--g-accent);--ui-muted:var(--g-muted);
++}
++/* Local inherited colors, not a global color-inversion of world art. */
++html.ui-g-ready #g :is(#ov,#tk,#vg,#svW,#coU,#tuH,#wkh,#tg,#ncd){
++ --gold:var(--g-accent);--bone:var(--g-ink);--dim:var(--g-muted);--ln:var(--g-line);color:var(--g-ink);
++}
++/* Shared modal: common list, bag, equipment, skill/class, shop, estate,
++   log/lore/map, codex, character/party, court/guild, settings and TEST.
++   Border-image uses actual G bitmap. Existing dimensions/scroll actions unchanged. */
++html.ui-g-ready #g #ov .win:not(.icon-hub),
++html.ui-g-ready #g #ov.trd_ .trp,html.ui-g-ready #g #ov.rel_ .rp,
++html.ui-g-ready #g #vg .bx,html.ui-g-ready #g #svW>div,
++html.ui-g-ready #g #coU>div,html.ui-g-ready #g #wkh,html.ui-g-ready #g #tuH,
++html.ui-g-ready #g #tg.on,html.ui-g-ready #g #ncd{
++ background-color:var(--g-ivory)!important;background-image:none!important;
++ border-color:transparent!important;border-image-source:var(--g-panel)!important;
++ border-image-slice:var(--g-panel-slice) fill!important;border-image-width:var(--g-panel-edge)!important;
++ border-image-repeat:stretch!important;box-shadow:0 5px 14px #20272a35!important;
++ color:var(--g-ink)!important;text-shadow:none!important;
++}
++/* Existing sticky header geometry/masks stay intact; no old dark ribbon. */
++html.ui-g-ready #g #ov .win:not(.icon-hub)>h2,
++html.ui-g-ready #g #ov.trd_ .trh,
++html.ui-g-ready #g #ov .win.nlw:has(>.x):not(:has(>h2))>.x+div{
++ color:var(--g-ink)!important;text-shadow:none!important;background-color:var(--g-ivory)!important;
++ border-image-source:var(--g-tab)!important;border-image-slice:var(--g-tab-slice) fill!important;
++ border-image-width:var(--g-tab-edge)!important;border-image-repeat:stretch!important;
++ box-shadow:0 -12px 0 0 var(--g-ivory)!important;
++}
++html.ui-g-ready #g #ov .win :is(h3,h4),html.ui-g-ready #g #vg h3,html.ui-g-ready #g #svW h2{color:var(--g-ink)!important;text-shadow:none!important}
++html.ui-g-ready #g #ov .win:not(.icon-hub)>p,html.ui-g-ready #g #ov .win:not(.icon-hub) small,
++html.ui-g-ready #g #vg h3 small,html.ui-g-ready #g #vg .b small{color:var(--g-muted)!important;text-shadow:none!important}
++/* One common button family. Explicit semantic selectors, never all buttons:
++   keep grid, native onclicks and canvas hit regions. */
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt,
++html.ui-g-ready #g #ov :is(.skr,.mgr) button,html.ui-g-ready #g #ov.trd_ :is(.trn2 button,#trbg,#trk,#trb,#trv),
++html.ui-g-ready #g #ov.rel_ :is(.rp button,.rf button),
++html.ui-g-ready #g #vg :is(.b,.cd),html.ui-g-ready #g #svW button,
++html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack,#tks,#rnk){
++ background-color:var(--g-paper)!important;background-image:none!important;
++ border-color:transparent!important;border-image-source:var(--g-button)!important;
++ border-image-slice:var(--g-button-slice) fill!important;border-image-width:var(--g-button-edge)!important;
++ border-image-repeat:stretch!important;color:var(--g-ink)!important;text-shadow:none!important;
++ box-shadow:none!important;
++}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt.p,
++html.ui-g-ready #g #ov .mgr .on,html.ui-g-ready #g #ov.trd_ :is(#trk,#trb),html.ui-g-ready #g #ov.rel_ .rf button[data-a=go],
++html.ui-g-ready #g #vg :is(.b.p,.b.on,.cd.on),html.ui-g-ready #g #svW button.p{
++ background-color:var(--g-selected)!important;border-image-source:var(--g-active)!important;color:var(--g-ink)!important;
++}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt:active:not(:disabled),
++html.ui-g-ready #g #ov :is(.skr,.mgr) button:active:not(:disabled),
++html.ui-g-ready #g #ov.trd_ :is(.trn2 button,#trbg,#trk,#trb,#trv):active:not(:disabled),
++html.ui-g-ready #g #vg :is(.b,.cd):active:not(:disabled),html.ui-g-ready #g #svW button:active:not(:disabled),
++html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack,#tks,#rnk):active:not(:disabled){
++ border-image-source:var(--g-pressed)!important;color:var(--g-ink)!important;
++}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt:disabled,
++html.ui-g-ready #g #ov.trd_ button:disabled,html.ui-g-ready #g #vg button:disabled,html.ui-g-ready #g #svW button:disabled{
++ border-image-source:var(--g-disabled-art)!important;color:var(--g-disabled)!important;opacity:.68!important;
++}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt small,
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt.p small{color:var(--g-muted)!important;text-shadow:none!important}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt.bk{
++ background:transparent!important;border-image:none!important;color:var(--g-accent)!important;
++}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .bt.bk::before,html.ui-g-ready #g #ov.cv .bt::before{content:none!important}
++html.ui-g-ready #g #ov .win:not(.icon-hub) .x,html.ui-g-ready #g #ov.trd_ .x{
++ border-image:none!important;background:transparent var(--g-close) center/75% 75% no-repeat!important;
++ color:transparent!important;text-shadow:none!important;min-height:44px;min-width:44px;
++}
++html.ui-g-ready #g :is(#ov,#tk,#vg,#svW) button:focus-visible{
++ outline:2px solid var(--g-accent)!important;outline-offset:2px;
++}
++html.ui-g-ready #g #ov :is(input,select,textarea),html.ui-g-ready #g #svW textarea{
++ background-color:#fffdf5!important;color:var(--g-ink)!important;border-color:var(--g-line)!important;
++}
++/* Keep semantic good/bad, rarity and nation identity readable on ivory. */
++html.ui-g-ready #g #ov :is(.up,.good){color:var(--g-good)!important}
++html.ui-g-ready #g #ov :is(.dn,.bad){color:var(--g-bad)!important}
++html.ui-g-ready #g #ov :is(.it,.det,.ivsl,.sts,.skr,.ivc),
++html.ui-g-ready #g #ov.trd_ .trl{
++ background-color:var(--g-soft)!important;color:var(--g-ink)!important;border-color:var(--g-line)!important;
++}
++html.ui-g-ready #g #ov .ivg{background-color:#e5e1d7!important}
++html.ui-g-ready #g #ov .ivg::before{opacity:.75}
++html.ui-g-ready #g #ov :is(.ivi,.ivs,.det),html.ui-g-ready #g #ov.trd_ .trl button{
++ border-image-source:var(--g-slot)!important;border-image-slice:var(--g-slot-slice) fill!important;
++ border-image-width:var(--g-slot-edge)!important;border-image-repeat:stretch!important;color:var(--g-ink)!important;
++}
++html.ui-g-ready #g #ov :is(.ivi,.ivs).r1{box-shadow:inset 0 0 0 1px #4d7c61!important}
++html.ui-g-ready #g #ov :is(.ivi,.ivs).r2{box-shadow:inset 0 0 0 1px #54779c!important}
++html.ui-g-ready #g #ov :is(.ivi,.ivs).r3{box-shadow:inset 0 0 0 1px #8b619d!important}
++html.ui-g-ready #g #ov :is(.ivi,.ivs).sel,html.ui-g-ready #g #ov.trd_ .trl button.on{
++ outline:2px solid var(--g-accent)!important;outline-offset:-2px;background-color:var(--g-selected)!important;
++}
++html.ui-g-ready #g #ov .win.nlw .nlc{
++ background-color:var(--g-paper)!important;background-image:none!important;color:var(--g-ink)!important;
++ border-image-source:var(--g-tab)!important;border-image-slice:var(--g-tab-slice) fill!important;
++ border-image-width:var(--g-tab-edge)!important;border-image-repeat:stretch!important;border-left-color:transparent;
++}
++html.ui-g-ready #g #ov .nlc b,html.ui-g-ready #g #ov :is(.nlt,.nls,.nly b,.nlq b,.nlq.j b){color:var(--g-accent)!important}
++html.ui-g-ready #g #ov .nlc small{color:var(--g-muted)!important}
++html.ui-g-ready #g #ov.trd_ :is(.trsecTitle b,.tri b){color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.trd_ .trsell .trsecTitle b{color:var(--g-good)!important}
++html.ui-g-ready #g #ov.trd_ :is(.trsecTitle span,.tr-empty,.tr-empty small,.tr-scroll-cue){color:var(--g-muted)!important}
++html.ui-g-ready #g #ov.trd_ :is(#trb,#trv){color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.trd_ #trv{border-image-source:var(--g-tab-active)!important}
++html.ui-g-ready #g #ov.trd_ .trs{
++ background-color:var(--g-ivory)!important;border-image-source:var(--g-dialogue)!important;
++ border-image-slice:var(--g-dialogue-slice) fill!important;border-image-width:var(--g-dialogue-edge)!important;color:var(--g-ink)!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #ov.trd_ .trs :is(b,strong){color:var(--g-accent)!important}
++/* Relation map uses actual Canvas graph and colors. Keep its dark graph canvas
++   background, apply G chrome to separate title/detail/footer panels only. */
++html.ui-g-ready #g #ov.rel_ .rh{background:var(--g-ivory)!important;border-color:var(--g-line)!important;color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.rel_ .rh :is(b,span),html.ui-g-ready #g #ov.rel_ .rp :is(h3,h4,h4 b,.dm){color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.rel_ .rt{background:var(--g-paper)!important;color:var(--g-ink)!important;border-color:var(--g-line)!important}
++/* Approved G dialogue matte rectangle, compact name pill and ▼.
++   Geometry, source poses, speaker and sequence stay original. No cloud/tail. */
++html.ui-g-ready #g #tk .tb{
++ background-color:var(--g-paper)!important;background-image:none!important;color:var(--g-ink)!important;
++ border-image-source:var(--g-dialogue)!important;border-image-slice:var(--g-dialogue-slice) fill!important;
++ border-image-width:var(--g-dialogue-edge)!important;border-image-repeat:stretch!important;
++ border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #tk .tb::before,html.ui-g-ready #g #tk .tb::after{content:none!important;display:none!important}
++html.ui-g-ready #g #tk #tkt{color:var(--g-ink)!important;text-shadow:none!important}
++html.ui-g-ready #g #tk.nbk #tkt::before{color:var(--g-accent)!important}
++html.ui-g-ready #g #tk #tkn:not(:empty){
++ background-color:var(--g-paper)!important;background-image:none!important;clip-path:none!important;
++ border-image-source:var(--g-name)!important;border-image-slice:var(--g-name-slice) fill!important;
++ border-image-width:var(--g-name-edge)!important;border-image-repeat:stretch!important;
++ color:var(--g-ink)!important;text-shadow:none!important;box-shadow:none!important;
++}
++html.ui-g-ready #g #tk .tb small{
++ bottom:8px!important;left:auto!important;right:16px!important;color:var(--g-ink)!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #tk canvas:not(.off):not(.no){filter:drop-shadow(0 3px 5px #20272a55)}
++html.ui-g-ready #g #ov.cv .win{background-color:var(--g-ivory)!important;color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.cv .cvh :is(b,p,span){color:var(--g-ink)!important;text-shadow:none!important}
++html.ui-g-ready #g #ov.cv .win>.bt:not(.bk){clip-path:none!important}
++html.ui-g-ready #g #ov.cv .win>.bt.p{background-color:var(--g-selected)!important;color:var(--g-ink)!important}
++html.ui-g-ready #g #ov.cv .win>.bt:active:not(:disabled){border-image-source:var(--g-pressed)!important}
++html.ui-g-ready #g #ov.cv .win>.bt{min-height:44px}
++/* User 00:48: main menu portrait removed, native character status retained
++   as a compact full-width line. Equipment/bag actual wear canvas untouched.
++   This layout applies even if the optional G kit cannot load. */
++#g #ov .icon-hub-content{
++ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;
++}
++#g #ov .icon-hub-character{
++ display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;
++ gap:3px 12px!important;padding:1px 4px!important;text-align:left!important;
++}
++#g #ov .icon-hub-character>strong{font-size:15px!important;line-height:1.3!important}
++#g #ov .icon-hub-character>p{font-size:11px!important;line-height:1.3!important}
++#g #ov .icon-hub-grid{
++ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(78px,auto);
++ align-items:stretch!important;justify-items:stretch!important;gap:4px 5px!important;width:100%;
++}
++#g #ov .icon-hub-grid>.bt.icon-hub-action{
++ max-width:none!important;width:100%!important;height:auto!important;min-height:78px!important;
++ padding:2px 3px!important;flex:none!important;
++}
++@media(max-width:420px) and (orientation:portrait){
++ #g:not(.rot) #ov .icon-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
++}
++/* Main hub retains genuine 17-country icons; one G matte shell,
++   no per-icon boxes or country-name/flag chips. */
++html.ui-g-ready #g #ov.icon-hub-overlay{
++ background:linear-gradient(#18262c85,#24363868)!important;backdrop-filter:blur(1.5px) saturate(.95);
++}
++html.ui-g-ready #g #ov.icon-hub-overlay:not(.cv):not(.rel_):not(.trd_) .win.icon-hub{
++ background-color:var(--g-ivory)!important;background-image:none!important;border-image-source:var(--g-panel)!important;
++ border-image-slice:var(--g-panel-slice) fill!important;border-image-width:var(--g-panel-edge)!important;
++ border-image-repeat:stretch!important;color:var(--g-ink)!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #ov .icon-hub-top>h2,
++html.ui-g-ready #g #ov .icon-hub-top>p,
++html.ui-g-ready #g #ov .icon-hub-character>strong,
++html.ui-g-ready #g #ov .icon-hub-character>p,
++html.ui-g-ready #g #ov .icon-hub-character>p b,
++html.ui-g-ready #g #ov .icon-hub-action>.icon-hub-label{
++ color:var(--g-ink)!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #ov .icon-hub-top>.x{background:transparent var(--g-close) center/75% 75% no-repeat!important;color:transparent!important;text-shadow:none!important}
++html.ui-g-ready #g #ov .icon-hub-grid>.bt.icon-hub-action{background:none!important;border-image:none!important;text-shadow:none!important;color:var(--g-ink)!important}
++html.ui-g-ready #g #ov .icon-hub-action>img{filter:drop-shadow(0 2px 2px #29323844)}
++html.ui-g-ready #g #ov .icon-hub-action:focus-visible{outline:2px solid var(--g-accent)!important}
++/* HUD chrome and transient readouts. Preserve original illustrated action
++   icons, minimap/canvas/joystick shapes, bars, faction colors and percentages. */
++html.ui-g-ready #g #hud #topc,
++html.ui-g-ready #g #hud #hTr,
++html.ui-g-ready #g #hud :is(#ban,#tst),
++html.ui-g-ready #g :is(#qdn,#cs116SkillName){
++ background-color:var(--g-paper)!important;background-image:none!important;color:var(--g-ink)!important;
++ border-image-source:var(--g-panel)!important;border-image-slice:var(--g-panel-slice) fill!important;
++ border-image-width:var(--g-panel-edge)!important;border-image-repeat:stretch!important;text-shadow:none!important;
++}
++html.ui-g-ready #g #hud #topc :is(.ta b,.ta span,em),html.ui-g-ready #g #hud #hTr :is(#hO,#hQ),html.ui-g-ready #g #hud #tg :is(b,span){color:var(--g-ink)!important;text-shadow:none!important}
++html.ui-g-ready #g #hud #mm{border-image-source:var(--g-slot)!important;border-image-slice:var(--g-slot-slice)!important;border-image-width:var(--g-slot-edge)!important;border-image-repeat:stretch!important}
++html.ui-g-ready #g #hud #tuH :is(b,span){color:var(--g-ink)!important;text-shadow:none!important}
++html.ui-g-ready #g #hud .orb{border-color:var(--g-line)!important;box-shadow:none!important}
++html.ui-g-ready #g #hud .orb span{color:#fff!important;text-shadow:0 1px 2px #252525!important}
++html.ui-g-ready #g #ncd :is(b,span),html.ui-g-ready #g #coU :is(#coT),html.ui-g-ready #g #wkh :is(b,#wkq){color:var(--g-ink)!important;text-shadow:none!important}
++/* Independent minigame DOM chrome; preserve native timed action shapes and
++   Canvas visuals. Actual touch controls use their original positioning. */
++html.ui-g-ready #g #vg .cd span,html.ui-g-ready #g #vg .cd em{color:var(--g-muted)!important}
++html.ui-g-ready #g #vg .cd.on{color:var(--g-ink)!important}
++html.ui-g-ready #g #fs2 #f2b,html.ui-g-ready #g #rcv .go{
++ color:var(--g-ink)!important;text-shadow:none!important;background-color:var(--g-selected)!important;background-image:var(--g-active)!important;background-size:100% 100%!important;box-shadow:none!important;border-color:var(--g-line)!important;
++}
++html.ui-g-ready #g #rcv :is(.cm,.rk i){background-color:var(--g-ivory)!important;color:var(--g-ink)!important;text-shadow:none!important;border-color:var(--g-line)!important}
++html.ui-g-ready #g #rcv .rk i.me{background-color:var(--g-selected)!important}
++html.ui-g-ready #g #coU{background:none!important;border-image:none!important;box-shadow:none!important}
++html.ui-g-ready #g #coU>div i{background:#d4d7d4!important}
++html.ui-g-ready #g #coU>div i u{background:var(--g-accent)!important}
++/* Title retains original artwork/canvas and exact button actions. Original
++   TBI picture keeps intrinsic geometry; G button asset and existing Korean
++   TBN text shown only on ready. Data-g-label is not an action ID. */
++html.ui-g-ready #g #tt .bb .tb[data-g-label]{
++ background:transparent!important;border-image-source:var(--g-button)!important;
++ border-image-slice:var(--g-button-slice) fill!important;border-image-width:var(--g-button-edge)!important;
++ border-image-repeat:stretch!important;filter:none!important;animation:none!important;min-height:44px!important;
++}
++html.ui-g-ready #g #tt .bb .tb.p[data-g-label]{border-image-source:var(--g-active)!important}
++html.ui-g-ready #g #tt .bb .tb[data-g-label]>img{opacity:0!important}
++html.ui-g-ready #g #tt .bb .tb[data-g-label]::before{
++ content:attr(data-g-label);position:absolute;inset:0;display:grid;place-items:center;color:var(--g-ink);
++ font:800 clamp(12px,2vh,18px)/1.1 "Gothic A1","Apple SD Gothic Neo",sans-serif;pointer-events:none;
++}
++html.ui-g-ready #g #tt .bb .tb[data-g-label]:has(>span)::before{padding-bottom:10px}
++html.ui-g-ready #g #tt .bb .tb[data-g-label]>span{color:var(--g-muted)!important;text-shadow:none!important}
++html.ui-g-ready #g #tt .bb .tb[data-g-label]:active{border-image-source:var(--g-pressed)!important}
++</style>
++<style id="g146-verified-art">
++:root{--g146-configured:1;--g-panel-slice:34;--g-panel-edge:13px;--g-dialogue-slice:30;--g-dialogue-edge:12px;--g-name-slice:26;--g-name-edge:10px;--g-button-slice:28;--g-button-edge:11px;--g-tab-slice:25;--g-tab-edge:10px;--g-slot-slice:26;--g-slot-edge:9px;}
++html.ui-g-ready #g #ov .ivi{border-image-width:5px!important}
++html.ui-g-ready #g #ov .win.icon-hub .icon-hub-top>h2,html.ui-g-ready #g #ov .win.icon-hub .icon-hub-character>strong{color:var(--g-accent)!important}
++html.ui-g-ready #g #ov .ivs,html.ui-g-ready #g #ov .ivf{background-image:none!important;background-color:var(--g-soft)!important;box-shadow:none!important;border-color:var(--g-line)!important}
++html.ui-g-ready #g #ov .ivf{border-image-source:var(--g-slot)!important;border-image-slice:var(--g-slot-slice) fill!important;border-image-width:var(--g-slot-edge)!important}
++html.ui-g-ready #g #ov:not(.cv):not(.trd_):not(.rel_) .win:has(>h2):has(>.x)>h2{background-color:var(--g-ivory)!important;box-shadow:0 -12px 0 0 var(--g-ivory)!important}
++html.ui-g-ready #g #ov .win.nlw:has(>.x):not(:has(>h2))>.x+div{background-color:var(--g-ivory)!important;box-shadow:0 -12px 0 0 var(--g-ivory)!important}
++html.ui-g-ready #g #ov.cv .cvb{display:none!important}
++html.ui-g-ready #g.ls #ov.cv .win{clip-path:none!important;border-radius:8px!important;background-image:none!important;background-color:var(--g-ivory)!important}
++html.ui-g-ready #g #ban b{color:var(--g-accent)!important}
++html.ui-g-ready #g:has(#tk.on) #ban{visibility:hidden!important}
++html.ui-g-ready #g.ls #tk .tb{padding-top:18px!important;padding-bottom:20px!important}
++html.ui-g-ready #g #tk #tkn span{color:var(--g-accent)!important}
+ </style>
+ </body>
+ </html>

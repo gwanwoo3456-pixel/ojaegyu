@@ -1,0 +1,136 @@
+{
+  "base_commit": "9e5a963e04d65f9a647cb68a0d37a83a1c099708",
+  "base": {
+    "play.html": "2fae3edcdaba7ea62a7fe345992723c77649cf02f263faadc7f8a680275934bc",
+    "ver.json": "d407e7ebe861e850e278d55bb583ddccaf1d75e70637e9d1799542c930b6d14e",
+    "README.md": "83ec6b674bfc10fd6f1794bff11b8afe58bbbc8d2f526e0bb21a75843f4dbda1",
+    "bgm.js": "b8bdb14af8f9cba89acd56c6c087fa8e8b386db413aa995b42089e7f2b6c88a9"
+  },
+  "ui_patch": {
+    "sha256": "dac737ddf1ac41246f24a4a7ed681a94d8013190735391b6a8b76797f8814339",
+    "sha1prefix": "de1ba2e6a7",
+    "bytes": 35795
+  },
+  "reward_patch": {
+    "sha256": "afb021fc38c8986c0a4bb42adf3175a82f6789150928716decac0c858b371307",
+    "sha1prefix": "7550940232",
+    "bytes": 7140
+  },
+  "ui_unstamped_sha": "5581e0e816b42a202e7f629f2fdfa1a9e4ee11b40c4dab42a23554e740585c6c",
+  "reward_unstamped_sha": "af5bf0c1198978e0a33837ba1d36a5c0b3d91ee522a18bb3b30d77a0b02e0057",
+  "merged_unstamped_sha": "f7f712090d30243b0ca9a25e306b3225886c1c99071807538f8fd4bc9169cf96",
+  "both_apply_orders_byte_equal": true,
+  "reverse_exact": true,
+  "syntax_inline": 5,
+  "display": "1.004",
+  "internal": 148,
+  "changed_files": {
+    "play.html": {
+      "sha256": "a55ff71081efe923a0e72d98a7a228917ff2963a0332deed3532e359d7cb0bfc",
+      "sha1prefix": "3b860ef688",
+      "bytes": 4533098
+    },
+    "README.md": {
+      "sha256": "3fc58e3a8b5dec1763c06db99121f7615892c21d5b01d5aa0a63e07fe43f998e",
+      "sha1prefix": "eb7635b225",
+      "bytes": 96
+    },
+    "ui/g146/panel.webp": {
+      "sha256": "dcc2c5a5d07383c41572613c7e3896f50072844cb6863870c1a62ea8749bbc41",
+      "sha1prefix": "f04cc24600",
+      "bytes": 131338
+    },
+    "ui/g146/dialogue.webp": {
+      "sha256": "bae1549ab99805a16bd425062f1bd973608cffaf603250b4d75932cb0a4c642f",
+      "sha1prefix": "a9756ae303",
+      "bytes": 49784
+    },
+    "ui/g146/name.webp": {
+      "sha256": "90b453c85dcdd76b75331a59ae3cb2c9bd78a9f4ef93f316b4c634816a39dd2e",
+      "sha1prefix": "d0db235afb",
+      "bytes": 14900
+    },
+    "ui/g146/button.webp": {
+      "sha256": "1ebbb3191f788ddf1f51369c78a9ad0494c02acde6c5a77437d5cddd0a3061dd",
+      "sha1prefix": "75c25100ab",
+      "bytes": 17882
+    },
+    "ui/g146/button-active.webp": {
+      "sha256": "8201a5a8c9106f335afec2b03086a6e717fe266cf6f1c6539113c3ce26920ee3",
+      "sha1prefix": "7a598815a8",
+      "bytes": 18398
+    },
+    "ui/g146/button-pressed.webp": {
+      "sha256": "c6e047475b5b08cc0a3baf1a1cdbff4a07ef3d5a4328a98df86911640211d1f9",
+      "sha1prefix": "6bf861223a",
+      "bytes": 18448
+    },
+    "ui/g146/button-disabled.webp": {
+      "sha256": "e821711d87c33628a4ffcb54b77b682c9f2482ac97e9ec5aef36cdca19ed465a",
+      "sha1prefix": "e65b50614b",
+      "bytes": 17230
+    },
+    "ui/g146/tab.webp": {
+      "sha256": "235147b458a825cf5a667eaf99928690c92cc7ee885ddec9688cdea342482268",
+      "sha1prefix": "4ae2bc1c1c",
+      "bytes": 12648
+    },
+    "ui/g146/tab-active.webp": {
+      "sha256": "ac29848bfef786b40d707c80e8d8b2bf63ff55eb238ba5e47fe2331743ebd856",
+      "sha1prefix": "45bb4a6237",
+      "bytes": 12852
+    },
+    "ui/g146/slot.webp": {
+      "sha256": "7dfa5bddaa0ff2e08922bc170c5eaeb3ad90b199a8d5371087166480da9fc583",
+      "sha1prefix": "34d7dbcd8a",
+      "bytes": 15008
+    },
+    "ui/g146/close.webp": {
+      "sha256": "f167da45f7c05dae3ce9035d713e7fd1fe8ef185c782d9a38e43ec0bb375129c",
+      "sha1prefix": "7e227ef7e8",
+      "bytes": 9144
+    },
+    "ui/g146/next.webp": {
+      "sha256": "7e1350409536090ab4fea37417feb6cb33a94fbcca3fa6f38be9ec111ab2c3c4",
+      "sha1prefix": "c94e30d884",
+      "bytes": 1286
+    },
+    "ver.json": {
+      "sha256": "b1b2213a7fb5bff8c498246be8ab75c0d13ec3facf8ce5f09a7e2c3e223507db",
+      "sha1prefix": "ee82199ee7",
+      "bytes": 86894
+    }
+  },
+  "changed_count": 15,
+  "manifest_core": 692,
+  "manifest_files": 1255,
+  "cache_changed_existing": [
+    "play.html"
+  ],
+  "new_lazy_assets": 12,
+  "new_asset_bytes": 318918,
+  "bgm_unchanged": "b8bdb14af8f9cba89acd56c6c087fa8e8b386db413aa995b42089e7f2b6c88a9",
+  "diff": {
+    "sha256": "b5c6bf8309ec8cb6ba31a1d44f315cfdec0209342a7f992a2f0803899dae50a6",
+    "sha1prefix": "ce0df98fd5",
+    "bytes": 44230
+  },
+  "native_status": "PASS combined actual current UI + full page hidden reward recovery, no errors",
+  "no_remote": true,
+  "native_evidence_sha256": "460148305d63065f93aeb4dc81a32950ddc0948ca0947dcb6a53558927d650c0",
+  "native_summary": {
+    "display": "1.004",
+    "main_avatar": 0,
+    "actual_city_npc": "c55_9",
+    "cvb": "none",
+    "dialogue_marker": "▼",
+    "bag_wear_preview": 1,
+    "hidden_receipt_recovered": "mor+10 and one item, no duplicate on second start",
+    "pageerrors": 0
+  },
+  "caveats": [
+    "Existing rotated generic event physical button 40.03px in one dimension; callback works. Unchanged from verified G candidate; no physical iPhone testing.",
+    "Prior independent G native full 26/13 and 32/34+court, final focused six pairs + two NPC actual and fallback; reward prior independent8/8. No duplicate broad sweep.",
+    "No new art for original Canvas world/mini-game visuals; existing artwork preserved. No remote."
+  ]
+}
