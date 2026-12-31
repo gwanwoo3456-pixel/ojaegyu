@@ -1,0 +1,206 @@
+{
+  "purpose": "PM-ready staged exact cut84 cinematic and poster, not deployment",
+  "source": {
+    "origin": "Original user game cinematic generated for this task via authorized Grok workflow",
+    "original_file_sha256": "492f442c6316bf042e8c6810cb9a0916b31bb2df8d6dc59956650d6a937d23b7",
+    "original_bytes": 13879861,
+    "original_video": "H.264 1920x1088, 24fps, 145 frames, 6.041667s",
+    "edit": "Crop only 4 pixels from top and bottom to 1920x1080, no scale; strip unsolicited audio and embedded attached artwork. User requested no speech/music; existing game sound unchanged. SSIM 0.990186 vs original crop."
+  },
+  "video": {
+    "name": "cut84-1080p.mp4",
+    "bytes": 17287972,
+    "sha256": "524d1fbee4a4de78a3f23ec3ecdb015f2bfe40fb4824e6869f7adb5a6438150b",
+    "codec": "H.264",
+    "width": 1920,
+    "height": 1080,
+    "frames": 145,
+    "fps": 24,
+    "duration_seconds": 6.041667,
+    "audio_streams": 0,
+    "parts": [
+      {
+        "file": "cut84-1080p.mp4.part00",
+        "bytes": 600000,
+        "sha256": "cc2c3422c199af9f70a9f817ff60ab567da4943eccdf78779a09bde0a4e738fe",
+        "git_blob_sha1": "027326b84449ea0e0fcf53b0b631c1d624e2af11"
+      },
+      {
+        "file": "cut84-1080p.mp4.part01",
+        "bytes": 600000,
+        "sha256": "882cee3c6d73c8658d7c69ebe87136ef067ddbe1cac8f18ce2987aac524faab6",
+        "git_blob_sha1": "49b5153bb30f9f80a75c5e5592e360f4916b2a1a"
+      },
+      {
+        "file": "cut84-1080p.mp4.part02",
+        "bytes": 600000,
+        "sha256": "448511337659027ad6d588d3fb2bb11267eeb236be1839cda64f5332f294d79f",
+        "git_blob_sha1": "fa896c4a0e87b1612fb72948cb063f0d9f24912e"
+      },
+      {
+        "file": "cut84-1080p.mp4.part03",
+        "bytes": 600000,
+        "sha256": "68955d4a10c8c17c95afc9c8e9624a08d9c53b34bcaf8b94d5c086d6de70bff3",
+        "git_blob_sha1": "eb0c2d8bbb9f50ce4e473560310a5de74b63705d"
+      },
+      {
+        "file": "cut84-1080p.mp4.part04",
+        "bytes": 600000,
+        "sha256": "d5504e80bd24a2587e17546e655d2cb491f7b2f71ecd38fc94df857d714999a7",
+        "git_blob_sha1": "31fb6320a3c76ba02f3ea6c0035953666a396b19"
+      },
+      {
+        "file": "cut84-1080p.mp4.part05",
+        "bytes": 600000,
+        "sha256": "35a92585743a9be397caa5878f9e46a94674a8d35c70554a5a96ed583bb2fd85",
+        "git_blob_sha1": "42f7697c0feeb85d60b4c123ef6f0fecc7398a94"
+      },
+      {
+        "file": "cut84-1080p.mp4.part06",
+        "bytes": 600000,
+        "sha256": "a1cc8ceba0dc870d38c14a93ce76290b441b1761bd1dea7548f7ac8c9a728c8c",
+        "git_blob_sha1": "e456f7687737d380f831373b6658226186084a36"
+      },
+      {
+        "file": "cut84-1080p.mp4.part07",
+        "bytes": 600000,
+        "sha256": "55dc7f4a4f1fec74fccae8cedbced7df2a645a891cc67292c8e62037ea4a756e",
+        "git_blob_sha1": "1d28de0345de4442dedcc6bb8306b036d1be7e8e"
+      },
+      {
+        "file": "cut84-1080p.mp4.part08",
+        "bytes": 600000,
+        "sha256": "0462212bdaaae13f49677eb3d08ac090624d0befb13fca181e78d151f13b7631",
+        "git_blob_sha1": "76c0e0e040313c3ccebc2b498196e27a385f3652"
+      },
+      {
+        "file": "cut84-1080p.mp4.part09",
+        "bytes": 600000,
+        "sha256": "3ca20d341203b6ed935b0c299eec5dc9ebc8f40e56701fc82347d7ceacd1cba7",
+        "git_blob_sha1": "124a481b677828a1d23ee040faafe8b9cc62f6a7"
+      },
+      {
+        "file": "cut84-1080p.mp4.part10",
+        "bytes": 600000,
+        "sha256": "3af0bb7f547cc1bf513f3facd44b5291a10c8fb7dbb941027a5472c659b71fab",
+        "git_blob_sha1": "a018811e43a05e257f2eb3c365cf14aa6d184acc"
+      },
+      {
+        "file": "cut84-1080p.mp4.part11",
+        "bytes": 600000,
+        "sha256": "8bbf9189d84137a8efdf08c53336796627102f3b283a45a4b0d3842a2ab75fb8",
+        "git_blob_sha1": "6326fb385fc3ca7a4807d12e81ce077a70f387dd"
+      },
+      {
+        "file": "cut84-1080p.mp4.part12",
+        "bytes": 600000,
+        "sha256": "3ac201a52ea037e931022f0cfec6c231e62cbb72f2586653cce37747e791fbb9",
+        "git_blob_sha1": "255bd561dae78685d8ee9a6438a49bf8bbe26e96"
+      },
+      {
+        "file": "cut84-1080p.mp4.part13",
+        "bytes": 600000,
+        "sha256": "df5498049e2eb12933bf658a3a43885860052a992831e2d1c87f401adb0c6dd3",
+        "git_blob_sha1": "43c4e92c8e237466f78e8b9ee2beea741adccac7"
+      },
+      {
+        "file": "cut84-1080p.mp4.part14",
+        "bytes": 600000,
+        "sha256": "cae95a1055ce4d1be144f633bcf4c476a2d214c2384db9917c5472cb3017a5cf",
+        "git_blob_sha1": "242b90bc6c1b75d326f8fc28ba44030c10c3477f"
+      },
+      {
+        "file": "cut84-1080p.mp4.part15",
+        "bytes": 600000,
+        "sha256": "b35b9e91406c5c6c0c4827c95af4f354845757f8caed70aedd98e98e64fd3d14",
+        "git_blob_sha1": "9cea208894d4de1c439b76b36d359c0a8781011c"
+      },
+      {
+        "file": "cut84-1080p.mp4.part16",
+        "bytes": 600000,
+        "sha256": "8053bbad81493041b3f9da743824783c0a997142edbc17ca54687b56d285cfda",
+        "git_blob_sha1": "f60323ed394c60e972cf951143457e5bf9799cca"
+      },
+      {
+        "file": "cut84-1080p.mp4.part17",
+        "bytes": 600000,
+        "sha256": "7e393a338158c1007a754deac59e3aae1a99c60a7d4b2c7a3e90722a8ff5bff6",
+        "git_blob_sha1": "efac299aafecdb3e932bcaeedf29e67b715eb294"
+      },
+      {
+        "file": "cut84-1080p.mp4.part18",
+        "bytes": 600000,
+        "sha256": "ec54839d3a3ecb0f182e6ae6a91b91db2ce6025f275f761ee6803c93600d71c9",
+        "git_blob_sha1": "0334f5f9d33c705f9497402eaa4b86d0ce523a45"
+      },
+      {
+        "file": "cut84-1080p.mp4.part19",
+        "bytes": 600000,
+        "sha256": "07e4a450efc2ea3af51d5ceef6387eb4e7c9f37ca54d4093a87c6d37fbfa98a2",
+        "git_blob_sha1": "0cc394b74420fd338d24755ba5be9a87ec47e86f"
+      },
+      {
+        "file": "cut84-1080p.mp4.part20",
+        "bytes": 600000,
+        "sha256": "4b8db3a50572406e9f4486edde50dd52bbc7976008f33d18b409d836a5971675",
+        "git_blob_sha1": "ae0319840b20891597ebcd6db7f65796d3b70af2"
+      },
+      {
+        "file": "cut84-1080p.mp4.part21",
+        "bytes": 600000,
+        "sha256": "a1392acb801336eb76b7aa144bb67d2be5aadb795ba988134a428c2147ffa937",
+        "git_blob_sha1": "89c622a80d915f78d94dc99c47a82592af18ecdd"
+      },
+      {
+        "file": "cut84-1080p.mp4.part22",
+        "bytes": 600000,
+        "sha256": "6939600b8106e39d2b6a4ec716ad5bda709b4c50272a86182199fe1580e910c7",
+        "git_blob_sha1": "4afd523aad035897513c3db0511b310fcc3f7ccd"
+      },
+      {
+        "file": "cut84-1080p.mp4.part23",
+        "bytes": 600000,
+        "sha256": "c79bd6480c922b3a0ac800c7af3aecba5988ef885e85c8dba76465391536f21e",
+        "git_blob_sha1": "1c4880777f029e1b4bd4af068c9d25f08d6dda4a"
+      },
+      {
+        "file": "cut84-1080p.mp4.part24",
+        "bytes": 600000,
+        "sha256": "9fbc8a1c1a7982371a4394e7da6d9a24f8117e6148a42f0aabc573d59cd1dd90",
+        "git_blob_sha1": "17b190888d5f01e0cd708d419bdb7d734d2a9d7c"
+      },
+      {
+        "file": "cut84-1080p.mp4.part25",
+        "bytes": 600000,
+        "sha256": "30a13d8991ce1a79497f5ca6008f4393ad1188f66087918106b421649b4f3f9b",
+        "git_blob_sha1": "4f3d9682287f64d514bb7563fc106aec8139585f"
+      },
+      {
+        "file": "cut84-1080p.mp4.part26",
+        "bytes": 600000,
+        "sha256": "6c38eb10bb646faf7daffb218575ab5a8ab3ad870bdd201deabb5c3e549a2e66",
+        "git_blob_sha1": "7eac8d7a1573b38aabbb1fe0fdfd1f1aa6c47901"
+      },
+      {
+        "file": "cut84-1080p.mp4.part27",
+        "bytes": 600000,
+        "sha256": "e949cf903f72b87294b1cd0075e640cfc2a49a4776957832a3fd62eb66e02182",
+        "git_blob_sha1": "4305c529a4828e547e35af917dd86bb455b79bb9"
+      },
+      {
+        "file": "cut84-1080p.mp4.part28",
+        "bytes": 487972,
+        "sha256": "42a22bac624b8903195d02d046976322f0ad6893a4f312f9fda6a08056aff130",
+        "git_blob_sha1": "f95ca3cebe09b3415f5d4ea6ec0c8b7d7a478659"
+      }
+    ]
+  },
+  "poster": {
+    "file": "cut84-1080p.webp",
+    "bytes": 558256,
+    "sha256": "9eb599dee8b7358f856f6f8090bfbd5d30291a6fdd0e59cc908d133f8cee3fbd",
+    "git_blob_sha1": "2d31a958df2eca682249c026a3f4dc6c64b7255d"
+  },
+  "total_bytes": 17846228,
+  "installation": "Read-only stage. Concatenate video parts in ascending listed order to reconstruct the exact high-quality MP4, verify SHA256 and dimensions before official integration. Poster is exact original WEBP. Do not substitute compact alternate. The official integrator identifies existing cut84 asset path and updates game cache/version normally."
+}
