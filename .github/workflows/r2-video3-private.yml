@@ -1,0 +1,194 @@
+name: One-time private video3 staging
+on:
+  push:
+    branches: [main]
+    paths: ['ops/r2/video3/video3-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-r2-approved-assets
+  cancel-in-progress: false
+env:
+  AUDIO_BASE: '46f3d5509871353c19afca3a5d5c29b6e303ece0'
+  AUDIO_REQ_SHA: 'bdc192a8703d7be72047f1e01a273e79ff0ef1467c400da75d451770fea2bc0e'
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exact reviewed workflow and fresh request changes only, no secrets
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          W="$RUNNER_TEMP/video-gate"
+          set -euo pipefail
+          umask 077
+          echo "Video preflight: runner=$RUNNER_OS attempt=$GITHUB_RUN_ATTEMPT ref=$GITHUB_REF"
+          test "$BEFORE_SHA" = "$AUDIO_BASE" || { echo "Rejected: parent mismatch"; exit 1; }
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "Rejected: attempt mismatch"; exit 1; }
+          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu || { echo "Rejected: repository mismatch"; exit 1; }
+          test "$GITHUB_REF" = refs/heads/main || { echo "Rejected: ref mismatch"; exit 1; }
+          echo "Video preflight: identity checks passed; checking pinned Git source"
+          command -v openssl >/dev/null || { echo "Rejected: openssl unavailable"; exit 1; }
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $AUDIO_BASE"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$AUDIO_BASE" "$GITHUB_SHA" | LC_ALL=C sort)
+          test "$actual" = "$(printf '%b\n' 'A\t.github/workflows/r2-video3-private.yml' 'A\tops/r2/video3/video3-request.json' 'A\tops/r2/video3/video_cert_publish.py' 'A\tops/r2/video3/video_gate.py' 'A\tops/r2/video3/video_private_queue.py' 'A\tops/r2/video3/video_relay_format.py' 'A\tops/r2/video3/video_relay_runner.py' 'A\tops/r2/video3/video_transport.py' | LC_ALL=C sort)"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+
+          check ops/r2/video3/video_gate.py fd9b787b22504f9bd3b5e13ff4b0f2b945e9f5e4894946f33573de9504811220
+          check ops/r2/video3/video_private_queue.py 1984195dbec78364720814109ad5c9a95ae594775e8988c43aba7fd67f2f4c35
+          check ops/r2/video3/video_relay_format.py e45454a7f9a07018e7e95058077bd0b19df6399be5173237f38c9f0b24cd7355
+          check ops/r2/video3/video_transport.py 1d22071a66816f89ee51552e557c4bacb7e726c56a57eabd742615fce0ac5f08
+          check ops/r2/video3/video_relay_runner.py 5eb209e77618a9d36c8b2e7f959240eb0dc3634e50e7a8a387d7cba1d2977586
+          check ops/r2/video3/video_cert_publish.py 0ffede0dc944bccd156a151dd71d23bf7f0dd5fe35fc43399c70b7b68d2e24a8
+          check ops/r2/video3/video3-request.json bdc192a8703d7be72047f1e01a273e79ff0ef1467c400da75d451770fea2bc0e
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          echo "Video preflight: all reviewed code/request pins passed"
+          if ! command -v ffprobe >/dev/null; then
+            echo "ffprobe absent; install Ubuntu official ffmpeg package (no secrets)"
+            test -f /etc/apt/sources.list.d/ubuntu.sources || { echo "Rejected: official Ubuntu sources unavailable"; exit 1; }
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffprobe >/dev/null || { echo "Rejected: ffprobe unavailable"; exit 1; }
+          ffprobe -version | sed -n '1p'
+          echo "Video preflight: ffprobe available"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_gate.py" > "$W/code/video_gate.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_private_queue.py" > "$W/code/video_private_queue.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_relay_format.py" > "$W/code/video_relay_format.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_transport.py" > "$W/code/video_transport.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_relay_runner.py" > "$W/code/video_relay_runner.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_cert_publish.py" > "$W/code/video_cert_publish.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/r2_client.py" > "$W/code/r2_client.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/asset_queue.py" > "$W/code/asset_queue.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video3-request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from video_relay_format import req;req(open(sys.argv[1],"rb").read(),sys.argv[2],sys.argv[3])' "$W/request.json" "$AUDIO_BASE" "$AUDIO_REQ_SHA"
+  relay:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    environment: r2-upload
+    steps:
+      - name: Exact same reviewed inputs and ephemeral public certificate (no R2 secrets)
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          set -euo pipefail
+          umask 077
+          echo "Video preflight: runner=$RUNNER_OS attempt=$GITHUB_RUN_ATTEMPT ref=$GITHUB_REF"
+          test "$BEFORE_SHA" = "$AUDIO_BASE" || { echo "Rejected: parent mismatch"; exit 1; }
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "Rejected: attempt mismatch"; exit 1; }
+          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu || { echo "Rejected: repository mismatch"; exit 1; }
+          test "$GITHUB_REF" = refs/heads/main || { echo "Rejected: ref mismatch"; exit 1; }
+          echo "Video preflight: identity checks passed; checking pinned Git source"
+          command -v openssl >/dev/null || { echo "Rejected: openssl unavailable"; exit 1; }
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $AUDIO_BASE"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$AUDIO_BASE" "$GITHUB_SHA" | LC_ALL=C sort)
+          test "$actual" = "$(printf '%b\n' 'A\t.github/workflows/r2-video3-private.yml' 'A\tops/r2/video3/video3-request.json' 'A\tops/r2/video3/video_cert_publish.py' 'A\tops/r2/video3/video_gate.py' 'A\tops/r2/video3/video_private_queue.py' 'A\tops/r2/video3/video_relay_format.py' 'A\tops/r2/video3/video_relay_runner.py' 'A\tops/r2/video3/video_transport.py' | LC_ALL=C sort)"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+
+          check ops/r2/video3/video_gate.py fd9b787b22504f9bd3b5e13ff4b0f2b945e9f5e4894946f33573de9504811220
+          check ops/r2/video3/video_private_queue.py 1984195dbec78364720814109ad5c9a95ae594775e8988c43aba7fd67f2f4c35
+          check ops/r2/video3/video_relay_format.py e45454a7f9a07018e7e95058077bd0b19df6399be5173237f38c9f0b24cd7355
+          check ops/r2/video3/video_transport.py 1d22071a66816f89ee51552e557c4bacb7e726c56a57eabd742615fce0ac5f08
+          check ops/r2/video3/video_relay_runner.py 5eb209e77618a9d36c8b2e7f959240eb0dc3634e50e7a8a387d7cba1d2977586
+          check ops/r2/video3/video_cert_publish.py 0ffede0dc944bccd156a151dd71d23bf7f0dd5fe35fc43399c70b7b68d2e24a8
+          check ops/r2/video3/video3-request.json bdc192a8703d7be72047f1e01a273e79ff0ef1467c400da75d451770fea2bc0e
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          echo "Video preflight: all reviewed code/request pins passed"
+          if ! command -v ffprobe >/dev/null; then
+            echo "ffprobe absent; install Ubuntu official ffmpeg package (no secrets)"
+            test -f /etc/apt/sources.list.d/ubuntu.sources || { echo "Rejected: official Ubuntu sources unavailable"; exit 1; }
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffprobe >/dev/null || { echo "Rejected: ffprobe unavailable"; exit 1; }
+          ffprobe -version | sed -n '1p'
+          echo "Video preflight: ffprobe available"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_gate.py" > "$W/code/video_gate.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_private_queue.py" > "$W/code/video_private_queue.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_relay_format.py" > "$W/code/video_relay_format.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_transport.py" > "$W/code/video_transport.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_relay_runner.py" > "$W/code/video_relay_runner.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video_cert_publish.py" > "$W/code/video_cert_publish.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/r2_client.py" > "$W/code/r2_client.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/asset_queue.py" > "$W/code/asset_queue.py"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/video3/video3-request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from video_relay_format import req;req(open(sys.argv[1],"rb").read(),sys.argv[2],sys.argv[3])' "$W/request.json" "$AUDIO_BASE" "$AUDIO_REQ_SHA"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$W/key.pem" 2>/dev/null
+          openssl req -new -x509 -sha256 -days 1 -subj /CN=ojaegyu-private-video3-relay -key "$W/key.pem" -out "$W/cert.pem"
+      - name: Publish only bound public certificate on fresh data branch
+        shell: bash
+        env:
+          RELAY_CERT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from pathlib import Path;from video_relay_runner import latest;w=Path(sys.argv[1]);assert latest(w/"repo",(w/"request.json").read_bytes(),sys.argv[2],sys.argv[3],sys.argv[4]) is None' "$W" "$GITHUB_SHA" "$AUDIO_BASE" "$AUDIO_REQ_SHA"
+          python3 "$W/code/video_cert_publish.py" "$W" "$AUDIO_BASE" "$AUDIO_REQ_SHA"
+      - name: Wait for exact immutable ciphertext marker and fully verify all3 (no R2 secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/video_relay_runner.py" wait "$W/repo" "$W" "$AUDIO_BASE" "$AUDIO_REQ_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          rm -f "$W/key.pem"
+      - name: Recheck exact main marker and all3 before any R2 secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/video_relay_runner.py" check "$W/repo" "$W" "$AUDIO_BASE" "$AUDIO_REQ_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      - name: Private create-only storage and exact complete readback
+        shell: bash
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/video_relay_runner.py" upload "$W/repo" "$W" "$AUDIO_BASE" "$AUDIO_REQ_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python3 - "$W" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import hashlib,json,pathlib,sys
+          w=pathlib.Path(sys.argv[1]);b=(w/'verified.json').read_bytes();v=json.loads(b)
+          assert v['kind']=='video3-silent-private' and not v['activated'] and not v['publicRead'] and len(v['assets'])==3 and sum(x['bytes'] for x in v['assets'].values())==16747258
+          with open(sys.argv[2],'a') as f:
+           f.write('## Private staged only; no public reads or activation\nReceipt SHA256 '+hashlib.sha256(b).hexdigest()+'; 3 MP4 / 16747258 bytes\n')
+          PY
+      - name: Remove private temporary certificate key and plaintext
+        if: always()
+        shell: bash
+        run: |
+          W="$RUNNER_TEMP/video-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          [[ "$W" == "$RUNNER_TEMP/video-relay-"* ]]
+          rm -rf -- "$W"
