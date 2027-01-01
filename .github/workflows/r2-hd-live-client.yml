@@ -1,0 +1,65 @@
+name: Read-only approved 15 NPC visual browser proof
+on:
+  push:
+    branches: [main]
+    paths: ['ops/r2/worker-reader/receipt-registry.json']
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-npc-live-browser-proof
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exact reviewed four-file code-only commit and read-only browser test
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = 8b65a51089d54a66d36f3c7d80d43c68d06dc2d5
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/hd-qa-git" "$RUNNER_TEMP/hd-qa-code"
+          git -C "$RUNNER_TEMP/hd-qa-git" init -q
+          git -C "$RUNNER_TEMP/hd-qa-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/hd-qa-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/hd-qa-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/hd-qa-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/hd-qa-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/hd-qa-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/hd-qa-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-hd-live-client.yml\nA\tops/r2/worker-reader/cdp-hd-live-client.mjs\nA\tops/r2/worker-reader/receipt-registry.json\nA\tops/r2/worker-reader/public-render-fragment.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() {
+            local path="$1" digest="$2"
+            test "$(git -C "$RUNNER_TEMP/hd-qa-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"
+          }
+          check ops/r2/worker-reader/cdp-hd-live-client.mjs 62498c3ab4034ac41defa92d7e2923e74f61547c960422db7cfe0490d648ac62
+          check ops/r2/worker-reader/receipt-registry.json 38b228b3814e914786ee5a71050845b5a2185c7ccb3241fc53c9dc40a1cebb36
+          check ops/r2/worker-reader/public-render-fragment.json 1fc87d19309320f6971a55b5cbfe50b09a6300a6b25dca446e5904391e3b83fe
+          check ops/r2/worker-reader/visual-reader.mjs 46597348a353739da289c42c39ca18aa61695a8fbc2c40079bf868825c6bb6fe
+          mkdir -p "$RUNNER_TEMP/hd-qa-code/ops/r2/worker-reader"
+          for f in cdp-hd-live-client.mjs receipt-registry.json public-render-fragment.json; do
+            git -C "$RUNNER_TEMP/hd-qa-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/hd-qa-code/$f"
+          done
+          git -C "$RUNNER_TEMP/hd-qa-git" show "$GITHUB_SHA:ops/r2/worker-reader/visual-reader.mjs" > "$RUNNER_TEMP/hd-qa-code/ops/r2/worker-reader/visual-reader.mjs"
+          cd "$RUNNER_TEMP/hd-qa-code"
+          test "$(git -C "$RUNNER_TEMP/hd-qa-git" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          node -e 'if(+process.versions.node.split(".")[0]<22 || typeof WebSocket!=="function")process.exit(1)'
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_BIN"
+          node --check cdp-hd-live-client.mjs
+          node --check ops/r2/worker-reader/visual-reader.mjs
+          rc=0
+          node cdp-hd-live-client.mjs --live || rc=$?
+          {
+            echo '## Actual read-only approved NPC image browser proof'
+            echo 'No full game source, remote write, credentials, audio or local artwork. Exactly fifteen approved live Worker paths; no legacy file input.'
+            echo '~~~json'
+            cat cdp-hd-live-result.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
