@@ -1,0 +1,54 @@
+name: Stage approved R2 asset batch (no release)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-r2-approved-assets
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: r2-upload
+    steps:
+      - name: Read exact trusted main code and approved data-only batch pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p "$RUNNER_TEMP/r2-repo" "$RUNNER_TEMP/r2-code"
+          git -C "$RUNNER_TEMP/r2-repo" init -q
+          git -C "$RUNNER_TEMP/r2-repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/r2-repo" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/r2-repo" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/r2-repo" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/r2-repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py; do
+            git -C "$RUNNER_TEMP/r2-repo" show "$GITHUB_SHA:ops/r2/$f" > "$RUNNER_TEMP/r2-code/$f"
+          done
+          git -C "$RUNNER_TEMP/r2-repo" show "$GITHUB_SHA:ops/r2/approved/active.json" > "$RUNNER_TEMP/r2-approval.json"
+          python3 -m py_compile "$RUNNER_TEMP/r2-code/"*.py
+          python3 "$RUNNER_TEMP/r2-code/materialize.py" "$RUNNER_TEMP/r2-repo" "$RUNNER_TEMP/r2-approval.json" "$RUNNER_TEMP/r2-input"
+      - name: Four parallel create-only uploads and complete readback
+        shell: bash
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/r2-code/queue_upload.py" "$RUNNER_TEMP/r2-input" "$RUNNER_TEMP/r2-verified.json"
+      - name: Publish verified receipt to run summary (no credentials, no asset bytes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/r2-verified.json" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import hashlib, json, pathlib, sys
+          p=pathlib.Path(sys.argv[1]); raw=p.read_bytes(); v=json.loads(raw)
+          with pathlib.Path(sys.argv[2]).open('a',encoding='utf-8') as f:
+              f.write('## Staged only — not published\n')
+              f.write('Receipt SHA256: '+hashlib.sha256(raw).hexdigest()+'\n\n')
+              f.write('    '+json.dumps(v,sort_keys=True,ensure_ascii=False)+'\n')
+          PY
