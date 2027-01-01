@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>오재규 개발판 1.015 DEV</title>
+<style>body{box-sizing:border-box;margin:0;min-height:100svh;display:grid;place-items:center;background:#16242d;color:#fff4dc;font:16px system-ui,sans-serif;text-align:center}main{max-width:32em;padding:28px}button{font:inherit;padding:12px 24px;min-height:44px;border-radius:8px;background:#dde8e2;color:#18272b;border:0}p{line-height:1.6}a{color:#cbe6ee}</style></head>
+<body><main><h1>1.015 DEV</h1><p>개발판은 기존 게임 저장 데이터와 분리됩니다.</p><button id="start">개발판 열기</button><p id="status" role="status" aria-live="polite">기존 정식판은 변경되지 않습니다.</p><p><a href="./">정식판으로 돌아가기</a></p></main>
+<script>
+'use strict';
+(() => {
+  const baseHash='e75d733fabc94c1b5ab9b3d8597497b33e84cd2750b5e93b4c8117936b7e34c1';
+  const patchHash='a1bea70bf454ec60631392084a5d2c26aac77089bcc38c39a746bcf64aa35a07';
+  const resultHash='095ce977cdde918c4730b2e56117b1509360e111bc04f2d80fbf07d4f6d262fd';
+  const btn=document.getElementById('start'),status=document.getElementById('status');
+  const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}),encoder=new TextEncoder();
+  async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
+  async function get(path,size,digest){
+    const u=new URL(path,location.href);
+    if(u.origin!==location.origin)throw Error('origin');
+    const r=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error'});
+    if(!r.ok||r.url!==u.href)throw Error('load');
+    const bytes=await r.arrayBuffer();
+    if(bytes.byteLength!==size||await sha(bytes)!==digest)throw Error('integrity');
+    return decoder.decode(bytes);
+  }
+  function patch(base,diff){
+    if(!base.endsWith('\n')||!diff.endsWith('\n'))throw Error('line');
+    const old=base.slice(0,-1).split('\n'), rows=diff.slice(0,-1).split('\n'), out=[];
+    if(rows[0]!=='--- a/play.html'||rows[1]!=='+++ b/play.html')throw Error('header');
+    let i=2,j=0,hunks=0;
+    while(i<rows.length){
+      const m=/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?$/.exec(rows[i++]);
+      if(!m)throw Error('hunk');
+      const oc=m[2]===undefined?1:Number(m[2]), nc=m[4]===undefined?1:Number(m[4]);
+      const oi=Number(m[1])-(oc?1:0), ni=Number(m[3])-(nc?1:0);
+      if(oi<j||oi>old.length)throw Error('bounds');
+      while(j<oi)out.push(old[j++]);
+      if(ni!==out.length)throw Error('position');
+      let used=0,added=0;
+      while(used<oc||added<nc){
+        const line=rows[i++];
+        if(line===undefined)throw Error('truncated');
+        const kind=line[0],value=line.slice(1);
+        if(kind===' '||kind==='-'){if(old[j++]!==value)throw Error('context');used++}
+        if(kind===' '||kind==='+'){out.push(value);added++}
+        if(![' ','-','+'].includes(kind)||used>oc||added>nc)throw Error('count');
+      }
+      hunks++;
+    }
+    if(hunks!==39)throw Error('hunk-count');
+    while(j<old.length)out.push(old[j++]);
+    return out.join('\n')+'\n';
+  }
+  btn.addEventListener('click',async()=>{
+    btn.disabled=true;status.textContent='개발판 검증 및 준비 중…';
+    try{
+      if(!window.crypto?.subtle)throw Error('secure-origin');
+      const [base,diff]=await Promise.all([get('play.html',4726809,baseHash),get('ops/dev-preview/preview-from-1014.diff',188337,patchHash)]);
+      await Promise.all([get('ops/dev-preview/recorded-audio-reader.mjs',8049,'dc8ba4bd0fb8ad870bd075dba8a883042b95bb48f51ce685c1ab2d28ddaeeb86'),get('ops/dev-preview/recorded-audio-release.mjs',11200,'e25fef564ea53f928f027f39b31a381b35aea4814f2f8c33db77d40f29ea158e')]);
+      const html=patch(base,diff),bytes=encoder.encode(html);
+      if(bytes.length!==4822938||await sha(bytes)!==resultHash)throw Error('result-integrity');
+      document.open();document.write(html);document.close();
+    }catch(e){
+      status.textContent='개발판 준비에 실패했습니다. 정식판과 저장 데이터는 변경되지 않았습니다. ('+String(e.message).slice(0,40)+')';
+      btn.disabled=false;
+    }
+  },{once:false});
+})();
+</script></body></html>
