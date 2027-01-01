@@ -1,0 +1,140 @@
+name: One-time private HD relay staging
+on:
+  push:
+    branches: [main]
+    paths: ['ops/r2/relay/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-r2-approved-assets
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Exact reviewed three additions only, no environment credentials
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          umask 077
+          W="$RUNNER_TEMP/hd-relay-check"
+          set -euo pipefail
+          test "$BEFORE_SHA" = 40f0115a7b35f8e87d91f57d58351ad3d7d197f7
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-relay-first-hd.yml\nA\tops/r2/relay.py\nA\tops/r2/relay/request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
+          check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
+          check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
+          check ops/r2/relay.py 4b1066b603d034879ae1bec1dd0b4e5bd7b3155556195a0ee15e39a24d75dbe5
+          check ops/r2/relay/request.json b5f23445d565830ec67955d0fa798ae00dbad25010f9dab38bbca6fa886ac8b8
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py; do
+            git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
+          done
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
+  relay:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: r2-upload
+    steps:
+      - name: Load exact reviewed main code and create public one-time certificate (no secrets)
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          umask 077
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          set -euo pipefail
+          test "$BEFORE_SHA" = 40f0115a7b35f8e87d91f57d58351ad3d7d197f7
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-relay-first-hd.yml\nA\tops/r2/relay.py\nA\tops/r2/relay/request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
+          check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
+          check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
+          check ops/r2/relay.py 4b1066b603d034879ae1bec1dd0b4e5bd7b3155556195a0ee15e39a24d75dbe5
+          check ops/r2/relay/request.json b5f23445d565830ec67955d0fa798ae00dbad25010f9dab38bbca6fa886ac8b8
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py; do
+            git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
+          done
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$W/key.pem" 2>/dev/null
+          openssl req -new -x509 -sha256 -days 1 -subj /CN=ojaegyu-private-hd-relay -key "$W/key.pem" -out "$W/cert.pem"
+          echo "PUBLIC RELAY CERT RUN $GITHUB_RUN_ID ATTEMPT $GITHUB_RUN_ATTEMPT MAIN $GITHUB_SHA"
+          sha256sum "$W/request.json" "$W/cert.pem"
+          cat "$W/cert.pem"
+          { echo '## Public ephemeral certificate (no secret)'; echo "Run $GITHUB_RUN_ID / $GITHUB_RUN_ATTEMPT; main $GITHUB_SHA"; echo '```'; sha256sum "$W/request.json" "$W/cert.pem"; cat "$W/cert.pem"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Wait at most 15min for exact immutable cipher commit, decrypt and fully validate (no secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/relay.py" wait "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          rm -f "$W/key.pem"
+      - name: Recheck exact approval and run binding before R2 requests (no secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/relay.py" check "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      - name: Stage exact approved 10 objects with immutable create-only and verified complete readback
+        shell: bash
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/relay.py" check "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/queue_upload.py" "$W/input" "$W/verified.json"
+          python3 - "$W" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import hashlib,json,pathlib,sys
+          w=pathlib.Path(sys.argv[1]);b=(w/'verified.json').read_bytes();v=json.loads(b);assert len(v['assets'])==10 and sum(x['bytes'] for x in v['assets'].values())==7007744
+          with open(sys.argv[2],'a') as f:
+              f.write('## Private staged only — NOT published\n')
+              f.write('Receipt SHA256 '+hashlib.sha256(b).hexdigest()+'; relay final SHA256 '+hashlib.sha256((w/'final.json').read_bytes()).hexdigest()+'\n\n    '+json.dumps(v,sort_keys=True)+'\n')
+          print(json.dumps({'verified_receipt_sha256':hashlib.sha256(b).hexdigest(),'verified_assets':10,'activated':False}))
+          PY
+      - name: Remove temporary relay key and plaintext even on failure
+        if: always()
+        shell: bash
+        run: |
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          [[ "$W" == "$RUNNER_TEMP/hd-relay-"* ]]
+          rm -rf -- "$W"
