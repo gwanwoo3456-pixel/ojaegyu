@@ -1,0 +1,45 @@
+name: Read-only live proof for exact approved 79 Worker objects
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/verify79-readonly.py'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-dedicated-worker-one-public-pilot
+  cancel-in-progress: false
+jobs:
+  public-read-only:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Scope gate and exact live HTTP proof without secrets
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = f32db7346b768761aed97b27efb8e4371325d63c
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/readgit" "$RUNNER_TEMP/readproof"
+          g="$RUNNER_TEMP/readgit"
+          git -C "$g" init -q
+          git -C "$g" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$g" config remote.origin.promisor true
+          git -C "$g" config remote.origin.partialclonefilter blob:none
+          git -C "$g" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$g" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$g" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader79-readonly.yml\nA\tops/r2/worker-reader/verify79-readonly.py\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          test "$(git -C "$g" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/readproof"
+          for f in verify79-readonly.py reader-seventynine.mjs receipt-audio38-verified.json; do git -C "$g" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$f"; done
+          printf '%s  %s\n' '6ee1d03e9af23658be629e04646af8d0beaa90eacee5f9c54abb66f8f8840ee0' verify79-readonly.py '8d08129e878afe426dc31bd710d8038b5ea7f60a6bb8d13d7ff470dd9a02e20c' reader-seventynine.mjs 'a6e99eb81cf87eb8964e2908e7b3b807d980bb907c95e74dd0d84c441e011e2f' receipt-audio38-verified.json | sha256sum -c
+          rc=0
+          python3 verify79-readonly.py > "$RUNNER_TEMP/readproof/result.jsonl" || rc=$?
+          cat "$RUNNER_TEMP/readproof/result.jsonl"
+          tail -n 1 "$RUNNER_TEMP/readproof/result.jsonl" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
