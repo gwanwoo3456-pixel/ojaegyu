@@ -1,0 +1,61 @@
+// Private R2 binding ASSETS. This code can HEAD/GET only an explicit public
+// release allowlist. Do not expose a bucket endpoint or any S3 credentials.
+const releaseAssets=Object.freeze([{"logical":"ui/action149/choice-ochre.webp","bytes":23690,"object":"assets/49b072434d97d44158586f5e720f5454b0cc8944fd3c7cc9391d142ea58d55e1/ui/action149/choice-ochre.webp","sha256":"49b072434d97d44158586f5e720f5454b0cc8944fd3c7cc9391d142ea58d55e1","contentType":"image/webp"}]);
+const ORIGIN='https://gwanwoo3456-pixel.github.io';
+const HEX=/^[a-f0-9]{64}$/;
+const LOGICAL=/^(?:op\/\d+\.mp4|event-film\/[A-Za-z0-9_-]+\.mp4|rn\/\d+_\d+\.bin|hd[12]\/[A-Za-z0-9_-]+\.webp|ui\/[A-Za-z0-9_/-]+\.webp|ot\/[A-Za-z0-9_-]+\.webp|vn\/[A-Za-z0-9_-]+\.webp|rowboat\/[A-Za-z0-9_-]+\.webp)$/;
+const MIME=p=>p.endsWith('.mp4')?'video/mp4':p.endsWith('.webp')?'image/webp':'application/octet-stream';
+const allowedHeaders=new Set(['range','if-range','if-none-match']);
+function exactEntry(e){
+ if(!e||!HEX.test(e.sha256)||!LOGICAL.test(e.logical)||e.logical.split('/').some(s=>!s||s==='.'||s==='..')||!Number.isSafeInteger(e.bytes)||e.bytes<=0||e.bytes>32*1024*1024||e.object!=='assets/'+e.sha256+'/'+e.logical||e.contentType!==MIME(e.logical))throw new Error('invalid release entry');
+ return Object.freeze({...e});
+}
+function cors(req){const h=new Headers({'Vary':'Origin','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'","Referrer-Policy":"no-referrer"});if(req.headers.get('Origin')===ORIGIN){h.set('Access-Control-Allow-Origin',ORIGIN);h.set('Access-Control-Expose-Headers','Content-Length, Content-Range, Accept-Ranges, ETag, X-Asset-SHA256')}return h}
+function reject(h,s){h.set('Cache-Control','no-store');return new Response(null,{status:s,headers:h})}
+function range(s,n){
+ if(!s||s.includes(','))return false;
+ const m=/^bytes=(\d*)-(\d*)$/.exec(s);if(!m||!m[1]&&!m[2])return false;
+ let lo,hi;
+ if(m[1]){lo=Number(m[1]);const raw=m[2]?Number(m[2]):n-1;if(!Number.isSafeInteger(raw))return false;hi=Math.min(n-1,raw)}
+ else{const x=Number(m[2]);if(!Number.isSafeInteger(x)||x<=0)return false;lo=Math.max(0,n-x);hi=n-1}
+ return Number.isSafeInteger(lo)&&Number.isSafeInteger(hi)&&lo>=0&&lo<n&&hi>=lo?[lo,hi]:false
+}
+const validObject=(o,e)=>o&&o.size===e.bytes&&o.customMetadata?.sha256===e.sha256&&(!o.httpMetadata?.contentType||o.httpMetadata.contentType===e.contentType);
+const drop=async o=>{try{await o?.body?.cancel()}catch(_){}};
+export function createReader(approved){
+ const keys=new Map(),logical=new Set();for(const x of approved){const e=exactEntry(x);if(keys.has(e.object)||logical.has(e.logical))throw new Error('duplicate release entry');keys.set(e.object,e);logical.add(e.logical)}
+ return {async fetch(req,env){
+  const h=cors(req),origin=req.headers.get('Origin');
+  if(origin&&origin!==ORIGIN)return reject(h,403);
+  let u;try{u=new URL(req.url)}catch(_){return reject(h,400)}
+  const p=u.pathname.slice(1);
+  // URL parsers normalize traversal before delivery; lookup remains exact.
+  if(u.search||p.includes('%')||p.includes('\\')||p.split('/').some(s=>!s||s==='.'||s==='..'))return reject(h,404);
+  const e=keys.get(p);if(!e)return reject(h,404); // deny BEFORE any bucket call
+  if(req.method==='OPTIONS'){
+   const requested=req.headers.get('Access-Control-Request-Method'),rh=(req.headers.get('Access-Control-Request-Headers')||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+   if(origin!==ORIGIN||!['GET','HEAD'].includes(requested)||rh.some(x=>!allowedHeaders.has(x)))return reject(h,403);
+   h.set('Vary','Origin, Access-Control-Request-Method, Access-Control-Request-Headers');h.set('Access-Control-Allow-Methods','GET, HEAD, OPTIONS');h.set('Access-Control-Allow-Headers','Range, If-Range, If-None-Match');h.set('Access-Control-Max-Age','86400');return new Response(null,{status:204,headers:h})
+  }
+  if(!['GET','HEAD'].includes(req.method)){h.set('Allow','GET, HEAD, OPTIONS');return reject(h,405)}
+  let obj=null;
+  try{
+   const want=req.method==='GET'?req.headers.get('Range'):null;let bounds=null;
+   // HEAD first on every allowed request checks exact approved immutable metadata
+   // and size before body retrieval. Never trusts client-provided digest/size.
+   const meta=await env.ASSETS.head(p);if(!meta)return reject(h,404);if(!validObject(meta,e))return reject(h,502);
+   h.set('Content-Type',e.contentType);h.set('Accept-Ranges','bytes');h.set('Cache-Control','public, max-age=31536000, immutable, no-transform');h.set('X-Asset-SHA256',e.sha256);if(meta.httpEtag)h.set('ETag',meta.httpEtag);
+   const inm=req.headers.get('If-None-Match');
+   if(inm==='*'||(meta.httpEtag&&inm&&inm.split(',').map(x=>x.trim().replace(/^W\//,'')).includes(meta.httpEtag)))return new Response(null,{status:304,headers:h});
+   if(want&&(!req.headers.has('If-Range')||req.headers.get('If-Range')===meta.httpEtag)){bounds=range(want,e.bytes);if(bounds===false){h.set('Content-Range','bytes */'+e.bytes);return reject(h,416)}}
+   if(req.method==='HEAD'){h.set('Content-Length',String(e.bytes));return new Response(null,{status:200,headers:h})}
+   const opt=bounds?{range:{offset:bounds[0],length:bounds[1]-bounds[0]+1}}:undefined;
+   obj=await env.ASSETS.get(p,opt);if(!obj)return reject(h,404);
+   if(!validObject(obj,e)||obj.httpEtag!==meta.httpEtag||!obj.body){await drop(obj);return reject(h,502)}
+   if(bounds){const len=bounds[1]-bounds[0]+1;if(!obj.range||obj.range.offset!==bounds[0]||obj.range.length!==len){await drop(obj);return reject(h,502)}
+    h.set('Content-Length',String(len));h.set('Content-Range','bytes '+bounds[0]+'-'+bounds[1]+'/'+e.bytes);return new Response(obj.body,{status:206,headers:h})}
+   h.set('Content-Length',String(e.bytes));return new Response(obj.body,{status:200,headers:h})
+  }catch(_){await drop(obj);return reject(h,503)}
+ }};
+}
+export default createReader(releaseAssets);
