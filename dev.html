@@ -7,8 +7,8 @@
 'use strict';
 (() => {
   const baseHash='e75d733fabc94c1b5ab9b3d8597497b33e84cd2750b5e93b4c8117936b7e34c1';
-  const patchHash='cf3e5196315cf3664d4e6ce5ad9f967cfa5da56414e416dd617d1e03770fe319';
-  const resultHash='6d5f20ed3515a10c1483041adfd48fca3fb5e36331d5c5f8c0eaa28572971ad9';
+  const patchHash='6e20e6914d78a9ca0fdc1f176b1a6bff82596c92a3f0f83b47af3eb96c12e406';
+  const resultHash='7165296b9610861d64bacbe588ae5afa7e4535c0433eff73ce560092ae7e7f7e';
   const btn=document.getElementById('start'),status=document.getElementById('status');
   const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}),encoder=new TextEncoder();
   async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
@@ -45,7 +45,7 @@
       }
       hunks++;
     }
-    if(hunks!==103)throw Error('hunk-count');
+    if(hunks!==104)throw Error('hunk-count');
     while(j<old.length)out.push(old[j++]);
     return out.join('\n')+'\n';
   }
@@ -53,10 +53,10 @@
     btn.disabled=true;status.textContent='개발판 검증 및 준비 중…';
     try{
       if(!window.crypto?.subtle)throw Error('secure-origin');
-      const [base,diff]=await Promise.all([get('play.html?h='+baseHash,4726809,baseHash),get('ops/dev-preview/preview-from-1014.diff',374284,patchHash)]);
+      const [base,diff]=await Promise.all([get('play.html?h='+baseHash,4726809,baseHash),get('ops/dev-preview/preview-from-1014.diff',379028,patchHash)]);
       await Promise.all([get('ops/dev-preview/recorded-audio-reader.mjs',8049,'dc8ba4bd0fb8ad870bd075dba8a883042b95bb48f51ce685c1ab2d28ddaeeb86'),get('ops/dev-preview/recorded-audio-release.mjs',17566,'5d66efaae294bf669e63fd353ce853de3abd8e692427ef95eef883f987823868')]);
       const html=patch(base,diff),bytes=encoder.encode(html);
-      if(bytes.length!==4857089||await sha(bytes)!==resultHash)throw Error('result-integrity');
+      if(bytes.length!==4861677||await sha(bytes)!==resultHash)throw Error('result-integrity');
       // Verify the original approved game, then replace only the three exact PWA identity tags.
       let installed=html;
       const identity=[["<title>모쏠 용사 오재규</title>","<title>오재규 DEV</title>"],["<meta name=\"apple-mobile-web-app-title\" content=\"오재규\">","<meta name=\"apple-mobile-web-app-title\" content=\"오재규 DEV\">"],["<link rel=\"manifest\" href=\"app.webmanifest\">","<link rel=\"manifest\" href=\"dev.webmanifest\">"]];
@@ -65,7 +65,7 @@
         installed=installed.replace(from,to);
       }
       const installedBytes=encoder.encode(installed);
-      if(installedBytes.length!==4857083||await sha(installedBytes)!=="f69e5b76edde002943b1473471e6673df8b769733ef603e3f2d85519737d1658")throw Error('manifest-integrity');
+      if(installedBytes.length!==4861671||await sha(installedBytes)!=="4976885b37a1f2a5623b93c3030936df245bab412dd54e6e10b3753eba1ddcfd")throw Error('manifest-integrity');
       document.open();document.write(installed);document.close();
     }catch(e){
       status.textContent='개발판 준비에 실패했습니다. 정식판과 저장 데이터는 변경되지 않았습니다. ('+String(e.message).slice(0,40)+')';
