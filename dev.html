@@ -7,8 +7,8 @@
 'use strict';
 (() => {
   const baseHash='e75d733fabc94c1b5ab9b3d8597497b33e84cd2750b5e93b4c8117936b7e34c1';
-  const patchHash='06a52c02f1809ccaa256738a853d7a7727983f1a9e9616be0dc1c6aa937f218d';
-  const resultHash='a4f06b89edc3d4105c7f6f6dac4954584c2e26118b2454a19d70b3047727eaaf';
+  const patchHash='2cc193ebfa5cdb785e912e41efd07baa505f2e1c7bb008108289234d4a901338';
+  const resultHash='24259d014a22ff7f10d4b675b68a6148f21412d31bd2b142dfb3d1825fce9c7c';
   const btn=document.getElementById('start'),status=document.getElementById('status');
   const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}),encoder=new TextEncoder();
   async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
@@ -53,10 +53,10 @@
     btn.disabled=true;status.textContent='개발판 검증 및 준비 중…';
     try{
       if(!window.crypto?.subtle)throw Error('secure-origin');
-      const [base,diff]=await Promise.all([get('play.html?h='+baseHash,4726809,baseHash),get('ops/dev-preview/preview-from-1014.diff',438050,patchHash)]);
+      const [base,diff]=await Promise.all([get('play.html?h='+baseHash,4726809,baseHash),get('ops/dev-preview/preview-from-1014.diff',439846,patchHash)]);
       await Promise.all([get('ops/dev-preview/recorded-audio-reader.mjs',8049,'dc8ba4bd0fb8ad870bd075dba8a883042b95bb48f51ce685c1ab2d28ddaeeb86'),get('ops/dev-preview/recorded-audio-release.mjs',17846,'efd9ab5ef97c3ae3eca93270074ccca5774228c15be6e090ee950b779df2945b')]);
       const html=patch(base,diff),bytes=encoder.encode(html);
-      if(bytes.length!==4885364||await sha(bytes)!==resultHash)throw Error('result-integrity');
+      if(bytes.length!==4887066||await sha(bytes)!==resultHash)throw Error('result-integrity');
       // Verify the original approved game, then replace only the three exact PWA identity tags.
       let installed=html;
       const identity=[["<title>모쏠 용사 오재규</title>","<title>오재규 DEV</title>"],["<meta name=\"apple-mobile-web-app-title\" content=\"오재규\">","<meta name=\"apple-mobile-web-app-title\" content=\"오재규 DEV\">"],["<link rel=\"manifest\" href=\"app.webmanifest\">","<link rel=\"manifest\" href=\"dev.webmanifest\">"]];
@@ -65,7 +65,7 @@
         installed=installed.replace(from,to);
       }
       const installedBytes=encoder.encode(installed);
-      if(installedBytes.length!==4885358||await sha(installedBytes)!=="091ab0e198907fcda2ae4d9e413303f9a0dd819b160eadddc9bdc815888d77a9")throw Error('manifest-integrity');
+      if(installedBytes.length!==4887060||await sha(installedBytes)!=="b0dcd4567a5f0e1f649612ccf9f110c735ec5a7b0a0e68343ba400ef2134c279")throw Error('manifest-integrity');
       document.open();document.write(installed);document.close();
     }catch(e){
       status.textContent='개발판 준비에 실패했습니다. 정식판과 저장 데이터는 변경되지 않았습니다. ('+String(e.message).slice(0,40)+')';
