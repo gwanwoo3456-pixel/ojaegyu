@@ -1922,16 +1922,21 @@ function runEv(e,pending=null){
  let done=false;const mark=()=>{P.se[e.id]=1;P.fl[e.id+'_d']=day()};
  if(!pending)mark();
  AU.on=false;J.x=J.y=0;pads();banner(e.t,'');
- eventFilmTalk(e.id,typeof e.w==='function'?e.w():e.w,()=>{
+ const ln=typeof e.w==='function'?e.w():e.w;
+ eventFilmTalk(e.id,ln,()=>{
   const o=e.o();
-  win(`<h2>${e.t}</h2>${o.map((q,i)=>`<button class="bt" data-l="${i}" ${q[3]?'disabled':''}>${q[0]}${q[1]?`<small>${q[1]}</small>`:''}</button>`).join('')}`);
+  // 사건의 비용·보상·위험은 숨기는 보조 설명이 아니라 선택지 본문에 남긴다.
+  const label=q=>e.id==='env3'&&q[1]==='소대장으로 입대'?q[0].replace(/의 손을 잡는다$/,'')+' · 소대장 입대':q[0]+(q[1]?' · '+q[1]:'');
+  win(`<h2>${e.t}</h2>${o.map((q,i)=>`<button class="bt" data-l="${i}" ${q[3]?'disabled':''}>${label(q)}</button>`).join('')}`);
   $('ov').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
    const q=o[+b.dataset.l];if(done||!q||q[3]||pending&&P.se[e.id])return;done=true;if(pending)mark();closeUI();
    const t=q[2]();if(t)lg(t);
    if(pending&&pending.legacy&&XV===pending)xGone();
    // Persist the resolved choice once, before optional result narration.
    hud(1);save();if(t&&!TEST)talk([['sys',t]],save);
-  })
+  });
+  // 고르는 창도 다른 대화와 같은 대화창으로 보인다 (한 쪽에 둘, 좌우 화살표). 상대가 없는 사건은 재규만 선다
+  const who=(ln.filter(l=>!['jg','sys','bg'].includes(l[0])).pop()||[])[0];cvSk(who||'jg','-');if(!who)$('cvr')?.remove()
  })
 }
 
@@ -5032,12 +5037,12 @@ function gvUI(id,back){P.gv=P.gv||{};const kid=agOf(id)==='k';if(kid){cvw(id,NM[
  cvw(id,NM[id],['"저한테 주시는 거예요?"',...GV.map((g,i)=>[g[0],`${xG(g[1])}골드${(P.gvk||{})[id+i]?' · '+['시큰둥했다','고마워했다','아주 좋아했다'][P.gvk[id+i]-1]:''}`,()=>{P.gold-=xG(g[1]);const l=gvL(id),k=i===l[0]||i===l[1]?3:i===l[2]?1:2;(P.gvk=P.gvk||{})[id+i]=k;gvD(id,g[0],[2,7,15][k-1],k)},'',P.gold<xG(g[1])]),['돌아간다','',back]],0)}
 function gvD(id,n,d,k){P.gv[id]=day();closeUI();sfx('item');fdUp(id,d);save();talk([['jg',fixJ(`이거, ${n}이/가 보이길래 생각나서요.`),''],[id,k===3||d>=14?pick(['와! 이걸 어떻게 아셨어요? 제일 좋아하는 거예요!','이거… 정말 갖고 싶었는데. 고마워요, 진짜로.']):k===1?pick(['아… 네. 마음만 받을게요.','이건 우리 앙숙이 좋아하는 건데….']):pick(['고마워요. 잘 쓸게요.','어머, 뭘 이런 걸 다. 고맙습니다.']),k===1?'flat':'joy']])}
 // ===== 대화 창에 성별과 친밀도 =====
-{const c0=cvSk;cvSk=function(id,q){const r=c0(id,q),b=$('ov').querySelector('.cvh');if(b&&id!=='jg'&&!b.querySelector('.fdm')){const s=document.createElement('span');s.className='fdm';s.innerHTML=' '+rcM(id)+' '+sxM(id);const e=b.querySelector('b');e.appendChild(s)}return r};
+{// Dialogue choices keep the original name; race/gender remain in profile data.
 const w0=cvw;cvw=function(id,h,ls,x){if(PSQ===id&&isP(id)){PSQ=0;ls=ls.map(l=>{const m=Array.isArray(l)&&/^의뢰: (.+) (\d+)\/(\d+) · /.exec(l[0]);return m?[m[2]==='1'?'긴 이야기를 듣는다':'이야기를 이어 간다',`${m[1]} · 모두 ${m[3]}장`,l[2],'p']:l});const back=()=>{const c=pl.np;if(NPC[id]&&!NPC[id].cz)npcUI(id);else if(c&&(c.id===id||c.xid===id))c.f?c.f():citTalk(c);else closeUI()},E=[...psOp(id,back),['선물한다',(P.gv||{})[id]===day()?'오늘은 이미 줬다':'취향은 사람마다 다르다',()=>gvUI(id,back),'',(P.gv||{})[id]===day()],['인간관계 보기','가족, 친구, 앙숙',()=>psUI(id,back)]];ls=ls.slice();ls.splice(ls.length-1,0,...E)}PSQ=0;w0(id,h,ls,x)};
 const n0=npcUI;npcUI=function(id,...a){const c=NPC[id];PSQ=c&&!c.cm&&c.sv!=='cap'&&!P.dk?id:0;n0(id,...a)};
 const t0=citTalk;citTalk=function(c,...a){const id=c.id;if(!P.dk&&turns(id).length){AU.on=false;doTurn(turns(id)[0]);return}if(!P.dk&&isP(id)&&fdA(id)<=-40&&c.job!=='guard'){hateUI(c);return}PSQ=P.dk?0:id;const j=jobAct(c);if(j)c.ex=[...(c.ex||[]).filter(x=>!x.ja),j];t0(c,...a)};
 const ch0=chat;chat=function(id,k,back){const f=(P.tkd||{})[id]!==day();ch0(id,k,back);if(f&&isP(id))fdUp(id,(k===2?R()<.6?5:-2:3)+(prs(id).k>5?1:0),1)};
-const nx0=nxt;nxt=function(){nx0();const L=tl&&tl[ti-1];if(!L)return;const e=$('tkn');if(e&&L[0]!=='sys'&&L[0]!=='bg'&&NM[L[0]])e.innerHTML=String(NM[L[0]]).replace(/</g,'&lt;')+' '+rcM(L[0])+' '+sxM(L[0])}}
+}// The original nxt sets the speaker name alone.
 // 사이가 틀어진 사람
 function hateUI(c){const id=c.id,k=kinOf(id).concat(lost(id)),dead=(P.ls||{})[id];cvw(id,NM[id],['"'+(dead&&dead.length?pick([`당신이… 우리 ${dead[0][1]}를 죽였잖아.`.replace('를',EV_(dead[0][1])?'을':'를'),'내 눈앞에서 사라져. 지금 당장.','밤마다 당신 얼굴이 보여. 웃으면서 잠들지 마.']):pick(['당신하고는 할 말 없어요.','…가세요. 소금 뿌리기 전에.','그 얼굴을 또 보네.']))+'"',(P.gv||{})[id]===day()?null:['고개 숙여 사과한다',dead&&dead.length?'용서받기는 어려울 것이다':'하루 한 번',()=>{closeUI();P.gv=P.gv||{};P.gv[id]=day();const ok=R()<xOdd({k:'말',p:dead&&dead.length?.12:.45});talk([['jg','…죄송합니다. 변명은 안 할게요.','sad'],[id,ok?'…고개 들어요. 아직 용서한 건 아니에요.':'말로 되면 무덤이 왜 있어.',ok?'sad':'mad']],()=>{fdUp(id,ok?18:-1);save()})}],['주머니를 두고 간다',`${xG(120)}골드`,()=>{P.gold-=xG(120);closeUI();talk([[id,'돈으로 되는 일이 아니라는 건… 알지?','flat']],()=>{fdUp(id,dead&&dead.length?6:14);save()})},'',P.gold<xG(120)],['돌아선다','',closeUI]].filter(Boolean),0)}
 // ===== 누군가를 죽이면 =====
@@ -6215,7 +6220,7 @@ const J=[510,490],S0=[1050,510],OWA=[
  [0,'s','안녕하세요. 한서연이에요. 반가워요.',S0,[.36,.2],[960,440,1.32],{w:1}],
  [0,'t','(인사는 했다! 그다음은… 들어 주기. 그런데 아무 말씀도 안 하시네?)',J,[.62,.2],[540,450,1.36]],
  [63,'n','그리고, 침묵이 시작되었다.',0,[.5,.86],[768,512,1.02],{fb:0,sx:['33',.55]}],
- [63,'f','째깍… 째깍…',0,[.5,.2],[768,480,1.1],{fb:0,z:34,c:'#e8e4da',sx:0,d:2.2}],
+ [63,'f','째깍… 째깍…',0,[.5,.2],[768,480,1.1],{fb:0,z:34,c:'#674b38',sx:0,d:2.2}],
  [63,'n','1분. 5분. 10분. 파스타만 식어 갔다.',0,[.5,.86],[768,520,1.18],{fb:0}],
  [64,'s','저기… 혹시 재규 씨는, 취미가 어떻게 되세요?',S0,[.36,.2],[980,440,1.4],{fb:0,w:1,T:[930,560],f:[.24,.3],cam:[820,500,1.06]}],
  [0,'t','(왔다! 드디어 왔다! 취미…!)',J,[.62,.2],[520,450,1.5],{sx:['30',.6],v:'focus'}],
@@ -6437,8 +6442,29 @@ function owBlink(o){const k=OWI(o.cut),L=window.BKD&&BKD[k],T=o.tx[k],e=o.im[k];
   g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,T.i);g.texSubImage2D(g.TEXTURE_2D,0,b[0],b[1],g.RGB,g.UNSIGNED_BYTE,m)})}
 function owDrop(){const o=OW,K=new Set([OWI(o.cut)]),q=owNx();if(o.cut===4)K.add(5);if(q>=0){K.add(OWI(q));if(q===4)K.add(5)}for(const k in o.im){if(K.has(+k))continue;if(o.g&&o.tx[k])for(const n in o.tx[k])if(n!=='f'&&!(n==='p'&&o.tx[k].p===o.tx[k].i))o.g.deleteTexture(o.tx[k][n]);delete o.tx[k];for(const n of['i','p','m'])if(o.im[k][n]&&'src'in o.im[k][n])o.im[k][n].src='';for(const j in o.im[k].f||{})o.im[k].f[j].width=1;if(o.im[k].v){o.im[k].v.pause();o.im[k].v.removeAttribute('src');URL.revokeObjectURL(o.im[k].u)}delete o.im[k]}}
 const owRdy=c=>{const a=owImg(OWI(c));let ok=a.ok;if(c===4)ok=ok&&owImg(5).ok;return ok};
-// Opening speech: show one compact sentence or clause at a time, without duplicating OWS/audio rows.
-function owSpeechPages(S){const raw=S[2];if(!['s','t','h'].includes(S[1]))return[raw];const result=[];const units=raw.match(/[^.!?]+(?:[.!?]+[”’」』)]*)?|[.!?]+[”’」』)]*/g)||[raw];const weight=x=>Array.from(x).reduce((v,c)=>v+(/\s/.test(c)?.35:/[\x00-\x7F]/.test(c)?.6:1),0);for(let part of units){part=part.trim();if(!part)continue;let line='';for(const word of part.split(/\s+/)){if(line&&weight(line+' '+word)>19){result.push(line);line=''}if(weight(word)>19){if(line){result.push(line);line=''}let w='';for(const c of Array.from(word)){if(w&&weight(w+c)>19){result.push(w);w=''}w+=c}line=w}else line+=(line?' ':'')+word}if(line)result.push(line)}return result.length?result:[raw]}
+// Opening speech: balance compact pages within one original OWS/audio row, without dropping any characters.
+function owSpeechPages(S){
+ const raw=S[2];if(!['s','t','h'].includes(S[1])||!raw.trim())return[raw];
+ // Author-reviewed clause boundaries for the few known opening rows without punctuation at a safe midpoint.
+ const hint=({13:[['(김 과장님이 그건 안 좋은',' 했는데…']],28:[['서울? 그런 나라는',' 앉아 보세요!']],30:[['그때는 같이 다닌 사람 이름을',' 맨 앞 장에',' 아저씨는 꿈이 뭐예요?']],41:[['(네 인생을 살아.',' …그게 제일']],47:[['다 됐다! 별 반창고는',' 용감한 사람한테만']]}[S[0]]||[]).find(q=>raw.startsWith(q[0]));
+ if(hint){let from=0;const result=[];for(const mark of hint.slice(1)){const at=raw.indexOf(mark,from+1);if(at<=from){result.length=0;break}result.push(raw.slice(from,at));from=at}if(result.length===hint.length-1){result.push(raw.slice(from));return result}}
+ const limit=S[1]==='h'?17:19,chars=Array.from(raw),N=chars.length,wt=c=>/\s/.test(c)?.35:/[\x00-\x7F]/.test(c)?.6:1,p=[0];
+ for(const c of chars)p.push(p.at(-1)+wt(c));
+ const end=i=>i===N||/\s/.test(chars[i])||/\s/.test(chars[i-1]||'');
+ const boundary=i=>{const left=chars.slice(0,i).join('').trimEnd();return /[.!?…。！？][”’」』)]*$/u.test(left)?0:/[,，、;；:：][”’」』)]*$/u.test(left)?18:135};
+ const best=Array(N+1).fill(Infinity),next=Array(N+1).fill(N);best[N]=0;
+ for(let i=N-1;i>=0;i--)for(let j=i+1;j<=N;j++){
+  const w=p[j]-p[i];if(w>limit+.0001)break;
+  const q=chars.slice(i,j).join('').trim();if(!q)continue;
+  if(j<N&&/^[\s]*[,.!?…。，！？;:；：”’」』)]/u.test(chars.slice(j).join('')))continue;
+  const short=j===N&&i>0&&Array.from(q.replace(/\s/g,'')).length<=6,word=end(j),pause=j===N?0:boundary(j);
+  const cost=100+(short?250:0)+(word?0:1800)+pause+Math.pow(limit-w,2)/32+best[j];
+  if(cost<best[i]){best[i]=cost;next[i]=j}
+ }
+ if(!Number.isFinite(best[0]))return[raw];
+ const result=[];for(let i=0;i<N;i=next[i])result.push(chars.slice(i,next[i]).join(''));
+ return result;
+}
 function owSpeechLabel(k,s){return k==='t'?'('+s.replace(/^\(/,'').replace(/\)$/,'')+')':s}
 function owPageDuration(b,D){const p=b.pages,weights=p.map(x=>Math.max(7,x.length+4)),sum=weights.reduce((a,c)=>a+c,0);return D*weights[b.page]/sum}
 function owPageAdvance(o,manual,D){const b=o.bb;if(!b||!b.pages||b.pages.length<2){owNext();return}if(b.page+1<b.pages.length){b.page++;b.pageAt=o.st;b.a=0;b.sd=null;b.R=null;o.ol=null;return}owNext()}
@@ -6530,7 +6556,7 @@ function ow65Mouth(o,cx,cy,toS){let[x,y]=ow65Source(o.ow65Time);if(o.g){x+=(cx-.
 // Keep the six original faces clear in the two reported opening shots. Source units
 // are width-normalised (video 1152x768, poster 1536x1024), just like the actual camera.
 function owFaceZones(cut,o,toS){
- const src=cut===45?[[.04,.355,.202,.495],[.373,.264,.565,.418],[.587,.191,.735,.344],[.771,.294,.912,.435]]:cut===65?(Number.isFinite(o.ow65Time)?[[.27,.153,.617,.418],[.21,.055,.74,.225]]:[[.313,.151,.582,.398],[.624,.117,.715,.211]]):[];
+ const src=cut===45?[[.04,.355,.202,.495],[.373,.264,.565,.418],[.587,.191,.735,.344],[.771,.294,.912,.435]]:cut===65?(Number.isFinite(o.ow65Time)?[[.27,.153,.617,.418],[.21,.055,.74,.225]]:[[.313,.151,.582,.398],[.624,.117,.715,.211]]):cut===23?[[.55,.20,.82,.44]]:cut===24?[[.105,.22,.48,.54]]:[];
  if(!src.length)return [];
  let dx=0,dy=0,anchor=null;
  if(cut===45){let ax=378/1536,ay=398/1536;if(Number.isFinite(o.ow45Time)){const q=cl(o.ow45Time*4,0,24),i=Math.floor(q),u=q-i,a=OW45M[i],b=OW45M[Math.min(i+1,24)];ax=(a[0]+(b[0]-a[0])*u)/1152;ay=(a[1]+(b[1]-a[1])*u)/1152}
@@ -6559,18 +6585,20 @@ function owBub(g,b,toS,al){const[,k,raw,T,f,,e0]=b.S,s=owSpeechLabel(k,b.pages?.
  if(nr){L=owBl(g,s,Math.min(W*.8,560));w=Math.max(...L.map(q=>g.measureText(q).width))+44;h=L.length*lh+20}
  else{({z,lh,L,w,h}=owFitBubble(g,k,s,pt,z0,e.nm));g.font=`${sh?900:700} ${z}px "Gothic A1",sans-serif`}
  const aunt=b.S[0]===45&&k==='s'&&e.nm==='아주머니'&&o.cut===45&&o.ow45XY,follow=aunt||(b.S[0]===69&&k==='s'&&o.cut===69&&o.ow69XY);
+ const quiet=k==='s'&&(o.cut===23||o.cut===24),mouth=quiet?toS(...(o.cut===23?[1055*OWQ,580*OWQ]:[565*OWQ,650*OWQ])):null;
  let cx=pt?W/2:W*f[0],cy=pt&&!nr?H*(f[1]>.5?.8:.17):H*f[1];
- if(follow){const [mx,my]=follow,side=mx+w*.78+26<W-12?1:-1;cx=mx+side*(w*.27+26);cy=my+(my>=h+42?-1:1)*(h/2+28);if(aunt){cx=mx+w*.13;cy=my-h/2-Math.min(H*.24,88)}}else if(!nr&&!e.o&&T){const [mx,my]=toS(T[0]*OWQ,T[1]*OWQ);if(Math.abs(cx-mx)<w/2+13&&Math.abs(cy-my)<h/2+24){cy=my+(my>H*.43?-1:1)*(h/2+Math.min(H*.14,54))}}
+ if(quiet){const face=owFaceZones(o.cut,o,toS)[0],gap=w*.54+10;cx=o.cut===23?face[0]-gap:face[2]+gap;cy=mouth[1]-h/2-28}
+ else if(follow){const [mx,my]=follow,side=mx+w*.78+26<W-12?1:-1;cx=mx+side*(w*.27+26);cy=my+(my>=h+42?-1:1)*(h/2+28);if(aunt){cx=mx+w*.13;cy=my-h/2-Math.min(H*.24,88)}}else if(!nr&&!e.o&&T){const [mx,my]=toS(T[0]*OWQ,T[1]*OWQ);if(Math.abs(cx-mx)<w/2+13&&Math.abs(cy-my)<h/2+24){cy=my+(my>H*.43?-1:1)*(h/2+Math.min(H*.14,54))}}
  const grow=(sh||tb?1.05:1)*1.07,padx=nr?(pt?10:44):Math.max(follow||o.cut===45||o.cut===65?12:pt?10:44,(grow-1)*w/2+8),pady=nr?14:Math.max(14,((sh||tb?1.08:1)*1.07-1)*h/2+8);
  let nw=0;if(e.nm&&!nr){g.save();g.font='900 14px "Gothic A1",sans-serif';nw=g.measureText(e.nm).width+20;g.restore()}
  // The name plate is outside the bubble, so reserve its own top/side space at max pop and wobble.
  const tagTop=nw?Math.max(pady,(1.075-1)*h/2+17*1.075+11):pady,tagLo=nw?Math.max(w/2+padx,10+1.075*Math.max(0,w/2-12)):w/2+padx,tagHi=nw?Math.min(W-w/2-padx,W-10-1.075*Math.max(0,nw-w/2+12)):W-w/2-padx;
  cx=cl(cx,tagLo,tagHi);const yLo=h/2+(follow?tagTop:Math.max(tagTop,nr||cx<W*.7?14:58)),yHi=H-h/2-pady;cy=cl(cy,yLo,yHi);
- if(!nr&&(o.cut===45||o.cut===65)){const sf=owFaceZones(o.cut,o,toS),sp=aunt||(!e.o&&T?toS(T[0]*OWQ,T[1]*OWQ):null);[cx,cy]=owFaceSafe(cx,cy,w,h,nw,sh,tb,tagLo,tagHi,yLo,yHi,sf,sp)}
+ if(!nr&&(o.cut===45||o.cut===65||quiet)){const sf=owFaceZones(o.cut,o,toS),sp=mouth||aunt||(!e.o&&T?toS(T[0]*OWQ,T[1]*OWQ):null);[cx,cy]=owFaceSafe(cx,cy,w,h,nw,sh,tb,tagLo,tagHi,yLo,yHi,sf,sp)}
  b.R=[cx-w/2,cy-h/2-(nw?17:0),Math.max(w,nw?12+nw:0),h+(nw?17:0)];
  if(nr){const q=Math.min(1,a/.35),y=(1-q)*(1-q)*18;g.globalAlpha=al*q;g.translate(cx,cy+y);g.fillStyle='#120c12e6';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2,-h/2,w,h,4);g.fill();g.stroke();g.fillStyle='#fff3d8';L.forEach((l,i)=>g.fillText(l,0,-h/2+10+lh*(i+.74)));g.restore();return}
  const q=pop(Math.min(1,a/.22));g.translate(cx+(sh&&a<.5?rr(-2,2):0),cy+Math.sin(o.t*1.7+cx)*1.6);g.scale(q,q);
- let[tx,ty]=follow?follow:o.cut===65?(o.ow65XY||toS(752*OWQ,505*OWQ)):e.o?[T[0]>800?W+40:-40,T[1]/1024*H]:toS(T[0]*OWQ,T[1]*OWQ);tx-=cx;ty-=cy;const bk=.42*z/16.5*(sh?.79:1);const sd=follow||o.cut===45||o.cut===65?bubSd(w,h,tx,ty):b.sd||(b.sd=pt&&!e.o?[false,1,ty<-h*.5?-1:1]:bubSd(w,h,tx,ty));bubA(g,sh?1:tb?2:0,w,h,0,0,tx,ty,bk,sh?46:42,0,sd);g.fillStyle=k==='t'?'#5a4a58':'#1a1012';L.forEach((l,i)=>g.fillText(l,0,-L.length*lh/2+lh*(i+.73)));if(e.nm){g.font='900 14px "Gothic A1",sans-serif';const nw=g.measureText(e.nm).width+20;g.fillStyle='#140e1af2';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2+12,-h/2-17,nw,23,6);g.fill();g.stroke();g.fillStyle='#ffe3a0';g.fillText(e.nm,-w/2+12+nw/2,-h/2-.5)}g.restore()}
+ let[tx,ty]=mouth||(follow?follow:o.cut===65?(o.ow65XY||toS(752*OWQ,505*OWQ)):e.o?[T[0]>800?W+40:-40,T[1]/1024*H]:toS(T[0]*OWQ,T[1]*OWQ));tx-=cx;ty-=cy;const bk=.42*z/16.5*(sh?.79:1);const sd=quiet||follow||o.cut===45||o.cut===65?bubSd(w,h,tx,ty):b.sd||(b.sd=pt&&!e.o?[false,1,ty<-h*.5?-1:1]:bubSd(w,h,tx,ty));bubA(g,sh?1:tb?2:0,w,h,0,0,tx,ty,bk,sh?46:42,0,sd);g.fillStyle=k==='t'?'#5a4a58':'#1a1012';L.forEach((l,i)=>g.fillText(l,0,-L.length*lh/2+lh*(i+.73)));if(e.nm){g.font='900 14px "Gothic A1",sans-serif';const nw=g.measureText(e.nm).width+20;g.fillStyle='#140e1af2';g.strokeStyle='#e8c98a';g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2+12,-h/2-17,nw,23,6);g.fill();g.stroke();g.fillStyle='#ffe3a0';g.fillText(e.nm,-w/2+12+nw/2,-h/2-.5)}g.restore()}
 const owFC={};function owC(c){const C=OWC[c];if(c<60&&!owHas(c))return C;return owFC[c]||(owFC[c]={p:[[0,0]],s:C.s,tw:0,bg:C.bg,fl:C.fl,hope:C.hope,quake:C.quake})}
 function owDraw(dt){const o=OW,c=$('sc'),g=scx;if(!$('sc').offsetWidth)return;if(c.width!==W*DP||c.height!==H*DP){c.width=W*DP;c.height=H*DP}const gd=Math.min(DP,1.5),gw=Math.round(W*gd),gh=Math.round(H*gd);if(o.c.width!==gw||o.c.height!==gh){o.c.width=gw;o.c.height=gh}
  // 컷 넘기기
@@ -8293,7 +8321,7 @@ const J0=jArt;jArt=function(g,p){if(p.a!=='jwk'&&p.a!=='jsp'&&!(p.a==='bed'&&JG(
 // ===== 그림 효과 =====  스킬 k1~k28, 타격 h1~h8, 날아가는 빛 p1~p3 q1~q4. 효과 하나가 여섯 장면이다
 const FXO=typeof window!=='undefined'&&window.FXD||null,GXI={};
 function gxI(k){if(!FXO)return null;let e=GXI[k];if(e)return e.ok?e:null;const d=FXO.f[k];if(!d)return null;e=GXI[k]={m:new Image(),d,ok:0};e.m.onload=()=>(e.m.decode?e.m.decode():Promise.resolve()).catch(()=>0).then(()=>{e.ok=1});e.m.src='data:image/webp;base64,'+d[0];return null}
-const HTW=[],gxO={};function gxJ(k,u){let e=gxO[k];if(e)return e.ok?e.m:null;if(!u)return null;e=gxO[k]={m:new Image(),ok:0};e.m.onload=()=>(e.m.decode?e.m.decode():Promise.resolve()).catch(()=>0).then(()=>{e.ok=1;if(/^(thf|arc)\d[am]$/.test(k)){fcK='';for(const f of HTW.splice(0))f()}});e.m.src='data:image/webp;base64,'+u;return null}
+const HTW=[],gxO={};function gxJ(k,u){let e=gxO[k];if(e)return e.ok?e.m:null;if(!u)return null;e=gxO[k]={m:new Image(),ok:0};e.m.onload=()=>(e.m.decode?e.m.decode():Promise.resolve()).catch(()=>0).then(()=>{e.ok=1;if(/^(thf|arc)\d(?:[am]|ah)$/.test(k)){fcK='';for(const f of HTW.splice(0))f()}});e.m.src='data:image/webp;base64,'+u;return null}
 // 기준점 [가로, 세로, 반지름]. 그림 한 칸이 512일 때
 const GXM={k1:[256,243,178],k2:[330,256,200],k3:[250,325,165],k4:[258,285,175],k5:[256,305,180],k7:[253,330,175],k8:[256,345,185],k9:[95,256,350],k10:[256,315,175],k11:[256,256,180],k12:[255,350,180],k13:[255,335,165],k14:[256,365,170],k15:[256,345,150],k16:[256,325,185],k17:[256,256,170],k18:[256,320,145],k19:[256,335,180],k20:[256,388,160],k21:[400,256,350],k22:[256,250,185],k23:[256,325,185],k24:[256,270,190],k25:[130,256,320],k26:[400,265,350],k27:[256,300,165],k28:[256,256,190],h1:[256,256,165],h2:[256,256,165],h3:[256,256,185],h4:[256,240,185],h5:[256,256,190],h6:[256,256,190],h7:[250,330,150]};
 function gxD(g,k,f,x,y,z,nc){const e=gxI(k);if(!e)return 0;const[,x0,y0,cw,ch,w,h]=e.d,A=GXM[k]||[x0+cw/2,y0+ch/2],n=nc||3;g.imageSmoothingQuality='high';g.drawImage(e.m,(f%n)*w,(f/n|0)*h,w,h,x+(x0-A[0])*z,y+(y0-A[1])*z,cw*z,ch*z);return 1}
@@ -8432,7 +8460,8 @@ const s0=ivSlot;ivSlot=function(s,sl){if(P.gear[s]||!FXO)return s0(s,sl);return 
 const n0=gSign,GK_=['adv','mag','mer','pal','thf','ass','bar','are','smi','hun','nec','mur'];gSign=function(g,n,k,dx){const i=GK_.indexOf(k),m=FXO&&gxJ('g',FXO.g[0]);if(i<0||!m){n0(g,n,k,dx);return}const Y=(66-dx)*.5,big=GHQ[k]===n,dr=(j,x,y,h)=>{const[X,V,w,H_]=FXO.g[1][j],W_=h*w/H_;g.drawImage(m,X,V,w,H_,x-W_/2,y,W_,h)};g.save();g.imageSmoothingQuality='high';dr(i+12,dx-64,Y-88,64);if(big)dr(i+12,dx+50,Y-112,64);const h=big?94:80;if(k!=='mer'||!eaDraw(g,'sign',dx-8,Y-(big?118:104)-h*.56,h,0))dr(i,dx-8,Y-(big?118:104)-h*.56,h);g.restore()}}
 // ---- 두건 ----  표정은 원래 얼굴 그대로, 천만 새로 씌운다
 const gwNH=(k,cls)=>FXO&&FXO.h[k]&&(cls==='thf'||cls==='arc')?FXO.h[k]:0,GHC={};
-function gwHC(s,x,bk,k){const H_=FXO.h[k],y=bk?k+'b':k+'_'+s+'_'+x;if(GHC[y])return GHC[y];if(bk){const m=gxJ(k+'b',H_[2]);return m?GHC[y]=m:null}const a=gxJ(k+'a',H_[0]),b=gxJ(k+'m',H_[1]),im=hFc(s);if(!a||!b||!im)return null;const mk=()=>{const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d');g.imageSmoothingQuality='high';return[c,g]},[c,g]=mk(),[f,q]=mk(),[w,h,kk,fw]=HFD[s],z=217.5/fw;q.drawImage(im,(x%3)*w,(x/3|0)*h,w,h,150-w*z/2,253.44-kk*z,w*z,h*z);q.globalCompositeOperation='destination-in';q.drawImage(b,0,0);g.drawImage(a,0,0);g.drawImage(f,0,0);c._w=1;const L=Object.keys(GHC);if(L.length>24)for(const i of L)delete GHC[i];return GHC[y]=c}
+function gwHF(s,k,H_){const h=s===4&&FXO?.hh?.[k];return h?[k+'ah',h]:[k+'a',H_[0]]}
+function gwHC(s,x,bk,k){const H_=FXO.h[k],y=bk?k+'b':k+'_'+s+'_'+x;if(GHC[y])return GHC[y];if(bk){const m=gxJ(k+'b',H_[2]);return m?GHC[y]=m:null}const a=gxJ(...gwHF(s,k,H_)),b=gxJ(k+'m',H_[1]),im=hFc(s);if(!a||!b||!im)return null;const mk=()=>{const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d');g.imageSmoothingQuality='high';return[c,g]},[c,g]=mk(),[f,q]=mk(),[w,h,kk,fw]=HFD[s],z=217.5/fw;q.drawImage(im,(x%3)*w,(x/3|0)*h,w,h,150-w*z/2,253.44-kk*z,w*z,h*z);q.globalCompositeOperation='destination-in';q.drawImage(b,0,0);g.drawImage(a,0,0);g.drawImage(f,0,0);c._w=1;const L=Object.keys(GHC);if(L.length>24)for(const i of L)delete GHC[i];return GHC[y]=c}
 {const h0=hHead;hHead=function(g,cls,s,x,bk,mir,G,jl){const k=jl?'':gwHk(G,cls),c=k&&gwNH(k,cls)&&gwHC(s,x,bk,k);if(!c){h0(g,cls,s,x,bk,mir,G,jl);return}const z=(bk?32.6:32.8)/217.5;g.save();if(mir)g.scale(-1,1);g.imageSmoothingQuality='high';g.drawImage(c,-150*z+(bk?-.6:.2),-150*z,300*z,300*z);g.restore()}}
 // ---- 나라마다 다른 재판관 ----
 const JDN=['재판관 로더릭 경','재판관 마리골드','재판관 셀레스틴','재판관 바르톨로','재판관 엘라니엘','대사제 재판관 안셀모','군법관 힐데가르트','대법관 자파르','족장 재판관 우르가쉬','늪의 재판관 주자나','대장로 두르간','현자 부엉 호루','재판관 아스트리드','밤의 재판관 벨제린','마계 판관 릴리스라','사또 정약현','판관 포증도','봉행 츠키노 카에데'],JDR=['human','half','human','human','elf','human','human','human','orc','troll','dwarf','beast','human','dark','demon','human','human','human'],JDS='mwwmwmwmmwmmwmwmmw';
@@ -9342,7 +9371,7 @@ const DUI={ph:.86,cw:.572,mw:.53,mh:.6};
 const box=c=>{try{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=-1,t=h;for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>90){if(x<a)a=x;if(x>b)b=x;if(y<t)t=y}return b<0?null:[a,w-1-b,t]}catch(e){return null}},b0=bust;
 bust=function(c,id,m){b0(c,id,m);const i=c&&c.id;if(i!=='tkl'&&i!=='tkr'&&i!=='cvl'&&i!=='cvr')return;const L=i[2]==='l',s=c.style,k=L?'left':'right';if(!LS){s[k]='';return}const q=box(c);if(!q)return;const gW=$('g').offsetWidth,gH=$('g').offsetHeight,mw=hd1Id(id)&&c._hd1&&gH&&!/^globe:/.test(SCN||'')?Math.min(gW/gH<2?.45:DUI.mw,.45-10/gH):gH&&gW/gH<2?.45:DUI.mw,f=DUI.ph/480,z=Math.min(mw/(f*(c.width-q[0]-q[1])),DUI.mh/(f*(480-q[2])));s.setProperty('--k',z.toFixed(3));if((i==='tkl'||i==='tkr')&&/^globe:/.test(SCN||'')){s.removeProperty('--gaFitH');s.setProperty('--gaW',(480/(c.width-q[L?0:1])).toFixed(6));s.setProperty('--gaPad',(q[L?0:1]/480).toFixed(6));s[k]='calc(var(--globeEdge) - var(--gaHeight)*var(--gaPad))';gbQueue()}else s[k]=`calc(var(--di${L?'l':'r'}) + var(--sx) - var(--h)*${(f*z*(c.width-q[L?1:0])).toFixed(4)})`};
 let gbR=0;function gbQueue(){if(gbR)return;gbR=requestAnimationFrame(()=>{gbR=0;gbFit()})}
-function gbFit(){if(!LS||!/^globe:/.test(SCN||''))return;const g=$('g'),e=$('tk'),p=e.querySelector('.tb'),n=$('tkn');if(!e.classList.contains('on')||!p||!p.offsetWidth)return;const w=g.offsetWidth,h=g.offsetHeight,cs=getComputedStyle(g),px=k=>parseFloat(cs.getPropertyValue(k))||0,edge=Math.max(Math.max(px('--sal'),px('--sar'),g.classList.contains('stp')?44:0)+12,(w-h*(w>=1000?1.72:1.88))/2),bottom=h-12-px('--sab'),cut=Math.min(p.offsetTop-15,p.offsetTop+n.offsetTop-6),gap=w>=1000?14:w>=700?12:10,safeR=Math.max(px('--sar'),g.classList.contains('stp')?44:0)+12,safeL=Math.max(px('--sal'),g.classList.contains('stp')?44:0)+12,want=Math.round(Math.max(0,w-safeL-safeR)*.045),edgeR=Math.max(edge,safeR+want);let outer=p.offsetLeft+p.offsetWidth+15;
+function gbFit(){if(!LS||!/^globe:/.test(SCN||''))return;const g=$('g'),e=$('tk'),p=e.querySelector('.tb'),n=$('tkn');if(!e.classList.contains('on')||!p||!p.offsetWidth)return;const w=g.offsetWidth,h=g.offsetHeight,cs=getComputedStyle(g),px=k=>parseFloat(cs.getPropertyValue(k))||0,edge=Math.max(Math.max(px('--sal'),px('--sar'),g.classList.contains('stp')?44:0)+12,(w-h*(w>=1000?1.72:1.88))/2),bottom=h-12-px('--sab'),cut=Math.min(p.offsetTop-15,p.offsetTop+n.offsetTop-6),gap=w>=1000?14:w>=700?12:10,safeR=Math.max(px('--sar'),g.classList.contains('stp')?44:0)+12,safeL=Math.max(px('--sal'),g.classList.contains('stp')?44:0)+12,want=0,edgeR=Math.max(edge,safeR+want);let outer=p.offsetLeft+p.offsetWidth+15;
 e.style.setProperty('--globeShift','0px');
 for(const id of ['tkl','tkr']){const c=$(id);if(c.classList.contains('no'))continue;const L=id==='tkl',cw=c.width,ch=c.height,st=c.style,k=L?'left':'right',maxZ=h*DUI.ph*(parseFloat(st.getPropertyValue('--k'))||1)/ch;let d;try{d=c.getContext('2d').getImageData(0,0,cw,ch).data}catch(_){continue}const lo=new Int16Array(ch),hi=new Int16Array(ch);lo.fill(cw);hi.fill(-1);let mn=cw,mx=-1;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]){lo[y]=Math.min(lo[y],x);hi[y]=Math.max(hi[y],x);mn=Math.min(mn,x);mx=Math.max(mx,x)}if(mx<0)continue;
 const pl=p.offsetLeft,pr=pl+p.offsetWidth,pt=p.offsetTop,pb=pt+p.offsetHeight,nl=pl+n.offsetLeft,nr=nl+n.offsetWidth,nt=pt+n.offsetTop,nb=nt+n.offsetHeight,near=L?pl-9-gap:pr+9+gap;let found=null,best=Infinity;
@@ -11335,7 +11364,7 @@ function monsterTownV(v){return !!v&&(v.rg===14||fallenV(v))}
 {const o0=legacyOffer;legacyOffer=function(e,site=null){if(!EW&&(demonAt(pl)||site&&demonAt(site)))return false;return o0(e,site)};const e0=evSiteSafe;evSiteSafe=function(site,...a){if(!EW&&site&&demonAt(site))return false;return e0(site,...a)}}
 // ===== 쓰개 그림이 늦게 준비될 때 ===== 준비 전에는 옛 그림으로 그려진다. 준비되면 같은 화면만 다시 그린다
 // 그사이 그 캔버스에 다른 것을 그렸거나(표식이 바뀜), 창이 닫혔거나, 쓰개·직업이 바뀌었으면 아무것도 하지 않는다
-{const ok=(G,cls)=>{if(JG()||WKN)return true;const k=gwHk(G,cls);if(!k)return true;if(nhK(G,cls))return!!hIm('gh2','data:image/webp;base64,'+GH2.i);const h=gwNH(k,cls);if(!h)return true;const a=gxJ(k+'a',h[0]),m=gxJ(k+'m',h[1]);return!!(a&&m)};
+{const ok=(G,cls)=>{if(JG()||WKN)return true;const k=gwHk(G,cls);if(!k)return true;if(nhK(G,cls))return!!hIm('gh2','data:image/webp;base64,'+GH2.i);const h=gwNH(k,cls);if(!h)return true;const a=gxJ(...gwHF(fcS(),k,h)),m=gxJ(k+'m',h[1]);return!!(a&&m)};
 const later=(G,cls,live,draw)=>{const k=gwHk(G,cls),w=()=>{if(!live()||gwHk(G,cls)!==k)return;if(ok(G,cls))draw();else q()},q=()=>{(nhK(G,cls)?HWT:HTW).push(w)};q()};
 const b0=bust;bust=function(c,id,m){const t=c._ht={},r=b0.apply(this,arguments);if(id==='jg'&&P&&P.cls&&!(SCN&&{cafe:1,cafe2:1,street:1,truck:1,void:1,hosp:1,dseoul:1}[SCN])&&!ok(P.gear||{},P.cls)){const cls=P.cls,G=P.gear||{},tk=c.id==='tkl'||c.id==='tkr';later(G,cls,()=>c._ht===t&&P&&P.cls===cls&&P.gear===G&&(!tk||mode==='talk'&&!!tl&&c.className!=='no')&&c.isConnected,()=>{const e=t.e;bust(c,id,m);if(e)emo(c,...e)})}return r};
 const m0=emo;emo=function(c,...a){if(c._ht)c._ht.e=a;return m0.call(this,c,...a)};
@@ -11344,7 +11373,7 @@ const v0=wView;wView=function(c,cls,gear,mv){if(!c)return v0(c,cls,gear,mv);cons
 /*TEST*/
 }
 </script>
-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.010';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.011';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
 /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
 :root{
@@ -11476,11 +11505,7 @@ const v0=wView;wView=function(c,cls,gear,mv){if(!c)return v0(c,cls,gear,mv);cons
 }
 #g #ov.trd_ .trs:after{content:none!important}
 #g #ov.trd_ .trs b,#g #ov.trd_ .trs strong{color:var(--ui-gold)!important}
-#g #tk #tks,#g #rnk{
- background:#202336!important;border-image-source:url("ui/skin_button.webp")!important;
- border-image-slice:30 42 30 42 fill!important;border-image-width:6px 10px!important;
- border-image-repeat:stretch!important;clip-path:none!important;color:#fbefd7!important;
-}
+/* Opening skip uses the original dark slanted silhouette declared above. */
  /* Smaller service overlays and minigame chrome, native controls preserved. */
 #g #coU,#g #tuH,#g #tg.on{
  background-color:#1c1923!important;
@@ -12582,6 +12607,18 @@ html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkt{color:#f7f0e5!importa
 html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkn:not(:empty){color:#e9b985!important}
 html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkt{color:#e9f2f0!important}
 html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkn:not(:empty){color:#eacb92!important}
+/* One centered speaker name line above the exact existing two-line speech.
+   Portrait fitting, camera, text pagination, and choice callbacks unchanged; only the old fixed globe-right bias is zeroed. */
+html.ui-g-ready.ui-action-ready #g #tk.on:not(.nbk):not(.sy) #tkn:not(:empty){
+ position:static!important;inset:auto!important;float:none!important;flex:0 0 auto;
+ display:table!important;width:max-content!important;max-width:100%!important;
+ margin:0 auto 3px!important;padding:0 4px!important;text-align:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html.ui-g-ready.ui-action-ready #g #ov.cv .cvh{
+ padding-left:52px!important;padding-right:52px!important;text-align:center!important;
+}
+html.ui-g-ready.ui-action-ready #g #ov.cv .cvh b{margin-inline:auto!important;text-align:center!important}
 </style>
 </body>
 </html>
