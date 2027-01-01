@@ -1,0 +1,46 @@
+{
+  "official_base_commit": "be50a524ae6679146cc6bbfba4755cac87ec1759",
+  "version": "1.012",
+  "internal": 156,
+  "source": {
+    "sha256": "7a8a967f91ea53ffcaacc49c3cf77eb102dea4736e944ba8dffc579631e6900f",
+    "sha1prefix": "d5d0a9b95e",
+    "bytes": 4716341
+  },
+  "code_diff": {
+    "sha256": "05cdb3f99dc1dbaf86713bedb79d529a54f2056985ed3e54b167cafd6cd8c14e",
+    "sha1prefix": "1723b8110c",
+    "bytes": 36455
+  },
+  "append": {
+    "sha256": "577e29042c4d0f86a0deb903d029e9727540a7b64379dd0acf1baa1511949691",
+    "sha1prefix": "a3a46b1f28",
+    "bytes": 176020
+  },
+  "original_BGM_manifest": [
+    "26091d15bc",
+    32057385
+  ],
+  "expected_BGM_new_bytes": 32233405,
+  "prior_12_gains_exact": true,
+  "six_added_gains": {
+    "0step_snow_1": 4.07054012,
+    "0step_snow_2": 4.07052125,
+    "0step_snow_3": 4.07049459,
+    "0step_sand_1": 4.24519436,
+    "0step_sand_2": 4.07049138,
+    "0step_sand_3": 4.05488816
+  },
+  "attribution": {
+    "sha256": "7604bf8e29a6f29be74bb6b36f9f0790f0dfa3b732b76e7fa17b7510d01ee839",
+    "sha1prefix": "4f8283ff7d",
+    "bytes": 4582
+  },
+  "syntax_inline": 6,
+  "reverse_exact": true,
+  "manifest_pending": "BGM full original unavailable: official integrator must verify old original length and sha1 prefix, append exact bytes once, calculate new SHA1 prefix and SHA256, preserve all original bytes, update play and bgm manifest entries only; no final full BGM/ver claim",
+  "manifest_play_entry": [
+    "d5d0a9b95e",
+    4716341
+  ]
+}
