@@ -1,0 +1,34 @@
+diff --git a/play.html b/play.html
+index 6cf74e8..6a0d3b2 100644
+--- a/play.html
++++ b/play.html
+@@ -10127,7 +10127,9 @@ function coStationLanding(w){
+  for(const d of [1.25,1.55,1.85,2.15,2.45,2.75,3.15,3.55])for(let k=0;k<24;k++){
+   const a=k*Math.PI/12,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
+   if(g&&((x-gx)*g.o[0]+(y-gy)*g.o[1])>1.5||!good(x,y))continue;
+-  if(cOf(x,y)!==CONT[w.rg])continue;points.push({x,y,score:d+.12*Math.hypot(x-gx,y-gy)});
++  // 정류장 지붕 뒤에 내리면 주인공이 가려진다. 다른 자리가 있으면 그쪽에 내린다
++  const ux=(x-p.x-y+p.y)*32,uy=(x-p.x+y-p.y)*16,back=uy<6&&ux>-80&&ux<20?3:0;
++  if(cOf(x,y)!==CONT[w.rg])continue;points.push({x,y,score:d+.12*Math.hypot(x-gx,y-gy)+back});
+  }
+  points.sort((a,b)=>a.score-b.score);
+  for(const q of points){if(nav(q.x,q.y,gx,gy))return [q.x,q.y]}
+@@ -12709,7 +12711,7 @@ html.ui-g-ready #g :is(#ov,#tk,#vg,#svW) button:focus-visible{
+  outline:2px solid var(--g-accent)!important;outline-offset:2px;
+ }
+ html.ui-g-ready #g #ov :is(input,select,textarea),html.ui-g-ready #g #svW textarea{
+- background-color:#fffdf5!important;color:var(--g-ink)!important;border-color:var(--g-line)!important;
++ background-color:#fffdf5!important;color:#292a27!important;border-color:var(--g-line)!important;
+ }
+ /* Keep semantic good/bad, rarity and nation identity readable on ivory. */
+ html.ui-g-ready #g #ov :is(.up,.good){color:var(--g-good)!important}
+@@ -13430,6 +13432,9 @@ html.ui-g-ready.ui-action-ready #g :is(#qdn,#cs116SkillName){background:var(--ah
+ /* Only explicit mini-game roots and exact source-family overlays. No shared world modal restyle. */
+ html.ui-g-ready.ui-action-ready #g #vg .bx,html.ui-g-ready.ui-action-ready #g #ov:not(.cv):not(.trd_):not(.rel_) .win[data-ah-family]{background:#142019eb!important;border-image:none!important;border-color:#526454!important;box-shadow:0 6px 16px #080e0b7a!important;color:var(--ah-ink)!important;--gold:var(--ah-ink);--bone:var(--ah-ink);--dim:var(--ah-muted);--ln:#657466}
+ html.ui-g-ready.ui-action-ready #g #vg h3,html.ui-g-ready.ui-action-ready #g #ov .win[data-ah-family]>h2{color:var(--ah-ink)!important;background:none!important;border-image:none!important;box-shadow:none!important;text-shadow:0 1px 2px #101412!important}
++/* 밝은 기본 제목 띠·글자색 규칙이 더 세서 마차·일자리 제목과 마차 이동 안내가 바탕색에 묻혔다 */
++html.ui-g-ready.ui-action-ready #g #ov:not(.cv):not(.trd_):not(.rel_) .win[data-ah-family]:has(>h2):has(>.x)>h2{background:#142019!important;border-image:none!important;border-color:transparent!important;box-shadow:0 -12px 0 0 #142019!important}
++html.ui-g-ready.ui-action-ready #g #coU #coT{color:var(--ah-ink)!important;text-shadow:0 1px 2px #101412!important}
+ html.ui-g-ready.ui-action-ready #g #vg :is(h3 small,.b small,.cd span,.cd em),html.ui-g-ready.ui-action-ready #g #ov .win[data-ah-family] :is(p,small){color:var(--ah-muted)!important;text-shadow:none!important}
+ html.ui-g-ready.ui-action-ready #g #vg :is(.b,.cd),html.ui-g-ready.ui-action-ready #g #ov .win[data-ah-family] :is(.bt,.mgr button),html.ui-g-ready.ui-action-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i),html.ui-g-ready.ui-action-ready #g #rcv .go{background:var(--ah-tab) center/100% 100% no-repeat!important;border-image:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--ah-ink)!important;text-shadow:0 1px 2px #101412!important}
+ html.ui-g-ready.ui-action-ready #g #vg .cd{background-image:var(--ah-slot)!important}
