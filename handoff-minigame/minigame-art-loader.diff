@@ -1,0 +1,71 @@
+--- a/play.html
++++ b/play.html
+@@ -2462,4 +2462,68 @@
+ }
+ function cups(b){b=b||50;if(TEST)return;let p=R()*3|0;const o=[0,1,2];win(`${X}<h2>야바위</h2><p id="mq">구슬이 든 컵을 잘 보세요. 맞히면 ${b*2}골드</p><canvas id="fc" width="640" height="300" style="width:100%;display:block;background:#2a1c14;border-radius:8px;touch-action:none"></canvas><div class="row">${[50,200,1000].map(q=>`<button class="bt" data-q="${q}" ${P.gold>=q?'':'disabled'}>${q}골드 걸기</button>`).join('')}</div>`);const g=$('fc').getContext('2d'),c=$('fc');let st=0,sw=null,n=0,bet=0,t=0,lt=performance.now(),up=1,ch=-1;const cupAbort=new AbortController();let cupArt=null,cupReady=null;cupArtLoad(cupAbort.signal).then(a=>{if(!a)return;if(cupAbort.signal.aborted||$('fc')!==c)a.dispose();else cupReady=a});const mx=9,dr=()=>{if($('fc')!==c){cupAbort.abort();if(cupReady)cupReady.dispose();return}if(st===0&&cupReady)cupArt=cupReady;const T=performance.now(),dt=Math.min(.05,(T-lt)/1000);lt=T;t+=dt;if(st===1){up=Math.max(0,up-dt*2);if(!up&&!sw){if(n>=mx){st=2;$('mq').textContent='어느 컵일까? 눌러 보세요'}else{const a=R()*3|0,d=(a+1+(R()*2|0))%3;sw={a,d,t:0};n++;sfx('sw')}}if(sw){sw.t+=dt*(2.6+n*.32+bet/900);if(sw.t>=1){const x=o[sw.a];o[sw.a]=o[sw.d];o[sw.d]=x;sw=null}}}if(st===3)up=Math.min(1,up+dt*3);g.clearRect(0,0,640,300);if(cupArt)cupArtDraw(g,cupArt,0,0,0,false,true);const pos=i=>130+i*190;for(let i=0;i<3;i++){let x=pos(i),y=210;if(sw&&(sw.a===i||sw.d===i)){const j=sw.a===i?sw.d:sw.a,k=sw.t*sw.t*(3-2*sw.t);x+=(pos(j)-x)*k;y+=Math.sin(sw.t*3.14)*(sw.a===i?34:-34)}const id=o[i],sh=st===3?(ch===i||id===p):id===p;const l=sh?up*90:0;const ball=id===p&&(st===0||st===3||up>0);if(cupArt){cupArtDraw(g,cupArt,x,y,l,ball);continue}if(ball)el(g,x,y+4,20,20,'#e0402a',OL,4);Pa(g,`M${x-56} ${y+26-l}L${x-38} ${y-86-l}H${x+38}L${x+56} ${y+26-l}Z`,'#b8863a',OL,5);ln(g,[x-50,y-6-l,x+50,y-6-l],'#7a5424',6)}requestAnimationFrame(dr)};dr();$('ov').querySelectorAll('[data-q]').forEach(q=>q.onclick=()=>{if(st!==0&&st!==3)return;bet=+q.dataset.q;if(P.gold<bet)return;P.gold-=bet;if(cupReady)cupArt=cupReady;n=0;st=1;up=1;ch=-1;$('mq').textContent=`${bet}골드! 눈을 떼지 마세요`});c.addEventListener('pointerdown',e=>{if(st!==2)return;const r=c.getBoundingClientRect(),i=cl(Math.floor((ROT?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)*3),0,2);ch=i;st=3;const ok=o[i]===p;if(ok)P.gold+=bet*2;$('mq').textContent=ok?`맞혔다! +${bet}골드`:'꽝. "아이고, 아까워라!"';sfx(ok?'leg':'no');save()})}
++// F33 후속: 팔씨름·룬 자물쇠·광장 연설 외부 그림. entry(승인 영수증)가 null이면 꺼져 있고 네트워크도 쓰지 않는다
++// 그림은 꾸밈일 뿐이다: 판정·입력·보상·시간은 기존 함수가 그대로 맡고, 여기서는 화면 상태를 읽기만 한다
++const MGA_C6=Object.freeze([[0,0,768,340],[768,0,768,340],[0,342,768,340],[768,342,768,340],[0,684,768,340],[768,684,768,340]]),
++MGA_ART={
++ arm:{entry:null,w:1536,h:1024,cells:MGA_C6}, // 0 도전 1 팽팽 2 우세 3 크게 우세 4 밀림 5 크게 밀림
++ rune:{entry:null,w:1536,h:1024,cells:Object.freeze([[0,0,512,512],[512,0,512,512],[1024,0,512,512],[0,512,512,512],[512,512,512,512],[1024,512,512,512]])}, // 0 받침 1 바늘 고리 2 차갑다 3 미지근 4 따뜻 5 매우 따뜻
++ speech:{entry:null,w:1536,h:1024,cells:MGA_C6} // 0 시작 1 환호 2 썰렁 3 박수갈채 4 제법 5 싸늘
++};
++const MGA={key:'',url:'',set:null,ab:null,job:null,bad:{},tm:0,ok:0};
++function mgaDrop(){if(MGA.ab)MGA.ab.abort();if(MGA.set)MGA.set.dispose();Object.assign(MGA,{key:'',url:'',set:null,ab:null,job:null})}
++function mgaLoad(key){
++ const d=MGA_ART[key];if(!d.entry||TEST||document.hidden||MGA.bad[key]>performance.now())return Promise.resolve(false);
++ if(MGA.key===key&&MGA.job)return MGA.job;
++ mgaDrop();const ab=MGA.ab=new AbortController();MGA.key=key;
++ return MGA.job=(async()=>{let set=null;try{
++  const {createVisualReader}=await import('./ops/r2/worker-reader/visual-reader.mjs');if(ab.signal.aborted)return false;
++  const L=d.entry.logical;set=await createVisualReader({readerOrigin:'https://ojaegyu-visual-reader.gwanwoo3456.workers.dev',entries:[d.entry]}).loadSet([{logical:L,fallback:L}],{timeoutMs:7000,signal:ab.signal});
++  if(set.mode!=='remote')throw Error('fallback');
++  const im=new Image();im.src=set.urls[L];await im.decode();
++  if(ab.signal.aborted||MGA.ab!==ab||im.naturalWidth!==d.w||im.naturalHeight!==d.h)throw Error('size');
++  MGA.set=set;MGA.url=set.urls[L];return true
++ }catch(_){if(set)set.dispose();if(MGA.ab===ab){mgaDrop();MGA.bad[key]=performance.now()+30000}return false}})()
++}
++// 쓰지 않는 그림은 1분 뒤 메모리에서 내린다
++function mgaIdle(){clearTimeout(MGA.tm);MGA.tm=setTimeout(()=>{if(document.querySelector('[data-mga]'))mgaIdle();else mgaDrop()},60000)}
++// asp: 보여 줄 가로세로비. 칸보다 납작하면 위아래를 똑같이 덜어 낸다 (얼굴과 손은 가운데 띠에 있다)
++function mgaCell(e,key,i,asp){const d=MGA_ART[key],s=e.style;let[x,y,w,h]=d.cells[i];if(asp>w/h){const k=w/asp;y+=(h-k)/2;h=k}if(e.dataset.mga===key+i)return;e.dataset.mga=key+i;
++ s.backgroundImage=`url("${MGA.url}")`;s.backgroundRepeat='no-repeat';s.backgroundSize=`${d.w/w*100}% ${d.h/h*100}%`;s.backgroundPosition=`${d.w===w?0:x/(d.w-w)*100}% ${d.h===h?0:y/(d.h-h)*100}%`}
++// 창이 열리는 순간 그림이 이미 준비됐을 때만 넣는다. 도중에 끼워 넣어 단추가 밀리는 일이 없다. 자리가 모자라면 넣지 않는다
++function mgaStage(key,i){
++ const b=$('ov').firstElementChild,t=b&&b.querySelector('h2');if(!t||!MGA.url||MGA.key!==key||b.scrollHeight>b.clientHeight+1)return null;
++ const e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText='pointer-events:none;justify-self:center;margin:0 auto 6px;border-radius:8px;box-shadow:0 0 0 2px #7a6248';
++ const W_=b.clientWidth*.94,size=h=>{const w=Math.min(W_,Math.max(h*768/340,Math.min(340,h*4)));e.style.height=h+'px';e.style.width=w+'px';e.mgaA=w/h};let h=Math.min(150,Math.floor(W_*340/768));size(h);t.after(e);
++ const o=b.scrollHeight-b.clientHeight;if(o>0)size(h-=o+14);if(h<64||b.scrollHeight>b.clientHeight+1){e.remove();return null}
++ mgaCell(e,key,i,e.mgaA);mgaIdle();return e
++}
++// 가로 화면의 연설: 셋째 대답 오른쪽 빈자리에 겹치지 않게 놓는다. 단추 크기와 순서는 그대로다
++function mgaSide(key,i,q,q1){
++ const b=$('ov').firstElementChild,x=q1.offsetLeft;if(!MGA.url||MGA.key!==key||b.scrollHeight>b.clientHeight+1)return null;
++ const cs=getComputedStyle(b),pad=parseFloat(cs.paddingBottom),top=q.offsetTop+2,W_=Math.min(340,b.clientWidth-x-14),h0=b.clientHeight-top-10,add=Math.max(0,Math.min(118,W_*340/768)-h0);
++ b.style.paddingBottom=pad+add+'px';const o=b.scrollHeight-b.clientHeight;if(o>0)b.style.paddingBottom=Math.max(pad,pad+add-o-8)+'px';
++ const h=Math.min(150,b.clientHeight-(q.offsetTop+2)-10);if(h<60||W_<160||b.scrollHeight>b.clientHeight+1){b.style.paddingBottom='';return null}
++ const w=Math.min(W_,h*4),e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText=`position:absolute;pointer-events:none;left:${x+(W_-w)/2}px;top:${q.offsetTop+2}px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 0 0 2px #7a6248`;b.appendChild(e);mgaCell(e,key,i,w/h);mgaIdle();return e
++}
++function mgaArm(){
++ mgaLoad('arm');const z=$('mz'),k=$('mk'),e=mgaStage('arm',z?1:0);if(!e||!z||!k)return;let at=0;
++ const f=()=>{if(!e.isConnected||$('mz')!==z)return;const T=performance.now();if(T-at>140){const d=1-parseFloat(z.style.right)/100-(parseFloat(k.style.left)||0)/100,i=d>.16?3:d>.03?2:d<-.16?5:d<-.06?4:1;if(e.dataset.mga!=='arm'+i){at=T;mgaCell(e,'arm',i,e.mgaA)}}requestAnimationFrame(f)};f()
++}
++function mgaSpeech(h){
++ mgaLoad('speech');const m=/(\d)\/4 · 환호 (\d+)/.exec(h);let i;
++ if(m){const n=+m[2];i=m[1]==='1'?0:n>MGA.ok?1:2;MGA.ok=n}else i=h.includes('박수갈채!')?3:h.includes('제법이었다')?4:5;
++ const q=$('ov').querySelectorAll('[data-l]');if(q.length===3&&q[1].offsetTop===q[0].offsetTop&&q[2].offsetTop>q[1].offsetTop)mgaSide('speech',i,q[2],q[1]);else mgaStage('speech',i)
++}
++function mgaRune(){
++ const root=$('rlUI');mgaLoad('rune').then(ok=>{if(!ok||$('rlUI')!==root||!root||MGA.key!=='rune')return;
++  const D=$('rlDial'),S_=$('rlSelector'),W_=$('rlWarm'),L=['차갑다','미지근하다','따뜻하다','매우 따뜻하다'];if(!D||!S_||!W_)return;
++  mgaCell(D,'rune',0);Object.assign(D.style,{backgroundColor:'transparent',backgroundOrigin:'border-box',borderColor:'transparent',boxShadow:'none'});
++  mgaCell(S_,'rune',1);S_.style.borderColor='transparent';for(const b of S_.children)b.style.opacity=0;
++  const e=document.createElement('div');e.style.cssText='position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);pointer-events:none';D.appendChild(e);
++  const up=()=>mgaCell(e,'rune',2+Math.max(0,L.indexOf(W_.textContent.replace('열기: ',''))));up();new MutationObserver(up).observe(W_,{childList:true,characterData:true,subtree:true});mgaIdle()
++ })
++}
++{const w0=win;win=function(h){const r=w0.apply(this,arguments);if(!TEST&&typeof h==='string')try{
++ if(h.includes('id="rlUI"'))mgaRune();else if(h.includes('<h2>팔씨름</h2>'))mgaArm();else if(h.includes('<h2>광장 연설</h2>')||/<h2>(박수갈채!|제법이었다|싸늘한 광장)<\/h2>/.test(h))mgaSpeech(h)}catch(_){}return r}}
+ // ===== 지구본 =====
+ let GLB=null,gLon=0,gLat=0,gTx=null;function gTex(pol){const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.fillStyle='#e8f2fa';g.fillRect(0,0,512,256);g.drawImage(mapC,0,18,512,220);if(pol&&polC){g.globalAlpha=.55;g.drawImage(polC,0,18,512,220);g.globalAlpha=1}const p=(x,y,k,r)=>el(g,x/N*512,18+y/N*220,r,r,k,'#120c0e',1);for(const v of VIL)if(v.cap||P.vis[v.i])p(v.x,v.y,P.vis[v.i]?'#ffd84a':'#fff',v.cap?3:1.8);if(P.isg)p(P.isg[0],P.isg[1],'#ff4aa0',3.4);if(P.ship&&P.sx)p(P.sx,P.sy,'#fff',2.6);return g.getImageData(0,0,512,256).data}
