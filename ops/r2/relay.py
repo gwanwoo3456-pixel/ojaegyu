@@ -3,12 +3,12 @@ from pathlib import Path
 from asset_queue import preflight,canon
 from media_gate import validate
 from materialize import blob
-BATCH='hd-c34-1-next-private-1016'
-BASE='feee909371651e7aeced0967f1e0cc02096b4068'
-MH='89b013dcd1a465bc8b545846bd9080a28d986cbbb793cac6e7e7ab5dcbd89b02'
-TOTAL=3464806; LIMIT=TOTAL+65536; CHUNK=600000
-NAMES={f'c34_1_{k}.webp' for k in ('act','face','life','walk1','walk2')}
-REQ='ops/r2/relay/c34-1-request.json'; FINAL='ops/r2/relay/c34-1-final.json'
+BATCH='hd-c34-8-9-next-private-1016'
+BASE='52c04df0210865bd47705c57c26354fbc23a2070'
+MH='c62507854a8e748a0c6b926110264135ba1c959809db2f63265a35ff91d1e14c'
+TOTAL=7794262; LIMIT=TOTAL+65536; CHUNK=600000
+NAMES={f'{i}_{k}.webp' for i in ('c34_8','c34_9') for k in ('act','face','life','walk1','walk2')}
+REQ='ops/r2/relay/c34-8-9-request.json'; FINAL='ops/r2/relay/c34-8-9-final.json'
 def H(b):return hashlib.sha256(b).hexdigest()
 def need(ok,msg='relay rejected'):
  if not ok:raise ValueError(msg)
@@ -29,7 +29,7 @@ def hdr(raw,runid,attempt,cert):
  r=req(raw);need(re.fullmatch('[1-9][0-9]{0,20}',runid) and re.fullmatch('[1-9][0-9]{0,8}',attempt))
  return dict(request_sha256=H(raw),batch=BATCH,base=BASE,nonce=r['nonce'],run_id=runid,run_attempt=attempt,cert_sha256=H(cert),manifest_sha256=MH)
 def entries(m):
- need(H(m)==MH);o=j(m);need(set(o)=={'batch','team','entries'} and o['batch']==BATCH and o['team']=='npc' and len(o['entries'])==5)
+ need(H(m)==MH);o=j(m);need(set(o)=={'batch','team','entries'} and o['batch']==BATCH and o['team']=='npc' and len(o['entries'])==10)
  seen=set();n=0
  for e in o['entries']:
   need(set(e)=={'local','logical','sha256','bytes'} and e['local'].startswith('npc/') and e['logical']=='hd1/'+e['local'][4:] and e['local'][4:] in NAMES and e['local'] not in seen and hexn(e['sha256'],64) and type(e['bytes']) is int and 0<e['bytes']<=32*1024*1024)
@@ -100,7 +100,7 @@ def wait(repo,W,runid,attempt):
  approved=dict(enabled=True,batch=BATCH,base=BASE,data_commit=F['data_commit'],team_manifest_sha256={'npc':MH})
  (out/'approval.json').write_bytes(canon(approved));(out/'manifests'/'npc.json').write_bytes(m)
  for k,v in D.items():(out/'assets'/k).write_bytes(v)
- E=preflight(out/'assets',[out/'manifests'/'npc.json'],approved);need(len(E)==5);validate(E)
+ E=preflight(out/'assets',[out/'manifests'/'npc.json'],approved);need(len(E)==10);validate(E)
  (W/'final.json').write_bytes(f)
  print(json.dumps(dict(verified=len(E),bytes=TOTAL,data_commit=F['data_commit'],final_sha256=H(f),activated=False)))
 def local_pack(root,W,runid,attempt):
