@@ -1,0 +1,69 @@
+name: Read-only exact Worker116 HTTP proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/onehundredsixteen-public-proof.py'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-dedicated-worker-one-public-pilot
+  cancel-in-progress: false
+jobs:
+  proof:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check exact existing media scope and proof only
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = e2cd74bd8c7110cd149732275c4cc496986f001c
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/proof-git"
+          git -C "$RUNNER_TEMP/proof-git" init -q
+          git -C "$RUNNER_TEMP/proof-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/proof-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/proof-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/proof-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/proof-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/proof-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/proof-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-onehundredsixteen-proof.yml\nA\tops/r2/worker-reader/onehundredsixteen-public-proof.py\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/proof-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-onehundredsixteen.mjs f261d00e372fc89467b9d356657ae5f382d4d04ffc879b9e691317b131f833a6
+          check ops/r2/worker-reader/receipt-video3-verified.json 4f6bc137566b3e7d1f869c3c7b55bcd54467ce49b1d240961f0120b13df25df1
+          check ops/r2/worker-reader/manifest-video3-private.json 8016ec8788cbe8d251141264c2fb65034e5b905d772d018e2f9fd6e03622d6ed
+          check ops/r2/worker-reader/onehundredsixteen-release-request.json dd93375a4e57b02c166fb4d1599ef53787e5ec20ebdf82cd79c3d537d6085c64
+          check ops/r2/worker-reader/reader-onehundredtwelve.mjs 95e4fbba039a3bfb93d722b9e7a763956c02d8da49fa5e1176ad93cbffde63ae
+          check ops/r2/worker-reader/receipt-audio24-verified.json be19bdc4886cf258d7324a371392097d869aac808dfff434f658bbdc552ecf58
+          check ops/r2/worker-reader/onehundredsixteen-public-proof.py e53e7df1b7838cc8d5edd7cd3a343ce7e20f99c1f1932b0547b03727f09c7010
+          current=$(git -C "$RUNNER_TEMP/proof-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/proof-code"
+          for f in reader-onehundredsixteen.mjs receipt-video3-verified.json manifest-video3-private.json onehundredsixteen-release-request.json reader-onehundredtwelve.mjs receipt-audio24-verified.json onehundredsixteen-public-proof.py; do git -C "$RUNNER_TEMP/proof-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/proof-code/$f"; done
+          cd "$RUNNER_TEMP/proof-code"
+          node --check reader-onehundredsixteen.mjs
+          python3 -m py_compile onehundredsixteen-public-proof.py
+      - name: Read-only GET HEAD OPTIONS and range proof, no credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/proof-code"
+          current=$(git -C "$RUNNER_TEMP/proof-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          rc=0
+          python3 onehundredsixteen-public-proof.py > "$RUNNER_TEMP/proof.json" || rc=$?
+          cat "$RUNNER_TEMP/proof.json"
+          {
+            echo '## Worker116 read-only exact public proof'
+            echo 'No Worker deployment, no credentials, no game release.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/proof.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
