@@ -1,0 +1,116 @@
+{
+  "base_commit": "ae647e55e134a61af93d003cd359755715c823f6",
+  "base_source": {
+    "sha256": "7a8a967f91ea53ffcaacc49c3cf77eb102dea4736e944ba8dffc579631e6900f",
+    "sha1prefix": "d5d0a9b95e",
+    "bytes": 4716341
+  },
+  "base_manifest": {
+    "sha256": "09b1a93113e4300d193f4d82556679ab92a26658029f9dffb8ddd5f8e7e57e06",
+    "sha1prefix": "3e5acaffd0",
+    "bytes": 89241
+  },
+  "version": "1.013",
+  "internal": 157,
+  "versionless": {
+    "sha256": "e612ac7efdfb8236929da623a3ab400aeb87e54a51171ff6b614e028f16d454f",
+    "sha1prefix": "b83e95a136",
+    "bytes": 4725717
+  },
+  "inputs": {
+    "line-font-1012-final.diff": "58ed493dff5bb389374c3b25705b9a9341b761236e9e9d47f9a184039b75322d",
+    "hud-overlap-1012.diff": "a2820c5d75760e55630ff8d1b3bb745e6dc678f09b05c0c18decb3a0f9b138d4",
+    "rumor-1012.diff": "9915af7cc8ee3f4b740a91c3c2a488746d2399ef9268e3da4f301041facd9fe6",
+    "relationship-ui-1012.diff": "bf27114d9ae75261cb7849a21b602c6cefc0c878e7dc9e18059c6a0845a15fae"
+  },
+  "diff": {
+    "sha256": "78c22b387bd9a8815533d092f42fce23ac015ac9e8f6e30e477c2c1365c47338",
+    "sha1prefix": "3939ceb65d",
+    "bytes": 515299
+  },
+  "files": {
+    "play.html": {
+      "sha256": "d4be41faad2d068cbfb2cc154246a3a926f068c01520acebcfe27ac23bc585be",
+      "sha1prefix": "e38a21810c",
+      "bytes": 4725490
+    },
+    "ver.json": {
+      "sha256": "de828bf22aa7b10d8dffa91015866e78629814b9e32c229109507a5861151144",
+      "sha1prefix": "59bd36ddb6",
+      "bytes": 89393
+    },
+    "README.md": {
+      "sha256": "e948be51869afaff09bd731fe8faca63f7dcf277e8dad000320344cf2d4f2552",
+      "sha1prefix": "a18028ad83",
+      "bytes": 96
+    },
+    "font/LINESeedKR-Bd.woff2": {
+      "sha256": "57f95a6c2ce2ff6fa84e28f96bc5d29dcf5a7e308c9a25ed9541eacff3edfa56",
+      "sha1prefix": "994d9b1a90",
+      "bytes": 463480
+    },
+    "font/LINESeedKR-OFL.txt": {
+      "sha256": "f36b37f1821cbaf38cc9b0bfd3fa93c58b685390af6186802119ca0614e2187d",
+      "sha1prefix": "2ad72deb60",
+      "bytes": 4459
+    },
+    "font/LINESeedKR-Rg.woff2": {
+      "sha256": "709275188a8ef23040274490cd1fa048a02e9c441a238a4252837258cf8a43df",
+      "sha1prefix": "3bf8648b35",
+      "bytes": 523808
+    }
+  },
+  "core": 694,
+  "manifest_files": 1301,
+  "bgm_unchanged": [
+    "4d9eebc80f",
+    32233405
+  ],
+  "all_permutations_apply_reverse_equal": [
+    [
+      "line-font-1012-final.diff",
+      "hud-overlap-1012.diff",
+      "rumor-1012.diff"
+    ],
+    [
+      "line-font-1012-final.diff",
+      "rumor-1012.diff",
+      "hud-overlap-1012.diff"
+    ],
+    [
+      "hud-overlap-1012.diff",
+      "line-font-1012-final.diff",
+      "rumor-1012.diff"
+    ],
+    [
+      "hud-overlap-1012.diff",
+      "rumor-1012.diff",
+      "line-font-1012-final.diff"
+    ],
+    [
+      "rumor-1012.diff",
+      "line-font-1012-final.diff",
+      "hud-overlap-1012.diff"
+    ],
+    [
+      "rumor-1012.diff",
+      "hud-overlap-1012.diff",
+      "line-font-1012-final.diff"
+    ]
+  ],
+  "syntax_inline": 6,
+  "scope": [
+    "rumor 2 faces, cold fallback, existing sim preserved",
+    "HUD overlap Weather",
+    "LINE Seed KR + narrow date clamp",
+    "relationship ordinary display qualitative only, dynamic affinity toasts and dedicated relation info retained"
+  ],
+  "status": "local exact 4-scope native comparative QA complete; direct owner explicitly approved publication at 12:12 KST; no remote yet",
+  "relation_exact_after_3_diff": {
+    "sha256": "9a59da07f7826371efa0145b005c2b229a115e3625a1e35f59847e910367bd89",
+    "sha1prefix": "576032859c",
+    "bytes": 37930
+  },
+  "relation_separator_fix": "one unique neutral dangling divider only",
+  "native_notes": "Actual 14/14 recruitment success and 14/14 refusal parity, 9/14 complete dismissal/reinvite interactions; 5 grouped female submenu traversal not reached in either baseline or candidate, extracted all 14 callbacks pass. 97 P/RNG/save snapshots exact. Refer QA.md."
+}
