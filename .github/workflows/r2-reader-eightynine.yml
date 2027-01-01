@@ -1,0 +1,114 @@
+name: Approved ten NPC WebPs and existing seventy-nine reader
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/eightynine-release-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-dedicated-worker-one-public-pilot
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check exact approved ten-NPC-asset scope without environment secrets
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = 7c023e38e6b2f034af64ecc96acb41f45f23a424
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-eightynine.yml\nA\tops/r2/worker-reader/reader-eightynine.mjs\nA\tops/r2/worker-reader/receipt-c34-8-9-verified.json\nA\tops/r2/worker-reader/manifest-c34-8-9-private.json\nA\tops/r2/worker-reader/eightynine-deploy.py\nA\tops/r2/worker-reader/eightynine-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-eightynine.mjs bea58f7d5c01c7cd49d55b0a57676bd84eb87af75c16157516f4607a0403d0af
+          check ops/r2/worker-reader/receipt-c34-8-9-verified.json f626f091075428f582eb6c4ef6ebceeb4b7770d2f12e030842635a337fbdc1fc
+          check ops/r2/worker-reader/manifest-c34-8-9-private.json c62507854a8e748a0c6b926110264135ba1c959809db2f63265a35ff91d1e14c
+          check ops/r2/worker-reader/eightynine-deploy.py 95856c0e9cf827da0da4a1f3d876bba9a5e8a45f97f4e41249d7ff9a9c64356d
+          check ops/r2/worker-reader/eightynine-release-request.json 684f2874fb285992f9f5764a857a80708ce09c4e14724d7066cf4a2244ca0dca
+          check ops/r2/worker-reader/reader-seventynine.mjs 8d08129e878afe426dc31bd710d8038b5ea7f60a6bb8d13d7ff470dd9a02e20c
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-eightynine.mjs receipt-c34-8-9-verified.json manifest-c34-8-9-private.json eightynine-deploy.py eightynine-release-request.json reader-seventynine.mjs pilot-deploy.py; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-eightynine.mjs
+          python3 eightynine-deploy.py validate-local
+  deploy:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: r2-upload
+    steps:
+      - name: Recheck exact approved scope and current main without secret values
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = 7c023e38e6b2f034af64ecc96acb41f45f23a424
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-eightynine.yml\nA\tops/r2/worker-reader/reader-eightynine.mjs\nA\tops/r2/worker-reader/receipt-c34-8-9-verified.json\nA\tops/r2/worker-reader/manifest-c34-8-9-private.json\nA\tops/r2/worker-reader/eightynine-deploy.py\nA\tops/r2/worker-reader/eightynine-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-eightynine.mjs bea58f7d5c01c7cd49d55b0a57676bd84eb87af75c16157516f4607a0403d0af
+          check ops/r2/worker-reader/receipt-c34-8-9-verified.json f626f091075428f582eb6c4ef6ebceeb4b7770d2f12e030842635a337fbdc1fc
+          check ops/r2/worker-reader/manifest-c34-8-9-private.json c62507854a8e748a0c6b926110264135ba1c959809db2f63265a35ff91d1e14c
+          check ops/r2/worker-reader/eightynine-deploy.py 95856c0e9cf827da0da4a1f3d876bba9a5e8a45f97f4e41249d7ff9a9c64356d
+          check ops/r2/worker-reader/eightynine-release-request.json 684f2874fb285992f9f5764a857a80708ce09c4e14724d7066cf4a2244ca0dca
+          check ops/r2/worker-reader/reader-seventynine.mjs 8d08129e878afe426dc31bd710d8038b5ea7f60a6bb8d13d7ff470dd9a02e20c
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-eightynine.mjs receipt-c34-8-9-verified.json manifest-c34-8-9-private.json eightynine-deploy.py eightynine-release-request.json reader-seventynine.mjs pilot-deploy.py; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-eightynine.mjs
+          python3 eightynine-deploy.py validate-local
+      - name: Update only dedicated existing Worker and verify 89 exact public files
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          CLOUDFLARE_WORKER_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/union-code"
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          rc=0
+          python3 eightynine-deploy.py approved-reader-union > "$RUNNER_TEMP/union-safe-proof.json" || rc=$?
+          cat "$RUNNER_TEMP/union-safe-proof.json"
+          {
+            echo '## Ten explicitly approved NPC WebPs plus prior seventy-nine'
+            echo 'No game release, no public bucket, no other assets released.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/union-safe-proof.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
