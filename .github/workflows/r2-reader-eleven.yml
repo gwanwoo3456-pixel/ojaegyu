@@ -1,0 +1,114 @@
+name: Approved ten NPC WebPs and existing pilot reader
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/eleven-release-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-dedicated-worker-one-public-pilot
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check exact approved ten-asset scope without environment secrets
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = 7a40777ee689c1e99897efdda8b3cd6d546519f0
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-eleven.yml\nA\tops/r2/worker-reader/reader-eleven.mjs\nA\tops/r2/worker-reader/receipt-hd-10-verified.json\nA\tops/r2/worker-reader/union-deploy.py\nA\tops/r2/worker-reader/eleven-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-eleven.mjs 228bb70918d01df2a57e536f24c090921c73c866c4c5061573ba43245bc88df6
+          check ops/r2/worker-reader/receipt-hd-10-verified.json 786f238915c6d4bd24e75e78bc8cb2778c715ee43720fa00736738308230539a
+          check ops/r2/worker-reader/union-deploy.py 2d585e91046335e74c1df865ff9ef0fe4682dd6a824857278a8a0c244aca3b7c
+          check ops/r2/worker-reader/eleven-release-request.json 539ec34ea1d40d844151d8d29b147c2c3e322e39fcff1357a2f31fdd0d139a69
+          check ops/r2/worker-reader/reader-one-pilot.mjs d2a9603913a137fa1cd9a378e3af1a86f355c1322fef055515689daaef32dc70
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          check ops/r2/worker-reader/receipt-reconstructed-verified.json f481351a06c1a5dde6d87d790fd42de65635f1a5380d0769dc82ffd95c1beb13
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-eleven.mjs receipt-hd-10-verified.json union-deploy.py eleven-release-request.json reader-one-pilot.mjs pilot-deploy.py receipt-reconstructed-verified.json; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-eleven.mjs
+          python3 union-deploy.py validate-local
+  deploy:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: r2-upload
+    steps:
+      - name: Recheck exact approved scope and current main without secret values
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = 7a40777ee689c1e99897efdda8b3cd6d546519f0
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-eleven.yml\nA\tops/r2/worker-reader/reader-eleven.mjs\nA\tops/r2/worker-reader/receipt-hd-10-verified.json\nA\tops/r2/worker-reader/union-deploy.py\nA\tops/r2/worker-reader/eleven-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-eleven.mjs 228bb70918d01df2a57e536f24c090921c73c866c4c5061573ba43245bc88df6
+          check ops/r2/worker-reader/receipt-hd-10-verified.json 786f238915c6d4bd24e75e78bc8cb2778c715ee43720fa00736738308230539a
+          check ops/r2/worker-reader/union-deploy.py 2d585e91046335e74c1df865ff9ef0fe4682dd6a824857278a8a0c244aca3b7c
+          check ops/r2/worker-reader/eleven-release-request.json 539ec34ea1d40d844151d8d29b147c2c3e322e39fcff1357a2f31fdd0d139a69
+          check ops/r2/worker-reader/reader-one-pilot.mjs d2a9603913a137fa1cd9a378e3af1a86f355c1322fef055515689daaef32dc70
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          check ops/r2/worker-reader/receipt-reconstructed-verified.json f481351a06c1a5dde6d87d790fd42de65635f1a5380d0769dc82ffd95c1beb13
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-eleven.mjs receipt-hd-10-verified.json union-deploy.py eleven-release-request.json reader-one-pilot.mjs pilot-deploy.py receipt-reconstructed-verified.json; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-eleven.mjs
+          python3 union-deploy.py validate-local
+      - name: Update only dedicated existing Worker and verify 11 exact public files
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          CLOUDFLARE_WORKER_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/union-code"
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          rc=0
+          python3 union-deploy.py approved-reader-union > "$RUNNER_TEMP/union-safe-proof.json" || rc=$?
+          cat "$RUNNER_TEMP/union-safe-proof.json"
+          {
+            echo '## Ten explicitly approved NPC WebPs plus prior pilot'
+            echo 'No game release, no public bucket, no other assets released.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/union-safe-proof.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
