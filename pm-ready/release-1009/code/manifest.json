@@ -1,0 +1,42 @@
+{
+  "base_commit": "eb18257b151aaa0a7f8520d2f98bffcb1ee2ac48",
+  "base": {
+    "play.html": "fb4cf8546d42734063c0f8231f33c6f37572b12d7467872accdc241a86815f6d",
+    "ver.json": "7c51695fcff25e842474c781b02433a195905256864d93e5e682736dc4d33273",
+    "README.md": "7cb2657d08f30cacf8051d2354f2c01776f14101a954481645e1fb65f894b7d9"
+  },
+  "versionless": "8b81758ccb435c01e3223df3da9d7aae830e8f5092a5cf7c6fd351a1ab501b45",
+  "version": "1.009",
+  "internal": 153,
+  "play_diff": "53bd12c1783d2258c5234772b0d04b946805a95b5bd0823eb9f2b1aa69033d59",
+  "files": {
+    "play.html": {
+      "sha256": "f0ee91b77fbc95c33417f4fe0c97af3ce09ee30ac09f38c45dc905a2ce527e56",
+      "sha1prefix": "ae4e670519",
+      "bytes": 4701917
+    },
+    "ver.json": {
+      "sha256": "4b5c564ff4cc78f41f336f1280f7eb7df8729e25c27e98769d32807159f7b65d",
+      "sha1prefix": "d866fb2282",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "12bb8d9b423096aa9eefd934c6a05d8ee231585ab12a93cdaf043b385a00981c",
+      "sha1prefix": "995ecee556",
+      "bytes": 96
+    }
+  },
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html"
+  ],
+  "bgm_unchanged": true,
+  "syntax_inline": 6,
+  "forward_reverse_exact": true,
+  "scope": [
+    "monster routing missing attack and death, suspended legacy queue correction",
+    "hood cold redraw dialogue/bag, archer quiver gap P2"
+  ],
+  "status": "Local exact verified independent two-group standalone QA; combined both orders exact. Official deployment pending."
+}
