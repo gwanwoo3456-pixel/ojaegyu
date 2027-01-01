@@ -1,5 +1,9 @@
 name: Stage approved R2 asset batch (no release)
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/approved/active.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -7,8 +11,44 @@ concurrency:
   group: ojaegyu-r2-approved-assets
   cancel-in-progress: false
 jobs:
-  stage:
+  gate:
     if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      stage: ${{ steps.approval.outputs.stage }}
+    steps:
+      - name: Check changed enabled approval pin (no environment secrets)
+        id: approval
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p "$RUNNER_TEMP/r2-gate"
+          git -C "$RUNNER_TEMP/r2-gate" init -q
+          git -C "$RUNNER_TEMP/r2-gate" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/r2-gate" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/r2-gate" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/r2-gate" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/r2-gate" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/r2-gate" show "$GITHUB_SHA:ops/r2/approval_gate.py" > "$RUNNER_TEMP/approval_gate.py"
+          git -C "$RUNNER_TEMP/r2-gate" show "$GITHUB_SHA:ops/r2/approved/active.json" > "$RUNNER_TEMP/approval-after.json"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]
+            git -C "$RUNNER_TEMP/r2-gate" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "$BEFORE_SHA"
+            test "$(git -C "$RUNNER_TEMP/r2-gate" rev-parse FETCH_HEAD)" = "$BEFORE_SHA"
+            git -C "$RUNNER_TEMP/r2-gate" show "$BEFORE_SHA:ops/r2/approved/active.json" > "$RUNNER_TEMP/approval-before.json"
+            result=$(python3 "$RUNNER_TEMP/approval_gate.py" decide push "$RUNNER_TEMP/approval-after.json" "$RUNNER_TEMP/approval-before.json")
+          else
+            result=$(python3 "$RUNNER_TEMP/approval_gate.py" decide workflow_dispatch "$RUNNER_TEMP/approval-after.json")
+          fi
+          [[ "$result" == true || "$result" == false ]]
+          echo "stage=$result" >> "$GITHUB_OUTPUT"
+  stage:
+    needs: gate
+    if: needs.gate.outputs.stage == 'true' && github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: r2-upload
@@ -25,12 +65,19 @@ jobs:
           git -C "$RUNNER_TEMP/r2-repo" config remote.origin.partialclonefilter blob:none
           git -C "$RUNNER_TEMP/r2-repo" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "$GITHUB_SHA"
           test "$(git -C "$RUNNER_TEMP/r2-repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py; do
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py approval_gate.py; do
             git -C "$RUNNER_TEMP/r2-repo" show "$GITHUB_SHA:ops/r2/$f" > "$RUNNER_TEMP/r2-code/$f"
           done
           git -C "$RUNNER_TEMP/r2-repo" show "$GITHUB_SHA:ops/r2/approved/active.json" > "$RUNNER_TEMP/r2-approval.json"
           python3 -m py_compile "$RUNNER_TEMP/r2-code/"*.py
           python3 "$RUNNER_TEMP/r2-code/materialize.py" "$RUNNER_TEMP/r2-repo" "$RUNNER_TEMP/r2-approval.json" "$RUNNER_TEMP/r2-input"
+      - name: Recheck current main approval before any R2 request (no secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C "$RUNNER_TEMP/r2-repo" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin refs/heads/main
+          git -C "$RUNNER_TEMP/r2-repo" show FETCH_HEAD:ops/r2/approved/active.json > "$RUNNER_TEMP/r2-current.json"
+          python3 "$RUNNER_TEMP/r2-code/approval_gate.py" check "$RUNNER_TEMP/r2-approval.json" "$RUNNER_TEMP/r2-current.json"
       - name: Four parallel create-only uploads and complete readback
         shell: bash
         env:
