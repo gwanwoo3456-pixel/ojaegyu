@@ -1,8 +1,8 @@
-name: One-time private c34-22 HD relay staging
+name: One-time private c34-20 HD relay staging
 on:
   push:
     branches: [main]
-    paths: ['ops/r2/relay/c34-22-request.json']
+    paths: ['ops/r2/relay/c34-20-request.json']
 permissions:
   contents: read
 concurrency:
@@ -22,7 +22,7 @@ jobs:
           umask 077
           W="$RUNNER_TEMP/hd-relay-check"
           set -euo pipefail
-          test "$BEFORE_SHA" = 03d0e19336e6d95fd23082f2c51d4c6bd14d087f
+          test "$BEFORE_SHA" = 92c3a4e028fbd0df63be28f3d29a28a74344a4a7
           test "$GITHUB_RUN_ATTEMPT" = 1
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
@@ -33,7 +33,7 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
-          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nA\tops/r2/relay/c34-22-request.json\n' | LC_ALL=C sort)
+          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nA\tops/r2/relay/c34-20-request.json\n' | LC_ALL=C sort)
           test "$actual" = "$expected"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
@@ -42,13 +42,13 @@ jobs:
           check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
           check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
           check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
-          check ops/r2/relay.py 75f4f3a020030781ae9f94bccb4ea41e5fc8edd1594cf38f2920263c383a4fff
-          check ops/r2/relay/c34-22-request.json da093417846fa66ee0ee80953d9016da7959d4814030a801c9dd04499197fb75
+          check ops/r2/relay.py df926df3d6d6bde2538a98e4db5a40c9f8609ade7c0befefbbc150602738818a
+          check ops/r2/relay/c34-20-request.json 2c9239805f4b5ca9a46ea765c73da6bd9fc123b5e6ba9786caa6f05398defdff
           check ops/r2/relay_cert_publish.py a86f8bc9e337038cc2a114c1ad42c1e0146adfe88a9e6ce84f40b3dd226128c7
           for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py relay_cert_publish.py; do
             git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
           done
-          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/c34-22-request.json" > "$W/request.json"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/c34-20-request.json" > "$W/request.json"
           PYTHONPATH="$W/code" python3 -c 'import sys;from relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
   relay:
     needs: gate
@@ -67,7 +67,7 @@ jobs:
           umask 077
           W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           set -euo pipefail
-          test "$BEFORE_SHA" = 03d0e19336e6d95fd23082f2c51d4c6bd14d087f
+          test "$BEFORE_SHA" = 92c3a4e028fbd0df63be28f3d29a28a74344a4a7
           test "$GITHUB_RUN_ATTEMPT" = 1
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
@@ -78,7 +78,7 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
-          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nA\tops/r2/relay/c34-22-request.json\n' | LC_ALL=C sort)
+          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nA\tops/r2/relay/c34-20-request.json\n' | LC_ALL=C sort)
           test "$actual" = "$expected"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
@@ -87,13 +87,13 @@ jobs:
           check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
           check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
           check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
-          check ops/r2/relay.py 75f4f3a020030781ae9f94bccb4ea41e5fc8edd1594cf38f2920263c383a4fff
-          check ops/r2/relay/c34-22-request.json da093417846fa66ee0ee80953d9016da7959d4814030a801c9dd04499197fb75
+          check ops/r2/relay.py df926df3d6d6bde2538a98e4db5a40c9f8609ade7c0befefbbc150602738818a
+          check ops/r2/relay/c34-20-request.json 2c9239805f4b5ca9a46ea765c73da6bd9fc123b5e6ba9786caa6f05398defdff
           check ops/r2/relay_cert_publish.py a86f8bc9e337038cc2a114c1ad42c1e0146adfe88a9e6ce84f40b3dd226128c7
           for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py relay_cert_publish.py; do
             git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
           done
-          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/c34-22-request.json" > "$W/request.json"
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/c34-20-request.json" > "$W/request.json"
           PYTHONPATH="$W/code" python3 -c 'import sys;from relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
           openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$W/key.pem" 2>/dev/null
           openssl req -new -x509 -sha256 -days 1 -subj /CN=ojaegyu-private-hd-relay -key "$W/key.pem" -out "$W/cert.pem"
@@ -140,7 +140,7 @@ jobs:
           python3 "$W/code/queue_upload.py" "$W/input" "$W/verified.json"
           python3 - "$W" "$GITHUB_STEP_SUMMARY" <<'PY'
           import hashlib,json,pathlib,sys
-          w=pathlib.Path(sys.argv[1]);b=(w/'verified.json').read_bytes();v=json.loads(b);assert len(v['assets'])==5 and sum(x['bytes'] for x in v['assets'].values())==4347100
+          w=pathlib.Path(sys.argv[1]);b=(w/'verified.json').read_bytes();v=json.loads(b);assert len(v['assets'])==5 and sum(x['bytes'] for x in v['assets'].values())==3648418
           with open(sys.argv[2],'a') as f:
               f.write('## Private staged only — NOT published\n')
               f.write('Receipt SHA256 '+hashlib.sha256(b).hexdigest()+'; relay final SHA256 '+hashlib.sha256((w/'final.json').read_bytes()).hexdigest()+'\n\n    '+json.dumps(v,sort_keys=True)+'\n')
