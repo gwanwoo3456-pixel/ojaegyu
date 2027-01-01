@@ -1,0 +1,13 @@
+--- a/play.html
++++ b/play.html
+@@ -12034,6 +12034,10 @@
+  const a0=addPt;addPt=function(id){if(gp2Active().length&&gp2Size()>=6)return;return a0(id)};
+  const t0=ptUI;ptUI=function(){const a=gp2Active();if(!a.length)return t0();wl('동료',[('함께하는 일행 '+gp2Size()+'/6'),P.pt.length?['모험 동료','기존 모험 동료',t0]:null,...a.map(r=>[r.n,gp2DutyNow(r)?'맡은 일로 잠시 귀가':'비전투 동행',()=>gp2Info(r)])])};
+  const g0=gc_actorCollider;gc_actorCollider=function(p,...a){if(p?.k==='gp2'&&!p.hid)return{kind:'circle',x:p.x,y:p.y,r:.28,soft:true};return g0(p,...a)}
++ // 동행 주민도 동료 얼굴 줄에 보인다. 기존 주민 초상을 그대로 쓰고, 싸우지 않으므로 체력 막대는 없다. 저장은 읽기만 한다
++ const f0=ptHudPortraits;let gn=0;ptHudPortraits=function(){f0();if(!gn&&!P?.gpc2)return;const el=$('pty'),A=gp2Active(),K=A.map(r=>gp2Key(r.id,r.gen)),E=[...el.querySelectorAll('.ptGuest')];gn=A.length;for(const e of E)if(!K.includes(e.dataset.gp2))e.remove();
++  A.forEach((r,i)=>{let e=E.find(e=>e.dataset.gp2===K[i]&&e.isConnected);if(!e){if(!XT[r.id])gp2Visual(r);e=document.createElement('div');e.className='ptPortrait ptGuest';e.dataset.gp2=K[i];e.title=r.n;const c=document.createElement('canvas'),n=document.createElement('span'),s=document.createElement('canvas');c.width=c.height=112;c.setAttribute('aria-hidden','true');n.className='ptName';n.textContent=r.n.split(' ').pop();s.width=400;s.height=480;try{bust(s,r.id)}catch(_){}e._f={src:s,el:c,ok:0};e._t=-1;e.append(c,n);el.appendChild(e)}
++   if(T0>=e._t||T0<e._t-2){e._t=T0+.5;if(e._f.ok<6)gsFace(e._f);const d=gp2DutyNow(r);e.classList.toggle('ko',d);e.setAttribute('aria-label',r.n+(d?' 맡은 일로 잠시 귀가':' 비전투 동행'))}})};
+ }
+ 
+ // 별개 지역 인연: 여행 동료나 전투 동료가 아니다. 원래 역할, 위치, 일정과 퀘스트를 그대로 둔다.
