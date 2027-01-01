@@ -1,0 +1,25 @@
+--- a/play.html
++++ b/play.html
+@@ -4524,3 +4524,6 @@
+ // 지금 옷의 이름. 아직 못 받았으면 방금까지 입던 모습을 보여 준다
+-function otGo(cls,G){const a=G.a,k='ot_'+(loI(a)?'leather':OTG[Math.min(3,a.r|0)])+'_'+cls;if(!HRF[k]){const w=otIm(k,1),c=otIm(k,0);if(!w||!c)return otL&&otL.endsWith('_'+cls)&&HRF[otL]?otL:'';HRF[k]=otRaw(otN(k,1))[0].f.concat(otRaw(otN(k,0))[0].f)}if(P&&G===P.gear&&k!==otL){otL=k;for(const i in HIM)if(/^o[tb]/.test(i)){const K=[otN(k,1),otN(k,0)];if(!K.includes(i.slice(2))&&i!=='ob'+k)delete HIM[i]}for(const i in HRF)if(i.startsWith('ot_')&&i!==k)delete HRF[i]}return k}
++// 갈아입을 때는 몸·공격·스킬·초상이 모두 풀린 뒤 한꺼번에 바꾼다. 하나라도 늦거나 실패하면 입던 옷을 그대로 보인다
++const otSk=(k,cls)=>{const n=skNm(cls,k),d=n&&otRaw(n);return!n||d&&hIm('ot'+n,'data:image/webp;base64,'+d[1])};
++function otTidy(cls,...ks){const K=ks.flatMap(k=>['ot'+otN(k,1),'ot'+otN(k,0),'ot'+skNm(cls,k),'ob'+k]);for(const i in HIM)if(/^o[tb]/.test(i)&&!K.includes(i))delete HIM[i];for(const i in HRF)if(i.startsWith('ot_')&&!ks.includes(i))delete HRF[i]}
++let otW='';function otGo(cls,G){const a=G.a,k='ot_'+(loI(a)?'leather':OTG[Math.min(3,a.r|0)])+'_'+cls,old=otL&&otL!==k&&otL.endsWith('_'+cls)&&HRF[otL]?otL:'',me=P&&G===P.gear&&k!==otL;if(me&&old&&otW!==k){otW=k;otTidy(cls,old,k)}const s=!me||!old||otSk(k,cls),b=!me||!old||otBu(k);if(!HRF[k]){const w=otIm(k,1),c=otIm(k,0);if(!w||!c)return old;HRF[k]=otRaw(otN(k,1))[0].f.concat(otRaw(otN(k,0))[0].f)}if(me){if(!s||!b)return old;otL=k;otW='';otTidy(cls,k)}return k}
+ let RGB_={mag:1,sum:1,pal:1},bCl=(cls,G)=>{if(!WKN&&!JG()&&!HRG(G,cls)){const k=otGo(cls,G);if(k)return k}return'mo_'+cls},hPo=c=>c.replace(/^(mo|ot_[a-z]+)_/,'');if(window.HMD)Object.assign(HRF,HMD.f);
+@@ -4746,2 +4749,5 @@
+  if(skn)s=Object.assign({},s,{lv:0,mv:0,atk:a,back:bk});HLF=lf;if(nw&&!skn){if(q)rhQ(q,n,pc);if(rhK>=0&&RHR[rhK]){g.translate(0,-6);g.rotate(RHR[rhK]);g.translate(-7,6)}}if(!shel)gwCommonThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwMagicThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwRareThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwLegendThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwLeatherThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(!shel)gwBaseThfBehind75(g,o,s,q,n,bc,cls,a,bk,jl);if(q&&q[3])hWp(g,o,s,q,a,cls);const idle74Drawn=landIdle74Draw(g,idle74);if(!idle74Drawn)dr(B);g.save();g.translate(f[1],f[2]+br);if(nw&&!skn&&act&&HTL[act[0]])g.rotate(HTL[act[0]][act[1]]*(lf?-1:1));hHead(g,cls,st,x,bk,lf,G,jl);g.restore();if(!idle74Drawn)dr(A);if(q&&!q[3])hWp(g,o,s,q,a,cls);if(q&&q[6]&&!q[3]){g.save();g.beginPath();g.arc(q[6][0],q[6][1],q[6][2],0,TAU);g.clip();dr(B);g.restore()}if(!idle74Drawn)dr(F);if(!shel)gwHd(g,o,s,q,n,bc,cls,a,bk,jl);g.restore()}
++// 새 갑옷 그림을 기다리는 동안에는 손·무기 덧그림도 방금 입은 갑옷이 아니라 화면에 보이는 이전 옷의 등급에 맞춘다. 그리는 동안만 바꾸고 실제 장비와 저장은 그대로다
++{const h0=heroD;heroD=function(g,o,s){const G=P&&P.gear,a=G&&G.a,m=a&&!o.hg&&!WKN&&!JG()&&/^ot_(leather|common|magic|rare|legend)_/.exec(bCl(o.hc||P.cls,G)),t=m&&m[1];if(!t||t===(loI(a)?'leather':OTG[Math.min(3,a.r|0)])){h0(g,o,s);return}
++P.gear={...G,a:t==='leather'?{...a,r:0,lv:1}:{...a,r:OTG.indexOf(t),lv:Math.max(6,a.lv|0)}};try{h0(g,o,s)}finally{P.gear=G}}}
+ {const s0=sprD;sprD=function(g,k,o,s){if(k[2]==='_'&&k[0]==='j'&&k[1]==='g'&&hOn()&&HRF[o.hc||P.cls]){heroD(g,o,s);return}s0(g,k,heroLandSheathed(o,s)?Object.assign({},o,{wp:0}):o,s)};
+@@ -4757,3 +4763,7 @@
+ // 직업 고르기와 가방의 전신 그림: 그림이 늦게 풀리면 다시 그린다
+-{const v0=wView;wView=function(c,cls,gear,mv){v0(c,cls,gear,mv);if(!hCl('mo_'+cls)||!hCl(bCl(cls,gear||{}))||gear&&gear.a&&!JG()&&!WKN&&!bCl(cls,gear).startsWith('ot_')||!hMs()||!hFc(fcS()))HWT.push(()=>{if(c.isConnected)wView(c,cls,gear,mv)})}}
++// 고른 옷이 아직 안 풀려 이전 옷으로 그렸으면, 풀리는 대로 그 그림 한 장만 다시 그린다. 창과 고른 물건은 건드리지 않는다
++{const v0=wView,want=(cls,G)=>G&&G.a&&!JG()&&!WKN?'ot_'+(loI(G.a)?'leather':OTG[Math.min(3,G.a.r|0)])+'_'+cls:'',got=(cls,G)=>{const a=P.cls,b=P.gear;P.cls=cls;P.gear=G;try{return bCl(cls,G)}finally{P.cls=a;P.gear=b}},
++// 비교 그림을 그리느라 세계의 재규가 입은 옷이 바뀌지 않게, 그린 뒤 입은 옷 그림을 되돌려 놓는다
++keep=(cls,G,f)=>{if(G===P.gear)return f();const L=otL,h={...HIM},r=HRF[L];try{return f()}finally{if(L&&otL!==L&&r){const k=otL,K=['ot'+otN(k,1),'ot'+otN(k,0),'ot'+skNm(cls,k),'ob'+k],q=[otN(L,1),otN(L,0)].map(n=>'ot'+n);for(const i of K)if(!q.includes(i))delete HIM[i];for(const i in h)if(/^o[tb]/.test(i)&&!K.includes(i))HIM[i]=h[i];delete HRF[k];HRF[L]=r;otL=L}}};
++wView=function(c,cls,gear,mv){const k=c&&want(cls,gear);let ok=1;keep(cls,gear,()=>{v0(c,cls,gear,mv);if(k)ok=got(cls,gear)===k});if(!hCl('mo_'+cls)||!hCl(bCl(cls,gear||{}))||gear&&gear.a&&!JG()&&!WKN&&!bCl(cls,gear).startsWith('ot_')||!hMs()||!hFc(fcS()))HWT.push(()=>{if(c.isConnected)wView(c,cls,gear,mv)});const t=c&&(c._ld={}),p=P;if(!ok){const f=()=>{if(c._ld!==t||!c.isConnected||P!==p||want(cls,gear)!==k)return;if(!keep(cls,gear,()=>got(cls,gear)===k&&(wView(c,cls,gear,mv),1)))setTimeout(f,120)};setTimeout(f,120)}}}
+ 
