@@ -1,0 +1,49 @@
+diff --git a/play.html b/play.html
+index ef908de..da42f57 100644
+--- a/play.html
++++ b/play.html
+@@ -1336,22 +1336,22 @@ function rcUI(v){if(!rcOk(v))return;const s=rcStage(),id=rcId(),later=['나중
+  b.innerHTML='촌장 제안 내려놓기<small>보상도 벌점도 없다</small>';b.onclick=()=>{if(rcDrop(id,z))closeUI()};(h.nextElementSibling||h).after(b)}}
+ function doTake(q){if(!q){toast('지금 받을 수 있는 의뢰가 없다');return}talk(q.st,()=>{if(q.m||TEST){take1(q);return}win(`<h2>${q.n}</h2><p>목표: ${goal(q)}${nd(q)>1?' '+nd(q):''}</p><p>보상: 경험치 ${qx(q).toLocaleString()}, 골드 ${qg(q).toLocaleString()}${q.it?', 장비 1개 선택':''}</p><button class="bt p" id="u1">수락</button><button class="bt" id="u2">거절</button>`);{const z=(q.st||[]).filter(l=>l[0]===q.g).pop();cvSk(q.g,z?z[1]:'부탁 하나만 들어주게.')}on('u1',()=>{closeUI();take1(q)});on('u2',()=>{AU.on=false;closeUI();pads()})})}
+ function doTurn(q){if(q.mil===1){milTurn(q);return}const recState=P.q[q.id],canTurn=()=>q.rec?rcTurnable(q,recState):!!(recState&&P.q[q.id]===recState&&recState.s===1&&qq(q.id)===q&&rdy(q)&&legacyGenericTurnOK(q));if(!canTurn())return;talk(q.en,()=>{if(!canTurn())return;let its=[];if(q.it){const sl=shuf(['w','h','a','g','b','r']);if(R()<.7)sl.splice(sl.indexOf('w'),1),sl.unshift('w');its=sl.slice(0,3).map(s=>mkItem(Math.round(2+q.lv*.72),Math.min(q.it,rCap()),s))}
+- const fin=i=>{if(!canTurn())return false;closeUI();if(q.rec)P.fl.rec={...P.fl.rec,s:q.rec};if(QM[q.id])P.q[q.id]={s:2};else{delete P.q[q.id];if(q.id[0]==='v'){const[,v,n]=q.id.split('_');P.vq[v]=Math.max(P.vq[v]||0,+n+1)}}if(P.tr===q.id)P.tr=0;nodesDyn();const receipt={};payT(qg(q),q.legacyIsland?.issuer??(NPC[q.g]&&NPC[q.g].v),1,receipt);if(i)take(i);if(q.id==='m2')P.bike=1;P.fame+=q.m?5:1;{const a=NPC[q.g],vi=q.legacyIsland?.issuer??a?.v;if(vi!=null&&VIL[vi])addS(VIL[vi],q.gid?5:10)}if(q.gid){const o=gr(q.gid);P.gr[q.gid]=(P.gr[q.gid]||0)+1;const g=GLD.find(g=>g.id===q.gid);if(g.ev)mor(g.ev);if(gr(q.gid)>o)banner(GR[gr(q.gid)],g.n+' 승급');recalc()}else mor(q.m?3:2);if(q.ty==='conq')merit(14);sfx('lv');const xp=qx(q);gainX(xp);if(isP(q.g))fdUp(q.g,12,1,'quest');save();const n=takes(q.t).filter(x=>x.m)[0];if(n)doTake(n);return{receipt,xp}};
++ const fin=i=>{if(!canTurn())return false;closeUI();if(q.rec)P.fl.rec={...P.fl.rec,s:q.rec};if(QM[q.id])P.q[q.id]={s:2};else{delete P.q[q.id];if(q.id[0]==='v'){const[,v,n]=q.id.split('_');P.vq[v]=Math.max(P.vq[v]||0,+n+1)}}if(P.tr===q.id)P.tr=0;nodesDyn();const receipt={};payT(qg(q),q.legacyIsland?.issuer??(NPC[q.g]&&NPC[q.g].v),1,receipt);if(i)take(i);if(q.id==='m2')P.bike=1;P.fame+=q.m?5:1;{const a=NPC[q.g],vi=q.legacyIsland?.issuer??a?.v;if(vi!=null&&VIL[vi])addS(VIL[vi],q.gid?5:10)}if(q.gid){const o=gr(q.gid);if(o>=0)P.gr[q.gid]++;const g=GLD.find(g=>g.id===q.gid);if(g.ev)mor(g.ev);if(gr(q.gid)>o)banner(GR[gr(q.gid)],g.n+' 승급');recalc()}else mor(q.m?3:2);if(q.ty==='conq')merit(14);sfx('lv');const xp=qx(q);gainX(xp);if(isP(q.g))fdUp(q.g,12,1,'quest');save();const n=takes(q.t).filter(x=>x.m)[0];if(n)doTake(n);return{receipt,xp}};
+  win(`<h2>${q.n} 완료</h2><p>경험치 +${qx(q).toLocaleString()} · 골드 +${qg(q).toLocaleString()}</p>${its.length?`<p>보상 장비를 하나 고르세요.</p>${its.map((i,k)=>{const d=calc({...P.gear,[i.s]:i}).P-S.P;return`<button class="bt" data-r="${k}"><span class="c${i.r}">${i.n}</span><small>${RN[i.r]} ${SL[i.s]} · ${i.s==='w'?'공격력':i.s==='r'?'공격력 %':'방어력'} ${i.m}, ${i.af.map(([a,v])=>`${AF[a][0]} +${v}${AF[a][3]}`).join(', ')}</small><small class="${d>0?'up':'dn'}">전투력 ${d>=0?'+':''}${d}</small></button>`}).join('')}`:'<button class="bt p" id="u1">받기</button>'}`);
+  on('u1',()=>qdFin(q,fin));$('ov').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>qdFin(q,fin,its[+b.dataset.r]))})}
+ // ===== 의뢰를 마친 뒤 가벼운 안내 =====  지급은 기존 fin이 한다. 전후 값을 읽어 보여주기만 하고 저장하지 않는다
+ let qdEl=null,qdT=0;
+ function qdClose(){clearInterval(qdT);if(qdEl)qdEl.remove();qdEl=null}
+ function qdFin(q,fin,i){if(!(P.q[q.id]&&P.q[q.id].s===1&&qq(q.id)===q&&rdy(q)))return false;
+- const n=NPC[q.g],v=VIL[q.legacyIsland?.issuer??n?.v]||null,g=P.gold,f=P.fame,m=P.mor,s=v?sup(v):0;
++ const n=NPC[q.g],v=VIL[q.legacyIsland?.issuer??n?.v]||null,g=P.gold,f=P.fame,m=P.mor,s=v?sup(v):0,k=q.gid?gr(q.gid):-1;
+  const done=fin(i);if(!done||!done.receipt)return false; // 거절·오래된 완료 콜백은 보상 카드도 만들지 않는다
+- qdClose();try{qdShow(q,v,{g:P.gold-g,f:P.fame-f,m:P.mor-m,s0:s,s1:v?sup(v):0,receipt:done.receipt,xp:done.xp})}catch(e){console.warn(e)}return true}
++ qdClose();try{qdShow(q,v,{g:P.gold-g,f:P.fame-f,m:P.mor-m,s0:s,s1:v?sup(v):0,receipt:done.receipt,xp:done.xp,up:q.gid&&gr(q.gid)>k?`${GKN[q.gid]} ${GR[gr(q.gid)]} 승급`:''})}catch(e){console.warn(e)}return true}
+ // 메인·정복 의뢰, 이어지는 연출, 마왕·튜토리얼·전쟁·수배·적대 마을에서는 띄우지 않는다
+ function qdShow(q,v,d){const room=EW&&EW.in&&!EW.fight&&!EW.riot&&!EW.sea&&!EW.jail&&!EW.dg,unsafe=w=>w&&(w.hos||foe(own(w))||hated(w)||bty(w));
+  if(TEST||mode!=='play'||q.m||q.ty==='conq'||P.dk||P.tu||EW&&!room||D&&D.fight||pl.dead||unsafe(v))return;
+  const r1=x=>Math.round(x*10)/10,sg=x=>(x>0?'+':'')+x,me=P,at_=NPC[q.t],vt=at_&&at_.v!=null?VIL[at_.v]:v;if(unsafe(vt))return;
+  const r=d.receipt,detail=[r.adjusted!==r.base?`기본 ${r.base}→정책 ${r.adjusted}`:'',r.tax?`세금 -${r.tax}`:''].filter(Boolean).join(' · '),gold=(d.g===r.net?`골드 ${sg(r.net)}`:`의뢰 골드 ${sg(r.net)} · 잔액 ${sg(d.g)}`)+(detail?` (${detail})`:'');
+- const sum=[gold,`경험치 +${d.xp}`,v&&d.s1!==d.s0?`${v.n} 민심 ${d.s0}→${d.s1}`:'',r1(d.f)?`명성 ${sg(r1(d.f))}`:'',r1(d.m)?`${d.m>0?'선행':'악행'} ${sg(r1(d.m))}`:''].filter(Boolean).join(' · ');
++ const sum=[d.up,gold,`경험치 +${d.xp}`,v&&d.s1!==d.s0?`${v.n} 민심 ${d.s0}→${d.s1}`:'',r1(d.f)?`명성 ${sg(r1(d.f))}`:'',r1(d.m)?`${d.m>0?'선행':'악행'} ${sg(r1(d.m))}`:''].filter(Boolean).join(' · ');
+  const e=qdEl=document.createElement('div');e.id='qdn';e.setAttribute('role','status');
+  e.style.cssText='position:absolute;left:calc(8px + var(--sal));top:calc(128px + var(--sat));width:min(264px,44%,calc(100% - var(--sal) - var(--sar) - 238px));box-sizing:border-box;padding:4px 8px 8px;background:#1b1418ee;border:1px solid #7a5c3a;border-radius:8px;color:#efe4cd;font-size:12px;line-height:1.35;pointer-events:none';
+  e.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--gold)">의뢰 마침 · 다음은 자유</b><button data-q="x" aria-label="안내 닫기" style="width:36px;height:30px;background:none;border:0;color:inherit;font-size:18px">×</button></div><div id="qdm"></div><div style="display:flex;gap:4px;margin-top:6px">${[['next','다음 의뢰'],['gear','장비·상점'],['free','자유 모험']].map(([k,t])=>`<button data-q="${k}" style="flex:1;min-height:38px;padding:2px;background:#33262a;border:1px solid #6b5137;border-radius:6px;color:inherit;font:700 12px 'GameRound','Gothic A1',sans-serif">${t}</button>`).join('')}</div>`;
+@@ -1372,7 +1372,7 @@ function qdShow(q,v,d){const room=EW&&EW.in&&!EW.fight&&!EW.riot&&!EW.sea&&!EW.j
+   const b=ev.target.closest('button'),hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('button');
+   if(!d.cancel&&ev.button<=0&&b===d.b&&hit===d.b&&d.k===b.dataset.q&&Math.hypot(ev.clientX-d.x,ev.clientY-d.y)<12)act(ev)};
+  e.onclick=ev=>{if(!ev.target.closest('button'))return;ev.stopPropagation();if(!ev.detail)act(ev)};
+- $('hud').appendChild(e);
++ $('hud').insertBefore(e,$('ban'));
+  // 대화·창이 열려 있는 동안은 숨기고, 보이는 시간만 30초 센다
+  qdT=setInterval(()=>{if(P!==me||mode==='title'||left<=0)return qdClose();const on=mode==='play';e.style.display=on?'':'none';if(on)left-=.5},500)}
+ // ===== 설득 =====
+@@ -8348,7 +8348,7 @@ function mgL(id,h,ls,x){if(TEST||AU.on)return ls;const B=ls.filter(l=>Array.isAr
+  const np=l=>[l[0],l[1],l[2],'',l[4]],hint=L=>L.slice(0,2).map(l=>stripT(l[0]).replace(/^(의뢰|완료): /,'')).join(', ')+(L.length>2?` 외 ${L.length-2}개`:''),
+  sub=(t,L)=>()=>{sfx('ui');const go=n=>{const o=[...L.map(np)];o.push(['뒤로','',()=>{cvQ='-';mgW(id,h,ls,x)},'bk']);cvQ='-';wl(h,[`<b style="color:var(--gold)">${t}</b>`,...o],x);cvSk(id);mgZ()};go(0)};
+  let M;if(person){const G=mgG();const c=NPC[id],Q=B.filter(l=>MGQ.test(l[0])),C=B.filter(l=>MGC.test(l[0])),T=G<1?[]:B.filter(l=>MGT.test(l[0])).map(l=>/^세상/.test(l[0])?[l[0],'요즘 소식을 듣는다',...l.slice(2)]:l).sort((a,b)=>MGO(a)-MGO(b)),R_=B.filter(l=>![MGQ,MGC,MGT,MGX].some(r=>r.test(l[0])));
+-  M=[];if(Q.length===1)M.push([...Q[0].slice(0,3),'p',Q[0][4]]);else if(Q.length)M.push(['부탁을 듣는다',hint(Q),sub('부탁',Q),'p']);
++  M=[];const F=Q.filter(l=>/^완료: /.test(l[0]));for(const[A,t,u]of[[F,'의뢰를 보고한다','보고'],[Q.filter(l=>!F.includes(l)),'부탁을 듣는다','부탁']]){const p=M.length?'':'p';if(A.length===1)M.push([...A[0].slice(0,3),p,A[0][4]]);else if(A.length)M.push([t,hint(A),sub(u,A),p])}
+   const re=c&&MGS[c.sv];let k=re?R_.findIndex(l=>re.test(l[0])):-1;if(k<0)k=R_.findIndex(l=>!l[4]&&!MGB.test(l[0]));if(k>=0)M.push([...R_[k].slice(0,3),M.length?'':'p',R_[k][4]]);const se=M.length<3?R_.findIndex((l,i)=>i!==k&&/^(장비 팔기|맡긴 짐)/.test(l[0])):-1;if(se>=0)M.push(np(R_[se]));const O=R_.filter((l,i)=>i!==k&&i!==se&&(l[3]==='p'||G>=(MGB.test(l[0])?3:2)));
+   for(const l of C.slice(0,1))M.push([l[0],l[1]||(G<2?'떨다 보면 할 수 있는 일이 늘어난다':'가볍게 이야기를 나눈다'),l[2],M.length?'':'p',l[4]]);
+   const tu=P.tu&&P.tu.s==='p'&&P.tu.i&&!P.tu.gf;if(T.length===1)M.push(np(T[0]));else if(T.length)M.push(['친해지기',hint(T),sub('친해지기',T),tu?'p':'']);
