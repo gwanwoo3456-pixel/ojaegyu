@@ -1,0 +1,176 @@
+{
+  "enabled": false,
+  "receipt": null,
+  "entries": [
+    {
+      "logical": "environment-foley/truck-approach.wav",
+      "sha256": "76fe1c3bcd84bc349da32eaa0df33cfce925fa71d732b20513c9f1ada925e73c",
+      "bytes": 432224,
+      "contentType": "audio/wav",
+      "object": "assets/76fe1c3bcd84bc349da32eaa0df33cfce925fa71d732b20513c9f1ada925e73c/environment-foley/truck-approach.wav"
+    },
+    {
+      "logical": "environment-foley/truck-brake.wav",
+      "sha256": "fd18c49787bab543438ea4f3f6a24eeeca2c87980898a43dc438af3ae1f8869c",
+      "bytes": 358136,
+      "contentType": "audio/wav",
+      "object": "assets/fd18c49787bab543438ea4f3f6a24eeeca2c87980898a43dc438af3ae1f8869c/environment-foley/truck-brake.wav"
+    },
+    {
+      "logical": "environment-foley/truck-impact.wav",
+      "sha256": "a9921343550ced98e1701d75845a11ef93fed2334fa43090facbb8c71722247e",
+      "bytes": 167620,
+      "contentType": "audio/wav",
+      "object": "assets/a9921343550ced98e1701d75845a11ef93fed2334fa43090facbb8c71722247e/environment-foley/truck-impact.wav"
+    },
+    {
+      "logical": "environment-foley/sword-swing-a.wav",
+      "sha256": "8ea30e51cbc15c3befcd07c293b76d03c0361370c522465bdbdd405811b88ee3",
+      "bytes": 63548,
+      "contentType": "audio/wav",
+      "object": "assets/8ea30e51cbc15c3befcd07c293b76d03c0361370c522465bdbdd405811b88ee3/environment-foley/sword-swing-a.wav"
+    },
+    {
+      "logical": "environment-foley/sword-swing-b.wav",
+      "sha256": "f4f7f959ca0af3a560feed776a3bddd94bc46f057fe1eca6054a06d8a6d10027",
+      "bytes": 67072,
+      "contentType": "audio/wav",
+      "object": "assets/f4f7f959ca0af3a560feed776a3bddd94bc46f057fe1eca6054a06d8a6d10027/environment-foley/sword-swing-b.wav"
+    },
+    {
+      "logical": "environment-foley/sword-swing-c.wav",
+      "sha256": "ccc1befb41ed2a2b798014dd732063b4d946cebeb0fbb5f45ce6ad3f2197691f",
+      "bytes": 142044,
+      "contentType": "audio/wav",
+      "object": "assets/ccc1befb41ed2a2b798014dd732063b4d946cebeb0fbb5f45ce6ad3f2197691f/environment-foley/sword-swing-c.wav"
+    },
+    {
+      "logical": "environment-foley/arrow-release-1.wav",
+      "sha256": "7f32f068f405de02a3af64948aaae5a803dfa5d30c28a46e87fcd76ee7ae39f9",
+      "bytes": 101476,
+      "contentType": "audio/wav",
+      "object": "assets/7f32f068f405de02a3af64948aaae5a803dfa5d30c28a46e87fcd76ee7ae39f9/environment-foley/arrow-release-1.wav"
+    },
+    {
+      "logical": "environment-foley/arrow-release-2.wav",
+      "sha256": "28b52b5b6298da684203f2f8a819fefa08577667923e14aaa00efa0a07cddcb1",
+      "bytes": 77660,
+      "contentType": "audio/wav",
+      "object": "assets/28b52b5b6298da684203f2f8a819fefa08577667923e14aaa00efa0a07cddcb1/environment-foley/arrow-release-2.wav"
+    },
+    {
+      "logical": "environment-foley/arrow-release-3.wav",
+      "sha256": "b300b2ecf2f2e7c1c0adf1a56f9ba1f435c724a9541bb38af5be062df133a9a5",
+      "bytes": 97064,
+      "contentType": "audio/wav",
+      "object": "assets/b300b2ecf2f2e7c1c0adf1a56f9ba1f435c724a9541bb38af5be062df133a9a5/environment-foley/arrow-release-3.wav"
+    },
+    {
+      "logical": "environment-foley/arrow-release-4.wav",
+      "sha256": "442153258ca218ae112135e70ed98096a8562424778f7bcf46477e4849823bee",
+      "bytes": 114704,
+      "contentType": "audio/wav",
+      "object": "assets/442153258ca218ae112135e70ed98096a8562424778f7bcf46477e4849823bee/environment-foley/arrow-release-4.wav"
+    },
+    {
+      "logical": "environment-foley/arrow-release-5.wav",
+      "sha256": "43d249cbbdabc09103eeab246ed9d04711c848db53a287c53ddc50479bfb9aff",
+      "bytes": 114704,
+      "contentType": "audio/wav",
+      "object": "assets/43d249cbbdabc09103eeab246ed9d04711c848db53a287c53ddc50479bfb9aff/environment-foley/arrow-release-5.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-1.wav",
+      "sha256": "ce43facb8c54c298367bef1838c63fa61c8bd38aa08327d3cabd2ad2816009d4",
+      "bytes": 91772,
+      "contentType": "audio/wav",
+      "object": "assets/ce43facb8c54c298367bef1838c63fa61c8bd38aa08327d3cabd2ad2816009d4/monster-sfx/orc-grunt-1.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-2.wav",
+      "sha256": "82701e2c73c658768a5a7e98f9251700cc6c2cff0959ca263da1a59357bbff90",
+      "bytes": 102356,
+      "contentType": "audio/wav",
+      "object": "assets/82701e2c73c658768a5a7e98f9251700cc6c2cff0959ca263da1a59357bbff90/monster-sfx/orc-grunt-2.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-3.wav",
+      "sha256": "a1a72ad0f107ea26076440603369bf63750fc3f8ae94a0ac53e942e15ab816b8",
+      "bytes": 82952,
+      "contentType": "audio/wav",
+      "object": "assets/a1a72ad0f107ea26076440603369bf63750fc3f8ae94a0ac53e942e15ab816b8/monster-sfx/orc-grunt-3.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-4.wav",
+      "sha256": "1ebaae78a1623d8126c9bc201fa8d19c7954cfd186455feec1a7901dc8028cdf",
+      "bytes": 123524,
+      "contentType": "audio/wav",
+      "object": "assets/1ebaae78a1623d8126c9bc201fa8d19c7954cfd186455feec1a7901dc8028cdf/monster-sfx/orc-grunt-4.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-5.wav",
+      "sha256": "a05172a19a8771d277d5bac6c5fbd0c8c4f9d73ae77510dd8171a1587b82a87f",
+      "bytes": 139400,
+      "contentType": "audio/wav",
+      "object": "assets/a05172a19a8771d277d5bac6c5fbd0c8c4f9d73ae77510dd8171a1587b82a87f/monster-sfx/orc-grunt-5.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-6.wav",
+      "sha256": "a5a4abc32d570736050cb83cbcb757e9f4c857109c7e005fe854d5d6b52753c2",
+      "bytes": 100592,
+      "contentType": "audio/wav",
+      "object": "assets/a5a4abc32d570736050cb83cbcb757e9f4c857109c7e005fe854d5d6b52753c2/monster-sfx/orc-grunt-6.wav"
+    },
+    {
+      "logical": "monster-sfx/orc-grunt-7.wav",
+      "sha256": "cd523198c7ddb17ca71fdb9cb6b769351c872bc158baa3cfbcf818c912211e7a",
+      "bytes": 118232,
+      "contentType": "audio/wav",
+      "object": "assets/cd523198c7ddb17ca71fdb9cb6b769351c872bc158baa3cfbcf818c912211e7a/monster-sfx/orc-grunt-7.wav"
+    },
+    {
+      "logical": "monster-sfx/monster-appear-growl.wav",
+      "sha256": "0eb75c3937c5d6c9cadc020f9d81d1c868312380b502cc083b88575cb1ab7bb2",
+      "bytes": 509840,
+      "contentType": "audio/wav",
+      "object": "assets/0eb75c3937c5d6c9cadc020f9d81d1c868312380b502cc083b88575cb1ab7bb2/monster-sfx/monster-appear-growl.wav"
+    },
+    {
+      "logical": "ship-sfx/ship-cannon-impact.wav",
+      "sha256": "1ef4e6e6f65894205c3f24ba68d6aaedbeabaa9726c16b617866946f51eff2f8",
+      "bytes": 799136,
+      "contentType": "audio/wav",
+      "object": "assets/1ef4e6e6f65894205c3f24ba68d6aaedbeabaa9726c16b617866946f51eff2f8/ship-sfx/ship-cannon-impact.wav"
+    },
+    {
+      "logical": "monster-sfx/claw-swipe-1.wav",
+      "sha256": "3a62fa1a370e62998ad00f926cf474e0beb619011a808702ef854f39c3ba4380",
+      "bytes": 123524,
+      "contentType": "audio/wav",
+      "object": "assets/3a62fa1a370e62998ad00f926cf474e0beb619011a808702ef854f39c3ba4380/monster-sfx/claw-swipe-1.wav"
+    },
+    {
+      "logical": "monster-sfx/claw-swipe-2.wav",
+      "sha256": "19189aa51dd4839fd944f74d1c5a39091e29d751d42e746d564b05be8efa1e3e",
+      "bytes": 135872,
+      "contentType": "audio/wav",
+      "object": "assets/19189aa51dd4839fd944f74d1c5a39091e29d751d42e746d564b05be8efa1e3e/monster-sfx/claw-swipe-2.wav"
+    }
+  ],
+  "hold": [
+    {
+      "logical": "environment-foley/sword-draw.wav",
+      "sha256": "8785a736e8053a19b5b591785ad8b50aa101b03a850644c1c44730c211c33220",
+      "bytes": 207316,
+      "contentType": "audio/wav",
+      "object": "assets/8785a736e8053a19b5b591785ad8b50aa101b03a850644c1c44730c211c33220/environment-foley/sword-draw.wav"
+    },
+    {
+      "logical": "environment-foley/rocks-debris-fall.wav",
+      "sha256": "7c99747fa12f7822cc569a64917536eebbb6458e1faafccf3197828181743b99",
+      "bytes": 613916,
+      "contentType": "audio/wav",
+      "object": "assets/7c99747fa12f7822cc569a64917536eebbb6458e1faafccf3197828181743b99/environment-foley/rocks-debris-fall.wav"
+    }
+  ]
+}
