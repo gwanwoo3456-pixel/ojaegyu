@@ -1,0 +1,43 @@
+diff --git a/play.html b/play.html
+index cefd981..0942405 100644
+--- a/play.html
++++ b/play.html
+@@ -7181,7 +7181,37 @@ const nlWin=(h,x)=>{ncShow(-1);win((x?'':X)+h);$('ov').firstChild.classList.add(
+ function nlUI(tu){const g=CNM.map((c,k)=>{const L=[];for(let i=0;i<18;i++)if(CONT[i]===k)L.push(i);return L.length?`<div class="nlt">${c}</div><div class="nlg">${L.map(i=>`<button class="nlc${tu&&nlH(i)?' h':''}" data-n="${i}" style="--c:${NAT[i].col}">${i===14?nlDemonFace(46,34):nlF(i)}<span><b>${i===14?'마왕섬':NAT[i].n}</b><small>${tu&&nlH(i)?'✔ 들었다':NLR[i].t}</small></span></button>`).join('')}</div>`:''}).join(''),v=P.fl.note?luNat():null;
+  nlWin(`<h2>엘디오라 18개 지역 이야기</h2><p>${tu?'루나가 두꺼운 책을 펼쳤다. 궁금한 나라를 고르면 루나가 이야기해 준다.':v?`루나가 빌려준 책. 내가 직접 가 본 지역은 ${v.size}/18.`:'루나의 책. 나라마다 특징과 역사, 지금 상황이 적혀 있다.'}</p><div class="nlb">${tu?'<button class="bt p" id="nl0">이제 됐어요<small>나중에 메뉴에서도 볼 수 있다</small></button>':''}<button class="bt" id="nl1">엘디오라의 역사<small>모두가 함께 겪은 일</small></button></div>${g}`,tu);
+  $('ov').querySelectorAll('.nlc').forEach(b=>b.onclick=()=>{au();const n=+b.dataset.n;tu?nlTalk(n,()=>nlUI(tu)):nlPg(n)});on('nl0',()=>{closeUI();tu()});on('nl1',()=>nlWd(tu))}
+-function nlWd(tu){nlWin(`<h2>엘디오라의 역사</h2><p>지금은 ${cT()}. 별빛력은 하늘에 첫 별이 뜬 해부터 센다.</p>${NLW.map(q=>`<div class="nls">${q[0]}</div><p>${q[1]}</p>`).join('')}<div class="nlb"><button class="bt p" id="nl2">나라 목록으로</button></div>`,tu);on('nl2',()=>nlUI(tu))}
++function nlWd(tu){nlWin(`<h2>엘디오라의 역사</h2><p>지금은 ${cT()}. 별빛력은 하늘에 첫 별이 뜬 해부터 센다.</p>${NLW.map(q=>`<div class="nls">${q[0]}</div><p>${q[1]}</p>`).join('')}<div class="nlb"><button class="bt p" id="nl2">나라 목록으로</button></div>`,tu);on('nl2',()=>nlUI(tu));histFilm()}
++// 역사 영상(F27): 승인 전이라 꺼 둔다. on과 entry가 모두 있어야 하고, 꺼져 있으면 요청도 화면 변화도 없다.
++// entry는 읽기 등록 영수증 그대로 {logical:'event-film/이름.mp4',sha256,bytes,object,contentType:'video/mp4'}. cuts는 아홉 사건의 시작 초(없으면 이전·다음을 숨긴다)
++const HIST_FILM=Object.freeze({on:false,entry:null,cuts:null});
++let histFilmEnd=null;
++function histFilm(){
++ if(histFilmEnd)histFilmEnd();const F=HIST_FILM,e=F.entry;
++ if(F.on!==true||!e||!/^event-film\/[A-Za-z0-9_-]+\.mp4$/.test(e.logical)||!/^[a-f0-9]{64}$/.test(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<1||e.bytes>33554432||e.object!=='assets/'+e.sha256+'/'+e.logical||e.contentType!=='video/mp4')return;
++ if(!window.crypto?.subtle||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
++ const ov=$('ov'),w=ov.firstElementChild,ctl=new AbortController(),t0=performance.now();let url=null,shut=null,timer=0;
++ const wait=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),15000)};
++ const mo=new MutationObserver(()=>{if(!w.isConnected)end()});
++ const end=()=>{if(histFilmEnd===end)histFilmEnd=null;mo.disconnect();clearTimeout(timer);ctl.abort();if(shut)shut();if(url){URL.revokeObjectURL(url);url=null}};histFilmEnd=end;mo.observe(ov,{childList:true});
++ // 글 위에 겹쳐 튼다. 첫 화면이 나오기 전에는 보이지 않고, 막히거나 끝나면 걷어서 읽던 글로 돌아간다
++ const show=()=>{if(shut||!url||!w.isConnected)return;const l=document.createElement('div'),v=document.createElement('video');l.className='hfl';let last=-1,idle=0,cuts=null;
++  v.muted=v.defaultMuted=v.playsInline=true;for(const k of['muted','playsinline','webkit-playsinline'])v.setAttribute(k,'');v.preload='auto';v.disablePictureInPicture=v.disableRemotePlayback=true;v.setAttribute('aria-label','엘디오라의 역사 영상');
++  l.innerHTML='<div class="hfb"><button class="bt" data-d="-1" hidden>이전</button><b hidden></b><button class="bt" data-d="1" hidden>다음</button><button class="bt p">글로 보기</button></div>';l.prepend(v);
++  const at=()=>{let i=0;while(cuts&&i+1<cuts.length&&v.currentTime>=cuts[i+1]-.05)i++;return i},play=()=>{try{v.play()?.catch(()=>{if(!document.hidden)shut?.()})}catch(_){shut?.()}},vis=()=>{idle=0;document.hidden?v.pause():play()};
++  const tick=setInterval(()=>{if(document.hidden)return;if(v.currentTime!==last){last=v.currentTime;idle=0}else if(++idle>=16){shut?.();return}if(cuts)l.querySelector('b').textContent=`${at()+1} / ${cuts.length}`},250);
++  shut=()=>{shut=null;clearInterval(tick);document.removeEventListener('visibilitychange',vis);v.pause();v.removeAttribute('src');v.load();l.remove()};
++  v.onloadedmetadata=()=>{const c=F.cuts;if(Array.isArray(c)&&c.length===NLW.length&&c.every((n,i)=>Number.isFinite(n)&&(i?n>c[i-1]:n===0))&&c[c.length-1]<v.duration){cuts=c;l.querySelectorAll('[hidden]').forEach(q=>q.hidden=false)}};
++  v.onplaying=()=>l.classList.add('on');v.onended=v.onerror=()=>shut?.();document.addEventListener('visibilitychange',vis);
++  l.querySelectorAll('button').forEach(q=>q.onclick=()=>{const d=+q.dataset.d;if(!d||!cuts){sfx('ui');shut?.();return}const i=at()+d;sfx('ui');if(i>=cuts.length){shut?.();return}idle=0;v.currentTime=cuts[Math.max(0,i)];if(v.paused)play()});
++  ov.appendChild(l);v.src=url;play()};
++ (async()=>{wait();const r=await fetch('https://ojaegyu-visual-reader.gwanwoo3456.workers.dev/'+e.object,{credentials:'omit',mode:'cors',redirect:'error',signal:ctl.signal});
++  if(r.status!==200||r.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='video/mp4'||!r.body)throw Error('film');
++  const rd=r.body.getReader(),b=new Uint8Array(e.bytes);let n=0;for(;;){const q=await rd.read();if(q.done)break;if(n+q.value.byteLength>b.length)throw Error('film');b.set(q.value,n);n+=q.value.byteLength;wait()}clearTimeout(timer);
++  if(n!==b.length||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')!==e.sha256)throw Error('film');if(ctl.signal.aborted||!w.isConnected)return;
++  url=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));const q=document.createElement('div');q.className='nlb';q.innerHTML='<button class="bt" id="hfGo">영상으로 보기</button>';w.querySelector('p').after(q);q.firstChild.onclick=()=>{sfx('ui');show()};
++  if(performance.now()-t0<5000&&w.scrollTop<8&&!document.hidden)show()})().catch(()=>{ctl.abort();if(!url&&histFilmEnd===end)end()})}
++if(HIST_FILM.on){const s=document.createElement('style');s.textContent='#ov>.hfl{position:absolute;inset:0;z-index:20;background:#080a0e;opacity:0;pointer-events:none}#ov>.hfl.on{opacity:1;pointer-events:auto}.hfl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.hfb{position:absolute;right:calc(12px + var(--sar));bottom:calc(10px + var(--sab));display:flex;align-items:center;gap:8px}.hfb [hidden]{display:none!important}.hfb .bt{width:auto;min-width:76px;min-height:44px;margin:0;padding:5px 14px;font-size:15px}.hfb b{color:#fff4dc;font-size:14px;text-shadow:0 1px 3px #000}';document.head.appendChild(s)}
+ function nlPg(n){const q=NLR[n],N0=NAT[n],go=d=>()=>nlPg((n+d+18)%18),nm=k=>k==='lun'?'루나':'재규',v=P.fl.note&&luNat().has(n);
+  nlWin(`<div style="display:flex;gap:12px;align-items:center;margin-right:48px">${n===14?nlDemonFace(76,76):nlF(n,66,44)}<div><h2 style="margin:0">${n===14?'마왕섬':N0.n}</h2><span style="font-size:14px;color:#d8ccb4">${q.t}</span></div></div><p style="color:var(--dim)">${n===14?'정체불명의 대마왕':`${CNM[CONT[n]]} · 수도 ${N0.cap} · ${RACE[N0.race].n}${N0.race==='human'?'':'의 나라'}${N0.fa!=null?' · '+FAI[N0.fa].n:''}`}${P.fl.note?` · <b style="color:${v?'#8fe0a0':'var(--dim)'}">${n===14?(v?'가 본 지역':'아직 못 가 본 지역'):(v?'가 본 나라':'아직 못 가 본 나라')}</b>`:''}</p>
+ <div class="nls">특징</div>${q.f.map(s=>`<p>${s}</p>`).join('')}<div class="nls">역사</div><div class="nly">${q.h.map(s=>`<b>${s[0]}</b><span>${s[1]}</span>`).join('')}</div>
