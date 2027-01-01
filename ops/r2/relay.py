@@ -3,12 +3,12 @@ from pathlib import Path
 from asset_queue import preflight,canon
 from media_gate import validate
 from materialize import blob
-BATCH='hd-c34-8-9-next-private-1016'
-BASE='52c04df0210865bd47705c57c26354fbc23a2070'
-MH='c62507854a8e748a0c6b926110264135ba1c959809db2f63265a35ff91d1e14c'
-TOTAL=7794262; LIMIT=TOTAL+65536; CHUNK=600000
-NAMES={f'{i}_{k}.webp' for i in ('c34_8','c34_9') for k in ('act','face','life','walk1','walk2')}
-REQ='ops/r2/relay/c34-8-9-request.json'; FINAL='ops/r2/relay/c34-8-9-final.json'
+BATCH='ui-shellgame-next-private-1016'
+BASE='376c4519354062ef4a2ef4dfbe3d0175208950c2'
+MH='c467e95872a51fdaef6351839dcf8f76ea5ef9e3a24e13d45194e04d3db7930e'
+TOTAL=1399942; LIMIT=TOTAL+65536; CHUNK=600000
+NAMES={'shellgame.webp'}
+REQ='ops/r2/relay/shellgame-request.json'; FINAL='ops/r2/relay/shellgame-final.json'
 def H(b):return hashlib.sha256(b).hexdigest()
 def need(ok,msg='relay rejected'):
  if not ok:raise ValueError(msg)
@@ -23,22 +23,22 @@ def run(args,data=None,timeout=90):
  need(p.returncode==0,'command failed safely')
  return p.stdout
 def req(raw):
- o=j(raw);need(set(o)=={'enabled','batch','base','nonce','team_manifest_sha256'} and o['enabled'] is True and o['batch']==BATCH and o['base']==BASE and hexn(o['nonce'],32) and o['team_manifest_sha256']=={'npc':MH})
+ o=j(raw);need(set(o)=={'enabled','batch','base','nonce','team_manifest_sha256'} and o['enabled'] is True and o['batch']==BATCH and o['base']==BASE and hexn(o['nonce'],32) and o['team_manifest_sha256']=={'art':MH})
  return o
 def hdr(raw,runid,attempt,cert):
  r=req(raw);need(re.fullmatch('[1-9][0-9]{0,20}',runid) and re.fullmatch('[1-9][0-9]{0,8}',attempt))
  return dict(request_sha256=H(raw),batch=BATCH,base=BASE,nonce=r['nonce'],run_id=runid,run_attempt=attempt,cert_sha256=H(cert),manifest_sha256=MH)
 def entries(m):
- need(H(m)==MH);o=j(m);need(set(o)=={'batch','team','entries'} and o['batch']==BATCH and o['team']=='npc' and len(o['entries'])==10)
+ need(H(m)==MH);o=j(m);need(set(o)=={'batch','team','entries'} and o['batch']==BATCH and o['team']=='art' and len(o['entries'])==1)
  seen=set();n=0
  for e in o['entries']:
-  need(set(e)=={'local','logical','sha256','bytes'} and e['local'].startswith('npc/') and e['logical']=='hd1/'+e['local'][4:] and e['local'][4:] in NAMES and e['local'] not in seen and hexn(e['sha256'],64) and type(e['bytes']) is int and 0<e['bytes']<=32*1024*1024)
+  need(set(e)=={'local','logical','sha256','bytes'} and e['local'].startswith('art/') and e['logical']=='ui/minigame/'+e['local'][4:] and e['local'][4:] in NAMES and e['local'] not in seen and hexn(e['sha256'],64) and type(e['bytes']) is int and 0<e['bytes']<=32*1024*1024)
   seen.add(e['local']);n+=e['bytes']
- need(n==TOTAL and seen=={'npc/'+k for k in NAMES})
+ need(n==TOTAL and seen=={'art/'+k for k in NAMES})
  return o['entries']
 def webp(b):return len(b)>=12 and b[:4]==b'RIFF' and b[8:12]==b'WEBP' and int.from_bytes(b[4:8],'little')+8==len(b)
 def pack(raw,runid,attempt,cert,asset_root):
- m=(asset_root/'npc'/('manifest-'+BATCH+'.json')).read_bytes();E=entries(m);h=canon(hdr(raw,runid,attempt,cert));parts=[]
+ m=(asset_root/'art'/('manifest-'+BATCH+'.json')).read_bytes();E=entries(m);h=canon(hdr(raw,runid,attempt,cert));parts=[]
  for e in E:
   b=(asset_root/e['local']).read_bytes();need(len(b)==e['bytes'] and H(b)==e['sha256'] and webp(b));parts.append(b)
  return b'OJRL1'+struct.pack('>II',len(h),len(m))+h+m+b''.join(parts)
@@ -96,11 +96,11 @@ def wait(repo,W,runid,attempt):
  # Never materialize partial decrypt output; process must exit 0.
  b=run(['openssl','cms','-decrypt','-binary','-inform','DER','-recip',str(W/'cert.pem'),'-inkey',str(W/'key.pem')],c)
  m,D=unpack(b,raw,runid,attempt,cert);latest(repo,raw,f)
- out=W/'input';need(not out.exists());(out/'assets'/'npc').mkdir(parents=True);(out/'manifests').mkdir()
- approved=dict(enabled=True,batch=BATCH,base=BASE,data_commit=F['data_commit'],team_manifest_sha256={'npc':MH})
- (out/'approval.json').write_bytes(canon(approved));(out/'manifests'/'npc.json').write_bytes(m)
+ out=W/'input';need(not out.exists());(out/'assets'/'art').mkdir(parents=True);(out/'manifests').mkdir()
+ approved=dict(enabled=True,batch=BATCH,base=BASE,data_commit=F['data_commit'],team_manifest_sha256={'art':MH})
+ (out/'approval.json').write_bytes(canon(approved));(out/'manifests'/'art.json').write_bytes(m)
  for k,v in D.items():(out/'assets'/k).write_bytes(v)
- E=preflight(out/'assets',[out/'manifests'/'npc.json'],approved);need(len(E)==10);validate(E)
+ E=preflight(out/'assets',[out/'manifests'/'art.json'],approved);need(len(E)==1);validate(E)
  (W/'final.json').write_bytes(f)
  print(json.dumps(dict(verified=len(E),bytes=TOTAL,data_commit=F['data_commit'],final_sha256=H(f),activated=False)))
 def local_pack(root,W,runid,attempt):
