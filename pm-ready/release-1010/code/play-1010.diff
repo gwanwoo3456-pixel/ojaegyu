@@ -1,0 +1,160 @@
+--- a/play.html
++++ b/play.html
+@@ -641,7 +641,7 @@
+   if(pl.wh>0){pl.wh-=dt;pl.wt-=dt;if(pl.wt<=0){pl.wt=.17;const r=S.pw.dance?2.9:2.25;if(sw1Valid(sw1Spin))sw1SilentOld('sw');else sfx('sw');fx.push({k:'w',x:pl.x,y:pl.y,r,t:.2,m:.2,a:R()*TAU});ens.forEach(e=>{if(!e.dead&&dist(e,pl)-e.r<r)hit(e,.62*skm(0),{sk:1,kb:.08})});brk(pl.x,pl.y,r)}}
+   if(!pl.sail&&(hold||AU.h)&&(armed()||P.dw))attack()}
+  if(EW&&EW.hall)hallTick();if(EW&&EW.vn)vnTick(dt);if(JG()){jTick(dt);if(mode!=='play'||pl.dead)return}ALY().forEach((c,i)=>ptStep(c,i,dt));if(SM.length)SM=SM.filter(s=>s.t>0);
+- ft-=dt;fk++;if(ft<=0){ft=.22;bfs(pl.x,pl.y,D.hz>T1?46:22);if(ens.some(e=>e.vg!=null&&!e.fr&&!e.dead))D.hz=T1+1;wh0();pop();popl();hosTick();hunters();seaTick();{const w=nearSea()&&!(pl.cbt>0);if(w!==pl.nw){pl.nw=w;pads()}}evTick();if(mode!=='play')return;for(const q of act1())if(gone(q.t)||gone(q.g)&&q.t===q.g)failQ(q,'맡긴 사람이 죽었다');if(EV&&!ens.some(e=>e.ev===EV.id&&!e.dead))EV=null;if(!EW){wt+=.22;if(wt>55){wt=0;wTick()}if(P.mg)mgTick()}}
++ ft-=dt;fk++;if(ft<=0){ft=.22;bfs(pl.x,pl.y,D.hz>T1?46:22);if(ens.some(e=>e.vg!=null&&!e.fr&&!e.dead))D.hz=T1+1;wh0();pop();popl();hosTick();hunters();seaTick();{const w=nearSea()&&!(pl.cbt>0);if(w!==pl.nw){pl.nw=w;pads()}}evTick();if(mode!=='play')return;for(const q of act1())if(gone(q.t)||gone(q.g)&&q.t===q.g)failQ(q,'맡긴 사람이 죽었다');if(legacyReroute())save();if(EV&&!ens.some(e=>e.ev===EV.id&&!e.dead))EV=null;if(!EW){wt+=.22;if(wt>55){wt=0;wTick()}if(P.mg)mgTick()}}
+  if(D.open&&!D.fight&&!D.done&&!pl.dead&&inB(pl.x,pl.y,-1.2))bossIn();if(mode!=='play')return;
+  for(const e of ens){if(e.dead)continue;e.t+=dt;if(e.fl>0)e.fl-=dt;if(e.an!=null){e.an+=dt*2.4;if(e.an>=1)e.an=null}if(e.hid)continue;const pd=dist(e,pl);e.mv=0;if(e.boss){if(pl.dead)continue;const T=e.T||pl;if(Math.abs((T.x-e.x)-(T.y-e.y))>.15)e.dir=(T.x-e.x)-(T.y-e.y)>0?1:-1;bossAI(e,dt);continue}
+   if(e.kx||e.ky){mv(e,e.kx*dt,e.ky*dt);const k=Math.exp(-dt*9);e.kx*=k;e.ky*=k;if(Math.abs(e.kx)+Math.abs(e.ky)<.2)e.kx=e.ky=0}if(e.stun>0){e.stun-=dt;e.wu=0;continue}
+@@ -5177,6 +5177,8 @@
+ function legacyGuildReport(q,v){const g=q.gid||q.gin,i=GID.indexOf(g);if(i<0)return null;const ids=[...new Set(['hq'+i+'_0',...GNT.map((a,n)=>[n,gBr(n,g)]).filter(([n,j])=>n!==14&&j>=0).map(([n])=>gMs(n,g))])].filter(id=>NPC[id]?.gd===g&&NPC[id].sv==='gm');ids.sort((a,b)=>dist(NPC[a].p,v)-dist(NPC[b].p,v)||a.localeCompare(b));return ids.find(id=>legacyReportEligible(id,true))||null}
+ function legacyPointValid(p,rg){return Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=0&&p[1]>=0&&p[0]<N&&p[1]<N&&RG[(p[1]|0)*N+(p[0]|0)]===rg&&at(p[0],p[1])===1}
+ function legacyRepairObjectives(q,z,v){if(!v||!genericNativeV(v.i)||rdy(q))return;if(q.ty==='named'&&!legacyPointValid(q.pt,q.rg)){const c=camps.filter(c=>!c.is&&c.rg===q.rg).sort((a,b)=>(a.k===q.k?0:1)-(b.k===q.k?0:1)||dist(a,v)-dist(b,v))[0];if(c)q.pt=[c.x,c.y]}if(q.ty==='pick'){const old=Array.isArray(q.pts)?q.pts:[],len=Math.max(q.need+2,old.length),next=old.slice();for(let i=0;i<len;i++){if(legacyPointValid(next[i],v.rg))continue;const p=relocOutskirts(v,1200+i,next.filter(a=>legacyPointValid(a,v.rg)).map(a=>[a[0]-.5,a[1]-.5]));if(p)next[i]=[p[0]+.5,p[1]+.5]}if(next.length===len&&next.every(p=>legacyPointValid(p,v.rg)))q.pts=next}}
++// A moved island quest must not wait forever on a town that fell later. Only its report target changes; progress, issuer and reward stay.
++function legacyReroute(){let n=0;if(!P?.q)return n;for(const z of Object.values(P.q)){const q=z?.d,o=q?.legacyIsland;if(z?.s!==1||!o||gone(q.t)||!NPC[q.t]||legacyReportEligible(q.t,false))continue;const from=VIL[o.issuer],t=(q.gid||q.gin)&&!q.dl?legacyGuildReport(q,from||VIL[o.to]):legacyMainlandElder(VIL[o.to]||from);if(!t||t===q.t)continue;const prior=q.t,oldV=VIL[q.to],w=VIL[genericActorV(t)];q.t=t;for(const a of Array.isArray(q.en)?q.en:[])if(Array.isArray(a)){if(a[0]===prior)a[0]=t;if(q.dl&&oldV&&typeof a[1]==='string')a[1]=a[1].split(oldV.n).join(w.n)}if(q.dl){q.to=w.i;q.n=ro(w.n)+' 배달'}n++;toast(`보고할 곳이 바뀌었다: ${w.n} ${NM[t]}`,'#ffe3a0')}return n}
+ function legacyGenericSave(){if(!P?.q)return;for(const [id,z]of Object.entries(P.q)){const q=z?.d;if(z?.s!==1||!legacyGenericAffected(q))continue;if(q.legacyIsland){legacyRepairObjectives(q,z,VIL[q.legacyIsland.issuer]);continue}const origin=genericOrigin(q),old={issuer:origin,g:q.g,t:q.t,to:q.to,name:q.n},targetV=VIL[old.to??genericActorV(old.t)??old.issuer],issuerV=VIL[old.issuer];if(!targetV&&!issuerV)continue;let target=q.t;const nativeTarget=genericNativeV(old.to)||genericNativeV(genericActorV(old.t))||genericNativeV(old.issuer)&&(old.t===old.g||!NPC[old.t]);if(nativeTarget&&!legacyReportEligible(target,false)){target=(q.gid||q.gin)&&!q.dl?legacyGuildReport(q,issuerV||targetV):legacyMainlandElder(targetV||issuerV);if(!target)continue}if(!NPC[target]||!legacyReportEligible(target,false))continue;q.legacyIsland=old;if(target!==q.t){const prior=q.t;q.t=target;if(Array.isArray(q.en))for(const a of q.en)if(Array.isArray(a)&&a[0]===prior)a[0]=target;if(q.dl){const w=VIL[genericActorV(target)],oldV=VIL[old.to];q.to=w.i;q.n=ro(w.n)+' 배달';if(oldV&&Array.isArray(q.en))for(const a of q.en)if(Array.isArray(a)&&typeof a[1]==='string')a[1]=a[1].split(oldV.n).join(w.n)}}legacyRepairObjectives(q,z,issuerV)}}
+ function sgAv(id){const S=FAS[id];if(!S||id!==sgSlot(S,'0')||P.dk)return null;const s=sgSt(S.id);if(s&&s.end)return null;const ci=s?s.c:0,q=sgQ(S,ci,s&&s.g);if(P.q[q.id])return null;if(s&&s.c&&act1().some(x=>x.sg===S.id))return null;q.t0=id;q.st=ci?[[id,'그 일, 아직 끝나지 않았소. 다시 이어 주겠소?']]:sgL(S,S.a,{v:id,u:id});return q}
+ function sgTake(S,q){P.sa=P.sa||{};const s=P.sa[S.id]=P.sa[S.id]||{c:0};s.c=q.ci;s.g=q.g;take1(q);if(!TEST&&!q.ci)banner(S.n,`1장 · ${S.ch[0][0]}`);if(q.wd)toast(q.gl,'#d8c8ff')}
+@@ -8623,6 +8625,9 @@
+ // rnx.js: 나중에 따로 더한 사람들
+ if(RSO&&window.RNX)for(const n in RNX)RSO[n]=Object.assign(RSO[n]||{},RNX[n]);
+ if(RSO)for(const n in RSO)for(const id in RSO[n])RSI[id]=[+n,...RSO[n][id]];
++// 다섯 경비병의 원화 자세 5에는 옆 자세 조각이 붙고 6은 잘린 조각이다. 빈 경계로 원화만 잘라 쓰며 6은 같은 병사의 정상 서기 자세로 대체한다.
++{const fixes=[["c2_39",[0,0,167,172,113.6,171.5,96,174,131,161,83.5,161.0],[0,0,111,172,55.9,171.5,0,174,94,169,54.8,169.4]],["c14_55",[326,0,170,173,102.5,172.9,0,350,128,158,69.6,157.5],[326,0,118,173,65.3,172.9,0,0,108,174,57.7,173.6]],["c18_23",[540,0,170,172,105.3,171.5,186,349,125,151,72.4,151.2],[540,0,119,172,66.5,171.5,213,0,110,172,59.1,171.5]],["c19_23",[503,0,167,170,97.7,170.1,206,345,130,156,68.3,156.1],[503,0,118,170,65.5,170.1,196,0,99,170,52.9,170.1]],["c24_23",[480,0,166,172,93.5,171.5,577,175,131,158,64.8,157.5],[480,0,113,172,62.8,171.5,98,0,90,172,47.3,172.2]]];for(const [id,old,now] of fixes){const e=RSI[id],f=e?.[9];if(f&&old.every((v,i)=>f[30+i]===v)){const q=f.slice();q.splice(30,12,...now);e[9]=q}}}
++
+ // 로엔에 있는 제국 주둔병은 제국 갑옷이라 옛 그림을 쓰고, 이 셋의 새 그림은 싸우는 로엔 병사로만 나온다
+ const RSX={c0_900:1,c0_901:1,c0_902:1};
+ {const k0=lkOk;lkOk=function(id,o){if(o&&typeof id==='string'&&RSI[id]&&o.rid===undefined)Object.defineProperty(o,'rid',{value:id,writable:true,enumerable:false});return k0(id,o)}}
+@@ -11138,9 +11143,29 @@
+    while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(m.fits(remaining.slice(0,ss[mid])))lo=mid;else hi=mid-1}
+    cut=ss[lo]||remaining.length;
+    while(lo>1&&!m.fits(remaining.slice(0,cut)))cut=ss[--lo];
+-   // Natural word/punctuation break if it does not discard most of the page.
+-   const near=Math.floor(cut*.64);
+-   for(let i=lo;i>0&&ss[i]>=near;i--)if(/[\s.!?,…;:。！？]/u.test(remaining.slice(ss[i-1],ss[i]))){cut=ss[i];break}
++   // Preserve exact graphemes/whitespace; prioritize complete sentences,
++   // then balanced word breaks, only falling back to a grapheme boundary.
++   const numeric=i=>/\d[.,]$/u.test(remaining.slice(0,ss[i]))&&/^\d/u.test(remaining.slice(ss[i]));
++   const sentence=i=>!numeric(i)&&/[.!?…。！？][”’」』)]*\s*$/u.test(remaining.slice(0,ss[i]))&&!/^[”’」』)]/u.test(remaining.slice(ss[i]));
++   const word=i=>/\s/u.test(remaining.slice(ss[i-1],ss[i]))||sentence(i)||!numeric(i)&&/[,;:，；：]/u.test(remaining.slice(ss[i-1],ss[i]));
++   const close=i=>/^[\s]*[,.!?…。，！？;:；：”’」』)]/u.test(remaining.slice(ss[i]));
++   const N=ss.length-1, balance=i=>Math.abs(N-2*i), valid=i=>i>0&&i<=lo&&!close(i);
++   // If the remainder fits in one more page, split both pages together:
++   // never maximize the first page at the expense of an orphan second page.
++   if(m.fits(remaining.slice(cut))){
++    const ranking=Array.from({length:lo},(_,i)=>i+1).filter(valid).sort((a,b)=>{
++     const grade=i=>sentence(i)&&Math.min(i,N-i)>=N*.25?0:word(i)&&Math.min(i,N-i)>=N*.30?1:word(i)?2:Math.min(i,N-i)>=N*.30?3:4;
++     return grade(a)-grade(b)||balance(a)-balance(b)||b-a;
++    });
++    for(const i of ranking){if(m.fits(remaining.slice(0,ss[i]))&&m.fits(remaining.slice(ss[i]))){cut=ss[i];break}}
++   }else{
++    // Long turns can use more than two pages; prefer a full sentence near
++    // the available boundary, then a word. The final pair will balance.
++    const near=Math.floor(lo*.64);let found=0;
++    for(let i=lo;i>=Math.max(1,near);i--)if(valid(i)&&sentence(i)){found=i;break}
++    if(!found)for(let i=lo;i>=Math.max(1,near);i--)if(valid(i)&&word(i)){found=i;break}
++    if(found)cut=ss[found];
++   }
+    if(!cut)cut=ss[1]||remaining.length;
+   }
+   pg.to=pg.from+cut;pg.key=m.key;const text=pg.full.slice(pg.from,pg.to);
+@@ -11319,7 +11344,7 @@
+ /*TEST*/
+ }
+ </script>
+-<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.009';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
++<script>document.getElementById('ldx').remove();(()=>{const d=document.createElement('div');d.dataset.displayVersion='1.010';d.textContent=d.dataset.displayVersion;d.style.cssText='position:absolute;right:calc(12px + var(--sar,0px));bottom:calc(8px + var(--sab,0px));z-index:6;font:700 12px Gothic A1,sans-serif;color:#ffffffb0;text-shadow:0 1px 3px #000;pointer-events:none';setInterval(()=>{const t=document.getElementById('tt');if(t&&t.style.display!=='none'&&t.firstChild&&d.parentNode!==t)t.appendChild(d)},300)})()</script><style id="illustrated-ui-theme-v1">
+ /* UI SKIN 01: genuine illustrated assets; DOM text, input, portrait and canvas remain native.
+    Before asset loads, existing CSS remains readable. No gameplay or save changes. */
+ :root{
+@@ -11451,10 +11476,10 @@
+ }
+ #g #ov.trd_ .trs:after{content:none!important}
+ #g #ov.trd_ .trs b,#g #ov.trd_ .trs strong{color:var(--ui-gold)!important}
+-#g #tk #tks{
+- background:#202336!important;border-image-source:var(--ui-button)!important;
+- border-image-slice:var(--ui-button-slice) fill!important;border-image-width:6px 10px!important;
+- border-image-repeat:stretch!important;clip-path:none!important;color:var(--ui-text)!important;
++#g #tk #tks,#g #rnk{
++ background:#202336!important;border-image-source:url("ui/skin_button.webp")!important;
++ border-image-slice:30 42 30 42 fill!important;border-image-width:6px 10px!important;
++ border-image-repeat:stretch!important;clip-path:none!important;color:#fbefd7!important;
+ }
+  /* Smaller service overlays and minigame chrome, native controls preserved. */
+ #g #coU,#g #tuH,#g #tg.on{
+@@ -11612,7 +11637,7 @@
+ }
+ #g #ov .win.nlw .nlc small{color:var(--ui-muted)!important}
+ #g #ov.rel_ .rf button,#g #ov.rel_ .rp button{min-height:44px!important;min-width:44px}
+-#g #tk #tks{min-height:44px!important}
++#g #tk #tks,#g #rnk{min-height:44px!important}
+ @media(min-width:760px){#g #ov.cv .win>.bt{min-height:44px!important}}
+ #g #ov:not(.cv):not(.trd_):not(.rel_) .win:has(>.x):is(:has(>h2),.nlw){scroll-padding-top:54px}
+ 
+@@ -11801,7 +11826,7 @@
+ html.ui-g-ready #g #ov :is(.skr,.mgr) button,html.ui-g-ready #g #ov.trd_ :is(.trn2 button,#trbg,#trk,#trb,#trv),
+ html.ui-g-ready #g #ov.rel_ :is(.rp button,.rf button),
+ html.ui-g-ready #g #vg :is(.b,.cd),html.ui-g-ready #g #svW button,
+-html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack,#tks,#rnk){
++html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack){
+  background-color:var(--g-paper)!important;background-image:none!important;
+  border-color:transparent!important;border-image-source:var(--g-button)!important;
+  border-image-slice:var(--g-button-slice) fill!important;border-image-width:var(--g-button-edge)!important;
+@@ -11817,7 +11842,7 @@
+ html.ui-g-ready #g #ov :is(.skr,.mgr) button:active:not(:disabled),
+ html.ui-g-ready #g #ov.trd_ :is(.trn2 button,#trbg,#trk,#trb,#trv):active:not(:disabled),
+ html.ui-g-ready #g #vg :is(.b,.cd):active:not(:disabled),html.ui-g-ready #g #svW button:active:not(:disabled),
+-html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack,#tks,#rnk):active:not(:disabled){
++html.ui-g-ready #g :is(#coS,#wkx,#tuX,#f2x,#f2i,#tmB,#tmT,#svT,#tmMiniBack):active:not(:disabled){
+  border-image-source:var(--g-pressed)!important;color:var(--g-ink)!important;
+ }
+ html.ui-g-ready #g #ov .win:not(.icon-hub) .bt:disabled,
+@@ -11984,20 +12009,7 @@
+ /* Title retains original artwork/canvas and exact button actions. Original
+    TBI picture keeps intrinsic geometry; G button asset and existing Korean
+    TBN text shown only on ready. Data-g-label is not an action ID. */
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]{
+- background:transparent!important;border-image-source:var(--g-button)!important;
+- border-image-slice:var(--g-button-slice) fill!important;border-image-width:var(--g-button-edge)!important;
+- border-image-repeat:stretch!important;filter:none!important;animation:none!important;min-height:44px!important;
+-}
+-html.ui-g-ready #g #tt .bb .tb.p[data-g-label]{border-image-source:var(--g-active)!important}
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]>img{opacity:0!important}
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]::before{
+- content:attr(data-g-label);position:absolute;inset:0;display:grid;place-items:center;color:var(--g-ink);
+- font:800 clamp(12px,2vh,18px)/1.1 "Gothic A1","Apple SD Gothic Neo",sans-serif;pointer-events:none;
+-}
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]:has(>span)::before{padding-bottom:10px}
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]>span{color:var(--g-muted)!important;text-shadow:none!important}
+-html.ui-g-ready #g #tt .bb .tb[data-g-label]:active{border-image-source:var(--g-pressed)!important}
++#tt .bb .tb[data-g-label]{min-height:44px}
+ </style>
+ <style id="g146-verified-art">
+ :root{--g146-configured:1;--g-panel-slice:34;--g-panel-edge:13px;--g-dialogue-slice:30;--g-dialogue-edge:12px;--g-name-slice:26;--g-name-edge:10px;--g-button-slice:28;--g-button-edge:11px;--g-tab-slice:25;--g-tab-edge:10px;--g-slot-slice:26;--g-slot-edge:9px;}
+@@ -12514,7 +12526,7 @@
+ html.ui-g-ready.ui-action-ready #g #ov .win[data-ah-family] .bt:focus-visible,html.ui-g-ready.ui-action-ready #g #vg button:focus-visible{outline:2px solid #c8deb0!important;outline-offset:1px}
+ 
+ html.ui-g-ready.ui-action-ready #g #vg .cd.on,html.ui-g-ready.ui-action-ready #g #vg .cd:active:not(:disabled){background-image:var(--ah-slot-on)!important}
+-html.ui-g-ready.ui-action-ready #g #tt .bb .tb:not(.p)[data-g-label]:not(:active):not(:disabled){background-image:var(--ah-tab)!important}
++
+ 
+ html.ui-g-ready.ui-action-ready #g #hud #tst p::before{content:'';position:absolute;inset:-3px -12px;pointer-events:none;z-index:-1;background:var(--ah-toast) center/100% 100% no-repeat}
+ 
+@@ -12566,10 +12578,10 @@
+ #g #ov.cv .win[data-cvp][data-cvp]>.bt>small{display:none!important}
+ /* The A dialogue fade/country palette and narrative page geometry are unchanged.
+    Existing me/sy classes originate from the actual speaker ID. */
+-html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkt,
+-html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkn:not(:empty){color:#ffe1a6!important}
+-html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkt,
+-html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkn:not(:empty){color:#c9f7f4!important}
++html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkt{color:#f7f0e5!important}
++html.ui-g-ready.ui-action-ready #g #tk.on.me:not(.sy) #tkn:not(:empty){color:#e9b985!important}
++html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkt{color:#e9f2f0!important}
++html.ui-g-ready.ui-action-ready #g #tk.on:not(.me):not(.sy) #tkn:not(:empty){color:#eacb92!important}
+ </style>
+ </body>
+ </html>

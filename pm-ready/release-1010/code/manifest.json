@@ -1,0 +1,57 @@
+{
+  "base_commit": "4c23f885081b97cdc020d2fd1dc0851a4cfc4e0f",
+  "base": {
+    "play.html": "f0ee91b77fbc95c33417f4fe0c97af3ce09ee30ac09f38c45dc905a2ce527e56",
+    "ver.json": "4b5c564ff4cc78f41f336f1280f7eb7df8729e25c27e98769d32807159f7b65d",
+    "README.md": "12bb8d9b423096aa9eefd934c6a05d8ee231585ab12a93cdaf043b385a00981c"
+  },
+  "versionless": "0c471f7cfd05601faba076fa2813a0c75d5d54b6e4ca5479b1fc90e6de61b9bd",
+  "version": "1.010",
+  "internal": 154,
+  "play_diff": "35831670072d566ed40609988670c626147fc1db8541eb65e9b0034a4e946594",
+  "files": {
+    "play.html": {
+      "sha256": "0db9a3b172eb2b2071f03fb19cea87d3df6ec9ba90f92dd6edfa4b519133917b",
+      "sha1prefix": "e8332355d5",
+      "bytes": 4704057
+    },
+    "ot/common_thf_w.js": {
+      "sha256": "86c1316b84db602a17dc852725c13651a6678bd60039769c83ed851f4712206d",
+      "sha1prefix": "06111f1027",
+      "bytes": 589951
+    },
+    "ot/magic_thf_w.js": {
+      "sha256": "e72f9a45721dcc2b56610f6e5e4f9e55f4f9edbc5e63b18008336e539741095f",
+      "sha1prefix": "e004a02b93",
+      "bytes": 647864
+    },
+    "ver.json": {
+      "sha256": "abc8a5d85d767cf2f7133dbbdf76c35afef75a86ea1f00ea604c9e0462583c82",
+      "sha1prefix": "ffac890802",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "a817d8aa71db442a372053067deb7f4058d19b7dceaeea01b4b146922386777f",
+      "sha1prefix": "c27bc0055d",
+      "bytes": 96
+    }
+  },
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html",
+    "ot/common_thf_w.js",
+    "ot/magic_thf_w.js"
+  ],
+  "bgm_unchanged": true,
+  "syntax_inline": 6,
+  "forward_reverse_exact": true,
+  "scope": [
+    "title v1 original 5 buttons and opening/tutorial skip original art",
+    "five split guard salute metadata fixes",
+    "dialogue measured two-line page rebalancing and name/body distinction",
+    "legacy island quest reroute on recipient town fall",
+    "2 rogue upper portrait original ghost mask fixes"
+  ],
+  "status": "Local standalone independent native QA; combined exact forward/reverse + syntax."
+}
