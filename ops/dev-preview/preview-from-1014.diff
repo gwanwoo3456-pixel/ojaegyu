@@ -850,7 +850,7 @@
 @@ -12298,4 +12826,9 @@
   padding-bottom:20px!important;
  }
-+#g #ov [data-icon-theme="valka"] .icon-hub-action>img[src^="ui/menu_icons/valka/"]{pointer-events:inherit}
++#g #ov [data-icon-theme]:not([data-icon-theme="common"]) .icon-hub-action>img[src^="ui/menu_icons/"]:not([src^="ui/menu_icons/icon-"]){pointer-events:inherit}
 +html.ui-g-ready.ui-action-ready #g #ov [data-icon-theme="valka"] .icon-hub-grid>.bt.icon-hub-action[aria-label^="테스트 전용 도구"]{gap:5px!important}
 +html.ui-g-ready.ui-action-ready #g #ov [data-icon-theme="valka"] .icon-hub-grid>.bt.icon-hub-action[aria-label^="테스트 전용 도구"]>img{flex:0 1 auto;min-height:0;margin-top:-10px}
 +html.ui-g-ready.ui-action-ready #g #ov [data-icon-theme="valka"] .icon-hub-grid>.bt.icon-hub-action[aria-label^="테스트 전용 도구"]>.icon-hub-label{flex:none}

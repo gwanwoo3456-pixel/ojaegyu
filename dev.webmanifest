@@ -1,0 +1,25 @@
+{
+  "name": "오재규 개발판 1.015 DEV",
+  "short_name": "오재규 DEV",
+  "id": "./dev.html",
+  "start_url": "./dev.html",
+  "scope": "./dev.html",
+  "display": "standalone",
+  "background_color": "#16242d",
+  "theme_color": "#16242d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
