@@ -1,0 +1,40 @@
+name: R2 private bucket smoke (synthetic only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-r2-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: r2-upload
+    steps:
+      - name: Read exact trusted main smoke code only (no asset checkout)
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p "$RUNNER_TEMP/r2-repo" "$RUNNER_TEMP/r2-code"
+          git -C "$RUNNER_TEMP/r2-repo" init -q
+          git -C "$RUNNER_TEMP/r2-repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/r2-repo" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/r2-repo" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/r2-repo" -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/r2-repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          for f in asset_queue.py r2_client.py smoke.py; do
+            git -C "$RUNNER_TEMP/r2-repo" show "$GITHUB_SHA:ops/r2/$f" > "$RUNNER_TEMP/r2-code/$f"
+          done
+          python3 -m py_compile "$RUNNER_TEMP/r2-code/"*.py
+      - name: Create-only private synthetic object and exact readback
+        shell: bash
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/r2-code/smoke.py"
