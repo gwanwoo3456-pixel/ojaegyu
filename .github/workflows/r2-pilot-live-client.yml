@@ -1,0 +1,64 @@
+name: Live read-only R2 pilot browser proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/cdp-live-client.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-live-r2-pilot-client-proof
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exact one-time three-file commit and live-only browser proof
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$BEFORE_SHA" = 9e1ed70b301fd38e5bc93a9fee20c96fba7b0aea
+          mkdir "$RUNNER_TEMP/qa-git" "$RUNNER_TEMP/qa-code"
+          git -C "$RUNNER_TEMP/qa-git" init -q
+          git -C "$RUNNER_TEMP/qa-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/qa-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/qa-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/qa-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/qa-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/qa-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/qa-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-pilot-live-client.yml\nA\tops/r2/worker-reader/cdp-live-client.mjs\nA\tops/r2/worker-reader/visual-reader.mjs\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() {
+            local path="$1" digest="$2"
+            test "$(git -C "$RUNNER_TEMP/qa-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"
+          }
+          check ops/r2/worker-reader/cdp-live-client.mjs 60992d2f7b2cb9c9b03ba33d01173c6ce9000b9ffcd3a21f61a156a7a23d0f39
+          check ops/r2/worker-reader/visual-reader.mjs 46597348a353739da289c42c39ca18aa61695a8fbc2c40079bf868825c6bb6fe
+          check ops/r2/worker-reader/reader-one-pilot.mjs d2a9603913a137fa1cd9a378e3af1a86f355c1322fef055515689daaef32dc70
+          check ops/r2/worker-reader/pilot-release-request.json a94457c519f58ab8975b0d5d84d8b61739b1dfadca594469126da2cfab5ad95a
+          for f in cdp-live-client.mjs visual-reader.mjs; do
+            git -C "$RUNNER_TEMP/qa-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/qa-code/$f"
+          done
+          cd "$RUNNER_TEMP/qa-code"
+          test "$(git -C "$RUNNER_TEMP/qa-git" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          node -e 'if(+process.versions.node.split(".")[0]<22 || typeof WebSocket!=="function")process.exit(1)'
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_BIN"
+          node --check cdp-live-client.mjs
+          node --check visual-reader.mjs
+          rc=0
+          node cdp-live-client.mjs --live || rc=$?
+          {
+            echo '## Actual read-only R2 one-pilot browser proof'
+            echo 'No game loaded, no writes/credentials, only approved image and exact existing Pages fallback.'
+            echo '~~~json'
+            cat cdp-live-result.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
