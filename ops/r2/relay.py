@@ -4,7 +4,7 @@ from asset_queue import preflight,canon
 from media_gate import validate
 from materialize import blob
 BATCH='hd-c34-19-21-first-private-1015'
-BASE='40f0115a7b35f8e87d91f57d58351ad3d7d197f7'
+BASE='6dbe309f6e764dade5582e557f032459330691d6'
 MH='2c07a5d47bbbe9327b6a172e9d0b3499d3b9ffb355c2acf4e06b1ab16da18bf9'
 TOTAL=7007744; LIMIT=TOTAL+65536; CHUNK=600000
 NAMES={f'c34_{i}_{k}.webp' for i in (19,21) for k in ('act','face','life','walk1','walk2')}

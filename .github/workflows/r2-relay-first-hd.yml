@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Exact reviewed three additions only, no environment credentials
+      - name: Exact reviewed four changes only, no environment credentials
         shell: bash
         env:
           BEFORE_SHA: ${{ github.event.before }}
@@ -22,7 +22,7 @@ jobs:
           umask 077
           W="$RUNNER_TEMP/hd-relay-check"
           set -euo pipefail
-          test "$BEFORE_SHA" = 40f0115a7b35f8e87d91f57d58351ad3d7d197f7
+          test "$BEFORE_SHA" = 6dbe309f6e764dade5582e557f032459330691d6
           test "$GITHUB_RUN_ATTEMPT" = 1
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
@@ -33,7 +33,7 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
-          expected=$(printf 'A\t.github/workflows/r2-relay-first-hd.yml\nA\tops/r2/relay.py\nA\tops/r2/relay/request.json\n' | LC_ALL=C sort)
+          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nM\tops/r2/relay/request.json\nA\tops/r2/relay_cert_publish.py\n' | LC_ALL=C sort)
           test "$actual" = "$expected"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
@@ -42,9 +42,10 @@ jobs:
           check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
           check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
           check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
-          check ops/r2/relay.py 4b1066b603d034879ae1bec1dd0b4e5bd7b3155556195a0ee15e39a24d75dbe5
-          check ops/r2/relay/request.json b5f23445d565830ec67955d0fa798ae00dbad25010f9dab38bbca6fa886ac8b8
-          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py; do
+          check ops/r2/relay.py a239d89cf18b46bf860f6473d098f508c11078feb8fcd75d9e36f694cd9466a8
+          check ops/r2/relay/request.json 7bc4c20865ac13cb92b94ab6a08e30ce28e43e032a7c1fa7212b742bd609c10d
+          check ops/r2/relay_cert_publish.py a86f8bc9e337038cc2a114c1ad42c1e0146adfe88a9e6ce84f40b3dd226128c7
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py relay_cert_publish.py; do
             git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
           done
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/request.json" > "$W/request.json"
@@ -54,6 +55,8 @@ jobs:
     if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
     environment: r2-upload
     steps:
       - name: Load exact reviewed main code and create public one-time certificate (no secrets)
@@ -64,7 +67,7 @@ jobs:
           umask 077
           W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           set -euo pipefail
-          test "$BEFORE_SHA" = 40f0115a7b35f8e87d91f57d58351ad3d7d197f7
+          test "$BEFORE_SHA" = 6dbe309f6e764dade5582e557f032459330691d6
           test "$GITHUB_RUN_ATTEMPT" = 1
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
@@ -75,7 +78,7 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
-          expected=$(printf 'A\t.github/workflows/r2-relay-first-hd.yml\nA\tops/r2/relay.py\nA\tops/r2/relay/request.json\n' | LC_ALL=C sort)
+          expected=$(printf 'M\t.github/workflows/r2-relay-first-hd.yml\nM\tops/r2/relay.py\nM\tops/r2/relay/request.json\nA\tops/r2/relay_cert_publish.py\n' | LC_ALL=C sort)
           test "$actual" = "$expected"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
@@ -84,9 +87,10 @@ jobs:
           check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
           check ops/r2/queue_upload.py 95ea6c3ff7b0c03276606125b02f3807d5678beab52e49e1e708df18b9111e02
           check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
-          check ops/r2/relay.py 4b1066b603d034879ae1bec1dd0b4e5bd7b3155556195a0ee15e39a24d75dbe5
-          check ops/r2/relay/request.json b5f23445d565830ec67955d0fa798ae00dbad25010f9dab38bbca6fa886ac8b8
-          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py; do
+          check ops/r2/relay.py a239d89cf18b46bf860f6473d098f508c11078feb8fcd75d9e36f694cd9466a8
+          check ops/r2/relay/request.json 7bc4c20865ac13cb92b94ab6a08e30ce28e43e032a7c1fa7212b742bd609c10d
+          check ops/r2/relay_cert_publish.py a86f8bc9e337038cc2a114c1ad42c1e0146adfe88a9e6ce84f40b3dd226128c7
+          for f in asset_queue.py r2_client.py materialize.py queue_upload.py media_gate.py relay.py relay_cert_publish.py; do
             git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
           done
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/request.json" > "$W/request.json"
@@ -97,6 +101,17 @@ jobs:
           sha256sum "$W/request.json" "$W/cert.pem"
           cat "$W/cert.pem"
           { echo '## Public ephemeral certificate (no secret)'; echo "Run $GITHUB_RUN_ID / $GITHUB_RUN_ATTEMPT; main $GITHUB_SHA"; echo '```'; sha256sum "$W/request.json" "$W/cert.pem"; cat "$W/cert.pem"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish only public ephemeral certificate on fresh data-only branch
+        shell: bash
+        env:
+          RELAY_CERT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/hd-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from pathlib import Path;from relay import latest;w=Path(sys.argv[1]);latest(w/"repo",(w/"request.json").read_bytes())' "$W"
+          openssl x509 -in "$W/cert.pem" -noout
+          python3 "$W/code/relay_cert_publish.py" "$W"
       - name: Wait at most 15min for exact immutable cipher commit, decrypt and fully validate (no secrets)
         shell: bash
         run: |
