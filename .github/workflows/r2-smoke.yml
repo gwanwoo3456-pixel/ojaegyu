@@ -1,6 +1,10 @@
 name: R2 private bucket smoke (synthetic only)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/r2_client.py'
 permissions:
   contents: read
 concurrency:

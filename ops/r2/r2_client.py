@@ -8,11 +8,26 @@ BUCKET='ojaegyu-assets'
 ENDPOINT_RE=re.compile(r'[a-f0-9]{32}\.r2\.cloudflarestorage\.com\Z')
 KEY_RE=re.compile(r'(?:smoke/[a-f0-9]{64}\.txt|assets/[a-f0-9]{64}/(?:op/\d+\.mp4|event-film/[A-Za-z0-9_-]+\.mp4|rn/\d+_\d+\.bin|hd[12]/[A-Za-z0-9_-]+\.webp|ui/[A-Za-z0-9_/-]+\.webp|ot/[A-Za-z0-9_-]+\.webp|vn/[A-Za-z0-9_-]+\.webp|rowboat/[A-Za-z0-9_-]+\.webp))\Z')
 def validate_endpoint(s):
- try:u=urllib.parse.urlsplit(s)
- except ValueError:raise Permanent('invalid R2 endpoint') from None
- if u.scheme!='https' or not ENDPOINT_RE.fullmatch(u.netloc) or u.path not in ('','/') or u.query or u.fragment or u.username or u.password:
-  raise Permanent('R2 endpoint must be the exact standard account HTTPS S3 endpoint')
- return u.netloc
+ # Accept only the standard account endpoint, with an optional exact bucket path.
+ # Full-match raw text after outer ASCII whitespace trim; never parse away controls.
+ s=s.strip(' \t\r\n')
+ if not s:raise Permanent('R2_ENDPOINT missing')
+ m=re.fullmatch(r'https://([a-f0-9]{32}\.r2\.cloudflarestorage\.com)(?:/|/ojaegyu-assets/?)?',s)
+ if not m:raise Permanent('R2_ENDPOINT invalid (expected exact standard account HTTPS S3 endpoint)')
+ return m.group(1)
+def validate_credentials(endpoint,access,secret):
+ # Report field names/status only. No values, lengths, hashes, or derived data.
+ errors=[]
+ try:host=validate_endpoint(endpoint)
+ except Permanent as e:errors.append(str(e));host=None
+ access=access.strip(' \t\r\n');secret=secret.strip(' \t\r\n')
+ for name,value,pattern in (
+  ('R2_ACCESS_KEY_ID',access,r'[A-Za-z0-9_-]{16,128}'),
+  ('R2_SECRET_ACCESS_KEY',secret,r'[A-Za-z0-9+/=_-]{20,256}')):
+  if not value:errors.append(name+' missing')
+  elif not re.fullmatch(pattern,value):errors.append(name+' invalid (paste the matching Cloudflare R2 S3 credential only)')
+ if errors:raise Permanent('; '.join(errors))
+ return host,access,secret
 def digest(b):return hashlib.sha256(b).hexdigest()
 def sign(method,uri,headers,body,access,secret,region='auto',stamp=None):
  """Pure SigV4; AWS example uses region us-east-1. Production R2 uses auto."""
@@ -31,9 +46,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
 class R2Client:
  def __init__(self,endpoint,access,secret,transport=None):
-  self.host=validate_endpoint(endpoint)
-  if not re.fullmatch(r'[A-Za-z0-9_-]{16,128}',access) or not re.fullmatch(r'[A-Za-z0-9+/=_-]{20,256}',secret):raise Permanent('R2 environment secrets missing or invalid')
-  self.access,self.secret=access,secret
+  self.host,self.access,self.secret=validate_credentials(endpoint,access,secret)
   self.transport=transport or self.http
  @classmethod
  def env(cls):return cls(os.environ.get('R2_ENDPOINT',''),os.environ.get('R2_ACCESS_KEY_ID',''),os.environ.get('R2_SECRET_ACCESS_KEY',''))
