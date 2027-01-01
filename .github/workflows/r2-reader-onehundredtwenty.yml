@@ -1,0 +1,114 @@
+name: Approved four face-only WebP and existing 116 reader
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/r2/worker-reader/onehundredtwenty-release-request.json'
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-dedicated-worker-one-public-pilot
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check exact approved face4 scope without environment secrets
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = ea5e8fee151dd9e6ff5502760a522820f732db0e
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-onehundredtwenty.yml\nA\tops/r2/worker-reader/reader-onehundredtwenty.mjs\nA\tops/r2/worker-reader/receipt-face4-verified.json\nA\tops/r2/worker-reader/manifest-face4-private.json\nA\tops/r2/worker-reader/onehundredtwenty-deploy.py\nA\tops/r2/worker-reader/onehundredtwenty-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-onehundredtwenty.mjs 74c2a84720eba8075276c3d520d81474677e1f1a6b75913310bfe66ae0b98134
+          check ops/r2/worker-reader/receipt-face4-verified.json c2c57259ed327fc85247ee1825a4776be22d225b66b706e15ae979ca68a3a858
+          check ops/r2/worker-reader/manifest-face4-private.json badb9dddbd045a21c078129b2e794300b749ba8f2411ddbbd04b29368cbcbdfb
+          check ops/r2/worker-reader/onehundredtwenty-deploy.py 7ade1a94b3fcc0514e7896478d811cee31101a8a60969d7b5fb2300241282f81
+          check ops/r2/worker-reader/onehundredtwenty-release-request.json 33ee4cb0ece3ac9f792ba87d3db1a84387c9f5945737b3f92d7b19111acb168d
+          check ops/r2/worker-reader/reader-onehundredsixteen.mjs f261d00e372fc89467b9d356657ae5f382d4d04ffc879b9e691317b131f833a6
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-onehundredtwenty.mjs receipt-face4-verified.json manifest-face4-private.json onehundredtwenty-deploy.py onehundredtwenty-release-request.json reader-onehundredsixteen.mjs pilot-deploy.py; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-onehundredtwenty.mjs
+          python3 onehundredtwenty-deploy.py validate-local
+  deploy:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: r2-upload
+    steps:
+      - name: Recheck exact approved scope and current main without secret values
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$BEFORE_SHA" = ea5e8fee151dd9e6ff5502760a522820f732db0e
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir "$RUNNER_TEMP/union-git"
+          git -C "$RUNNER_TEMP/union-git" init -q
+          git -C "$RUNNER_TEMP/union-git" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.promisor true
+          git -C "$RUNNER_TEMP/union-git" config remote.origin.partialclonefilter blob:none
+          git -C "$RUNNER_TEMP/union-git" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$RUNNER_TEMP/union-git" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$RUNNER_TEMP/union-git" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-reader-onehundredtwenty.yml\nA\tops/r2/worker-reader/reader-onehundredtwenty.mjs\nA\tops/r2/worker-reader/receipt-face4-verified.json\nA\tops/r2/worker-reader/manifest-face4-private.json\nA\tops/r2/worker-reader/onehundredtwenty-deploy.py\nA\tops/r2/worker-reader/onehundredtwenty-release-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          check() { local path="$1" digest="$2"; test "$(git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:$path" | sha256sum | cut -d' ' -f1)" = "$digest"; }
+          check ops/r2/worker-reader/reader-onehundredtwenty.mjs 74c2a84720eba8075276c3d520d81474677e1f1a6b75913310bfe66ae0b98134
+          check ops/r2/worker-reader/receipt-face4-verified.json c2c57259ed327fc85247ee1825a4776be22d225b66b706e15ae979ca68a3a858
+          check ops/r2/worker-reader/manifest-face4-private.json badb9dddbd045a21c078129b2e794300b749ba8f2411ddbbd04b29368cbcbdfb
+          check ops/r2/worker-reader/onehundredtwenty-deploy.py 7ade1a94b3fcc0514e7896478d811cee31101a8a60969d7b5fb2300241282f81
+          check ops/r2/worker-reader/onehundredtwenty-release-request.json 33ee4cb0ece3ac9f792ba87d3db1a84387c9f5945737b3f92d7b19111acb168d
+          check ops/r2/worker-reader/reader-onehundredsixteen.mjs f261d00e372fc89467b9d356657ae5f382d4d04ffc879b9e691317b131f833a6
+          check ops/r2/worker-reader/pilot-deploy.py 3ca9da8554ac5dbc5aceb55c0ad81f6e776b48b1aa764a7fc6928d629c516a7c
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/union-code"
+          for f in reader-onehundredtwenty.mjs receipt-face4-verified.json manifest-face4-private.json onehundredtwenty-deploy.py onehundredtwenty-release-request.json reader-onehundredsixteen.mjs pilot-deploy.py; do git -C "$RUNNER_TEMP/union-git" show "$GITHUB_SHA:ops/r2/worker-reader/$f" > "$RUNNER_TEMP/union-code/$f"; done
+          cd "$RUNNER_TEMP/union-code"
+          node --check reader-onehundredtwenty.mjs
+          python3 onehundredtwenty-deploy.py validate-local
+      - name: Update only dedicated existing Worker and verify 120 exact public files and rock denial
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          CLOUDFLARE_WORKER_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/union-code"
+          current=$(git -C "$RUNNER_TEMP/union-git" ls-remote origin refs/heads/main | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          rc=0
+          python3 onehundredtwenty-deploy.py approved-reader-union > "$RUNNER_TEMP/union-safe-proof.json" || rc=$?
+          cat "$RUNNER_TEMP/union-safe-proof.json"
+          {
+            echo '## Four approved face-only WebPs plus prior 116, rock private'
+            echo 'No game release, no public bucket, no other assets released.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/union-safe-proof.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
