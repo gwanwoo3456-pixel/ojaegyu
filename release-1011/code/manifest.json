@@ -1,0 +1,294 @@
+{
+  "base_commit": "93a6b036",
+  "base": {
+    "play.html": "0db9a3b172eb2b2071f03fb19cea87d3df6ec9ba90f92dd6edfa4b519133917b",
+    "ver.json": "abc8a5d85d767cf2f7133dbbdf76c35afef75a86ea1f00ea604c9e0462583c82",
+    "README.md": "a817d8aa71db442a372053067deb7f4058d19b7dceaeea01b4b146922386777f"
+  },
+  "original_fx": {
+    "sha256": "5e48eb66b8a7bf6caeed5861d140b8ead5a664cdcd265afa4ffd445e2381aa1a",
+    "sha1prefix": "da8cca0db1",
+    "bytes": 5744503
+  },
+  "index_unchanged": {
+    "sha256": "2efcf2ba357e2529b7515787893e77308db29ff6fdc07d74bbd7dfbb8c900b04",
+    "sha1prefix": "aa66962125",
+    "bytes": 10043
+  },
+  "index_blob": "aad367a180dc61abd45e1b88b50ff2769384e4f1",
+  "versionless": "4e09065e0213e291efcc2b80dd1a4e5c85e84fc49a12cd0a27720556614287af",
+  "version": "1.011",
+  "internal": 155,
+  "input_patches": {
+    "opening-bubble-1010.diff": "e4e164e62df8d51b9e4a3db64a17885ba9fa082f7248a337c97a52d79c930fc9",
+    "dialogue-center-1010.diff": "82716ae707dd30696141f1cf627924c9df16a7fdb5886a25db7adc1d9760ba9c",
+    "fx-caption-1010.diff": "fba8c6b566e8710cde6bfd6ed0069829fe8b8d9f89790b49bfac863c6df4bc03",
+    "opening-skip-1010.diff": "bb21a1edda6a3cb45081530864c03642f2865ba73c887afdb93708d4f8ff1ff6",
+    "hero-hood-f1-1010.diff": "8491be65b8f523fd46c785ebdb7b75ee4f111adb204b4078b72344ed6d724c1e",
+    "opening-page-1010.diff": "c56f5d363e8fd8ae8074e67323b3d34dec8bfb11fdf9d53c65cfd26ed255ee99",
+    "npc-event-choice-1010.diff": "ae2ab7117c3c726191f70423b1547d0e430ed51ae1609825e70b635b145ce072"
+  },
+  "fx_append": {
+    "sha256": "d7d91f956821dec9a840dfc07dcf8766f48e6a780e4d6c8000b2bc2031bfe001",
+    "sha1prefix": "a1b4f4ecd8",
+    "bytes": 293042
+  },
+  "play_diff": "1fc48a559fdcaeb8a3c3644d4aac91aa1e1656cdd7dc94eca9fe74fce66ac8b7",
+  "files": {
+    "play.html": {
+      "sha256": "ed26c70f7fad3868d20ded2aaefa356b1f77a9a171381e82bed69f7ed4ec9b78",
+      "sha1prefix": "74ff199d0b",
+      "bytes": 4706563
+    },
+    "fx.js": {
+      "sha256": "2d703f97bf5b6c49610ab17d8d88f7a03646e67d724553284a6758745a14abd9",
+      "sha1prefix": "53c01e49d8",
+      "bytes": 6037545
+    },
+    "ver.json": {
+      "sha256": "968177858f16395f95f53b18edadd6c98723f2b69c3db30572f8bef365b1796f",
+      "sha1prefix": "ffb5571068",
+      "bytes": 89241
+    },
+    "README.md": {
+      "sha256": "b1d2bed3452ff0bf2e722b0e516c4e8a331d9076b50ed92441cc6e0509570d36",
+      "sha1prefix": "3690e7910b",
+      "bytes": 96
+    }
+  },
+  "core_unchanged": 692,
+  "files_manifest": 1299,
+  "existing_manifest_file_changed": [
+    "play.html",
+    "fx.js"
+  ],
+  "bgm_unchanged": true,
+  "P1_unchanged": true,
+  "syntax_inline": 6,
+  "fx_syntax": true,
+  "forward_reverse_exact": true,
+  "14_rotations_forward_reverse_equal": [
+    [
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff"
+    ],
+    [
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff"
+    ],
+    [
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff"
+    ],
+    [
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "npc-event-choice-1010.diff",
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff"
+    ],
+    [
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "opening-page-1010.diff",
+      "hero-hood-f1-1010.diff",
+      "opening-skip-1010.diff",
+      "fx-caption-1010.diff",
+      "dialogue-center-1010.diff",
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff"
+    ]
+  ],
+  "21_pairwise_commute": [
+    [
+      "opening-bubble-1010.diff",
+      "dialogue-center-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "fx-caption-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "opening-skip-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "opening-bubble-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "fx-caption-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "opening-skip-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "dialogue-center-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "opening-skip-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "fx-caption-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "opening-skip-1010.diff",
+      "hero-hood-f1-1010.diff"
+    ],
+    [
+      "opening-skip-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "opening-skip-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "hero-hood-f1-1010.diff",
+      "opening-page-1010.diff"
+    ],
+    [
+      "hero-hood-f1-1010.diff",
+      "npc-event-choice-1010.diff"
+    ],
+    [
+      "opening-page-1010.diff",
+      "npc-event-choice-1010.diff"
+    ]
+  ],
+  "scope": [
+    "F1 thf0–3 hero only + H1 decode; separate from arc/F2",
+    "opening dialogue measured paging, no orphans/overflow",
+    "34 NPC event choice pagination/old controls preserved",
+    "Opening skip original dark slanted silhouette CSS only",
+    "Opening cut63 clock tick caption dark warm fill only",
+    "11 cut23/24 speech balloon mouth anchors",
+    "common dialogue and choice name-only centered, profile untouched"
+  ],
+  "status": "Local seven-feature dry candidate; prior 5 native passed, two new native pending. No remote."
+}
