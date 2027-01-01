@@ -3,12 +3,12 @@ from pathlib import Path
 from asset_queue import preflight,canon
 from media_gate import validate
 from materialize import blob
-BATCH='hd-c34-23-next-private-1016'
-BASE='06cf05abf958218020a11d47bae11318afc8bd98'
-MH='21677935c4a7013b44984f2b4f08d6f4d138bf99aa1d8c5c533b2e762bea15b3'
-TOTAL=4227292; LIMIT=TOTAL+65536; CHUNK=600000
-NAMES={f'c34_23_{k}.webp' for k in ('act','face','life','walk1','walk2')}
-REQ='ops/r2/relay/c34-23-request.json'; FINAL='ops/r2/relay/c34-23-final.json'
+BATCH='hd-c34-1-next-private-1016'
+BASE='feee909371651e7aeced0967f1e0cc02096b4068'
+MH='89b013dcd1a465bc8b545846bd9080a28d986cbbb793cac6e7e7ab5dcbd89b02'
+TOTAL=3464806; LIMIT=TOTAL+65536; CHUNK=600000
+NAMES={f'c34_1_{k}.webp' for k in ('act','face','life','walk1','walk2')}
+REQ='ops/r2/relay/c34-1-request.json'; FINAL='ops/r2/relay/c34-1-final.json'
 def H(b):return hashlib.sha256(b).hexdigest()
 def need(ok,msg='relay rejected'):
  if not ok:raise ValueError(msg)
