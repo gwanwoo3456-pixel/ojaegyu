@@ -1,0 +1,12 @@
+diff --git a/play.html b/play.html
+index ef908de..150def0 100644
+--- a/play.html
++++ b/play.html
+@@ -5844,6 +5844,7 @@ const GFA={adv:['회원 휴게실에서 쉰다','체력을 채우고 물약을 
+ function gFac(v,g,id){P.gu=P.gu||{};if(P.gu[g]===day()){toast('오늘은 이미 했다');return}P.gu[g]=day();closeUI();const t=GFA[g][2](Math.max(0,gr(g)));sfx('lv');talk([['sys',t]],()=>{fdUp(id,2,1);save()})}
+ // 본부 사람의 메뉴
+ function gMenu(id,v,ls){if(!v||monsterTownV(v))return;const c=NPC[id],g=c.gd,G=GLD.find(q=>q.id===g),r=gr(g),n=v.rg;if(P.dk)return;
++ if(r<0&&(g==='adv'||g==='pal')&&allB()>=500){ls.unshift([`현상금 500골드 미만이어야 가입`,`${GKN[g]} · 지금 현상금 ${allB().toLocaleString()}골드`,()=>{},'p',true]);return}
+  if(r<0){const no=G.mor!=null&&P.mor<G.mor||G.mx!=null&&P.mor>G.mx;ls.unshift([`${GKN[g]}에 들어간다`,`입단 시험: ${GEX[g][1]}`+(no?` (${G.mor!=null?'선행':'악명'} 부족)`:` · 승급마다 ${AF[G.st[0]][0]} +${G.st[1]}${AF[G.st[0]][3]}`),()=>gJoin(v,g,id),'p',no]);return}
+  const nx=GX[Math.min(7,r+1)],x=P.gr[g],h=gHas(v,g),q=h?null:gQ(v,g),o=[];if(q)o.push(['길드 의뢰: '+q.n,goal(q),()=>{closeUI();doTake(q)},'p']);
+  o.push([GFA[g][0],(P.gu||{})[g]===day()?'오늘은 이미 했다':'하루 한 번 · '+GFA[g][1],()=>gFac(v,g,id),'',(P.gu||{})[g]===day()]);
