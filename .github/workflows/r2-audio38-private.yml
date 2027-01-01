@@ -9,15 +9,15 @@ concurrency:
   group: ojaegyu-r2-approved-assets
   cancel-in-progress: false
 env:
-  AUDIO_BASE: '72e4191ed82d60f817de2dc4c13c1f5ce7b4ac0c'
-  AUDIO_REQ_SHA: '6f3a1b8ab752fda47f663198dbd7371429359a1fc84b1ed2c7fd9a3272785a69'
+  AUDIO_BASE: '0c872fb3c35c7c07cb87b24ecf736b430ea40ea7'
+  AUDIO_REQ_SHA: '7837a7a512b549a5380e93f24cec15ae94085cf987bb9d2171157512e54db963'
 jobs:
   gate:
     if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Exact reviewed eight additions, no secrets
+      - name: Exact reviewed workflow and fresh request changes only, no secrets
         shell: bash
         env:
           BEFORE_SHA: ${{ github.event.before }}
@@ -25,12 +25,13 @@ jobs:
           W="$RUNNER_TEMP/audio-gate"
           set -euo pipefail
           umask 077
-          test "$BEFORE_SHA" = "$AUDIO_BASE"
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu
-          test "$GITHUB_REF" = refs/heads/main
-          command -v ffprobe >/dev/null
-          command -v openssl >/dev/null
+          echo "Audio preflight: runner=$RUNNER_OS attempt=$GITHUB_RUN_ATTEMPT ref=$GITHUB_REF"
+          test "$BEFORE_SHA" = "$AUDIO_BASE" || { echo "Rejected: parent mismatch"; exit 1; }
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "Rejected: attempt mismatch"; exit 1; }
+          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu || { echo "Rejected: repository mismatch"; exit 1; }
+          test "$GITHUB_REF" = refs/heads/main || { echo "Rejected: ref mismatch"; exit 1; }
+          echo "Audio preflight: identity checks passed; checking pinned Git source"
+          command -v openssl >/dev/null || { echo "Rejected: openssl unavailable"; exit 1; }
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
           git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
@@ -40,18 +41,29 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $AUDIO_BASE"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$AUDIO_BASE" "$GITHUB_SHA" | LC_ALL=C sort)
-          test "$actual" = "$(printf '%b\n' 'A\t.github/workflows/r2-audio38-private.yml' 'A\tops/r2/audio/audio38-request.json' 'A\tops/r2/audio/audio_cert_publish.py' 'A\tops/r2/audio/audio_gate.py' 'A\tops/r2/audio/audio_private_queue.py' 'A\tops/r2/audio/audio_relay_format.py' 'A\tops/r2/audio/audio_relay_runner.py' 'A\tops/r2/audio/audio_transport.py' | LC_ALL=C sort)"
+          test "$actual" = "$(printf '%b\n' 'M\t.github/workflows/r2-audio38-private.yml' 'M\tops/r2/audio/audio38-request.json' | LC_ALL=C sort)"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+
           check ops/r2/audio/audio_gate.py d21f9957466cb40267041643e72a9ae2fdab2e0485f1725212e196290de061c3
           check ops/r2/audio/audio_private_queue.py d48c9c1e748f9b0ce7a074e15da325fb81559c88fda548fdb650e30d95589b21
           check ops/r2/audio/audio_relay_format.py 6cb2188fc99938ff0c6451f2bded80d58704baa251b14d64c7b4c51589f4fdbd
           check ops/r2/audio/audio_transport.py 0dae867db30eb791cabc2e251983e718b200cdcfd0206e99e1509295e1ebeda7
           check ops/r2/audio/audio_relay_runner.py 4cf565a38ab73200b8e348c384b8fc6617d6b88b374f0affa555f7ba6fd4e9e8
           check ops/r2/audio/audio_cert_publish.py 458d84f36c225f4bc50933e8a1248a1ddea9823c7465af05249189a1cec61de8
-          check ops/r2/audio/audio38-request.json 6f3a1b8ab752fda47f663198dbd7371429359a1fc84b1ed2c7fd9a3272785a69
+          check ops/r2/audio/audio38-request.json 7837a7a512b549a5380e93f24cec15ae94085cf987bb9d2171157512e54db963
           check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
           check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          echo "Audio preflight: all reviewed code/request pins passed"
+          if ! command -v ffprobe >/dev/null; then
+            echo "ffprobe absent; install Ubuntu official ffmpeg package (no secrets)"
+            test -f /etc/apt/sources.list.d/ubuntu.sources || { echo "Rejected: official Ubuntu sources unavailable"; exit 1; }
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffprobe >/dev/null || { echo "Rejected: ffprobe unavailable"; exit 1; }
+          ffprobe -version | sed -n '1p'
+          echo "Audio preflight: ffprobe available"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_gate.py" > "$W/code/audio_gate.py"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_private_queue.py" > "$W/code/audio_private_queue.py"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_relay_format.py" > "$W/code/audio_relay_format.py"
@@ -65,7 +77,7 @@ jobs:
   relay:
     needs: gate
     if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: write
@@ -79,12 +91,13 @@ jobs:
           W="$RUNNER_TEMP/audio-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           set -euo pipefail
           umask 077
-          test "$BEFORE_SHA" = "$AUDIO_BASE"
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu
-          test "$GITHUB_REF" = refs/heads/main
-          command -v ffprobe >/dev/null
-          command -v openssl >/dev/null
+          echo "Audio preflight: runner=$RUNNER_OS attempt=$GITHUB_RUN_ATTEMPT ref=$GITHUB_REF"
+          test "$BEFORE_SHA" = "$AUDIO_BASE" || { echo "Rejected: parent mismatch"; exit 1; }
+          test "$GITHUB_RUN_ATTEMPT" = 1 || { echo "Rejected: attempt mismatch"; exit 1; }
+          test "$GITHUB_REPOSITORY" = gwanwoo3456-pixel/ojaegyu || { echo "Rejected: repository mismatch"; exit 1; }
+          test "$GITHUB_REF" = refs/heads/main || { echo "Rejected: ref mismatch"; exit 1; }
+          echo "Audio preflight: identity checks passed; checking pinned Git source"
+          command -v openssl >/dev/null || { echo "Rejected: openssl unavailable"; exit 1; }
           mkdir -p "$W/repo" "$W/code"
           git -C "$W/repo" init -q
           git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
@@ -94,18 +107,29 @@ jobs:
           test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $AUDIO_BASE"
           actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$AUDIO_BASE" "$GITHUB_SHA" | LC_ALL=C sort)
-          test "$actual" = "$(printf '%b\n' 'A\t.github/workflows/r2-audio38-private.yml' 'A\tops/r2/audio/audio38-request.json' 'A\tops/r2/audio/audio_cert_publish.py' 'A\tops/r2/audio/audio_gate.py' 'A\tops/r2/audio/audio_private_queue.py' 'A\tops/r2/audio/audio_relay_format.py' 'A\tops/r2/audio/audio_relay_runner.py' 'A\tops/r2/audio/audio_transport.py' | LC_ALL=C sort)"
+          test "$actual" = "$(printf '%b\n' 'M\t.github/workflows/r2-audio38-private.yml' 'M\tops/r2/audio/audio38-request.json' | LC_ALL=C sort)"
           test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+
           check ops/r2/audio/audio_gate.py d21f9957466cb40267041643e72a9ae2fdab2e0485f1725212e196290de061c3
           check ops/r2/audio/audio_private_queue.py d48c9c1e748f9b0ce7a074e15da325fb81559c88fda548fdb650e30d95589b21
           check ops/r2/audio/audio_relay_format.py 6cb2188fc99938ff0c6451f2bded80d58704baa251b14d64c7b4c51589f4fdbd
           check ops/r2/audio/audio_transport.py 0dae867db30eb791cabc2e251983e718b200cdcfd0206e99e1509295e1ebeda7
           check ops/r2/audio/audio_relay_runner.py 4cf565a38ab73200b8e348c384b8fc6617d6b88b374f0affa555f7ba6fd4e9e8
           check ops/r2/audio/audio_cert_publish.py 458d84f36c225f4bc50933e8a1248a1ddea9823c7465af05249189a1cec61de8
-          check ops/r2/audio/audio38-request.json 6f3a1b8ab752fda47f663198dbd7371429359a1fc84b1ed2c7fd9a3272785a69
+          check ops/r2/audio/audio38-request.json 7837a7a512b549a5380e93f24cec15ae94085cf987bb9d2171157512e54db963
           check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
           check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          echo "Audio preflight: all reviewed code/request pins passed"
+          if ! command -v ffprobe >/dev/null; then
+            echo "ffprobe absent; install Ubuntu official ffmpeg package (no secrets)"
+            test -f /etc/apt/sources.list.d/ubuntu.sources || { echo "Rejected: official Ubuntu sources unavailable"; exit 1; }
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg
+          fi
+          command -v ffprobe >/dev/null || { echo "Rejected: ffprobe unavailable"; exit 1; }
+          ffprobe -version | sed -n '1p'
+          echo "Audio preflight: ffprobe available"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_gate.py" > "$W/code/audio_gate.py"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_private_queue.py" > "$W/code/audio_private_queue.py"
           git -C "$W/repo" show "$GITHUB_SHA:ops/r2/audio/audio_relay_format.py" > "$W/code/audio_relay_format.py"
