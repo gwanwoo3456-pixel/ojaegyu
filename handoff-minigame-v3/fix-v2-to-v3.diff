@@ -1,0 +1,76 @@
+--- a/play.html
++++ b/play.html
+@@ -2479,5 +2479,5 @@
+  speech:{entry:null,w:1536,h:1024,cells:[[0,0,766,338],[769,0,767,338],[0,342,766,338],[769,342,767,338],[0,684,766,340],[769,684,767,340]]} // 0 시작 1 환호 2 썰렁 3 박수갈채 4 제법 5 싸늘
+ },MGA_MAX=3.1; // 장면 그림의 가로세로비 상한
+-const MGA={key:'',url:'',set:null,ab:null,job:null,bad:{},tm:0,ok:0,off:null};
++const MGA={key:'',url:'',set:null,ab:null,job:null,bad:{},tm:0,ok:0,off:null,re:null,rq:0,want:''};
+ function mgaDrop(){if(MGA.ab)MGA.ab.abort();if(MGA.set)MGA.set.dispose();Object.assign(MGA,{key:'',url:'',set:null,ab:null,job:null})}
+ function mgaLoad(key){
+@@ -2495,5 +2495,5 @@
+ }
+ // 창이 닫히거나 바뀌면 지켜보던 것을 바로 끊고, 이어서 쓰지 않으면 20초 뒤 그림을 메모리에서 내린다
+-function mgaOff(){if(MGA.off){MGA.off();MGA.off=null}if(MGA.job)mgaIdle()}
++function mgaOff(){if(MGA.off)MGA.off();MGA.off=MGA.re=null;MGA.want='';cancelAnimationFrame(MGA.rq);MGA.rq=0;if(MGA.job)mgaIdle()}
+ function mgaIdle(){clearTimeout(MGA.tm);MGA.tm=setTimeout(()=>{if(document.querySelector('[data-mga]'))mgaIdle();else mgaDrop()},20000)}
+ // asp: 보여 줄 가로세로비. 칸보다 납작하면 위아래를, 길쭉하면 좌우를 똑같이 덜어 낸다. 찌그러뜨리지 않는다. 같은 칸·같은 비율이면 다시 칠하지 않는다
+@@ -2501,28 +2501,35 @@
+  
+  s.backgroundImage=`url("${MGA.url}")`;s.backgroundRepeat='no-repeat';s.backgroundSize=`${d.w/w*100}% ${d.h/h*100}%`;s.backgroundPosition=`${d.w===w?0:x/(d.w-w)*100}% ${d.h===h?0:y/(d.h-h)*100}%`}
+-// 창이 열리는 순간 그림이 이미 준비됐을 때만 넣는다. 도중에 끼워 넣어 단추가 밀리는 일이 없다. 자리가 모자라면 넣지 않는다
+-function mgaStage(key,i){
+- const b=$('ov').firstElementChild,t=b&&b.querySelector('h2');if(!t||!MGA.url||MGA.key!==key||b.scrollHeight>b.clientHeight+1)return null;
+- const e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText='pointer-events:none;justify-self:center;margin:0 auto 6px;border-radius:8px;box-shadow:0 0 0 2px #7a6248';
+- const[,,cw,ch]=MGA_ART[key].cells[i],W_=b.clientWidth*.94,size=h=>{const w=Math.min(W_,Math.max(h*cw/ch,Math.min(340,h*MGA_MAX)));e.style.height=h+'px';e.style.width=w+'px';e.mgaA=w/h};let h=Math.min(150,Math.floor(W_*ch/cw));size(h);t.after(e);
+- const o=b.scrollHeight-b.clientHeight;if(o>0)size(h-=o+14);if(h<64||b.scrollHeight>b.clientHeight+1){e.remove();return null}
+- mgaCell(e,key,i,e.mgaA);mgaIdle();return e
+-}
+-// 가로 화면의 연설: 셋째 대답 오른쪽 빈자리에 겹치지 않게 놓는다. 단추 크기와 순서는 그대로다
+-function mgaSide(key,i,q,q1){
+- const b=$('ov').firstElementChild,x=q1.offsetLeft;if(!MGA.url||MGA.key!==key||b.scrollHeight>b.clientHeight+1)return null;
+- const cs=getComputedStyle(b),pad=parseFloat(cs.paddingBottom),top=q.offsetTop+2,W_=Math.min(340,b.clientWidth-x-14),h0=b.clientHeight-top-10,add=Math.max(0,Math.min(118,W_*340/768)-h0);
+- b.style.paddingBottom=pad+add+'px';const o=b.scrollHeight-b.clientHeight;if(o>0)b.style.paddingBottom=Math.max(pad,pad+add-o-8)+'px';
+- const h=Math.min(150,b.clientHeight-(q.offsetTop+2)-10);if(h<60||W_<160||b.scrollHeight>b.clientHeight+1){b.style.paddingBottom='';return null}
+- const w=Math.min(W_,h*MGA_MAX),e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText=`position:absolute;pointer-events:none;left:${x+(W_-w)/2}px;top:${q.offsetTop+2}px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 0 0 2px #7a6248`;b.appendChild(e);mgaCell(e,key,i,w/h);mgaIdle();return e
++// 창이 열리는 순간 그림이 이미 준비됐을 때만 넣는다. 도중에 끼워 넣어 단추가 밀리는 일이 없다. 자리가 모자라면 숨긴다
++// 단추 오른쪽이 비어 있으면 그 빈자리에, 아니면 제목 아래에 놓는다. 화면 크기나 방향이 바뀌면 같은 그림을 다시 맞춘다
++function mgaPut(key,i,side,grow){
++ const b=$('ov').firstElementChild,t=b&&b.querySelector('h2');if(!t||!MGA.url||MGA.key!==key)return null;
++ const e=document.createElement('div');e.setAttribute('aria-hidden','true');t.after(e);e.mgaI=i;
++ const full=()=>b.scrollHeight>b.clientHeight+1,lay=()=>{
++  const s=e.style,[,,cw,ch]=MGA_ART[key].cells[e.mgaI];s.cssText='display:none';b.style.paddingBottom='';if(full())return;
++  const q=side(b),box='pointer-events:none;border-radius:8px;box-shadow:0 0 0 2px #7a6248;';let h;
++  if(q){const[x,y]=q,W_=Math.min(340,b.clientWidth-x-14),pad=parseFloat(getComputedStyle(b).paddingBottom),low=()=>b.clientHeight-y-10;
++   if(grow){const add=Math.max(0,Math.min(118,W_*ch/cw)-low());b.style.paddingBottom=pad+add+'px';const o=b.scrollHeight-b.clientHeight;if(o>0)b.style.paddingBottom=Math.max(pad,pad+add-o-8)+'px'}
++   h=Math.min(150,low());if(h<56||W_<130||full()){b.style.paddingBottom='';return}
++   const w=Math.min(W_,h*MGA_MAX);h=Math.min(h,w*1.1);s.cssText=box+`grid-area:auto;position:absolute;left:${x+(W_-w)/2}px;top:${y}px;width:${w}px;height:${h}px`;mgaCell(e,key,e.mgaI,e.mgaA=w/h);return}
++  const W_=b.clientWidth*.94,size=h=>{const w=Math.min(W_,Math.max(h*cw/ch,Math.min(340,h*MGA_MAX)));s.height=h+'px';s.width=w+'px';e.mgaA=w/h};
++  s.cssText=box+'justify-self:center;margin:0 auto 6px';size(h=Math.min(150,Math.floor(W_*ch/cw)));const o=b.scrollHeight-b.clientHeight;if(o>0)size(h-=o+14);
++  if(h<64||full()){s.cssText='display:none';return}mgaCell(e,key,e.mgaI,e.mgaA)};
++ lay();MGA.re=()=>{if(e.isConnected)lay()};mgaIdle();return e
+ }
++function mgaResize(){if(MGA.re&&!MGA.rq)MGA.rq=requestAnimationFrame(()=>{MGA.rq=0;if(MGA.re)MGA.re()})}
++addEventListener('resize',mgaResize);{const f0=fit;fit=function(){const r=f0.apply(this,arguments);mgaResize();return r}}
++// 화면이 가려지면 받던 것을 멈추고, 돌아왔을 때 그 창이 아직 열려 있으면 다시 받는다
++function mgaHide(){if(document.hidden){if(MGA.ab&&!MGA.url){const k=MGA.key,w=$('ov').firstElementChild;mgaDrop();MGA.want=w&&$('ov').className==='on'?k:''}}else if(MGA.want){const k=MGA.want;MGA.want='';if(k==='rune'&&$('rlUI'))mgaRune();else mgaLoad(k)}}
++document.addEventListener('visibilitychange',mgaHide);addEventListener('pagehide',()=>{if(MGA.ab&&!MGA.url)mgaDrop()});
+ function mgaArm(){
+- mgaLoad('arm');const z=$('mz'),k=$('mk'),e=mgaStage('arm',z?1:0);if(!e||!z||!k)return;let at=0;
+- const f=()=>{if(!e.isConnected||$('mz')!==z)return;const T=performance.now();if(T-at>140){const d=1-parseFloat(z.style.right)/100-(parseFloat(k.style.left)||0)/100,i=d>.16?3:d>.03?2:d<-.16?5:d<-.06?4:1;if(e.dataset.mga!=='arm'+i){at=T;mgaCell(e,'arm',i,e.mgaA)}}requestAnimationFrame(f)};f()
++ mgaLoad('arm');const z=$('mz'),k=$('mk'),u=$('u1');
++ const e=mgaPut('arm',z?1:0,b=>z&&u&&u.offsetLeft+u.offsetWidth<b.clientWidth*.62?[u.offsetLeft+u.offsetWidth+12,u.offsetTop+2]:null,false);if(!e||!z||!k)return;let at=0,id=0;
++ const f=()=>{if(!e.isConnected||$('mz')!==z)return;const T=performance.now();if(T-at>140){const d=1-parseFloat(z.style.right)/100-(parseFloat(k.style.left)||0)/100,i=d>.16?3:d>.03?2:d<-.16?5:d<-.06?4:1;if(e.mgaI!==i){at=T;e.mgaI=i;if(e.style.display!=='none')mgaCell(e,'arm',i,e.mgaA)}}id=requestAnimationFrame(f)};f();MGA.off=()=>cancelAnimationFrame(id)
+ }
+ function mgaSpeech(h){
+  mgaLoad('speech');const m=/(\d)\/4 · 환호 (\d+)/.exec(h);let i;
+  if(m){const n=+m[2];i=m[1]==='1'?0:n>MGA.ok?1:2;MGA.ok=n}else i=h.includes('박수갈채!')?3:h.includes('제법이었다')?4:5;
+- const q=$('ov').querySelectorAll('[data-l]');if(q.length===3&&q[1].offsetTop===q[0].offsetTop&&q[2].offsetTop>q[1].offsetTop)mgaSide('speech',i,q[2],q[1]);else mgaStage('speech',i)
++ const q=$('ov').querySelectorAll('[data-l]');mgaPut('speech',i,()=>q.length===3&&q[1].offsetTop===q[0].offsetTop&&q[2].offsetTop>q[1].offsetTop?[q[1].offsetLeft,q[2].offsetTop+2]:null,true)
+ }
+ function mgaRune(){
+@@ -2531,4 +2538,5 @@
+   mgaCell(D,'rune',0);Object.assign(D.style,{backgroundColor:'transparent',backgroundOrigin:'border-box',borderColor:'transparent',boxShadow:'none'});
+   mgaCell(S_,'rune',1);S_.style.backgroundOrigin='border-box';S_.style.borderColor='transparent';for(const b of S_.children)b.style.opacity=0;
++  Object.assign(D.firstElementChild.style,{zIndex:2,color:'#fff8e6',fontSize:'12px',textShadow:'0 0 3px #000,0 1px 2px #000,1px 0 1px #000,-1px 0 1px #000,0 -1px 1px #000'});
+   const e=document.createElement('div');e.style.cssText='position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);pointer-events:none';D.appendChild(e);
+   const up=()=>mgaCell(e,'rune',2+Math.max(0,L.indexOf(W_.textContent.replace('열기: ',''))));up();const ob=new MutationObserver(up);ob.observe(W_,{childList:true,characterData:true,subtree:true});MGA.off=()=>ob.disconnect();mgaIdle()
