@@ -1,0 +1,11 @@
+// 튀는 장면의 원인: node spike.js 기기 [초] [기준ms]   frame1 한 번이 기준보다 길면 그 안의 함수별 시간을 모은다
+const L=require('./lib');(async()=>{const[dev='pc720',sec='25',lim='30']=process.argv.slice(2),srv=await L.serve({page:process.env.QA_PAGE}),x=await L.open({dev});await x.p.goto(srv.url+'dev.html');await L.ready(x.p);await L.enter(x.p);
+await L.G(x.p,d=>{T1=DAYL*.45;const v=VIL[0];warp(v.x+2.5,v.y+5.5);if(d){DP=d;cv.width=W*d;cv.height=H*d;fit=()=>{}}},+(process.env.QA_DP||.1));await x.p.waitForTimeout(3000);
+await x.s.send('Profiler.enable');await x.s.send('Profiler.setSamplingInterval',{interval:500});await x.s.send('Profiler.start');
+const K=['d','s','a','w'],e=Date.now()+sec*1000;for(let i=0;Date.now()<e;i++){await L.G(x.p,i=>{if(mode!=='play')closeUI();pl.hp=S.HP;if(i%8===7){const v=VIL[i*5%120];warp(v.x+2.5,v.y+5.5)}},i);await x.p.keyboard.down(K[i%4]);await x.p.waitForTimeout(1400);await x.p.keyboard.up(K[i%4])}
+const{profile:P}=await x.s.send('Profiler.stop');const by=new Map(P.nodes.map(n=>[n.id,n])),par=new Map();for(const n of P.nodes)for(const c of n.children||[])par.set(c,n.id);
+const nm=n=>(n.callFrame.functionName||'(무명)')+':'+(n.callFrame.lineNumber+1),st=new Map();const stack=id=>{if(st.has(id))return st.get(id);const a=[];for(let j=id;j;j=par.get(j))a.push(nm(by.get(j)));st.set(id,a);return a};
+const fr=[];let cur=null;P.samples.forEach((id,i)=>{const s=stack(id),d=P.timeDeltas[i+1]||0,in1=s.some(k=>/^frame1:/.test(k)),gc=/^\(garbage/.test(s[0]);if(in1||(gc&&cur)){cur=cur||{ms:0,inc:{}};cur.ms+=d/1000;for(const k of new Set(s))cur.inc[k]=(cur.inc[k]||0)+d/1000}else if(cur){fr.push(cur);cur=null}});
+const big=fr.filter(f=>f.ms>+lim).sort((a,b)=>b.ms-a.ms),top=f=>Object.entries(f.inc).filter(([k])=>!/^\((root|program)|^frame/.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+'='+v.toFixed(1));
+const S={};for(const f of big)for(const k in f.inc)S[k]=(S[k]||0)+f.inc[k];const o={dev,frames:fr.length,ms:L.stat(fr.map(f=>f.ms)),big:big.length,sum:top({inc:S}),worst:big.slice(0,8).map(f=>({ms:+f.ms.toFixed(1),top:top(f)}))};
+L.out('spike_'+dev+(process.env.QA_TAG||''),o);console.log(dev,'장면',o.frames,JSON.stringify(o.ms),`>${lim}ms`,o.big,'\n합계',o.sum.join('  '));for(const w of o.worst)console.log(w.ms,w.top.join('  '));await x.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});
