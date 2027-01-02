@@ -1,0 +1,3 @@
+// R2 리더가 막혔을 때 재시도 양상: node ext.js [초]
+const L=require('./lib');(async()=>{const s=+process.argv[2]||45,srv=await L.serve({page:process.env.QA_PAGE}),x=await L.open({dev:'pc720'});await x.p.goto(srv.url+'dev.html');await L.ready(x.p);const n0=x.ext.length;await L.enter(x.p);const t0=Date.now();await x.p.waitForTimeout(s*1000);
+const by={};for(const[,u]of x.ext.slice(n0))by[u]=(by[u]||0)+1;const bins=Array(Math.ceil(s/10)).fill(0);for(const[t]of x.ext.slice(n0))bins[Math.min(bins.length-1,Math.max(0,Math.floor((t-t0)/10000)))]++;const o={titleReq:n0,inGameReq:x.ext.length-n0,per10s:bins,urls:Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8)};L.out('ext',o);console.log(JSON.stringify(o,null,1));await x.close();srv.close()})();

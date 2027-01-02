@@ -1,0 +1,21 @@
+// 자산 실패와 복구: node fault.js   (서로 독립인 경우를 3개씩 동시에. 시간 측정이 아니라 결과 상태만 본다)
+const L=require('./lib'),W=ms=>new Promise(r=>setTimeout(r,ms));
+const boot=[];for(const f of['rowboat/loader.js','gear.js','fx.js','parts.js','lands.js','rnx.js','art/5.js','bgm.js','font/f.css'])boot.push([f,'404']);
+boot.push(['parts.js','404n'],['lands.js','404n'],['parts.js','abort'],['lands.js','truncate'],['dev.html','truncate'],['parts.js','stall'],['bgm.js','stall'],['lands.js','delay']);
+const state=p=>Promise.race([p.evaluate(()=>({probe:window.__ojDevProbe?{...window.__ojDevProbe}:null,start:!!document.querySelector('.kb')||!document.getElementById('kwl')&&!!window.__e,menu:!!document.querySelector('#t2'),shown:(document.getElementById('oj-dev-probe')||{}).textContent||'',hook:!!window.__e,retryBtn:[...document.querySelectorAll('button,a')].some(b=>/다시|새로고침|재시도/.test(b.textContent))})).catch(e=>({nav:String(e).slice(0,80)})),W(3000).then(()=>({hang:1}))]);
+async function bootCase([f,kind]){const srv=await L.serve({page:process.env.QA_PAGE,faults:[{match:f,kind,times:kind==='stall'?1:1,ms:8000}]}),x=await L.open({dev:'iphone_land'});const r={file:f,kind};
+ x.p.goto(srv.url+'dev.html',{waitUntil:'commit'}).catch(()=>{});let t=0;const lim=kind==='stall'||kind==='delay'?19:17;for(;t<lim;t++){await W(1000);const s=await state(x.p);if(s.start&&s.menu){r.sec=t+1;break}}
+ const s=await state(x.p);r.playable=!!(s.start&&s.menu);r.shown=s.shown;r.retryBtn=!!s.retryBtn;r.probe=s.probe&&{f:s.probe.failedAt,k:s.probe.kind,st:s.probe.stage};r.reqs=srv.log.filter(e=>e.u.endsWith(f)).length;r.errs=x.err.filter(e=>/pageerror/.test(e)).slice(0,2);
+ // 시작 단추가 나와도 실제로 세계에 들어가지는지
+ if(r.playable)try{await L.enter(x.p);await W(2500);await x.p.screenshot({path:(process.env.QA_OUT||'out')+'/fault_'+f.replace(/\W/g,'_')+'_'+kind+'.png'});r.enters=await L.G(x.p,()=>mode+':'+T0.toFixed(1))}catch(e){r.enters='실패 '+String(e).slice(0,90)}
+ x.err.length=0;await x.p.reload({waitUntil:'commit'}).catch(()=>{});await W(7000);const a=await state(x.p);r.reloadOK=!!(a.start&&a.menu);r.reloadReq=srv.log.filter(e=>e.u.endsWith(f)).length-r.reqs;await x.close();srv.close();return r}
+async function lazyCase(dir){const F={match:'',kind:'404',times:0};const srv=await L.serve({page:process.env.QA_PAGE}),x=await L.open({dev:'pc720'});srv.faults.push(F);const r={lazy:dir};
+ // 해당 폴더의 첫 요청들을 실패시키고, 이후 스스로 다시 받는지 본다
+ const bad=new Map();const re=new RegExp('^'+dir+'/');await x.p.route(u=>re.test(u.pathname.slice(1)),async(rt)=>{const u=rt.request().url(),n=(bad.get(u)||0)+1;bad.set(u,n);n===1?rt.abort():rt.continue()});
+ await x.p.goto(srv.url+'dev.html');await L.ready(x.p);await L.enter(x.p);
+ const e=Date.now()+38000;let i=0;while(Date.now()<e){await L.G(x.p,i=>{if(mode!=='play')closeUI();pl.hp=S.HP;if(i%8===0){const k=(i/8|0);const v=VIL[[0,1,0,1][k%4]];const c=camps[40];k%2?warp(c.x+1,c.y+1):warp(v.x+2.5,v.y+5.5)}},i++);await W(600)}
+ const a=[...bad.values()];r.files=a.length;r.retried=a.filter(n=>n>1).length;r.never=[...bad].filter(([,n])=>n<2).map(([u])=>new URL(u).pathname.slice(1)).slice(0,6);r.maxTry=Math.max(0,...a);r.errs=x.err.filter(e=>/pageerror/.test(e)).slice(0,2);await x.close();srv.close();return r}
+async function quotaCase(){const srv=await L.serve({page:process.env.QA_PAGE}),x=await L.open({dev:'pc720'});await x.p.goto(srv.url+'dev.html');await L.ready(x.p);await L.enter(x.p);
+ const r=await L.G(x.p,()=>{P.gold=111;save();const before=JSON.parse(localStorage.getItem(KEY)).gold;let n=0;for(let s=1<<20;s>0;s>>=1)try{for(;;){localStorage.setItem('qa'+n,'x'.repeat(s));n++}}catch(e){}
+  const T=$('tst').textContent;P.gold=222;P.log=(P.log||[]).concat(Array(300).fill('가나다라마바사'));save();return{quota:1,before,after:JSON.parse(localStorage.getItem(KEY)).gold,toast:$('tst').textContent!==T?$('tst').textContent:'',saveKB:Math.round(localStorage.getItem(KEY).length/1024)}});await x.close();srv.close();return r}
+(async()=>{const J=[...boot.map(c=>()=>bootCase(c)),...['ot','mob','mu','vn','rn'].map(d=>()=>lazyCase(d)),quotaCase],o=[],only=process.argv[2];let i=0;const run=async()=>{while(i<J.length){const k=i++;if(only&&+only!==k)continue;let r;try{r=await J[k]()}catch(e){r={k,crash:String(e).slice(0,200)}}o[k]=r;console.log(JSON.stringify(r))}};await Promise.all([run(),run(),run()]);L.out('fault'+(process.env.QA_TAG||''),o)})();

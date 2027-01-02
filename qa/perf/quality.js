@@ -1,0 +1,3 @@
+// 자동 화질 낮춤 판정: 일정한 프레임 간격을 직접 넣어 DPX 가 내려가는지 본다 (속도와 무관한 결정적 시험)
+const L=require('./lib');(async()=>{const o=[];for(const dev of['iphone_land','pc1080']){const srv=await L.serve({page:process.env.QA_PAGE}),x=await L.open({dev});await x.p.goto(srv.url+'dev.html');await L.ready(x.p);await L.enter(x.p);
+for(const ms of[16,25,40,100,119,125,200]){const r=await L.G(x.p,ms=>{mode='play';DPX=2;PFs=null;PFw=0;PFR.length=0;fit();let n=0;while(n<2000&&DPX===2){pfTick(ms);n++}return{ms,DPX,DP,frames:n,sec:+(n*ms/1000).toFixed(1)}},ms);r.dev=dev;o.push(r);console.log(dev,ms+'ms →',r.DPX<2?`화질 ${r.DPX} 로 낮춤 (${r.frames}프레임, ${r.sec}초 뒤)`:'2000프레임 동안 낮추지 않음')}await x.close();srv.close()}L.out('quality',o)})();
