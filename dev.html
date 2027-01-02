@@ -15,11 +15,16 @@
   async function get(path,size,digest){
     const u=new URL(path,location.href);
     if(u.origin!==location.origin)throw Error('origin');
-    const r=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error'});
-    if(!r.ok||r.url!==u.href)throw Error('load');
-    const bytes=await r.arrayBuffer();
-    if(bytes.byteLength!==size||await sha(bytes)!==digest)throw Error('integrity');
-    return decoder.decode(bytes);
+    const label=u.pathname.endsWith('/play.html')?'base':u.pathname.endsWith('/preview-from-1014.diff')?'patch':u.pathname.endsWith('/recorded-audio-reader.mjs')?'reader':'audio';
+    u.searchParams.set('h',digest);
+    for(let n=0;n<2;n++){
+      if(n)u.searchParams.set('retry',Date.now().toString(36));
+      const r=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error'});
+      if(!r.ok||r.url!==u.href)throw Error('load:'+label);
+      const bytes=await r.arrayBuffer();
+      if(bytes.byteLength===size&&await sha(bytes)===digest)return decoder.decode(bytes);
+      if(n)throw Error('integrity:'+label+' '+bytes.byteLength+'/'+size);
+    }
   }
   function patch(base,diff){
     if(!base.endsWith('\n')||!diff.endsWith('\n'))throw Error('line');
