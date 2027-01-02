@@ -1984,3 +1984,34 @@
 +#g.bs #pty .ptGuest{display:none!important}
  </style>
  <style id="event-choice-and-capacity-fit">
+@@ -12744,4 +13725,30 @@
+ html.ui-am-ready #g #ov .ivb>span::before{background-size:contain!important;inset:-10px -4px!important}
+ @container (max-width:310px){html.ui-am-ready #g #ov .ivb>span::before{content:none!important}}
++</style>
++<style id="bag-touch-small-v1">
++/* 작은 가로 화면의 가방: 칸 수·순서·그림·기능은 그대로, 자리만 넓힌다. 팔기 창(.slw)·세로 화면·큰 화면은 제외 */
++@media (orientation:landscape) and (max-width:600px),(orientation:portrait) and (max-height:600px){
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw){width:calc(100% + 12px)!important;max-width:none!important;margin-inline:-6px!important;padding:2px!important;grid-template-columns:minmax(164px,34fr) minmax(0,66fr)!important;gap:0 6px!important}
++/* 정리·자동 장착 줄을 비어 있던 제목 줄로 */
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivb{position:absolute;z-index:4;top:2px;left:76px;right:56px;height:44px;margin:0!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw)>h2{top:0!important;margin-bottom:6px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw)>.x{top:0!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivg{height:calc(var(--h) - 76px)!important;isolation:isolate;overflow:clip}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .dol{height:auto!important;aspect-ratio:100/83!important;margin-bottom:6px!important;isolation:isolate}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .s_r{left:40.5%;width:19%;top:81.5%;height:18.5%}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .sts{gap:0 6px!important;line-height:1.7!important;margin-top:0!important;letter-spacing:-.5px;white-space:nowrap}
++/* 작은 칸 옆의 빈자리를 눌러도 그 물건이 잡힌다. 다른 물건이 있는 자리는 그 물건이 먼저다 */
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) :is(.ivi,.s_r)::after{content:"";position:absolute;inset:-8px;z-index:-1}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .s_r::after{inset:-4px -14px -8px}
++/* 상세 창은 왼쪽 칸 위에만 떠서 격자를 가리지 않는다 */
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc{top:50px!important;max-height:calc(var(--h) - 76px)!important;padding:4px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b{left:0!important;width:max(170px,calc(34% + 6px))!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.e{right:2px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b .dvw{gap:6px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b .dvw>canvas{width:56px!important;height:59px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b .det{padding:4px 2px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b .row{gap:2px!important}
++html.ui-am-ready #g.ls #ov:not(.cv) .win.invw:not(.slw) .ivc.b .row .bt{padding-inline:0!important;letter-spacing:-.3px}
++}
+ </style></body>
+ </html>
