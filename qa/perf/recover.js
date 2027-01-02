@@ -4,6 +4,7 @@ const st=p=>Promise.race([p.evaluate(()=>{const n=document.getElementById('oj-lo
 const swapEnd=f=>({match:f,kind:'truncate'});
 async function boot([f,kind,times,wait=15,dev='iphone_land']){const srv=await L.serve({page:process.env.QA_PAGE,faults:[{match:f,kind,times}]}),x=await L.open({dev}),r={file:f,kind,times,dev};const cnt=()=>srv.log.filter(e=>e.u.endsWith(f)).length;
  x.p.goto(srv.url+'dev.html',{waitUntil:'commit'}).catch(()=>{});let s,t=0;for(;t<wait;t++){await W(1000);s=await st(x.p);if(s.title||s.btn?.length)break}await W(1500);s=await st(x.p);Object.assign(r,{sec:t+1,...s,req:cnt()});
+ if(s.btn?.length)r.onTop=await x.p.evaluate(()=>[...document.querySelectorAll('#oj-load button')].every(b=>{const q=b.getBoundingClientRect(),e=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return e===b&&q.left>=0&&q.right<=innerWidth&&q.bottom<=innerHeight}));
  if(SH&&s.btn?.length)await x.p.screenshot({path:`${SH}_${f.replace(/\W/g,'_')}_${kind}_${dev}.png`});
  await W(4000);r.reqLater=cnt();
  if(s.btn?.includes('다시 시도')){srv.faults[0].times=0;const b=x.p.locator('#oj-load button',{hasText:'다시 시도'});await(L.DEV[dev][3]?b.tap({timeout:4000}):b.click({timeout:4000})).catch(e=>r.tap=String(e).slice(0,100));for(t=0;t<20;t++){await W(1000);s=await st(x.p);if(s.title)break}await W(1200);r.afterTap=await st(x.p)}
