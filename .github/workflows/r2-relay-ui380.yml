@@ -1,0 +1,157 @@
+name: One-time private 380 verified UI WebP relay staging
+on:
+  push:
+    branches: [main]
+    paths: ['ops/r2/relay/ui380-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: ojaegyu-r2-approved-assets
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Exact reviewed six additions only, no environment credentials
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          umask 077
+          W="$RUNNER_TEMP/ui380-relay-check"
+          set -euo pipefail
+          test "$BEFORE_SHA" = 2853a46b21bfd618e3fde09b44ee5834e10fec1e
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-relay-ui380.yml\nA\tops/r2/ui380_gate.py\nA\tops/r2/ui380_relay.py\nA\tops/r2/ui380_queue.py\nA\tops/r2/ui380_cert_publish.py\nA\tops/r2/relay/ui380-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
+          check ops/r2/ui380_queue.py 05910bec9c5a613c0af99cf98127c054bc9aa56d15fc76723711d9585f913965
+          check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
+          check ops/r2/ui380_gate.py e833c30b5328428930bfd7eae3fc5cbe12504f156a3a3f2c10c964133edc293c
+          check ops/r2/ui380_relay.py f3b751bc997edcbf79a2279384bb7bd89cbcae19048cb9a4aff0661f0c60dacf
+          check ops/r2/relay/ui380-request.json 75bcd4e5ce17dac837dfc9253559a0927e6ab6bb157b6983a79da38fdb165759
+          check ops/r2/ui380_cert_publish.py a20aa89f895118c74132911f5a2afa372c13f1ecdb03958b29a71b7e598140a3
+          for f in asset_queue.py r2_client.py materialize.py media_gate.py ui380_gate.py ui380_queue.py ui380_relay.py ui380_cert_publish.py; do
+            git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
+          done
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/ui380-request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from ui380_relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
+  relay:
+    needs: gate
+    if: github.repository == 'gwanwoo3456-pixel/ojaegyu' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    environment: r2-upload
+    steps:
+      - name: Load exact reviewed main code and create public one-time certificate (no secrets)
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          umask 077
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          set -euo pipefail
+          test "$BEFORE_SHA" = 2853a46b21bfd618e3fde09b44ee5834e10fec1e
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir -p "$W/repo" "$W/code"
+          git -C "$W/repo" init -q
+          git -C "$W/repo" remote add origin https://github.com/gwanwoo3456-pixel/ojaegyu.git
+          git -C "$W/repo" config remote.origin.promisor true
+          git -C "$W/repo" config remote.origin.partialclonefilter blob:none
+          git -C "$W/repo" -c protocol.version=2 fetch --depth=2 --no-tags --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$W/repo" rev-list --parents -n1 "$GITHUB_SHA")" = "$GITHUB_SHA $BEFORE_SHA"
+          actual=$(git -C "$W/repo" diff-tree --no-commit-id --name-status --no-renames -r "$BEFORE_SHA" "$GITHUB_SHA" | LC_ALL=C sort)
+          expected=$(printf 'A\t.github/workflows/r2-relay-ui380.yml\nA\tops/r2/ui380_gate.py\nA\tops/r2/ui380_relay.py\nA\tops/r2/ui380_queue.py\nA\tops/r2/ui380_cert_publish.py\nA\tops/r2/relay/ui380-request.json\n' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          test "$(git -C "$W/repo" ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          check() { test "$(git -C "$W/repo" show "$GITHUB_SHA:$1" | sha256sum | cut -d' ' -f1)" = "$2"; }
+          check ops/r2/asset_queue.py 502c88d161ce987ac895b1b75514f7033e907bbf4d1610e05a36012226502da6
+          check ops/r2/r2_client.py 7f49224f64bac3983cd1274281d2ddf4a19339ccfaf8af756370c9cf0c3fa8ab
+          check ops/r2/materialize.py 4915c1692f3b143e4ed24ddf539ccdd5033e6c94e859ad2f98700d86caec660b
+          check ops/r2/ui380_queue.py 05910bec9c5a613c0af99cf98127c054bc9aa56d15fc76723711d9585f913965
+          check ops/r2/media_gate.py 51de3cfee703f7e3787f0b1901b1281e62aec031eed4e96522fb8be931486049
+          check ops/r2/ui380_gate.py e833c30b5328428930bfd7eae3fc5cbe12504f156a3a3f2c10c964133edc293c
+          check ops/r2/ui380_relay.py f3b751bc997edcbf79a2279384bb7bd89cbcae19048cb9a4aff0661f0c60dacf
+          check ops/r2/relay/ui380-request.json 75bcd4e5ce17dac837dfc9253559a0927e6ab6bb157b6983a79da38fdb165759
+          check ops/r2/ui380_cert_publish.py a20aa89f895118c74132911f5a2afa372c13f1ecdb03958b29a71b7e598140a3
+          for f in asset_queue.py r2_client.py materialize.py media_gate.py ui380_gate.py ui380_queue.py ui380_relay.py ui380_cert_publish.py; do
+            git -C "$W/repo" show "$GITHUB_SHA:ops/r2/$f" > "$W/code/$f"
+          done
+          git -C "$W/repo" show "$GITHUB_SHA:ops/r2/relay/ui380-request.json" > "$W/request.json"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from ui380_relay import req;req(open(sys.argv[1],"rb").read())' "$W/request.json"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$W/key.pem" 2>/dev/null
+          openssl req -new -x509 -sha256 -days 1 -subj /CN=ojaegyu-private-ui380-relay -key "$W/key.pem" -out "$W/cert.pem"
+          echo "PUBLIC RELAY CERT RUN $GITHUB_RUN_ID ATTEMPT $GITHUB_RUN_ATTEMPT MAIN $GITHUB_SHA"
+          sha256sum "$W/request.json" "$W/cert.pem"
+          cat "$W/cert.pem"
+          { echo '## Public ephemeral certificate (no secret)'; echo "Run $GITHUB_RUN_ID / $GITHUB_RUN_ATTEMPT; main $GITHUB_SHA"; echo '```'; sha256sum "$W/request.json" "$W/cert.pem"; cat "$W/cert.pem"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish only public ephemeral certificate on fresh data-only branch
+        shell: bash
+        env:
+          RELAY_CERT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          PYTHONPATH="$W/code" python3 -c 'import sys;from pathlib import Path;from ui380_relay import latest;w=Path(sys.argv[1]);latest(w/"repo",(w/"request.json").read_bytes())' "$W"
+          openssl x509 -in "$W/cert.pem" -noout
+          python3 "$W/code/ui380_cert_publish.py" "$W"
+      - name: Wait at most 15min for exact immutable cipher commit, decrypt and fully validate (no secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/ui380_relay.py" wait "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          rm -f "$W/key.pem"
+      - name: Recheck exact approval and run binding before R2 requests (no secrets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/ui380_relay.py" check "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      - name: Stage exact approved 380 UI WebP objects with immutable create-only and verified complete readback
+        shell: bash
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/ui380_relay.py" check "$W/repo" "$W" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python3 "$W/code/ui380_queue.py" "$W/input" "$W/verified.json"
+          python3 - "$W" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import hashlib,json,pathlib,sys
+          w=pathlib.Path(sys.argv[1]);b=(w/'verified.json').read_bytes();v=json.loads(b);assert len(v['assets'])==380 and sum(x['bytes'] for x in v['assets'].values())==486944
+          with open(sys.argv[2],'a') as f:
+              f.write('## Private staged only — NOT published\n')
+              f.write('Receipt SHA256 '+hashlib.sha256(b).hexdigest()+'; relay final SHA256 '+hashlib.sha256((w/'final.json').read_bytes()).hexdigest()+'\n\n    '+json.dumps(v,sort_keys=True)+'\n')
+          print(json.dumps({'verified_receipt_sha256':hashlib.sha256(b).hexdigest(),'verified_assets':len(v['assets']),'activated':False}))
+          PY
+      - name: Remove temporary relay key and plaintext even on failure
+        if: always()
+        shell: bash
+        run: |
+          W="$RUNNER_TEMP/ui380-relay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          [[ "$W" == "$RUNNER_TEMP/ui380-relay-"* ]]
+          rm -rf -- "$W"
